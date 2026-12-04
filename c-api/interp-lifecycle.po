@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:26+0000\n"
+"POT-Creation-Date: 2026-11-06 00:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Chinese - TAIWAN (https://github.com/python/python-docs-zh-"
@@ -965,6 +965,21 @@ msgid ""
 "// allowed to finalize again.\n"
 "PyInterpreterGuard_Close(guard);"
 msgstr ""
+"// 暫時阻止最終化。\n"
+"PyInterpreterGuard *guard = PyInterpreterGuard_FromCurrent();\n"
+"if (guard == NULL) {\n"
+"   // 最終化已經開始，或記憶體不足。\n"
+"   return NULL;\n"
+"}\n"
+"\n"
+"Py_BEGIN_ALLOW_THREADS;\n"
+"// 在此進行一些關鍵處理。例如，我們可以安全地取得\n"
+"// 可能會被最終化執行緒取得的鎖。\n"
+"Py_END_ALLOW_THREADS;\n"
+"\n"
+"// 現在關鍵處理已經完成，直譯器\n"
+"// 又可以被最終化了。\n"
+"PyInterpreterGuard_Close(guard);"
 
 #: ../../c-api/interp-lifecycle.rst:703
 msgid ""
@@ -987,7 +1002,7 @@ msgstr ""
 
 #: ../../c-api/interp-lifecycle.rst:713 ../../c-api/interp-lifecycle.rst:780
 msgid "The caller must hold an :term:`attached thread state`."
-msgstr ""
+msgstr "呼叫者必須擁有一個 :term:`attached thread state`。"
 
 #: ../../c-api/interp-lifecycle.rst:720
 msgid "Create a finalization guard for an interpreter through a view."
@@ -1008,7 +1023,7 @@ msgstr ""
 
 #: ../../c-api/interp-lifecycle.rst:730 ../../c-api/interp-lifecycle.rst:816
 msgid "The caller does not need to hold an :term:`attached thread state`."
-msgstr ""
+msgstr "呼叫者不需擁有一個 :term:`attached thread state`。"
 
 #: ../../c-api/interp-lifecycle.rst:737
 msgid ""

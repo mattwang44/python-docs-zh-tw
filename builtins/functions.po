@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:26+0000\n"
+"POT-Creation-Date: 2026-12-01 07:38+0000\n"
 "PO-Revision-Date: 2025-07-28 21:38+0800\n"
 "Last-Translator: Weilin Du <1372449351@qq.com>\n"
 "Language-Team: Chinese - TAIWAN (https://github.com/python/python-docs-zh-"
@@ -22,7 +22,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../builtins/functions.rst:5
-#, fuzzy
 msgid "Built-in functions"
 msgstr "內建函式"
 
@@ -166,9 +165,8 @@ msgid ":func:`format`"
 msgstr ":func:`format`"
 
 #: ../../builtins/functions.rst:0
-#, fuzzy
 msgid "|func-frozendict|_"
-msgstr "|func-frozenset|_"
+msgstr "|func-frozendict|_"
 
 #: ../../builtins/functions.rst:0
 msgid "|func-frozenset|_"
@@ -347,9 +345,8 @@ msgid ":func:`setattr`"
 msgstr ":func:`setattr`"
 
 #: ../../builtins/functions.rst:0
-#, fuzzy
 msgid ":func:`sentinel`"
-msgstr ":func:`isinstance`"
+msgstr ":func:`sentinel`"
 
 #: ../../builtins/functions.rst:0
 msgid ":func:`slice`"
@@ -819,7 +816,6 @@ msgstr ""
 "辨識的值（經常會使用 ``'<string>'`` 來替代）。"
 
 #: ../../builtins/functions.rst:312
-#, fuzzy
 msgid ""
 "The *mode* argument specifies what kind of code must be compiled; it can be "
 "``'exec'`` if *source* consists of a sequence of statements, ``'eval'`` if "
@@ -832,8 +828,10 @@ msgid ""
 msgstr ""
 "*mode* 引數指定了編譯程式碼時必須用的模式。如果 *source* 是一系列的陳述式，可"
 "以是 ``'exec'``；如果是單一運算式，可以是 ``'eval'``；如果是單個互動式陳述"
-"式，可以是 ``'single'``\\ （在最後一種情況下，如果運算式執行結果不是 "
-"``None`` 則會被印出來）。"
+"式，可以是 ``'single'``\\ （在最後一種情況下，如果運算式執行結果不是 ``None``"
+" 則會被印出來）。如果 *source* 是一個函式型別簽名，也可以是 ``'func_type'``，"
+"例如 ``(int) -> str``；詳細資訊請參見 :func:`ast.parse`。此模式需要在 *flags*"
+" 中傳遞 :data:`ast.PyCF_ONLY_AST`。"
 
 #: ../../builtins/functions.rst:322
 msgid ""
@@ -970,9 +968,8 @@ msgid ""
 msgstr ""
 
 #: ../../builtins/functions.rst:401
-#, fuzzy
 msgid "Added the *module* parameter."
-msgstr "增加了 *closure* 參數。"
+msgstr "新增 *module* 參數。"
 
 #: ../../builtins/functions.rst:409
 msgid ""
@@ -1131,14 +1128,13 @@ msgstr ""
 "閱 :ref:`typesmapping`。"
 
 #: ../../builtins/functions.rst:507
-#, fuzzy
 msgid ""
 "For other containers see the built-"
 "in :class:`frozendict`, :class:`list`, :class:`set`, and :class:`tuple` "
 "classes, as well as the :mod:`collections` module."
 msgstr ""
-"關於其他容器，請參閱內建的 :class:`frozenset`、:class:`list`、:class:`tuple` "
-"和 :class:`dict` 類別，以及 :mod:`collections` 模組。"
+"關於其他容器，請參閱內建的 :class:`frozendict`、:class:`list`、:class:`set` "
+"和 :class:`tuple` 類別，以及 :mod:`collections` 模組。"
 
 #: ../../builtins/functions.rst:514
 msgid ""
@@ -1394,7 +1390,6 @@ msgid "*globals* can now be a :class:`frozendict`."
 msgstr ""
 
 #: ../../builtins/functions.rst:700
-#, fuzzy
 msgid ""
 "This function supports dynamic execution of Python code. *source* must be "
 "either a string or a code object.  If it is a string, the string is parsed "
@@ -1408,7 +1403,7 @@ msgid ""
 msgstr ""
 "這個函式支援動態執行 Python 程式碼。*source* 必須是字串或者程式碼物件。如果是"
 "字串，那麼該字串將被剖析為一系列 Python 陳述式並執行（除非發生語法錯誤）。"
-"[#]_ 如果是程式碼物件，它將被直接執行。無論哪種情況，被執行的程式碼都需要和檔"
+"如果是程式碼物件，它將被直接執行。無論哪種情況，被執行的程式碼都需要和檔"
 "案輸入一樣是有效的（可參閱語言參考手冊中關於\\ :ref:`file-input`\\ 的章節）。"
 "請注意，即使在傳遞給 :func:`exec` 函式的程式碼的上下文"
 "中，:keyword:`nonlocal`、:keyword:`yield` 和 :keyword:`return` 陳述式也不能在"
@@ -1457,7 +1452,6 @@ msgstr ""
 "取所有內建名稱。"
 
 #: ../../builtins/functions.rst:734
-#, fuzzy
 msgid ""
 "The *closure* argument specifies a closure--a tuple of cellvars. It's only "
 "valid when *source* is a code object containing :term:`free (closure) "
@@ -1465,7 +1459,7 @@ msgid ""
 "the length of the code object's :attr:`~codeobject.co_freevars` attribute."
 msgstr ""
 "*closure* 引數會指定一個閉包 (closure) — 它是一個 cellvar（格變數）的 tuple。"
-"只有在 *object* 是一個含有\\ :term:`自由（閉包）變數 (free (closure) "
+"只有在 *source* 是一個含有\\ :term:`自由（閉包）變數 (free (closure) "
 "variables) <closure variable>` 的程式碼物件時，它才有效。Tuple 的長度必須與程"
 "式碼物件的 :attr:`~codeobject.co_freevars` 屬性完全匹配。"
 
@@ -1655,23 +1649,21 @@ msgstr ""
 "發 :exc:`TypeError`。"
 
 #: ../../builtins/functions.rst:896
-#, fuzzy
 msgid ""
 "Create a new frozen dictionary.  The :class:`frozendict` object is a built-"
 "in class. See also :ref:`typesmapping` for documentation about this class."
 msgstr ""
-"建立一個新的字典。:class:`dict` 物件是字典類別。關於此類別的說明文件，亦請參"
-"閱 :ref:`typesmapping`。"
+"建立一個新的凍結字典。:class:`frozendict` 物件是一個內建類別。關於此類別的說"
+"明文件，亦請參閱 :ref:`typesmapping`。"
 
 #: ../../builtins/functions.rst:899
-#, fuzzy
 msgid ""
 "For other containers see the built-"
 "in :class:`dict`, :class:`list`, :class:`set`, and :class:`tuple` classes, "
 "as well as the :mod:`collections` module."
 msgstr ""
-"其他容器型別，請參見內建的 :class:`list`、:class:`set` 和 :class:`tuple` "
-"class，以及 :mod:`collections` module。"
+"關於其他容器，請參閱內建的 :class:`dict`、:class:`list`、:class:`set` "
+"和 :class:`tuple` 類別，以及 :mod:`collections` 模組。"
 
 #: ../../builtins/functions.rst:909
 msgid ""
@@ -2048,7 +2040,6 @@ msgid "*classinfo* can be a :ref:`types-union`."
 msgstr "*classinfo* 可以是一個 :ref:`types-union`。"
 
 #: ../../builtins/functions.rst:1150
-#, fuzzy
 msgid ""
 "Return ``True`` if *cls* is a subclass (direct, indirect, or :term:`virtual "
 "<abstract base class>`) of *classinfo*.  A class is considered a subclass of "
@@ -2057,11 +2048,11 @@ msgid ""
 "is a subclass of any entry in *classinfo*.  In any other case, "
 "a :exc:`TypeError` exception is raised."
 msgstr ""
-"如果 *class* 是 *classinfo* 的 subclass（直接、間接或 :term:`virtual "
-"<abstract base class>`），則回傳 ``True``。*classinfo* 可以是 class 物件的 "
-"tuple（或遞迴地其他類似 tuple）或是一個 :ref:`types-union`，此時若 *class* "
-"是 *classinfo* 中任一元素的 subclass 時則回傳 ``True``。其他情況，會引"
-"發 :exc:`TypeError`。"
+"如果 *cls* 是 *classinfo* 的 subclass（直接、間接或 :term:`virtual <abstract "
+"base class>`），則回傳 ``True``。一個 class 會被視為自己的 subclass。"
+"*classinfo* 可以是 class 物件的 tuple（或遞迴地其他類似 tuple）或是一"
+"個 :ref:`types-union`，此時若 *cls* 是 *classinfo* 中任一元素的 subclass 時則"
+"回傳 ``True``。其他情況，會引發 :exc:`TypeError`。"
 
 #: ../../builtins/functions.rst:1165
 msgid ""
@@ -2405,7 +2396,6 @@ msgstr ""
 "閉，除非 *closefd* 被設為 ``False``。）"
 
 #: ../../builtins/functions.rst:1408
-#, fuzzy
 msgid ""
 "*mode* is an optional string that specifies the mode in which the file is "
 "opened.  It defaults to ``'r'`` which means open for reading in text mode. "
@@ -2422,9 +2412,10 @@ msgstr ""
 "以文字模式開啟並讀取。其他常見模式有：寫入 ``'w'``\\ （會捨去已經存在的檔"
 "案）、唯一性建立 ``'x'``、追加寫入 ``'a'``\\ （在\\ *一些* Unix 系統上，無論"
 "目前的檔案指標在什麼位置，*所有* 寫入都會追加到檔案末尾）。在文字模式，如果沒"
-"有指定 *encoding*，則根據電腦平臺來決定使用的編碼：呼"
-"叫 :func:`locale.getencoding` 來取得目前的本地編碼。（要讀取和寫入原始 "
-"bytes，請使用二進位制模式且不要指定 *encoding*。）可用的模式有："
+"有指定 *encoding*，預設會使用 UTF-8；如果停用了 :ref:`Python UTF-8 模式 "
+"<utf8-mode>`，則會呼叫 :func:`locale.getencoding` 來取得目前的本地編碼。（要"
+"讀取和寫入原始 bytes，請使用二進位制模式且不要指定 *encoding*。）可用的模式"
+"有："
 
 #: ../../builtins/functions.rst:1426
 msgid "Character"
@@ -2501,7 +2492,6 @@ msgstr ""
 "容。"
 
 #: ../../builtins/functions.rst:1441
-#, fuzzy
 msgid ""
 "As mentioned in the :ref:`io-overview`, Python distinguishes between binary "
 "and text I/O.  Files opened in binary mode (including ``'b'`` in the *mode* "
@@ -2514,8 +2504,8 @@ msgstr ""
 "如\\ :ref:`io-overview`\\ 中所述，Python 能區分二進制和文字的 I/O。在二進制模"
 "式下開啟的檔案（*mode* 引數中含有 ``'b'``）會將其內容以 :class:`bytes` 物件回"
 "傳，而不進行任何解碼。在文字模式（預設情況，或當 *mode* 引數中含有 "
-"``'t'``），檔案的內容會以 :class:`str` 回傳，其位元組已經先被解碼，使用的是取"
-"決於平台的編碼系統或是給定的 *encoding*。"
+"``'t'``），檔案的內容會以 :class:`str` 回傳，其位元組已經先被解碼，使用的是預"
+"設的編碼系統或是給定的 *encoding*。"
 
 #: ../../builtins/functions.rst:1451
 msgid ""
@@ -2568,7 +2558,6 @@ msgstr ""
 "衝。其他文字檔則使用上述的二進制檔案緩衝策略。"
 
 #: ../../builtins/functions.rst:1474
-#, fuzzy
 msgid ""
 "*encoding* is the name of the encoding used to decode or encode the file. "
 "This should only be used in text mode.  The default encoding is UTF-8; "
@@ -2579,12 +2568,13 @@ msgid ""
 "module for the list of supported encodings."
 msgstr ""
 "*encoding* 是用於解碼或編碼檔案的編碼系統之名稱。它只應該在文字模式下使用。預"
-"設的編碼系統會取決於平台（根據 :func:`locale.getencoding` 回傳的內容），但 "
-"Python 支援的任何 :term:`text encoding`\\ （文字編碼）都是可以使用的。關於支"
-"援的編碼系統清單，請參閱 :mod:`codecs` module。"
+"設的編碼系統是 UTF-8；如果停用了 :ref:`Python UTF-8 模式 <utf8-mode>`，預設的"
+"編碼系統會取決於平台（根據 :func:`locale.getencoding` 回傳的內容）。Python 支"
+"援的任何 :term:`text encoding`\\ （文字編碼）都是可以使用的，而 "
+"``encoding=\"locale\"`` 會明確指定使用目前的本地編碼。關於支援的編碼系統清"
+"單，請參閱 :mod:`codecs` module。"
 
 #: ../../builtins/functions.rst:1482
-#, fuzzy
 msgid ""
 "*errors* is an optional string that specifies how encoding and decoding "
 "errors are to be handled—this cannot be used in binary mode. A variety of "
@@ -2593,9 +2583,9 @@ msgid ""
 "standard names can be found in :ref:`error-handlers`."
 msgstr ""
 "*errors* 是一個選擇性的字串，用於指定要如何處理編碼和解碼的錯誤——它不能在二進"
-"制模式下使用。有許多不同的標準錯誤處理程式（error handler，在\\ :ref:`error-"
-"handlers`\\ 有列出清單），不過任何已註冊到 :func:`codecs.register_error` 的錯"
-"誤處理程式名稱也都是有效的。標準的名稱包括："
+"制模式下使用。有許多不同的標準錯誤處理程式 (error handler)，不過任何已註冊"
+"到 :func:`codecs.register_error` 的錯誤處理程式名稱也都是有效的。標準的名稱可"
+"以在\\ :ref:`error-handlers`\\ 中找到。"
 
 #: ../../builtins/functions.rst:1494
 msgid ""
@@ -3123,7 +3113,6 @@ msgstr ""
 "range` 和 :ref:`typesseq` 所述。"
 
 #: ../../builtins/functions.rst:1783
-#, fuzzy
 msgid ""
 "Return a string containing a printable representation of an object.  For "
 "many types, this function makes an attempt to return a string that would "
@@ -3138,15 +3127,13 @@ msgstr ""
 "當傳遞給 :func:`eval` 時，這個字串會產生一個具有相同值的物件；否則，這個表示"
 "是一個用角括弧括起來的字串，包含物件型別的名稱，以及額外的資訊，通常包括物件"
 "的名稱和位址。一個類別可以透過定義 :meth:`~object.__repr__` 方法來控制這個函"
-"式對其實例的回傳值。如果 :func:`sys.displayhook` 不可存取，這個函式會引"
-"發 :exc:`RuntimeError`。"
+"式對其實例的回傳值。"
 
 #: ../../builtins/functions.rst:1792
 msgid "This class has a custom representation that can be evaluated::"
 msgstr "這個類別有一個自訂的表示，可以被求值： ::"
 
 #: ../../builtins/functions.rst:1794
-#, fuzzy
 msgid ""
 "class Person:\n"
 "   def __init__(self, name, age):\n"
@@ -3162,7 +3149,7 @@ msgstr ""
 "      self.age = age\n"
 "\n"
 "   def __repr__(self):\n"
-"      return f\"Person('{self.name}', {self.age})\""
+"      return f\"Person({self.name!r}, {self.age!r})\""
 
 #: ../../builtins/functions.rst:1805
 msgid ""
@@ -3286,13 +3273,15 @@ msgid ""
 ">>> MISSING\n"
 "MISSING"
 msgstr ""
+">>> MISSING = sentinel(\"MISSING\")\n"
+">>> MISSING\n"
+"MISSING"
 
 #: ../../builtins/functions.rst:1882
-#, fuzzy
 msgid ""
 "The optional *repr* argument can be used to specify a different "
 "representation::"
-msgstr "選擇性參數 *source* 可以被用來以不同的方式初始化陣列："
+msgstr "選擇性引數 *repr* 可以被用來指定不同的表示法： ::"
 
 #: ../../builtins/functions.rst:1884
 msgid ""
@@ -3300,6 +3289,9 @@ msgid ""
 ">>> MISSING\n"
 "<MISSING>"
 msgstr ""
+">>> MISSING = sentinel(\"MISSING\", repr=\"<MISSING>\")\n"
+">>> MISSING\n"
+"<MISSING>"
 
 #: ../../builtins/functions.rst:1888
 msgid ""
@@ -3328,6 +3320,10 @@ msgid ""
 "def next_value(default: int | MISSING = MISSING):\n"
 "    ..."
 msgstr ""
+"MISSING = sentinel(\"MISSING\")\n"
+"\n"
+"def next_value(default: int | MISSING = MISSING):\n"
+"    ..."
 
 #: ../../builtins/functions.rst:1903
 msgid ""
@@ -3358,6 +3354,16 @@ msgid ""
 "\n"
 "assert pickle.loads(pickle.dumps(Cls.PICKLABLE)) is Cls.PICKLABLE"
 msgstr ""
+"import pickle\n"
+"\n"
+"PICKLABLE = sentinel(\"PICKLABLE\")\n"
+"\n"
+"assert pickle.loads(pickle.dumps(PICKLABLE)) is PICKLABLE\n"
+"\n"
+"class Cls:\n"
+"    PICKLABLE = sentinel(\"Cls.PICKLABLE\")\n"
+"\n"
+"assert pickle.loads(pickle.dumps(Cls.PICKLABLE)) is Cls.PICKLABLE"
 
 #: ../../builtins/functions.rst:1923
 msgid "Sentinel objects have the following attributes:"
@@ -3675,7 +3681,6 @@ msgstr ""
 "``issubclass(type2, type)`` 必須為真（這對類別方法很有用）。"
 
 #: ../../builtins/functions.rst:2102
-#, fuzzy
 msgid ""
 "When called directly within an ordinary method of a class, both arguments "
 "may be omitted (\"zero-argument :func:`!super`\"). In this case, *type* will "
@@ -3685,9 +3690,9 @@ msgid ""
 "including generator expressions, which implicitly create nested functions."
 msgstr ""
 "在類別的一般方法中直接呼叫時，兩個引數都可以省略（「零引數 :func:`!"
-"super`」）。在這種情況下，*type* 將是外圍類別，而 *obj* 將是直接外圍函式的第"
-"一個引數（通常是 ``self``）。（這意味著零引數 :func:`!super` 在巢狀函式中將無"
-"法如預期般運作，包括隱式建立巢狀函式的產生器運算式。）"
+"super`」）。在這種情況下，*type* 將是外圍類別，而 *object_or_type* 將是直接外"
+"圍函式的第一個引數（通常是 ``self``）。零引數 :func:`!super` 在巢狀函式中將無"
+"法如預期般運作，包括隱式建立巢狀函式的產生器運算式。"
 
 #: ../../builtins/functions.rst:2109
 msgid ""
@@ -4104,23 +4109,21 @@ msgstr ""
 
 #: ../../builtins/functions.rst:2349
 msgid ""
-"This function is invoked by the :keyword:`import` statement.  It can be "
-"replaced (by importing the :mod:`builtins` module and assigning to "
-"``builtins.__import__``) in order to change semantics of the :keyword:`!"
-"import` statement, but doing so is **strongly** discouraged as it is usually "
-"simpler to use import hooks (see :pep:`302`) to attain the same goals and "
-"does not cause issues with code which assumes the default import "
-"implementation is in use.  Direct use of :func:`__import__` is also "
-"discouraged in favor of :func:`importlib.import_module`."
+"Eager :keyword:`import` statements call this function. For :ref:`lazy "
+"imports <lazy-imports>`, Python calls this function at resolution."
 msgstr ""
-"這個函式被 :keyword:`import` 陳述式所叫用。它可以被取代（透過引"
-"入 :mod:`builtins` 模組並指定給 ``builtins.__import__``），以改變 :keyword:`!"
-"import` 陳述式的語意，但這樣做是\\ **強烈**\\ 不鼓勵的，因為通常使用 import "
-"鉤子（見 :pep:`302`）來達到相同的目的會比較簡單，而且也不會造成假設使用預設 "
-"import 實作的程式碼問題。我們也不鼓勵直接使用 :func:`__import__`，而應改"
-"用 :func:`importlib.import_module`。"
 
-#: ../../builtins/functions.rst:2358
+#: ../../builtins/functions.rst:2353
+msgid ""
+"You can replace :func:`__import__` through an assignment to "
+"``builtins.__import__``.  :ref:`Import hooks <import-hooks>` usually provide "
+"a simpler way to customize imports. A replacement can cause problems for "
+"code that expects the default import implementation. Do not "
+"replace :func:`__import__` unless import hooks cannot supply the required "
+"behavior. To import a module by name, use :func:`importlib.import_module`."
+msgstr ""
+
+#: ../../builtins/functions.rst:2361
 msgid ""
 "The function imports the module *name*, potentially using the given "
 "*globals* and *locals* to determine how to interpret the name in a package "
@@ -4134,19 +4137,18 @@ msgstr ""
 "模組的名稱。標準的實作完全不使用 *locals* 引數，而只使用 *globals* 來決"
 "定 :keyword:`import` 陳述式的套件情境。"
 
-#: ../../builtins/functions.rst:2365
-#, fuzzy
+#: ../../builtins/functions.rst:2368
 msgid ""
 "*level* specifies whether to use absolute or relative imports. ``0`` (the "
 "default) means only perform absolute imports.  For relative imports, ``1`` "
 "refers to the current package, ``2`` to its parent package, and so on "
 "(see :pep:`328` for details)."
 msgstr ""
-"*level* 指定使用絕對或相對引入。``0``\\（預設）表示只執行絕對引入。*level* 的"
-"正值表示相對於呼叫 :func:`__import__` 的模組目錄要搜尋的父目錄數目（參"
-"見 :pep:`328` 以了解詳情）。"
+"*level* 指定使用絕對或相對引入。``0``（預設）表示只執行絕對引入。對於相對引"
+"入，``1`` 指向目前套件，``2`` 指向其父套件，以此類推（詳情請參"
+"見 :pep:`328`）。"
 
-#: ../../builtins/functions.rst:2370
+#: ../../builtins/functions.rst:2373
 msgid ""
 "When the *name* variable is of the form ``package.module``, normally, the "
 "top-level package (the name up till the first dot) is returned, *not* the "
@@ -4157,26 +4159,26 @@ msgstr ""
 "一個點為止的名稱），而\\ *不是* *name* 所命名的模組。然而，當給予一個非空的 "
 "*fromlist* 引數時，會回傳以 *name* 命名的模組。"
 
-#: ../../builtins/functions.rst:2375
+#: ../../builtins/functions.rst:2378
 msgid ""
 "For example, the statement ``import spam`` results in bytecode resembling "
 "the following code::"
 msgstr ""
 "例如，陳述式 ``import spam`` 會產生類似以下程式碼的位元組碼 (bytecode)： ::"
 
-#: ../../builtins/functions.rst:2378
+#: ../../builtins/functions.rst:2381
 msgid "spam = __import__('spam', globals(), locals(), [], 0)"
 msgstr "spam = __import__('spam', globals(), locals(), [], 0)"
 
-#: ../../builtins/functions.rst:2380
+#: ../../builtins/functions.rst:2383
 msgid "The statement ``import spam.ham`` results in this call::"
 msgstr "陳述式 ``import spam.ham`` 的結果是這樣的呼叫： ::"
 
-#: ../../builtins/functions.rst:2382
+#: ../../builtins/functions.rst:2385
 msgid "spam = __import__('spam.ham', globals(), locals(), [], 0)"
 msgstr "spam = __import__('spam.ham', globals(), locals(), [], 0)"
 
-#: ../../builtins/functions.rst:2384
+#: ../../builtins/functions.rst:2387
 msgid ""
 "Note how :func:`__import__` returns the toplevel module here because this is "
 "the object that is bound to a name by the :keyword:`import` statement."
@@ -4184,14 +4186,14 @@ msgstr ""
 "請注意 :func:`__import__` 在這裡如何回傳頂層模組（toplevel module），因為這是"
 "由 :keyword:`import` 陳述式綁定名稱的物件。"
 
-#: ../../builtins/functions.rst:2387
+#: ../../builtins/functions.rst:2390
 msgid ""
 "On the other hand, the statement ``from spam.ham import eggs, sausage as "
 "saus`` results in ::"
 msgstr ""
 "另一方面，陳述式 ``from spam.ham import eggs, sausage as saus`` 結果是： ::"
 
-#: ../../builtins/functions.rst:2390
+#: ../../builtins/functions.rst:2393
 msgid ""
 "_temp = __import__('spam.ham', globals(), locals(), ['eggs', 'sausage'], 0)\n"
 "eggs = _temp.eggs\n"
@@ -4201,7 +4203,7 @@ msgstr ""
 "eggs = _temp.eggs\n"
 "saus = _temp.sausage"
 
-#: ../../builtins/functions.rst:2394
+#: ../../builtins/functions.rst:2397
 msgid ""
 "Here, the ``spam.ham`` module is returned from :func:`__import__`.  From "
 "this object, the names to import are retrieved and assigned to their "
@@ -4210,7 +4212,7 @@ msgstr ""
 "這裡，``spam.ham`` 模組會從 :func:`__import__` 回傳。從這個物件中，要引入的名"
 "稱會被擷取並指定給它們各自的名稱。"
 
-#: ../../builtins/functions.rst:2398
+#: ../../builtins/functions.rst:2401
 msgid ""
 "If you simply want to import a module (potentially within a package) by "
 "name, use :func:`importlib.import_module`."
@@ -4218,13 +4220,13 @@ msgstr ""
 "如果你只想依名稱引入一個模組（可能在套件中），請使"
 "用 :func:`importlib.import_module`。"
 
-#: ../../builtins/functions.rst:2401
+#: ../../builtins/functions.rst:2404
 msgid ""
 "Negative values for *level* are no longer supported (which also changes the "
 "default value to 0)."
 msgstr "不再支援 *level* 的負值（這也將預設值變為 0）。"
 
-#: ../../builtins/functions.rst:2405
+#: ../../builtins/functions.rst:2408
 msgid ""
 "When the command line options :option:`-E` or :option:`-I` are being used, "
 "the environment variable :envvar:`PYTHONCASEOK` is now ignored."
@@ -4341,6 +4343,34 @@ msgid "builtins"
 msgstr "builtins（內建）"
 
 #~ msgid ""
+#~ "This function is invoked by the :keyword:`import` statement.  It can be "
+#~ "replaced (by importing the :mod:`builtins` module and assigning to "
+#~ "``builtins.__import__``) in order to change semantics of the :keyword:`!"
+#~ "import` statement, but doing so is **strongly** discouraged as it is "
+#~ "usually simpler to use import hooks (see :pep:`302`) to attain the same "
+#~ "goals and does not cause issues with code which assumes the default "
+#~ "import implementation is in use.  Direct use of :func:`__import__` is "
+#~ "also discouraged in favor of :func:`importlib.import_module`."
+#~ msgstr ""
+#~ "這個函式被 :keyword:`import` 陳述式所叫用。它可以被取代（透過引"
+#~ "入 :mod:`builtins` 模組並指定給 ``builtins.__import__``），以改"
+#~ "變 :keyword:`!import` 陳述式的語意，但這樣做是\\ **強烈**\\ 不鼓勵的，因為"
+#~ "通常使用 import 鉤子（見 :pep:`302`）來達到相同的目的會比較簡單，而且也不"
+#~ "會造成假設使用預設 import 實作的程式碼問題。我們也不鼓勵直接使"
+#~ "用 :func:`__import__`，而應改用 :func:`importlib.import_module`。"
+
+#~ msgid "Footnotes"
+#~ msgstr "註腳"
+
+#~ msgid ""
+#~ "Note that the parser only accepts the Unix-style end of line convention. "
+#~ "If you are reading the code from a file, make sure to use newline "
+#~ "conversion mode to convert Windows or Mac-style newlines."
+#~ msgstr ""
+#~ "剖析器只接受 Unix 風格的行結束符。如果你從檔案中讀取程式碼，請確保用換行符"
+#~ "號轉換模式轉換 Windows 或 Mac 風格的換行符號。"
+
+#~ msgid ""
 #~ "``'strict'`` to raise a :exc:`ValueError` exception if there is an "
 #~ "encoding error.  The default value of ``None`` has the same effect."
 #~ msgstr ""
@@ -4391,14 +4421,3 @@ msgstr "builtins（內建）"
 #~ msgstr ""
 #~ "``'namereplace'``\\ （也僅在寫入時支援）會將不支援的字元替換為 ``\\N{...}"
 #~ "`` 跳脫序列。"
-
-#~ msgid "Footnotes"
-#~ msgstr "註腳"
-
-#~ msgid ""
-#~ "Note that the parser only accepts the Unix-style end of line convention. "
-#~ "If you are reading the code from a file, make sure to use newline "
-#~ "conversion mode to convert Windows or Mac-style newlines."
-#~ msgstr ""
-#~ "剖析器只接受 Unix 風格的行結束符。如果你從檔案中讀取程式碼，請確保用換行符"
-#~ "號轉換模式轉換 Windows 或 Mac 風格的換行符號。"

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:26+0000\n"
-"PO-Revision-Date: 2026-05-30 11:32+0800\n"
+"POT-Creation-Date: 2026-11-20 00:16+0000\n"
+"PO-Revision-Date: 2024-08-28 00:43+0800\n"
 "Last-Translator: Adrian Liaw <adrianliaw2000@gmail.com>\n"
 "Language-Team: Chinese - TAIWAN (https://github.com/python/python-docs-zh-"
 "tw)\n"
@@ -187,7 +187,6 @@ msgid "Client socket example with custom context and IPv4::"
 msgstr "使用自訂語境及 IPv4 的用戶端 socket範例： ::"
 
 #: ../../library/ssl.rst:97
-#, fuzzy
 msgid ""
 "hostname = 'www.python.org'\n"
 "# PROTOCOL_TLS_CLIENT requires valid cert chain and hostname\n"
@@ -199,15 +198,15 @@ msgid ""
 "        ssock.connect((hostname, 443))\n"
 "        print(ssock.version())"
 msgstr ""
-"context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)\n"
-"context.load_cert_chain('/path/to/certchain.pem', '/path/to/private.key')\n"
+"hostname = 'www.python.org'\n"
+"# PROTOCOL_TLS_CLIENT 需要有效的憑證鏈和主機名稱\n"
+"context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)\n"
+"context.load_verify_locations('path/to/cabundle.pem')\n"
 "\n"
 "with socket.socket(socket.AF_INET, socket.SOCK_STREAM, 0) as sock:\n"
-"    sock.bind(('127.0.0.1', 8443))\n"
-"    sock.listen(5)\n"
-"    with context.wrap_socket(sock, server_side=True) as ssock:\n"
-"        conn, addr = ssock.accept()\n"
-"        ..."
+"    with context.wrap_socket(sock, server_hostname=hostname) as ssock:\n"
+"        ssock.connect((hostname, 443))\n"
+"        print(ssock.version())"
 
 #: ../../library/ssl.rst:108
 msgid "Server socket example listening on localhost IPv4::"
@@ -415,6 +414,8 @@ msgid ""
 ">>> ssl.get_sigalgs()\n"
 "['ecdsa_secp256r1_sha256', 'ecdsa_secp384r1_sha384', ...]"
 msgstr ""
+">>> ssl.get_sigalgs()\n"
+"['ecdsa_secp256r1_sha256', 'ecdsa_secp384r1_sha384', ...]"
 
 #: ../../library/ssl.rst:230
 msgid ""
@@ -563,15 +564,14 @@ msgstr ""
 "安全偽隨機數產生器的需求。"
 
 #: ../../library/ssl.rst:355
-#, fuzzy
 msgid ""
 "Return ``True`` if the SSL pseudo-random number generator has been seeded "
 "with 'enough' randomness, and ``False`` otherwise.  Use :func:`ssl.RAND_add` "
 "to increase the randomness of the pseudo-random number generator."
 msgstr ""
 "如果 SSL 偽隨機數產生器已經使用「足夠的」隨機性進行隨機種子生成，則回傳 "
-"``True`` ，否則回傳 ``False``。你可以使用 :func:`ssl.RAND_egd` 函式"
-"和 :func:`ssl.RAND_add` 函式來增加偽隨機數產生器的隨機性。"
+"``True``，否則回傳 ``False``。請使用 :func:`ssl.RAND_add` 函式來增加偽隨機數"
+"產生器的隨機性。"
 
 #: ../../library/ssl.rst:361
 msgid ""
@@ -741,7 +741,6 @@ msgstr ""
 "或 ``MY`` 的其中一個。Windows 也可能會提供額外的憑證儲存庫。"
 
 #: ../../library/ssl.rst:459
-#, fuzzy
 msgid ""
 "The function returns a list of (cert_bytes, encoding_type, trust) tuples. "
 "The encoding_type specifies the encoding of cert_bytes. It is either "
@@ -749,10 +748,10 @@ msgid ""
 "data. Trust specifies the purpose of the certificate as a set of OIDS or "
 "exactly ``True`` if the certificate is trustworthy for all purposes."
 msgstr ""
-"此函式會回傳一個元組 (cert_bytes, encoding_type, trust) 串列。encoding_type "
-"指定了 cert_bytes 的編碼格式。它可以是用來表示 X.509 ASN.1 資料"
-"的 :const:`x509_asn` 或是用來表示 PKCS#7 ASN.1 資料的 :const:`pkcs_7_asn`。"
-"Trust 透過一組 OIDS 來指定憑證的用途，或是如果憑證對所有用途都可以使用則回傳 "
+"此函式會回傳一個 (cert_bytes, encoding_type, trust) 元組串列。encoding_type "
+"指定了 cert_bytes 的編碼格式。它可以是用來表示 X.509 ASN.1 資料的 "
+"``'x509_asn'`` 或是用來表示 PKCS#7 ASN.1 資料的 ``'pkcs_7_asn'``。Trust 透過"
+"一組 OIDS 來指定憑證的用途，或是如果憑證對所有用途都可以使用則精確回傳 "
 "``True``。"
 
 #: ../../library/ssl.rst:466 ../../library/ssl.rst:1670
@@ -779,16 +778,15 @@ msgstr ""
 "或 ``MY`` 的其中一個。Windows 也可能會提供額外的憑證儲存庫。"
 
 #: ../../library/ssl.rst:482
-#, fuzzy
 msgid ""
 "The function returns a list of (cert_bytes, encoding_type) tuples. The "
 "encoding_type specifies the encoding of cert_bytes. It is either "
 "``'x509_asn'`` for X.509 ASN.1 data or ``'pkcs_7_asn'`` for PKCS#7 ASN.1 "
 "data."
 msgstr ""
-"此函式會回傳一個元組 (cert_bytes, encoding_type, trust) 串列。encoding_type "
-"指定了 cert_bytes 的編碼格式。它可以是用來表示 X.509 ASN.1 資料"
-"的 :const:`x509_asn` 或是用來表示 PKCS#7 ASN.1 資料的 :const:`pkcs_7_asn`。"
+"此函式會回傳一個 (cert_bytes, encoding_type) 元組串列。encoding_type 指定了 "
+"cert_bytes 的編碼格式。它可以是用來表示 X.509 ASN.1 資料的 ``'x509_asn'`` 或"
+"是用來表示 PKCS#7 ASN.1 資料的 ``'pkcs_7_asn'``。"
 
 #: ../../library/ssl.rst:493
 msgid "Constants"
@@ -1327,13 +1325,12 @@ msgid "Whether the OpenSSL library has built-in support for TLS-PSK."
 msgstr "此 OpenSSL 函式庫是否內建支援 TLS-PSK。"
 
 #: ../../library/ssl.rst:957
-#, fuzzy
 msgid ""
 "Whether the OpenSSL library has built-in support for External PSKs in TLS "
 "1.3 as described in :rfc:`9258`."
 msgstr ""
-"OpenSSL 函式庫是否內建支援 *應用層協定協商* TLS 擴充套件，該擴充套件描述"
-"在 :rfc:`7301` 中。"
+"OpenSSL 函式庫是否內建支援 :rfc:`9258` 中所描述的 TLS 1.3 外部 PSK (External "
+"PSK)。"
 
 #: ../../library/ssl.rst:964
 msgid "Whether the OpenSSL library has built-in support for TLS-PHA."
@@ -1536,14 +1533,14 @@ msgstr ""
 "非零的 ``flags`` 引數）"
 
 #: ../../library/ssl.rst:1099
-#, fuzzy
 msgid ""
 ":meth:`~socket.socket.sendfile` (it may be high-performant only when the "
 "kernel TLS is enabled by setting :data:`~ssl.OP_ENABLE_KTLS` or when a "
 "socket is plain-text, else :meth:`~socket.socket.send` will be used)"
 msgstr ""
-":meth:`~socket.socket.sendfile` （但 :mod:`os.sendfile` 只能用於純文本 "
-"sockets，其餘則會使用 :meth:`~socket.socket.send`）"
+":meth:`~socket.socket.sendfile`\\ （只有在透過設"
+"定 :data:`~ssl.OP_ENABLE_KTLS` 啟用核心 TLS 或 socket 為純文字時才可能有高效"
+"能，其餘則會使用 :meth:`~socket.socket.send`）"
 
 #: ../../library/ssl.rst:1102
 msgid ":meth:`~socket.socket.shutdown`"
@@ -1869,7 +1866,7 @@ msgstr "請見 :attr:`SSLContext.check_hostname`。"
 msgid ""
 "The returned dictionary includes additional items such as ``issuer`` and "
 "``notBefore``."
-msgstr "回傳的字典包含其他項目，例如 ``issuer`` 和 ``notBefore``。"
+msgstr ""
 
 #: ../../library/ssl.rst:1273
 msgid ""
@@ -1877,12 +1874,10 @@ msgid ""
 "dictionary includes additional X509v3 extension items   such as "
 "``crlDistributionPoints``, ``caIssuers`` and ``OCSP`` URIs."
 msgstr ""
-"當交握未完成時，會引發 :exc:`ValueError`。回傳的字典包含其他 X509v3 擴充項"
-"目，例如 ``crlDistributionPoints``、``caIssuers`` 和 ``OCSP`` URIs。"
 
 #: ../../library/ssl.rst:1278
 msgid "IPv6 address strings no longer have a trailing new line."
-msgstr "IPv6 位址字串不再有尾隨換行符號。"
+msgstr ""
 
 #: ../../library/ssl.rst:1283
 msgid ""
@@ -1890,8 +1885,6 @@ msgid ""
 "channel as a list of DER-encoded bytes. If certificate verification was "
 "disabled method acts the same as :meth:`~SSLSocket.get_unverified_chain`."
 msgstr ""
-"以 DER 編碼位元組的清單形式，回傳 SSL 通道另一端提供的已驗證證書鏈。如果證書"
-"驗證被停用，此方法與 :meth:`~SSLSocket.get_unverified_chain` 的作用相同。"
 
 #: ../../library/ssl.rst:1288
 msgid ""
@@ -1903,7 +1896,7 @@ msgstr ""
 msgid ""
 "Returns raw certificate chain provided by the other end of the SSL channel "
 "as a list of DER-encoded bytes."
-msgstr "以 DER 編碼位元組的清單形式，回傳 SSL 通道另一端提供的原始證書鏈。"
+msgstr ""
 
 #: ../../library/ssl.rst:1298
 msgid ""
@@ -1920,8 +1913,6 @@ msgid ""
 "secret bits being used.  If no connection has been established, returns "
 "``None``."
 msgstr ""
-"回傳包含三個值的元組，分別為正在使用的密碼的名稱、定義其使用方式的 SSL 協議版"
-"本，以及正在使用的秘密位元數量。若尚未建立連接，則回傳 ``None``。"
 
 #: ../../library/ssl.rst:1313
 msgid ""
@@ -1932,10 +1923,6 @@ msgid ""
 "``None`` if no connection has been established or the socket is a client "
 "socket."
 msgstr ""
-"回傳用戶端和伺服器都可用的密碼清單。回傳清單的每個條目都是一個包含三個值的元"
-"組，分別為密碼的名稱、定義其使用方式的 SSL 協議版本，以及密碼所使用的秘密位元"
-"數量。如果尚未建立連接或 socket 是用戶端 "
-"socket，:meth:`~SSLSocket.shared_ciphers` 會回傳 ``None``。"
 
 #: ../../library/ssl.rst:1324
 msgid ""
@@ -1961,23 +1948,19 @@ msgstr ""
 msgid ""
 "Return the compression algorithm being used as a string, or ``None`` if the "
 "connection isn't compressed."
-msgstr "回傳正在使用的壓縮演算法的字串，或若連接未被壓縮則回傳 ``None``。"
+msgstr ""
 
 #: ../../library/ssl.rst:1350
 msgid ""
 "If the higher-level protocol supports its own compression mechanism, you can "
 "use :data:`OP_NO_COMPRESSION` to disable SSL-level compression."
 msgstr ""
-"如果更高層級的協定支援自己的壓縮機制，你可以使用 :data:`OP_NO_COMPRESSION` 來"
-"停用 SSL 層級的壓縮。"
 
 #: ../../library/ssl.rst:1357
 msgid ""
 "Get channel binding data for current connection, as a bytes object.  Returns "
 "``None`` if not connected or the handshake has not been completed."
 msgstr ""
-"以位元組物件的形式取得目前連接的通道繫結資料。如果未連接或交握未完成，則回傳 "
-"``None``。"
 
 #: ../../library/ssl.rst:1360
 msgid ""
@@ -1987,10 +1970,6 @@ msgid ""
 "by :rfc:`5929`, is supported.  :exc:`ValueError` will be raised if an "
 "unsupported channel binding type is requested."
 msgstr ""
-"*cb_type* 參數允許選擇所需的通道繫結類型。有效的通道繫結類型列"
-"於 :data:`CHANNEL_BINDING_TYPES` 清單中。目前僅支援由 :rfc:`5929` 定義的 "
-"'tls-unique' 通道繫結。如果要求不支援的通道繫結類型，將會引"
-"發 :exc:`ValueError`。"
 
 #: ../../library/ssl.rst:1370
 msgid ""
@@ -2000,9 +1979,6 @@ msgid ""
 "proposed protocols, or if the handshake has not happened yet, ``None`` is "
 "returned."
 msgstr ""
-"回傳在 TLS 握手過程中選擇的協定。如果未呼"
-"叫 :meth:`SSLContext.set_alpn_protocols`、對方不支援 ALPN、此 socket 不支援用"
-"戶端提議的任何協定，或握手尚未發生，則會回傳 ``None``。"
 
 #: ../../library/ssl.rst:1380
 msgid ""
@@ -2011,13 +1987,10 @@ msgid ""
 "other party does not support NPN, or if the handshake has not yet happened, "
 "this will return ``None``."
 msgstr ""
-"回傳在 TLS/SSL 握手過程中選擇的更高階協定。如果未呼"
-"叫 :meth:`SSLContext.set_npn_protocols`、對方不支援 NPN，或握手尚未發生，則會"
-"回傳 ``None``。"
 
 #: ../../library/ssl.rst:1389 ../../library/ssl.rst:1833
 msgid "NPN has been superseded by ALPN"
-msgstr "NPN 已被 ALPN 取代。"
+msgstr ""
 
 #: ../../library/ssl.rst:1393
 msgid ""
@@ -2470,15 +2443,14 @@ msgstr ""
 "  'symmetric': 'aes-128-gcm'}]"
 
 #: ../../library/ssl.rst:1704
-#, fuzzy
 msgid ""
 "Get a list of groups implemented for key agreement, taking into account the "
 "current TLS :attr:`~SSLContext.minimum_version` "
 "and :attr:`~SSLContext.maximum_version` values.  For example::"
 msgstr ""
-"該選項自從 OpenSSL 1.1.0 以後已被棄用，請改用新"
-"的 :attr:`SSLContext.minimum_version` 及 :attr:`SSLContext.maximum_version` "
-"代替。"
+"取得為金鑰協商 (key agreement) 所實作的群組清單，並會考慮目前 TLS "
+"的 :attr:`~SSLContext.minimum_version` "
+"和 :attr:`~SSLContext.maximum_version` 值。例如： ::"
 
 #: ../../library/ssl.rst:1708
 msgid ""
@@ -2488,6 +2460,11 @@ msgid ""
 ">>> ctx.get_groups()\n"
 "['secp256r1', 'secp384r1', 'secp521r1', 'x25519', 'x448', ...]"
 msgstr ""
+">>> ctx = ssl.create_default_context()\n"
+">>> ctx.minimum_version = ssl.TLSVersion.TLSv1_3\n"
+">>> ctx.maximum_version = ssl.TLSVersion.TLSv1_3\n"
+">>> ctx.get_groups()\n"
+"['secp256r1', 'secp384r1', 'secp521r1', 'x25519', 'x448', ...]"
 
 #: ../../library/ssl.rst:1714
 msgid ""
@@ -3200,9 +3177,8 @@ msgid ""
 msgstr ""
 
 #: ../../library/ssl.rst:2301
-#, fuzzy
 msgid "the ``identity_hint`` parameter is not sent to the client."
-msgstr "``hint`` 參數始終為 :const:`None`。"
+msgstr "``identity_hint`` 參數不會傳送給客戶端。"
 
 #: ../../library/ssl.rst:2302
 msgid ""
@@ -3629,7 +3605,6 @@ msgid ""
 msgstr ""
 
 #: ../../library/ssl.rst:2571
-#, fuzzy
 msgid ""
 ">>> conn.sendall(b\"HEAD / HTTP/1.0\\r\\nHost: "
 "www.python.org\\r\\n\\r\\n\")\n"
@@ -3652,7 +3627,7 @@ msgid ""
 " b'',\n"
 " b'']"
 msgstr ""
-">>> conn.sendall(b\"HEAD / HTTP/1.0\\r\\nHost: linuxfr.org\\r\\n\\r\\n\")\n"
+">>> conn.sendall(b\"HEAD / HTTP/1.0\\r\\nHost: www.python.org\\r\\n\\r\\n\")\n"
 ">>> pprint.pprint(conn.recv(1024).split(b\"\\r\\n\"))\n"
 "[b'HTTP/1.1 200 OK',\n"
 " b'Date: Sat, 18 Oct 2014 18:27:20 GMT',\n"

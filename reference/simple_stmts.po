@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.14\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:26+0000\n"
+"POT-Creation-Date: 2026-12-01 07:38+0000\n"
 "PO-Revision-Date: 2026-02-27 16:17+0800\n"
 "Last-Translator: Adrian Liaw <adrianliaw2000@gmail.com>\n"
 "Language-Team: Chinese - TAIWAN (https://github.com/python/python-docs-zh-"
@@ -1266,9 +1266,8 @@ msgstr ""
 "``sys.path_hooks`` 的\\ :ref:`稽核事件 <auditing>` ``import``。"
 
 #: ../../reference/simple_stmts.rst:878
-#, fuzzy
 msgid "Lazy imports"
-msgstr "import（引入）"
+msgstr "延遲引入"
 
 #: ../../reference/simple_stmts.rst:884
 msgid ""
@@ -1287,23 +1286,24 @@ msgid ""
 "inside a function, class body, "
 "or :keyword:`try`/:keyword:`except`/:keyword:`finally` block raises "
 "a :exc:`SyntaxError`. Star imports cannot be lazy (``lazy from module import "
-"*`` is a syntax error), and :ref:`future statements <future>` cannot be lazy."
+"*`` is a syntax error). Explicit :keyword:`lazy` syntax is also invalid "
+"for :ref:`future statements <future>`."
 msgstr ""
 
 #: ../../reference/simple_stmts.rst:899
 msgid ""
-"When using ``lazy from ... import``, each imported name is bound to a lazy "
-"proxy object. The first access to any of these names triggers loading of the "
-"entire module and resolves only that specific name to its actual value. "
-"Other names remain as lazy proxies until they are accessed."
+"With ``lazy from ... import``, each imported name can have its own proxy. If "
+"the module is already initialized, Python can bind an attribute without a "
+"proxy. Otherwise, the first access loads the module and resolves the "
+"requested name. Other names remain unresolved until access. If a name refers "
+"to a submodule, access loads that submodule and its dependencies."
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:904
-#, fuzzy
+#: ../../reference/simple_stmts.rst:907
 msgid "Example::"
 msgstr "範例： ::"
 
-#: ../../reference/simple_stmts.rst:906
+#: ../../reference/simple_stmts.rst:909
 msgid ""
 "lazy import json\n"
 "import sys\n"
@@ -1315,23 +1315,116 @@ msgid ""
 "\n"
 "print('json' in sys.modules)  # True - now loaded"
 msgstr ""
+"lazy import json\n"
+"import sys\n"
+"\n"
+"print('json' in sys.modules)  # False - json 模組尚未載入\n"
+"\n"
+"# 第一次使用時觸發載入\n"
+"result = json.dumps({\"hello\": \"world\"})\n"
+"\n"
+"print('json' in sys.modules)  # True - 現在已載入"
 
-#: ../../reference/simple_stmts.rst:916
+#: ../../reference/simple_stmts.rst:919
 msgid ""
 "If an error occurs during module loading (such as :exc:`ImportError` "
 "or :exc:`SyntaxError`), it is raised at the point where the lazy import is "
 "first used, not at the import statement itself."
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:920
-msgid "See :pep:`810` for the full specification of lazy imports."
+#: ../../reference/simple_stmts.rst:923
+msgid "The sections below describe name resolution and runtime controls."
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:927
+#: ../../reference/simple_stmts.rst:925
+msgid ""
+":pep:`810` provides the rationale and initial specification for lazy imports."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:931
+msgid "Resolution and side effects"
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:933
+msgid ""
+"Python resolves a proxy when code reads the imported name or accesses that "
+"name as a module attribute. After resolution, Python replaces the proxy if "
+"the namespace permits writes and the entry still contains that proxy."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:937
+msgid ""
+"Direct access through :func:`globals` or a module's :attr:`~module.__dict__` "
+"returns the proxy without resolution. The same applies to dictionary "
+"iteration. :func:`dir` lists the names of a module and does not resolve its "
+"lazy imports. Use :class:`types.LazyImportType` to identify a proxy. "
+"Its :meth:`~types.LazyImportType.resolve` method returns the imported object."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:944
+msgid ""
+"The module search occurs at resolution time. Changes to :data:`sys.path` or "
+"import hooks before resolution can change which module Python imports. "
+"Direct calls to :func:`__import__` and :func:`importlib.import_module` are "
+"eager."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:949
+msgid ""
+"Module code executes when resolution loads the module. Side effects, such as "
+"plugin registration, occur at that time. If a program needs these side "
+"effects before the first use of an imported name, use an eager import. In "
+"the default ``\"normal\"`` mode, omit :keyword:`lazy` and exclude the module "
+"from :attr:`~module.__lazy_modules__`."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:956
+msgid ""
+"An import failure leaves the proxy available for a later attempt. If "
+"resolution recursively accesses the same unresolved proxy, Python "
+"raises :exc:`ImportCycleError`."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:961
+msgid "Runtime controls"
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:963
+msgid ""
+"The default ``\"normal\"`` mode respects explicit :keyword:`lazy` statements "
+"and :attr:`~module.__lazy_modules__`. The ``\"all\"`` mode also makes other "
+"eligible module-scope imports lazy. Imports inside functions, class bodies, "
+"and :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks remain eager. "
+"Star imports also remain eager."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:970
+msgid ""
+"Set the mode with :option:`-X lazy_imports <-"
+"X>`, :envvar:`PYTHON_LAZY_IMPORTS`, "
+"or :func:`sys.set_lazy_imports`. :func:`sys.get_lazy_imports` returns the "
+"current mode. A mode change applies to subsequent import statements. It does "
+"not resolve proxies from earlier statements."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:976
+msgid ""
+":func:`sys.set_lazy_imports_filter` supplies a filter that can force any "
+"potentially lazy import to be eager. This also applies to "
+"explicit :keyword:`lazy` statements. The filter runs when the import "
+"statement executes. A filter exception therefore occurs at the import "
+"statement. The filter cannot make an otherwise eager import lazy."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:982
+msgid "See also :data:`sys.lazy_modules`."
+msgstr ""
+
+#: ../../reference/simple_stmts.rst:987
 msgid "Compatibility via ``__lazy_modules__``"
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:932
+#: ../../reference/simple_stmts.rst:992
 msgid ""
 "As an alternative to using the :keyword:`lazy` keyword, a module can opt "
 "into lazy loading for specific imports by defining a module-"
@@ -1342,14 +1435,14 @@ msgid ""
 "the :keyword:`lazy` keyword had been used."
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:940
+#: ../../reference/simple_stmts.rst:1000
 msgid ""
 "This provides a way to enable lazy loading for specific dependencies without "
 "changing individual ``import`` statements. This is useful when supporting "
 "Python versions older than 3.15 while using lazy imports in 3.15+::"
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:944
+#: ../../reference/simple_stmts.rst:1004
 msgid ""
 "__lazy_modules__ = [\"json\", \"pathlib\"]\n"
 "\n"
@@ -1358,21 +1451,27 @@ msgid ""
 "\n"
 "import pathlib  # loaded lazily"
 msgstr ""
+"__lazy_modules__ = [\"json\", \"pathlib\"]\n"
+"\n"
+"import json     # 延遲載入（名稱在 __lazy_modules__ 中）\n"
+"import os       # 立即載入（名稱不在 __lazy_modules__ 中）\n"
+"\n"
+"import pathlib  # 延遲載入"
 
-#: ../../reference/simple_stmts.rst:951
+#: ../../reference/simple_stmts.rst:1011
 msgid ""
 "Relative imports are resolved to their absolute name before the lookup, "
 "so :attr:`!__lazy_modules__` must always contain fully qualified module "
 "names."
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:954
+#: ../../reference/simple_stmts.rst:1014
 msgid ""
 "For ``from``-style imports, the relevant name is the module following "
 "``from``, not the names of its members::"
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:957
+#: ../../reference/simple_stmts.rst:1017
 msgid ""
 "# In mypackage/mymodule.py\n"
 "__lazy_modules__ = [\"mypackage\", \"mypackage.sub.utils\"]\n"
@@ -1382,19 +1481,26 @@ msgid ""
 "mypackage.sub.utils\n"
 "import json                  # loaded eagerly (not in __lazy_modules__)"
 msgstr ""
+"# 在 mypackage/mymodule.py 中\n"
+"__lazy_modules__ = [\"mypackage\", \"mypackage.sub.utils\"]\n"
+"\n"
+"from . import helper         # 延遲載入：. 解析為 mypackage\n"
+"from .sub.utils import func  # 延遲載入：.sub.utils 解析為 "
+"mypackage.sub.utils\n"
+"import json                  # 立即載入（不在 __lazy_modules__ 中）"
 
-#: ../../reference/simple_stmts.rst:964
+#: ../../reference/simple_stmts.rst:1024
 msgid ""
 "Imports inside functions, class bodies, "
 "or :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks are always "
 "eager, regardless of :attr:`!__lazy_modules__`."
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:973
+#: ../../reference/simple_stmts.rst:1033
 msgid "Future statements"
 msgstr "Future 陳述式"
 
-#: ../../reference/simple_stmts.rst:979
+#: ../../reference/simple_stmts.rst:1039
 msgid ""
 "A :dfn:`future statement` is a directive to the compiler that a particular "
 "module should be compiled using syntax or semantics that will be available "
@@ -1404,7 +1510,7 @@ msgstr ""
 "使用將在 Python 的指定未來版本（該功能成為標準的版本）中可用的語法或語義來編"
 "譯。"
 
-#: ../../reference/simple_stmts.rst:983
+#: ../../reference/simple_stmts.rst:1043
 msgid ""
 "The future statement is intended to ease migration to future versions of "
 "Python that introduce incompatible changes to the language.  It allows use "
@@ -1414,37 +1520,37 @@ msgstr ""
 "future 陳述式旨在簡化向 Python 未來版本的遷移，這些版本引入了語言的不相容變"
 "更。它允許在該功能成為標準的版本發佈之前，以每個模組為基礎使用新功能。"
 
-#: ../../reference/simple_stmts.rst:995
+#: ../../reference/simple_stmts.rst:1055
 msgid ""
 "A future statement must appear near the top of the module.  The only lines "
 "that can appear before a future statement are:"
 msgstr ""
 "future 陳述式必須出現在模組的頂部附近。可以出現在 future 陳述式之前的行只有："
 
-#: ../../reference/simple_stmts.rst:998
+#: ../../reference/simple_stmts.rst:1058
 msgid "the module docstring (if any),"
 msgstr "模組的文件字串（如果有的話），"
 
-#: ../../reference/simple_stmts.rst:999
+#: ../../reference/simple_stmts.rst:1059
 msgid "comments,"
 msgstr "註解，"
 
-#: ../../reference/simple_stmts.rst:1000
+#: ../../reference/simple_stmts.rst:1060
 msgid "blank lines, and"
 msgstr "空白行，以及"
 
-#: ../../reference/simple_stmts.rst:1001
+#: ../../reference/simple_stmts.rst:1061
 msgid "other future statements."
 msgstr "其他 future 陳述式。"
 
-#: ../../reference/simple_stmts.rst:1003
+#: ../../reference/simple_stmts.rst:1063
 msgid ""
 "The only feature that requires using the future statement is ``annotations`` "
 "(see :pep:`563`)."
 msgstr ""
 "唯一需要使用 future 陳述式的功能是 ``annotations``\\ （請參閱 :pep:`563`）。"
 
-#: ../../reference/simple_stmts.rst:1006
+#: ../../reference/simple_stmts.rst:1066
 msgid ""
 "All historical features enabled by the future statement are still recognized "
 "by Python 3.  The list includes ``absolute_import``, ``division``, "
@@ -1459,7 +1565,7 @@ msgstr ""
 "``with_statement``。它們都是多餘的，因為它們總是被啟用的，只是為了向後相容性"
 "而保留。"
 
-#: ../../reference/simple_stmts.rst:1013
+#: ../../reference/simple_stmts.rst:1073
 msgid ""
 "A future statement is recognized and treated specially at compile time: "
 "Changes to the semantics of core constructs are often implemented by "
@@ -1473,7 +1579,7 @@ msgstr ""
 "種情況下，編譯器可能需要以不同的方式剖析模組。這些決定無法延遲到 runtime 才做"
 "出。"
 
-#: ../../reference/simple_stmts.rst:1020
+#: ../../reference/simple_stmts.rst:1080
 msgid ""
 "For any given release, the compiler knows which feature names have been "
 "defined, and raises a compile-time error if a future statement contains a "
@@ -1482,7 +1588,7 @@ msgstr ""
 "對於任何給定的版本，編譯器知道哪些功能名稱已被定義，如果 future 陳述式包含它"
 "不認識的功能，則會引發編譯時錯誤。"
 
-#: ../../reference/simple_stmts.rst:1024
+#: ../../reference/simple_stmts.rst:1084
 msgid ""
 "The direct runtime semantics are the same as for any import statement: there "
 "is a standard module :mod:`__future__`, described later, and it will be "
@@ -1492,21 +1598,21 @@ msgstr ""
 "組 :mod:`__future__`\\ （稍後描述），它會在 future 陳述式執行時以通常的方式被"
 "引入。"
 
-#: ../../reference/simple_stmts.rst:1028
+#: ../../reference/simple_stmts.rst:1088
 msgid ""
 "The interesting runtime semantics depend on the specific feature enabled by "
 "the future statement."
 msgstr "有趣的 runtime 語義取決於 future 陳述式啟用的特定功能。"
 
-#: ../../reference/simple_stmts.rst:1031
+#: ../../reference/simple_stmts.rst:1091
 msgid "Note that there is nothing special about the statement::"
 msgstr "請注意，以下陳述式沒有什麼特別的： ::"
 
-#: ../../reference/simple_stmts.rst:1033
+#: ../../reference/simple_stmts.rst:1093
 msgid "import __future__ [as name]"
 msgstr "import __future__ [as name]"
 
-#: ../../reference/simple_stmts.rst:1035
+#: ../../reference/simple_stmts.rst:1095
 msgid ""
 "That is not a future statement; it's an ordinary import statement with no "
 "special semantics or syntax restrictions."
@@ -1514,7 +1620,7 @@ msgstr ""
 "這不是 future 陳述式；它是一個普通的 import 陳述式，沒有特殊的語義或語法限"
 "制。"
 
-#: ../../reference/simple_stmts.rst:1038
+#: ../../reference/simple_stmts.rst:1098
 msgid ""
 "Code compiled by calls to the built-in functions :func:`exec` "
 "and :func:`compile` that occur in a module :mod:`!M` containing a future "
@@ -1526,7 +1632,7 @@ msgstr ""
 "和 :func:`compile` 編譯的程式碼預設會使用與 future 陳述式相關的新語法或語義。"
 "這可以透過 :func:`compile` 的可選引數來控制——詳情請參閱該函式的文件。"
 
-#: ../../reference/simple_stmts.rst:1044
+#: ../../reference/simple_stmts.rst:1104
 msgid ""
 "A future statement typed at an interactive interpreter prompt will take "
 "effect for the rest of the interpreter session.  If an interpreter is "
@@ -1538,19 +1644,19 @@ msgstr ""
 "效。如果直譯器使用 :option:`-i` 選項啟動，傳入一個要執行的腳本名稱，且該腳本"
 "包含 future 陳述式，則它會在腳本執行後啟動的互動式工作階段中生效。"
 
-#: ../../reference/simple_stmts.rst:1052
+#: ../../reference/simple_stmts.rst:1112
 msgid ":pep:`236` - Back to the __future__"
 msgstr ":pep:`236` - 回到 __future__"
 
-#: ../../reference/simple_stmts.rst:1053
+#: ../../reference/simple_stmts.rst:1113
 msgid "The original proposal for the __future__ mechanism."
 msgstr "__future__ 機制的原始提案。"
 
-#: ../../reference/simple_stmts.rst:1059
+#: ../../reference/simple_stmts.rst:1119
 msgid "The :keyword:`!global` statement"
 msgstr ":keyword:`!global` 陳述式"
 
-#: ../../reference/simple_stmts.rst:1069
+#: ../../reference/simple_stmts.rst:1129
 msgid ""
 "The :keyword:`global` statement causes the listed identifiers to be "
 "interpreted as globals. It would be impossible to assign to a global "
@@ -1561,7 +1667,7 @@ msgstr ""
 "有 :keyword:`!global`，就不可能對全域變數進行賦值，儘管自由變數可以在未被宣告"
 "為 global 的情況下參照全域變數。"
 
-#: ../../reference/simple_stmts.rst:1074
+#: ../../reference/simple_stmts.rst:1134
 msgid ""
 "The :keyword:`!global` statement applies to the entire current scope "
 "(module, function body or class definition). A :exc:`SyntaxError` is raised "
@@ -1572,7 +1678,7 @@ msgstr ""
 "果在該作用域中，變數在其 global 宣告之前被使用或賦值，則會引"
 "發 :exc:`SyntaxError`。"
 
-#: ../../reference/simple_stmts.rst:1079
+#: ../../reference/simple_stmts.rst:1139
 msgid ""
 "At the module level, all variables are global, so a :keyword:`!global` "
 "statement has no effect. However, variables must still not be used or "
@@ -1583,7 +1689,7 @@ msgstr ""
 "而，變數仍然不能在其 :keyword:`!global` 宣告之前被使用或賦值。這個要求在互動"
 "式提示符（:term:`REPL`）中被放寬。"
 
-#: ../../reference/simple_stmts.rst:1090
+#: ../../reference/simple_stmts.rst:1150
 msgid ""
 "**Programmer's note:** :keyword:`global` is a directive to the parser.  It "
 "applies only to code parsed at the same time as the :keyword:`!global` "
@@ -1601,11 +1707,11 @@ msgstr ""
 "叫的程式碼中的 :keyword:`!global` 陳述式影響。同樣的規則也適用"
 "於 :func:`eval` 和 :func:`compile` 函式。"
 
-#: ../../reference/simple_stmts.rst:1102
+#: ../../reference/simple_stmts.rst:1162
 msgid "The :keyword:`!nonlocal` statement"
 msgstr ":keyword:`!nonlocal` 陳述式"
 
-#: ../../reference/simple_stmts.rst:1110
+#: ../../reference/simple_stmts.rst:1170
 msgid ""
 "When the definition of a function or class is nested (enclosed) within the "
 "definitions of other functions, its nonlocal scopes are the local scopes of "
@@ -1622,7 +1728,7 @@ msgstr ""
 "稱在多個非區域作用域中被繫結，則使用最近的繫結。如果一個名稱在任何非區域作用"
 "域中都沒有被繫結，或者沒有非區域作用域，則會引發 :exc:`SyntaxError`。"
 
-#: ../../reference/simple_stmts.rst:1119
+#: ../../reference/simple_stmts.rst:1179
 msgid ""
 "The :keyword:`nonlocal` statement applies to the entire scope of a function "
 "or class body. A :exc:`SyntaxError` is raised if a variable is used or "
@@ -1631,15 +1737,15 @@ msgstr ""
 ":keyword:`nonlocal` 陳述式適用於函式或類別主體的整個作用域。如果在該作用域"
 "中，變數在其 nonlocal 宣告之前被使用或賦值，則會引發 :exc:`SyntaxError`。"
 
-#: ../../reference/simple_stmts.rst:1125
+#: ../../reference/simple_stmts.rst:1185
 msgid ":pep:`3104` - Access to Names in Outer Scopes"
 msgstr ":pep:`3104` - 存取外層作用域中的名稱"
 
-#: ../../reference/simple_stmts.rst:1126
+#: ../../reference/simple_stmts.rst:1186
 msgid "The specification for the :keyword:`nonlocal` statement."
 msgstr ":keyword:`nonlocal` 陳述式的規格說明。"
 
-#: ../../reference/simple_stmts.rst:1128
+#: ../../reference/simple_stmts.rst:1188
 msgid ""
 "**Programmer's note:** :keyword:`nonlocal` is a directive to the parser and "
 "applies only to code parsed along with it.  See the note for "
@@ -1648,11 +1754,11 @@ msgstr ""
 "**程式設計師注意事項：**\\ :keyword:`nonlocal` 是給剖析器的指令，只適用於與它"
 "一起被剖析的程式碼。請參閱 :keyword:`global` 陳述式的注意事項。"
 
-#: ../../reference/simple_stmts.rst:1136
+#: ../../reference/simple_stmts.rst:1196
 msgid "The :keyword:`!type` statement"
 msgstr ":keyword:`!type` 陳述式"
 
-#: ../../reference/simple_stmts.rst:1143
+#: ../../reference/simple_stmts.rst:1203
 msgid ""
 "The :keyword:`!type` statement declares a type alias, which is an instance "
 "of :class:`typing.TypeAliasType`."
@@ -1660,19 +1766,19 @@ msgstr ""
 ":keyword:`!type` 陳述式宣告一個型別別名，它是 :class:`typing.TypeAliasType` "
 "的實例。"
 
-#: ../../reference/simple_stmts.rst:1146
+#: ../../reference/simple_stmts.rst:1206
 msgid "For example, the following statement creates a type alias::"
 msgstr "例如以下陳述式建立了一個型別別名： ::"
 
-#: ../../reference/simple_stmts.rst:1148
+#: ../../reference/simple_stmts.rst:1208
 msgid "type Point = tuple[float, float]"
 msgstr "type Point = tuple[float, float]"
 
-#: ../../reference/simple_stmts.rst:1150
+#: ../../reference/simple_stmts.rst:1210
 msgid "This code is roughly equivalent to::"
 msgstr "這段程式碼大致等價於： ::"
 
-#: ../../reference/simple_stmts.rst:1152
+#: ../../reference/simple_stmts.rst:1212
 msgid ""
 "annotation-def VALUE_OF_Point():\n"
 "    return tuple[float, float]\n"
@@ -1682,7 +1788,7 @@ msgstr ""
 "    return tuple[float, float]\n"
 "Point = typing.TypeAliasType(\"Point\", VALUE_OF_Point())"
 
-#: ../../reference/simple_stmts.rst:1156
+#: ../../reference/simple_stmts.rst:1216
 msgid ""
 "``annotation-def`` indicates an :ref:`annotation scope <annotation-scopes>`, "
 "which behaves mostly like a function, but with several small differences."
@@ -1690,7 +1796,7 @@ msgstr ""
 "``annotation-def`` 表示一個\\ :ref:`註釋作用域 <annotation-scopes>`，它的行為"
 "大部分像函式，但有一些小差異。"
 
-#: ../../reference/simple_stmts.rst:1159
+#: ../../reference/simple_stmts.rst:1219
 msgid ""
 "The value of the type alias is evaluated in the annotation scope. It is not "
 "evaluated when the type alias is created, but only when the value is "
@@ -1702,7 +1808,7 @@ msgstr ""
 "型別別名的 :attr:`!__value__` 屬性存取該值時才求值（請參閱\\ :ref:`lazy-"
 "evaluation`）。這允許型別別名參照尚未定義的名稱。"
 
-#: ../../reference/simple_stmts.rst:1165
+#: ../../reference/simple_stmts.rst:1225
 msgid ""
 "Type aliases may be made generic by adding a :ref:`type parameter list <type-"
 "params>` after the name. See :ref:`generic-type-aliases` for more."
@@ -1710,15 +1816,15 @@ msgstr ""
 "型別別名可以透過在名稱後面新增\\ :ref:`型別參數串列 <type-params>`\\ 來使其成"
 "為泛型。更多資訊請參閱\\ :ref:`generic-type-aliases`。"
 
-#: ../../reference/simple_stmts.rst:1168
+#: ../../reference/simple_stmts.rst:1228
 msgid ":keyword:`!type` is a :ref:`soft keyword <soft-keywords>`."
 msgstr ":keyword:`!type` 是一個\\ :ref:`軟關鍵字 <soft-keywords>`。"
 
-#: ../../reference/simple_stmts.rst:1174
+#: ../../reference/simple_stmts.rst:1234
 msgid ":pep:`695` - Type Parameter Syntax"
 msgstr ":pep:`695` - 型別參數語法"
 
-#: ../../reference/simple_stmts.rst:1175
+#: ../../reference/simple_stmts.rst:1235
 msgid ""
 "Introduced the :keyword:`!type` statement and syntax for generic classes and "
 "functions."
@@ -1735,9 +1841,9 @@ msgstr "simple（簡單）"
 #: ../../reference/simple_stmts.rst:457 ../../reference/simple_stmts.rst:483
 #: ../../reference/simple_stmts.rst:520 ../../reference/simple_stmts.rst:556
 #: ../../reference/simple_stmts.rst:681 ../../reference/simple_stmts.rst:715
-#: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:975
-#: ../../reference/simple_stmts.rst:1061 ../../reference/simple_stmts.rst:1104
-#: ../../reference/simple_stmts.rst:1138
+#: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:1035
+#: ../../reference/simple_stmts.rst:1121 ../../reference/simple_stmts.rst:1164
+#: ../../reference/simple_stmts.rst:1198
 msgid "statement"
 msgstr "statement（陳述式）"
 
@@ -1751,7 +1857,7 @@ msgstr "expression（運算式）"
 msgid "list"
 msgstr "list（串列）"
 
-#: ../../reference/simple_stmts.rst:56 ../../reference/simple_stmts.rst:1085
+#: ../../reference/simple_stmts.rst:56 ../../reference/simple_stmts.rst:1145
 msgid "built-in function"
 msgstr "built-in function（內建函式）"
 
@@ -1817,13 +1923,13 @@ msgid "assignment"
 msgstr "assignment（賦值）"
 
 #: ../../reference/simple_stmts.rst:75 ../../reference/simple_stmts.rst:740
-#: ../../reference/simple_stmts.rst:797 ../../reference/simple_stmts.rst:1061
+#: ../../reference/simple_stmts.rst:797 ../../reference/simple_stmts.rst:1121
 msgid "binding"
 msgstr "binding（繫結）"
 
 #: ../../reference/simple_stmts.rst:75 ../../reference/simple_stmts.rst:457
 #: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:797
-#: ../../reference/simple_stmts.rst:1061
+#: ../../reference/simple_stmts.rst:1121
 msgid "name"
 msgstr "name（名稱）"
 
@@ -1846,8 +1952,8 @@ msgid "target"
 msgstr "target"
 
 #: ../../reference/simple_stmts.rst:115 ../../reference/simple_stmts.rst:379
-#: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:1061
-#: ../../reference/simple_stmts.rst:1104
+#: ../../reference/simple_stmts.rst:740 ../../reference/simple_stmts.rst:1121
+#: ../../reference/simple_stmts.rst:1164
 msgid ", (comma)"
 msgstr ", （逗號）"
 
@@ -2021,7 +2127,7 @@ msgstr "del"
 msgid "deletion"
 msgstr "deletion（刪除）"
 
-#: ../../reference/simple_stmts.rst:457 ../../reference/simple_stmts.rst:1061
+#: ../../reference/simple_stmts.rst:457 ../../reference/simple_stmts.rst:1121
 msgid "global"
 msgstr "global"
 
@@ -2171,46 +2277,45 @@ msgid "relative"
 msgstr "relative（相對）"
 
 #: ../../reference/simple_stmts.rst:880
-#, fuzzy
 msgid "lazy import"
-msgstr "import（引入）"
+msgstr "lazy import（延遲引入）"
 
-#: ../../reference/simple_stmts.rst:929
+#: ../../reference/simple_stmts.rst:989
 msgid "__lazy_modules__"
 msgstr ""
 
-#: ../../reference/simple_stmts.rst:975
+#: ../../reference/simple_stmts.rst:1035
 msgid "future"
 msgstr "future"
 
-#: ../../reference/simple_stmts.rst:975
+#: ../../reference/simple_stmts.rst:1035
 msgid "__future__"
 msgstr "__future__"
 
-#: ../../reference/simple_stmts.rst:975
+#: ../../reference/simple_stmts.rst:1035
 msgid "future statement"
 msgstr "future statement（future 陳述式）"
 
-#: ../../reference/simple_stmts.rst:1061 ../../reference/simple_stmts.rst:1104
+#: ../../reference/simple_stmts.rst:1121 ../../reference/simple_stmts.rst:1164
 msgid "identifier list"
 msgstr "identifier list（識別符號清單）"
 
-#: ../../reference/simple_stmts.rst:1085
+#: ../../reference/simple_stmts.rst:1145
 msgid "exec"
 msgstr "exec"
 
-#: ../../reference/simple_stmts.rst:1085
+#: ../../reference/simple_stmts.rst:1145
 msgid "eval"
 msgstr "eval"
 
-#: ../../reference/simple_stmts.rst:1085
+#: ../../reference/simple_stmts.rst:1145
 msgid "compile"
 msgstr "compile（編譯）"
 
-#: ../../reference/simple_stmts.rst:1104
+#: ../../reference/simple_stmts.rst:1164
 msgid "nonlocal"
 msgstr "nonlocal"
 
-#: ../../reference/simple_stmts.rst:1138
+#: ../../reference/simple_stmts.rst:1198
 msgid "type"
 msgstr "type（型別）"
