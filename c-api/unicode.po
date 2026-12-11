@@ -49,6 +49,8 @@ msgid ""
 "counted in :c:func:`PyUnicode_GetLength` nor in the various *size* arguments "
 "of the functions below."
 msgstr ""
+"內部緩衝區一律包含一個額外的結尾空字元，以便與以空字元結尾的 C 字串相容。這個額外的字元不會計入 "
+":c:func:`PyUnicode_GetLength`\\ ，也不會計入下列函式的各種 *size* 引數中。"
 
 #: ../../c-api/unicode.rst:27
 msgid ""
@@ -187,13 +189,13 @@ msgstr ""
 msgid ""
 "Read a code point from a canonical representation *data* (as obtained with :"
 "c:func:`PyUnicode_DATA`).  No checks are performed."
-msgstr ""
+msgstr "從標準表示形式 *data*\\ （由 :c:func:`PyUnicode_DATA` 取得）中讀取一個碼位。不會進行任何檢查。"
 
 #: ../../c-api/unicode.rst:181 ../../c-api/unicode.rst:195
 msgid ""
 "Accept reading the trailing null character at index :c:func:"
 "`PyUnicode_GetLength`."
-msgstr ""
+msgstr "接受讀取位於索引 :c:func:`PyUnicode_GetLength` 的結尾空字元。"
 
 #: ../../c-api/unicode.rst:189
 msgid ""
@@ -233,12 +235,14 @@ msgid ""
 "cached and is immediately available, return it. Otherwise, return ``-1`` "
 "*without* setting an exception."
 msgstr ""
+"如果 *str* 的雜湊值（由 :c:func:`PyObject_Hash` 回傳）已被快取且可立即取得，則回傳該值。否則回傳 ``-1`` 且\\ "
+"*不*\\ 設定例外。"
 
 #: ../../c-api/unicode.rst:234
 msgid ""
 "If *str* is not a string (that is, if ``PyUnicode_Check(obj)`` is false), "
 "the behavior is undefined."
-msgstr ""
+msgstr "如果 *str* 不是字串（也就是 ``PyUnicode_Check(obj)`` 為 false），則行為未定義。"
 
 #: ../../c-api/unicode.rst:237
 msgid "This function never fails with an exception."
@@ -249,7 +253,7 @@ msgid ""
 "Note that there are no guarantees on when an object's hash is cached, and "
 "the (non-)existence of a cached hash does not imply that the string has any "
 "other properties."
-msgstr ""
+msgstr "請注意，物件的雜湊值何時會被快取並無任何保證，且是否存在快取的雜湊值也不代表該字串具有任何其他特性。"
 
 #: ../../c-api/unicode.rst:245
 msgid "Unicode Character Properties"
@@ -478,6 +482,8 @@ msgid ""
 "`PyUnicode_4BYTE_KIND` and the string contains invalid characters, the "
 "behavior is undefined."
 msgstr ""
+"所有字元都必須在 [U+0000; U+10ffff] 範圍內。如果 *kind* 為 :c:macro:`PyUnicode_4BYTE_KIND` "
+"且字串包含無效字元，則行為未定義。"
 
 #: ../../c-api/unicode.rst:437
 msgid ""
@@ -1016,7 +1022,7 @@ msgstr "發生錯誤時，設定例外並回傳 ``-1``。"
 
 #: ../../c-api/unicode.rst:741
 msgid "The length does not count the trailing null character."
-msgstr ""
+msgstr "長度不包含結尾的空字元。"
 
 #: ../../c-api/unicode.rst:752
 msgid ""
@@ -1104,7 +1110,7 @@ msgstr "成功時回傳字元，發生錯誤時設定例外並回傳 ``-1``。"
 msgid ""
 "Do not accept reading the trailing null character at index :c:func:"
 "`PyUnicode_GetLength`."
-msgstr ""
+msgstr "不接受讀取位於索引 :c:func:`PyUnicode_GetLength` 的結尾空字元。"
 
 #: ../../c-api/unicode.rst:832
 msgid ""
@@ -2236,7 +2242,7 @@ msgstr ""
 msgid ""
 "The API is **not thread safe**. To share a writer with multiple threads, a "
 "critical section or a lock is needed."
-msgstr ""
+msgstr "此 API **不是執行緒安全的** 。若要在多個執行緒之間共享一個寫入器，需要使用臨界區段或鎖。"
 
 #: ../../c-api/unicode.rst:1836
 msgid "Create a Unicode writer instance."
@@ -2326,7 +2332,7 @@ msgstr ""
 
 #: ../../c-api/unicode.rst:1905
 msgid "Write the UCS4 string *str* into *writer*."
-msgstr ""
+msgstr "將 UCS4 字串 *str* 寫入 *writer* 。"
 
 #: ../../c-api/unicode.rst:1907
 msgid "*size* is a number of UCS4 characters."
@@ -2336,7 +2342,7 @@ msgstr "*size* 是 UCS4 字元的數量。"
 msgid ""
 "All characters must be in range [U+0000; U+10ffff]. If the string contains "
 "invalid characters, the behavior is undefined."
-msgstr ""
+msgstr "所有字元都必須在 [U+0000; U+10ffff] 範圍內。如果字串包含無效字元，則行為未定義。"
 
 #: ../../c-api/unicode.rst:1917
 msgid ""

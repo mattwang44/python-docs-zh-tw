@@ -3036,6 +3036,8 @@ msgid ""
 "with globals or closures.  You can also access or modify the value(s) of any "
 "options already encountered on the command-line."
 msgstr ""
+"預設儲存選項值的物件（optparse.Values 的實例）。這讓回呼可以使用與 :mod:`!optparse` "
+"其他部分相同的機制來儲存選項值；你不需要費心處理全域變數或閉包。你也可以存取或修改命令列上已遇到的任何選項的值。"
 
 #: ../../library/optparse.rst:1789
 msgid ""
@@ -3360,6 +3362,10 @@ msgid ""
 "by :meth:`OptionParser.parse_args`, or be passed to a callback as the "
 "``value`` parameter."
 msgstr ""
+"其中 ``option`` 是一個 :class:`Option` 實例，``opt`` 是一個選項字串（例如 ``-f``\\ ），而 "
+"``value`` 是命令列上必須檢查並轉換為所需型別的字串。``check_mytype()`` 應回傳一個假想型別 ``mytype`` "
+"的物件。型別檢查函式回傳的值最終會出現在 :meth:`OptionParser.parse_args` 所回傳的 Values 實例中，或作為 "
+"``value`` 參數傳給回呼。"
 
 #: ../../library/optparse.rst:2004
 msgid ""
@@ -3435,6 +3441,9 @@ msgid ""
 "optparse`'s Option class.  This being Python, nothing stops you from doing "
 "that except good manners and common sense.)"
 msgstr ""
+"（如果我們沒有對 :attr:`Option.TYPE_CHECKER` 做 :func:`~copy.copy`\\ ，最後就會修改到 "
+":mod:`!optparse` 的 Option 類別的 :attr:`~Option.TYPE_CHECKER` 屬性。畢竟這是 "
+"Python，除了禮貌與常識之外，沒有什麼能阻止你這麼做。）"
 
 #: ../../library/optparse.rst:2042
 msgid ""
@@ -3488,6 +3497,8 @@ msgid ""
 "the current Values instance; these options require a :attr:`~Option.dest` "
 "attribute to be supplied to the Option constructor."
 msgstr ""
+"會使 :mod:`!optparse` 將值儲存到目前 Values 實例之屬性的動作；這些選項需要向 Option 建構函式提供 "
+":attr:`~Option.dest` 屬性。"
 
 #: ../../library/optparse.rst:2070
 msgid "\"typed\" actions"
@@ -3631,6 +3642,8 @@ msgid ""
 "very useful :meth:`!ensure_value` method. :meth:`!ensure_value` is "
 "essentially :func:`getattr` with a safety valve; it is called as ::"
 msgstr ""
+"``values`` 是 optparse.Values 類別的實例，它提供了非常實用的 :meth:`!ensure_value` "
+"方法。:meth:`!ensure_value` 本質上是帶有安全閥的 :func:`getattr`\\ ；其呼叫方式如下： ::"
 
 #: ../../library/optparse.rst:2153
 msgid "values.ensure_value(attr, value)"
@@ -3649,6 +3662,11 @@ msgid ""
 "and :meth:`!ensure_value` will take care of getting it right when it's "
 "needed."
 msgstr ""
+"若 ``values`` 的 ``attr`` 屬性不存在或為 ``None``\\ ，則 ensure_value() 會先將其設為 "
+"``value``\\ ，然後回傳 ``value``\\ 。這對於 ``\"extend\"``\\ 、``\"append\"`` 和 "
+"``\"count\"`` 這類動作非常方便，它們都會將資料累積在一個變數中，並預期該變數為特定型別（前兩者為 list，後者為整數）。使用 "
+":meth:`!ensure_value` 表示使用你的動作的腳本不必擔心為相關選項的目標設定預設值；它們可以直接將預設值保留為 ``None``\\ "
+"，由 :meth:`!ensure_value` 在需要時負責正確處理。"
 
 #: ../../library/optparse.rst:2166
 msgid "Exceptions"

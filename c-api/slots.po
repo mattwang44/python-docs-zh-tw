@@ -18,7 +18,7 @@ msgstr ""
 
 #: ../../c-api/slots.rst:6
 msgid "Definition slots"
-msgstr ""
+msgstr "定義插槽"
 
 #: ../../c-api/slots.rst:8
 msgid ""
@@ -29,22 +29,26 @@ msgid ""
 "CPython -- and other Python C API implementations -- to update the "
 "structures without breaking backwards compatibility."
 msgstr ""
+"要使用 C API 定義\\ :ref:`模組物件 <moduleobjects>`\\ 和\\ :ref:`類別 <creating-heap-"
+"types>`\\ ，你可以使用\\ *插槽 (slots)* 陣列——本質上就是描述所要建立物件之特性的鍵值對。這將資料與 runtime "
+"使用的結構解耦，讓 CPython（以及其他 Python C API 實作）能夠更新這些結構而不破壞向後相容性。"
 
 #: ../../c-api/slots.rst:16
 msgid ""
 "This section documents slots in general. For object-specific behavior and "
 "slot values, see documentation for functions that apply slots:"
-msgstr ""
+msgstr "本節說明一般性的插槽。關於特定物件的行為與插槽值，請參閱套用插槽之函式的文件："
 
 #: ../../c-api/slots.rst:20
 msgid ":c:func:`PyType_FromSlots` for types;"
-msgstr ""
+msgstr "型別請見 :c:func:`PyType_FromSlots`\\ ；"
 
 #: ../../c-api/slots.rst:21
 msgid ""
 ":c:func:`PyModule_FromSlotsAndSpec` and :ref:`extension-export-hook` for "
 "modules."
 msgstr ""
+"模組請見 :c:func:`PyModule_FromSlotsAndSpec` 和 :ref:`extension-export-hook`\\ 。"
 
 #: ../../c-api/slots.rst:24
 msgid ""
@@ -54,12 +58,14 @@ msgid ""
 "and any data it points to (recursively), except data explicitly marked with "
 ":c:macro:`PySlot_STATIC`."
 msgstr ""
+"當插槽被傳給套用它們的函式時，該函式不會修改插槽陣列，也不會修改它（遞迴地）指向的任何資料。函式完成後，呼叫者可以修改或釋放該陣列及其（遞迴地）指向的任何資料，但明確以"
+" :c:macro:`PySlot_STATIC` 標記的資料除外。"
 
 #: ../../c-api/slots.rst:30
 msgid ""
 "Except when documented otherwise, multiple slots with the same ID "
 "(:c:member:`~PySlot.sl_id`) may not occur in a single slots array."
-msgstr ""
+msgstr "除非另有說明，單一插槽陣列中不得出現多個具有相同 ID (:c:member:`~PySlot.sl_id`) 的插槽。"
 
 #: ../../c-api/slots.rst:35
 msgid ""
@@ -68,14 +74,17 @@ msgid ""
 ":c:type:`PyModuleDef` with :c:type:`PyModuleDef_Slot` for modules. The "
 "earlier API is :term:`soft deprecated`; there are no plans to remove it."
 msgstr ""
+"插槽陣列是較早定義物件方式的一般化：型別使用 :c:type:`PyType_Spec` 搭配 :c:type:`PyType_Slot`\\ "
+"，模組則使用 :c:type:`PyModuleDef` 搭配 :c:type:`PyModuleDef_Slot`\\ 。較早的 API 已被\\ "
+":term:`軟性棄用 <soft deprecated>`\\ ；目前沒有移除它的計畫。"
 
 #: ../../c-api/slots.rst:40
 msgid "Entries of the slots array use the following structure:"
-msgstr ""
+msgstr "插槽陣列的項目使用以下結構："
 
 #: ../../c-api/slots.rst:44
 msgid "An entry in a slots array. Defined as:"
-msgstr ""
+msgstr "插槽陣列中的一個項目。定義為："
 
 #: ../../c-api/slots.rst:46
 msgid ""
@@ -111,26 +120,26 @@ msgstr ""
 
 #: ../../c-api/slots.rst:65
 msgid "A slot ID, chosen from:"
-msgstr ""
+msgstr "插槽 ID，可從以下選擇："
 
 #: ../../c-api/slots.rst:67
 msgid "``Py_slot_*`` values documented in :ref:`pyslot-common-ids` below;"
-msgstr ""
+msgstr "下方 :ref:`pyslot-common-ids` 中記載的 ``Py_slot_*`` 值；"
 
 #: ../../c-api/slots.rst:68
 msgid ""
 "``Py_mod_*`` values for modules, as documented in :ref:`c_module_slots`;"
-msgstr ""
+msgstr "用於模組的 ``Py_mod_*`` 值，如 :ref:`c_module_slots` 中所記載；"
 
 #: ../../c-api/slots.rst:69
 msgid "Values for types, as documented in :ref:`pyslot_type_slot_ids`."
-msgstr ""
+msgstr "用於型別的值，如 :ref:`pyslot_type_slot_ids` 中所記載。"
 
 #: ../../c-api/slots.rst:71
 msgid ""
 "A :c:member:`!sl_id` of zero (:c:macro:`Py_slot_end`) marks the end of a "
 "slots array."
-msgstr ""
+msgstr ":c:member:`!sl_id` 為零 (:c:macro:`Py_slot_end`) 表示插槽陣列的結尾。"
 
 #: ../../c-api/slots.rst:80
 msgid ""
@@ -138,26 +147,28 @@ msgid ""
 "member to use depends on which data type is required by the slot ID: data "
 "pointer, function pointer, size, signed or unsigned integer, respectively."
 msgstr ""
+"插槽的資料。這些成員屬於一個匿名聯合 (union)；要使用哪個成員取決於插槽 ID 所需的資料型別：分別為資料指標、函式指標、大小、有號或無號整數。"
 
 #: ../../c-api/slots.rst:86
 msgid ""
 "Except when documented otherwise for a specific slot ID, pointers (that is "
 ":c:member:`!sl_ptr` and :c:member:`!sl_func`) may not be NULL."
 msgstr ""
+"除非特定插槽 ID 另有說明，指標（即 :c:member:`!sl_ptr` 和 :c:member:`!sl_func`\\ ）不得為 NULL。"
 
 #: ../../c-api/slots.rst:91
 msgid "Zero or more of the following flags, OR-ed together:"
-msgstr ""
+msgstr "零個或多個以下旗標，以 OR 組合："
 
 #: ../../c-api/slots.rst:97
 msgid ""
 "All data the slot points to is statically allocated and constant. Thus, the "
 "interpreter does not need to copy the information."
-msgstr ""
+msgstr "插槽所指向的所有資料都是靜態配置且為常數。因此直譯器不需要複製這些資訊。"
 
 #: ../../c-api/slots.rst:100
 msgid "This flag is implied for function pointers."
-msgstr ""
+msgstr "函式指標隱含此旗標。"
 
 #: ../../c-api/slots.rst:102
 msgid ""
@@ -168,24 +179,28 @@ msgid ""
 ":c:type:`PyMemberDef` structures, then the entire array, as well as the name"
 " and doc strings in its elements, must be static and constant."
 msgstr ""
+"此旗標甚至適用於插槽「間接」指向的資料，但透過 :c:macro:`Py_slot_subslots` 巢狀包含的插槽除外，它們可以有自己的 "
+":c:macro:`!PySlot_STATIC` 旗標。例如，若套用於指向 :c:type:`PyMemberDef` 結構陣列的 "
+":c:macro:`Py_tp_members` 插槽，則整個陣列以及其元素中的名稱和說明字串都必須是靜態且為常數。"
 
 #: ../../c-api/slots.rst:112
 msgid ""
 "The data is stored in ``sl_ptr``; CPython will cast it to the appropriate "
 "type."
-msgstr ""
+msgstr "資料儲存在 ``sl_ptr`` 中；CPython 會將其轉型為適當的型別。"
 
 #: ../../c-api/slots.rst:115
 msgid ""
 "This flag can simplify porting from the older :c:type:`PyType_Slot` and "
 ":c:type:`PyModuleDef_Slot` structures."
 msgstr ""
+"此旗標可以簡化從較舊的 :c:type:`PyType_Slot` 和 :c:type:`PyModuleDef_Slot` 結構移植的工作。"
 
 #: ../../c-api/slots.rst:120
 msgid ""
 "If the slot ID is unknown, the interpreter should ignore the slot, rather "
 "than fail."
-msgstr ""
+msgstr "如果插槽 ID 未知，直譯器應忽略該插槽，而不是失敗。"
 
 #: ../../c-api/slots.rst:123
 msgid ""
@@ -193,28 +208,32 @@ msgid ""
 "corresponding slot may be marked :c:macro:`!PySlot_OPTIONAL` so that Python "
 "3.15 ignores it."
 msgstr ""
+"例如，如果 Python 3.16 以新的插槽 ID 新增了一項新功能，則可以將對應的插槽標記為 "
+":c:macro:`!PySlot_OPTIONAL`\\ ，讓 Python 3.15 忽略它。"
 
 #: ../../c-api/slots.rst:127
 msgid ""
 "Note that the \"optionality\" only applies to unknown slot IDs. This flag "
 "does not make Python skip invalid values of known slots."
-msgstr ""
+msgstr "請注意，「可選性」只適用於未知的插槽 ID。此旗標不會讓 Python 略過已知插槽的無效值。"
 
 #: ../../c-api/slots.rst:134
 msgid "Convenience macros"
-msgstr ""
+msgstr "便利巨集"
 
 #: ../../c-api/slots.rst:143
 msgid ""
 "Convenience macros to define :c:type:`!PySlot` structures with "
 ":c:member:`~PySlot.sl_id` and a particular union member set."
 msgstr ""
+"用於定義 :c:type:`!PySlot` 結構的便利巨集，會設定 :c:member:`~PySlot.sl_id` 以及特定的聯合成員。"
 
 #: ../../c-api/slots.rst:146
 msgid ""
 ":c:macro:`!PySlot_STATIC_DATA` sets the :c:macro:`PySlot_STATIC` flag; "
 "others set no flags."
 msgstr ""
+":c:macro:`!PySlot_STATIC_DATA` 會設定 :c:macro:`PySlot_STATIC` 旗標；其他巨集不設定任何旗標。"
 
 #: ../../c-api/slots.rst:149
 msgid ""
@@ -222,11 +241,13 @@ msgid ""
 "that C++ added in the 2020 version of the standard. If your code needs to be"
 " compatible with C++11 or older, use :c:macro:`PySlot_PTR` instead."
 msgstr ""
+"請注意，這些巨集使用了\\ *指定初始化器 (designated initializers)* ，這是 C++ 在 2020 年版標準中才加入的 C "
+"語言功能。如果你的程式碼需要與 C++11 或更舊版本相容，請改用 :c:macro:`PySlot_PTR`\\ 。"
 
 #: ../../c-api/slots.rst:154 ../../c-api/slots.rst:180
 #: ../../c-api/slots.rst:194
 msgid "Defined as::"
-msgstr ""
+msgstr "定義為： ::"
 
 #: ../../c-api/slots.rst:156
 msgid ""
@@ -268,7 +289,7 @@ msgstr ""
 
 #: ../../c-api/slots.rst:178
 msgid "Convenience macro to mark the end of a :c:type:`!PySlot` array."
-msgstr ""
+msgstr "用於標記 :c:type:`!PySlot` 陣列結尾的便利巨集。"
 
 #: ../../c-api/slots.rst:182
 msgid "#define PySlot_END {0}"
@@ -281,6 +302,8 @@ msgid ""
 "macros set the :c:macro:`PySlot_INTPTR` flag and cast the value to "
 "``(void*)``."
 msgstr ""
+"用於與 C++11 相容之程式碼的便利巨集。此版本的 C++ 不允許在字面值中設定任意聯合成員；因此這些巨集會設定 "
+":c:macro:`PySlot_INTPTR` 旗標，並將值轉型為 ``(void*)``\\ 。"
 
 #: ../../c-api/slots.rst:196
 msgid ""
@@ -298,20 +321,20 @@ msgstr ""
 
 #: ../../c-api/slots.rst:207
 msgid "Common slot IDs"
-msgstr ""
+msgstr "通用插槽 ID"
 
 #: ../../c-api/slots.rst:209
 msgid ""
 "The following slot IDs may be used in both type and module definitions."
-msgstr ""
+msgstr "以下插槽 ID 可同時用於型別和模組定義。"
 
 #: ../../c-api/slots.rst:213
 msgid "Marks the end of a slots array. Defined as zero."
-msgstr ""
+msgstr "標記插槽陣列的結尾。定義為零。"
 
 #: ../../c-api/slots.rst:220
 msgid "Nested slots array."
-msgstr ""
+msgstr "巢狀插槽陣列。"
 
 #: ../../c-api/slots.rst:222
 msgid ""
@@ -320,21 +343,24 @@ msgid ""
 " the zero-ID terminator) will be treated as if they were inserted if the "
 "current slot array, at the point :c:macro:`!Py_slot_subslots` appears."
 msgstr ""
+"其值 (:c:member:`~PySlot.sl_ptr`) 應指向一個 :c:type:`PySlot` 結構的陣列。該陣列中的插槽（直到但不包含 "
+"ID 為零的終止項目）會被視為插入到目前插槽陣列中 :c:macro:`!Py_slot_subslots` 出現的位置。"
 
 #: ../../c-api/slots.rst:228
 msgid ""
 "Slot nesting depth is limited to 5 levels. This restriction may be lifted in"
 " the future."
-msgstr ""
+msgstr "插槽巢狀深度限制為 5 層。此限制未來可能會解除。"
 
 #: ../../c-api/slots.rst:235
 msgid ""
 "Reserved; will always be treated as an unknown slot ID. Defined as "
 "``UINT16_MAX`` (``0xFFFF``)."
-msgstr ""
+msgstr "保留；一律被視為未知的插槽 ID。定義為 ``UINT16_MAX`` (``0xFFFF``)。"
 
 #: ../../c-api/slots.rst:238
 msgid ""
 "When used with the :c:macro:`PySlot_OPTIONAL` flag, defines a slot with no "
 "effect. Without the flag, processing a slot with this ID will fail."
 msgstr ""
+"與 :c:macro:`PySlot_OPTIONAL` 旗標搭配使用時，定義一個沒有作用的插槽。若沒有該旗標，處理具有此 ID 的插槽會失敗。"

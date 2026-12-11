@@ -2584,13 +2584,13 @@ msgstr ""
 msgid ""
 "A special form representing the value that results from evaluating a type "
 "expression."
-msgstr ""
+msgstr "一種特殊形式，代表對型別運算式求值所得的值。"
 
 #: ../../library/typing.rst:1533
 msgid ""
 "This value encodes the information supplied in the type expression, and it "
 "represents the type described by that type expression."
-msgstr ""
+msgstr "此值編碼了型別運算式所提供的資訊，並代表該型別運算式所描述的型別。"
 
 #: ../../library/typing.rst:1536
 msgid ""
@@ -2599,12 +2599,15 @@ msgid ""
 "expression. ``TypeForm[T]`` describes the set of all type form objects that "
 "represent the type ``T`` or types assignable to ``T``."
 msgstr ""
+"在型別運算式中使用時，``TypeForm`` 描述一組型別形式物件 (type form "
+"object)。它接受單一型別引數，該引數必須是有效的型別運算式。``TypeForm[T]`` 描述所有代表型別 ``T`` 或可賦值給 ``T`` "
+"之型別的型別形式物件所構成的集合。"
 
 #: ../../library/typing.rst:1541
 msgid ""
 "``TypeForm(obj)`` simply returns ``obj`` unchanged. This is useful for "
 "explicitly marking a value as a type form for static type checkers."
-msgstr ""
+msgstr "``TypeForm(obj)`` 只會原封不動地回傳 ``obj``\\ 。這可用來為靜態型別檢查器明確地將某個值標記為型別形式。"
 
 #: ../../library/typing.rst:1544 ../../library/typing.rst:3087
 msgid "Example::"
@@ -3415,18 +3418,18 @@ msgstr ""
 #: ../../library/typing.rst:2096
 msgid ""
 "Whether the type variable tuple has been explicitly marked as covariant."
-msgstr ""
+msgstr "型別變數元組是否已被明確標記為共變 (covariant)。"
 
 #: ../../library/typing.rst:2102
 msgid ""
 "Whether the type variable tuple has been explicitly marked as contravariant."
-msgstr ""
+msgstr "型別變數元組是否已被明確標記為逆變 (contravariant)。"
 
 #: ../../library/typing.rst:2108
 msgid ""
 "Whether the type variable tuple's variance should be inferred by type "
 "checkers."
-msgstr ""
+msgstr "型別變數元組的變異性 (variance) 是否應由型別檢查器推斷。"
 
 #: ../../library/typing.rst:2114
 msgid ""
@@ -3460,6 +3463,8 @@ msgid ""
 "generic types.  The ``bound`` argument is also accepted, similar to "
 ":class:`TypeVar`, but its actual semantics are yet to be decided."
 msgstr ""
+"以 ``covariant=True`` 或 ``contravariant=True`` 建立的型別變數元組可用來宣告共變或逆變的泛型型別。也接受 "
+"``bound`` 引數，與 :class:`TypeVar` 類似，但其實際語義尚未確定。"
 
 #: ../../library/typing.rst:2147
 msgid ""
@@ -3472,6 +3477,8 @@ msgid ""
 "Added support for the ``bound``, ``covariant``, ``contravariant``, and "
 "``infer_variance`` parameters."
 msgstr ""
+"新增對 ``bound``\\ 、``covariant``\\ 、``contravariant`` 和 ``infer_variance`` "
+"參數的支援。"
 
 #: ../../library/typing.rst:2161
 msgid ""
@@ -3575,19 +3582,19 @@ msgstr ""
 #: ../../library/typing.rst:2230
 msgid ""
 "Whether the parameter specification has been explicitly marked as covariant."
-msgstr ""
+msgstr "參數規格是否已被明確標記為共變。"
 
 #: ../../library/typing.rst:2234
 msgid ""
 "Whether the parameter specification has been explicitly marked as "
 "contravariant."
-msgstr ""
+msgstr "參數規格是否已被明確標記為逆變。"
 
 #: ../../library/typing.rst:2238
 msgid ""
 "Whether the parameter specification's variance should be inferred by type "
 "checkers."
-msgstr ""
+msgstr "參數規格的變異性是否應由型別檢查器推斷。"
 
 #: ../../library/typing.rst:2244
 msgid ""
@@ -3701,7 +3708,7 @@ msgstr ""
 
 #: ../../library/typing.rst:2344
 msgid "The :term:`qualified name` of the type alias:"
-msgstr ""
+msgstr "型別別名的\\ :term:`限定名稱 <qualified name>`\\ ："
 
 #: ../../library/typing.rst:2346
 msgid ""
@@ -3733,11 +3740,11 @@ msgstr ""
 
 #: ../../library/typing.rst:2364
 msgid "This attribute is writable."
-msgstr ""
+msgstr "此屬性是可寫入的。"
 
 #: ../../library/typing.rst:2368
 msgid "The attribute is now writable."
-msgstr ""
+msgstr "此屬性現在是可寫入的。"
 
 #: ../../library/typing.rst:2372
 msgid ""
@@ -4126,6 +4133,9 @@ msgid ""
 ":func:`!runtime_checkable` but that inherit from a runtime-checkable "
 "protocol class. This will throw a :exc:`TypeError` in Python 3.20."
 msgstr ""
+"對未明確以 :func:`!runtime_checkable` 裝飾、但繼承自 runtime 可檢查協定類別的協定類別進行 "
+":func:`isinstance` 和 :func:`issubclass` 檢查已被棄用。這在 Python 3.20 中將會引發 "
+":exc:`TypeError`\\ 。"
 
 #: ../../library/typing.rst:2616
 msgid "Mark a protocol class as a runtime protocol."
@@ -4173,6 +4183,8 @@ msgid ""
 "checkable protocol is only runtime-checkable if it is explicitly marked as "
 "such, regardless of class hierarchy::"
 msgstr ""
+"協定的 runtime 可檢查性不會被繼承。runtime 可檢查協定的子類別，只有在本身被明確標記時才是 runtime 可檢查的，與類別階層無關： "
+"::"
 
 #: ../../library/typing.rst:2638
 msgid ""
@@ -4428,6 +4440,8 @@ msgid ""
 "argument can be used to control this; if ``closed=True``, the ``TypedDict`` "
 "cannot contain additional keys."
 msgstr ""
+"``TypedDict`` 預設是開放的，這表示它在 runtime 可能包含類別主體中所定義的鍵以外的額外鍵。*closed* "
+"類別引數可用來控制此行為；若 ``closed=True``\\ ，則該 ``TypedDict`` 不能包含額外的鍵。"
 
 #: ../../library/typing.rst:2801
 msgid ""
@@ -4449,7 +4463,7 @@ msgstr ""
 msgid ""
 "Setting ``closed=False`` explicitly requests the default open behavior. If "
 "the argument is not passed, this state is inherited from the parent class."
-msgstr ""
+msgstr "明確設定 ``closed=False`` 表示要求使用預設的開放行為。若未傳遞此引數，則此狀態會從父類別繼承。"
 
 #: ../../library/typing.rst:2811
 msgid ""
@@ -4458,6 +4472,8 @@ msgid ""
 "the ``TypedDict`` can contain arbitrary additional keys, but the values of "
 "those keys must be of the specified type."
 msgstr ""
+"除了開放或封閉之外，``TypedDict`` 也可以設定為具有額外項目。若 *extra_items* 類別引數被設為某個型別，則該 "
+"``TypedDict`` 可以包含任意額外的鍵，但這些鍵的值必須是指定的型別。"
 
 #: ../../library/typing.rst:2817
 msgid ""
@@ -4478,7 +4494,7 @@ msgid ""
 "The *extra_items* argument is also inherited through subclassing. It is "
 "unset by default, and it may not be used together with the *closed* "
 "argument."
-msgstr ""
+msgstr "*extra_items* 引數也會透過子類別化而被繼承。它預設為未設定，且不能與 *closed* 引數一起使用。"
 
 #: ../../library/typing.rst:2826
 msgid ""
@@ -4666,13 +4682,13 @@ msgstr ""
 msgid ""
 "The value of the *closed* class argument. It can be ``True``, ``False``, or "
 ":data:`None`."
-msgstr ""
+msgstr "*closed* 類別引數的值。它可以是 ``True``\\ 、``False`` 或 :data:`None`\\ 。"
 
 #: ../../library/typing.rst:2950
 msgid ""
 "The value of the *extra_items* class argument. It can be a valid type or "
 ":data:`NoExtraItems`."
-msgstr ""
+msgstr "*extra_items* 類別引數的值。它可以是有效的型別或 :data:`NoExtraItems`\\ 。"
 
 #: ../../library/typing.rst:2952
 msgid ""
@@ -4705,13 +4721,13 @@ msgstr ""
 
 #: ../../library/typing.rst:2970
 msgid "Support for the :data:`ReadOnly` qualifier was added. See :pep:`705`."
-msgstr ""
+msgstr "新增對 :data:`ReadOnly` 限定符的支援。請參閱 :pep:`705`\\ 。"
 
 #: ../../library/typing.rst:2973
 msgid ""
 "Support for the *closed* and *extra_items* class arguments was added. See "
 ":pep:`728`."
-msgstr ""
+msgstr "新增對 *closed* 和 *extra_items* 類別引數的支援。請參閱 :pep:`728`\\ 。"
 
 #: ../../library/typing.rst:2978
 msgid "Protocols"
@@ -5422,13 +5438,13 @@ msgstr "更多細節請見 :pep:`698`。"
 
 #: ../../library/typing.rst:3452
 msgid "Decorator to mark a class as a disjoint base."
-msgstr ""
+msgstr "將類別標記為不相交基底 (disjoint base) 的裝飾器。"
 
 #: ../../library/typing.rst:3454
 msgid ""
 "Type checkers do not allow child classes of a disjoint base ``C`` to inherit"
 " from other disjoint bases that are not parent or child classes of ``C``."
-msgstr ""
+msgstr "型別檢查器不允許不相交基底 ``C`` 的子類別去繼承其他不是 ``C`` 的父類別或子類別的不相交基底。"
 
 #: ../../library/typing.rst:3459
 msgid ""
@@ -5452,7 +5468,7 @@ msgstr ""
 msgid ""
 "Type checkers can use knowledge of disjoint bases to detect unreachable code"
 " and determine when two types can overlap."
-msgstr ""
+msgstr "型別檢查器可以利用不相交基底的資訊來偵測無法到達的程式碼，並判斷兩個型別何時可能重疊。"
 
 #: ../../library/typing.rst:3470
 msgid ""
@@ -5462,6 +5478,9 @@ msgid ""
 "disjoint bases to indicate to type checkers that multiple inheritance with "
 "other disjoint bases should not be allowed."
 msgstr ""
+"對應的 runtime 概念是固實基底 (solid base)（請參閱\\ :ref:`multiple-inheritance`\\ ）。在 "
+"runtime 屬於固實基底的類別，可以在 stub 檔案中以 ``@disjoint_base`` "
+"標記。使用者也可以將其他類別標記為不相交基底，以告知型別檢查器不應允許與其他不相交基底進行多重繼承。"
 
 #: ../../library/typing.rst:3475
 msgid ""
@@ -5469,6 +5488,8 @@ msgid ""
 "and the exact set of standard library classes that are disjoint bases at "
 "runtime may change in future versions of Python."
 msgstr ""
+"請注意，固實基底的概念是 CPython 的實作細節，而標準函式庫中有哪些類別在 runtime 屬於不相交基底，其確切集合可能會在未來的 Python "
+"版本中改變。"
 
 #: ../../library/typing.rst:3483
 msgid "Decorator to mark a class or function as unavailable at runtime."
@@ -5828,7 +5849,7 @@ msgstr ""
 msgid ""
 "A :class:`sentinel` object used to indicate that a :class:`TypedDict` does "
 "not have the *extra_items* class argument."
-msgstr ""
+msgstr "一個 :class:`sentinel` 物件，用來表示 :class:`TypedDict` 沒有 *extra_items* 類別引數。"
 
 #: ../../library/typing.rst:3751
 msgid ""
@@ -6089,7 +6110,7 @@ msgstr ""
 msgid ""
 "Deprecated aliases corresponding to the return types from :func:`re.compile`"
 " and :func:`re.search`."
-msgstr ""
+msgstr "對應於 :func:`re.compile` 和 :func:`re.search` 回傳型別的已棄用別名。"
 
 #: ../../library/typing.rst:3963
 msgid ""

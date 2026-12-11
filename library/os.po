@@ -179,6 +179,8 @@ msgid ""
 " by setting :envvar:`PYTHONUTF8=0 <PYTHONUTF8>` as an environment variable "
 "or by using the :option:`-X utf8=0 <-X>` command line option."
 msgstr ""
+"Python UTF-8 模式現在預設為啟用（:pep:`686`\\ ）。可以透過設定環境變數 :envvar:`PYTHONUTF8=0 "
+"<PYTHONUTF8>` 或使用 :option:`-X utf8=0 <-X>` 命令列選項來停用。"
 
 #: ../../library/os.rst:117
 msgid ""
@@ -259,6 +261,9 @@ msgid ""
 "Mode can only be disabled at Python startup. Its value can be read from "
 ":data:`sys.flags.utf8_mode <sys.flags>`."
 msgstr ""
+":ref:`Python UTF-8 模式 <utf8-mode>`\\ 預設為啟用。可以使用 :option:`-X utf8=0 <-X>` "
+"命令列選項或 :envvar:`PYTHONUTF8=0 <PYTHONUTF8>` 環境變數來停用。Python UTF-8 模式只能在 Python "
+"啟動時停用。其值可從 :data:`sys.flags.utf8_mode <sys.flags>` 讀取。"
 
 #: ../../library/os.rst:154
 msgid ""
@@ -269,6 +274,9 @@ msgid ""
 "interpreter will default to enabling UTF-8 mode unless explicitly instructed"
 " not to do so."
 msgstr ""
+"若停用了 UTF-8 模式，直譯器預設會使用目前的區域設定，*除非*\\ 目前的區域被識別為舊式的 ASCII 區域（如 "
+":envvar:`PYTHONCOERCECLOCALE` "
+"中所述），且區域強制轉換被停用或失敗。在這類舊式區域中，除非明確指示不要這麼做，否則直譯器預設會啟用 UTF-8 模式。"
 
 #: ../../library/os.rst:161
 msgid ""
@@ -456,6 +464,8 @@ msgid ""
 ":data:`os.environ`, and when one of the :meth:`~dict.pop` or "
 ":meth:`~dict.clear` methods is called."
 msgstr ""
+"你可以刪除此對映中的項目來取消設定環境變數。當從 :data:`os.environ` 刪除項目，以及呼叫 :meth:`~dict.pop` 或 "
+":meth:`~dict.clear` 方法時，會自動呼叫 :func:`unsetenv`\\ 。"
 
 #: ../../library/os.rst:222
 msgid ""
@@ -463,6 +473,8 @@ msgid ""
 " method uses it and emits a single ``os._clearenv`` audit event. Otherwise, "
 "it emits an ``os.unsetenv`` event on each deleted variable."
 msgstr ""
+"若 :manpage:`clearenv(3)` 函式可用，:meth:`~dict.clear` 方法會使用它，並發出單一的 "
+"``os._clearenv`` 稽核事件。否則，會對每個被刪除的變數發出 ``os.unsetenv`` 事件。"
 
 #: ../../library/os.rst:226 ../../library/os.rst:873
 msgid ""
@@ -488,7 +500,7 @@ msgstr ""
 #: ../../library/os.rst:237
 msgid ""
 "The :meth:`~dict.clear` method can now emit an ``os._clearenv`` audit event."
-msgstr ""
+msgstr ":meth:`~dict.clear` 方法現在可以發出 ``os._clearenv`` 稽核事件。"
 
 #: ../../library/os.rst:244
 msgid ""
@@ -671,6 +683,13 @@ msgid ""
 ":func:`sysconfig.get_config_var('MACOSX_DEPLOYMENT_TARGET') "
 "<sysconfig.get_config_var>`."
 msgstr ""
+"在 macOS 上，:func:`getgroups` 的行為與其他 Unix 平台有些不同。若 Python 直譯器是以 ``10.5`` "
+"或更早的部署目標建置的，:func:`getgroups` 會回傳與目前使用者行程相關聯的有效群組 id list；此 list "
+"的項目數量受系統定義的上限限制，通常為 16，且在擁有適當權限時可能會被 :func:`setgroups` 的呼叫修改。若以大於 ``10.5`` "
+"的部署目標建置，:func:`getgroups` 會回傳與該行程有效使用者 id 相關聯之使用者的目前群組存取 list；此群組存取 list "
+"可能會在行程的生命週期中改變，不受 :func:`setgroups` 呼叫影響，且其長度不限於 16。部署目標值可以透過 "
+":func:`sysconfig.get_config_var('MACOSX_DEPLOYMENT_TARGET') "
+"<sysconfig.get_config_var>` 取得。"
 
 #: ../../library/os.rst:451
 msgid ""
@@ -1428,12 +1447,12 @@ msgstr ""
 #: ../../library/os.rst:1256
 msgid ""
 ":const:`SEEK_DATA` -- set *pos* to the next data location, relative to *pos*"
-msgstr ""
+msgstr ":const:`SEEK_DATA` -- 將 *pos* 設為相對於 *pos* 的下一個資料位置"
 
 #: ../../library/os.rst:1257
 msgid ""
 ":const:`SEEK_HOLE` -- set *pos* to the next data hole, relative to *pos*"
-msgstr ""
+msgstr ":const:`SEEK_HOLE` -- 將 *pos* 設為相對於 *pos* 的下一個資料空洞"
 
 #: ../../library/os.rst:1261
 msgid "Add support for :const:`!SEEK_HOLE` and :const:`!SEEK_DATA`."
@@ -1778,12 +1797,12 @@ msgstr ""
 
 #: ../../library/os.rst:1586
 msgid "Use uncached buffered IO."
-msgstr ""
+msgstr "使用無快取的緩衝 IO。"
 
 #: ../../library/os.rst:1595
 msgid ""
 "Write data atomically. Requires alignment to the device's atomic write unit."
-msgstr ""
+msgstr "以原子方式寫入資料。需要對齊裝置的原子寫入單位。"
 
 #: ../../library/os.rst:1604
 msgid ""
@@ -2732,7 +2751,7 @@ msgstr ""
 msgid ""
 "``os.listdir(-1)`` now fails with ``OSError(errno.EBADF)`` rather than "
 "listing the current directory."
-msgstr ""
+msgstr "``os.listdir(-1)`` 現在會以 ``OSError(errno.EBADF)`` 失敗，而不是列出目前目錄的內容。"
 
 #: ../../library/os.rst:2458
 msgid "Return a list containing the names of drives on a Windows system."
@@ -2925,6 +2944,9 @@ msgid ""
 "<mkdir_modebits>`.  Otherwise, intermediate directories are created with the"
 " default mode, which is also subject to the umask."
 msgstr ""
+"若 *parent_mode* 不是 ``None``\\ ，則它會作為所有新建立的中間層目錄的模式。與 *mode* 一樣，它會與行程的 umask "
+"值結合；請參閱\\ :ref:`mkdir() 的說明 <mkdir_modebits>`\\ 。否則，中間目錄會以預設模式建立，該模式同樣受 umask"
+" 影響。"
 
 #: ../../library/os.rst:2618
 msgid ""
@@ -2960,6 +2982,8 @@ msgid ""
 "earlier (where *mode* was applied to all created directories), pass "
 "``parent_mode=mode``."
 msgstr ""
+"*parent_mode* 參數。若要符合 Python 3.6 及更早版本的行為（*mode* 會套用到所有建立的目錄），請傳入 "
+"``parent_mode=mode``\\ 。"
 
 #: ../../library/os.rst:2650
 msgid ""
@@ -2987,6 +3011,11 @@ msgid ""
 " created device special file (probably using :func:`os.makedev`), otherwise "
 "it is ignored."
 msgstr ""
+"建立一個名為 *path* 的檔案系統節點（檔案、裝置特殊檔案或具名管道）。*mode* 同時指定要使用的權限與要建立的節點類型，會與 "
+":const:`stat.S_IFREG`\\ 、:const:`stat.S_IFCHR`\\ 、:const:`stat.S_IFBLK` 和 "
+":const:`stat.S_IFIFO` 其中之一組合（位元 OR）。對於 :const:`stat.S_IFCHR` 和 "
+":const:`stat.S_IFBLK`\\ ，*device* 定義新建立的裝置特殊檔案（可能使用 :func:`os.makedev`\\ "
+"），否則會被忽略。"
 
 #: ../../library/os.rst:2695
 msgid ""
@@ -2994,6 +3023,8 @@ msgid ""
 ":attr:`~stat_result.st_dev` or :attr:`~stat_result.st_rdev` field from "
 ":c:struct:`stat`)."
 msgstr ""
+"從原始裝置編號（通常是 :c:struct:`stat` 的 :attr:`~stat_result.st_dev` 或 "
+":attr:`~stat_result.st_rdev` 欄位）中擷取裝置的主要編號。"
 
 #: ../../library/os.rst:2701
 msgid ""
@@ -3001,6 +3032,8 @@ msgid ""
 ":attr:`~stat_result.st_dev` or :attr:`~stat_result.st_rdev` field from "
 ":c:struct:`stat`)."
 msgstr ""
+"從原始裝置編號（通常是 :c:struct:`stat` 的 :attr:`~stat_result.st_dev` 或 "
+":attr:`~stat_result.st_rdev` 欄位）中擷取裝置的次要編號。"
 
 #: ../../library/os.rst:2707
 msgid "Compose a raw device number from the major and minor device numbers."
@@ -3008,7 +3041,7 @@ msgstr ""
 
 #: ../../library/os.rst:2712
 msgid "Non-existent device."
-msgstr ""
+msgstr "不存在的裝置。"
 
 #: ../../library/os.rst:2719
 msgid ""
@@ -3325,7 +3358,7 @@ msgstr "新增對 Unix 上的\\ :ref:`檔案描述器 <path_fd>`\\ 的支援。"
 msgid ""
 "``os.scandir(-1)`` now fails with ``OSError(errno.EBADF)`` rather than "
 "listing the current directory."
-msgstr ""
+msgstr "``os.scandir(-1)`` 現在會以 ``OSError(errno.EBADF)`` 失敗，而不是列出目前目錄的內容。"
 
 #: ../../library/os.rst:3009
 msgid ""
@@ -3743,6 +3776,8 @@ msgid ""
 "file creation time. In the future, ``st_ctime_ns`` will contain the time of "
 "the most recent metadata change, as for other platforms."
 msgstr ""
+"``st_ctime_ns`` 在 Windows 上已棄用。請使用 ``st_birthtime_ns`` 取得檔案建立時間。未來 "
+"``st_ctime_ns`` 將會與其他平台一樣，包含最近一次元資料變更的時間。"
 
 #: ../../library/os.rst:3324
 msgid ""
@@ -3887,6 +3922,8 @@ msgid ""
 ":const:`~stat.S_IFCHR`, :const:`~stat.S_IFIFO` or :const:`~stat.S_IFBLK` as "
 "appropriate."
 msgstr ""
+"在 Windows 上，:attr:`st_mode` 成員現在會視情況將特殊檔案標示為 :const:`~stat.S_IFCHR`\\ "
+"、:const:`~stat.S_IFIFO` 或 :const:`~stat.S_IFBLK`\\ 。"
 
 #: ../../library/os.rst:3440
 msgid ""
@@ -3917,7 +3954,7 @@ msgstr "在 Windows 上新增 :attr:`st_birthtime` 成員。"
 msgid ""
 "Get the status of a file or file descriptor by performing a :c:func:`!statx`"
 " system call on the given path."
-msgstr ""
+msgstr "透過對給定路徑執行 :c:func:`!statx` 系統呼叫，取得檔案或檔案描述器的狀態。"
 
 #: ../../library/os.rst:3461
 msgid ""
@@ -3929,6 +3966,11 @@ msgid ""
 ":attr:`~os.statx_result.stx_mask` attribute specifies the information "
 "actually retrieved (which may differ from *mask*)."
 msgstr ""
+"*path* 是一個\\ :term:`類路徑物件 <path-like object>`\\ 或一個開啟的檔案描述器。*mask* 是模組層級 "
+":const:`STATX_* <STATX_TYPE>` 常數的組合，指定要取得的資訊。*flags* 是模組層級 :const:`AT_STATX_*"
+" <AT_STATX_FORCE_SYNC>` 常數及／或 :const:`AT_NO_AUTOMOUNT` 的組合。回傳一個 "
+":class:`statx_result` 物件，其 :attr:`~os.statx_result.stx_mask` 屬性指定實際取得的資訊（可能與 "
+"*mask* 不同）。"
 
 #: ../../library/os.rst:3469
 msgid ""
@@ -3936,6 +3978,8 @@ msgid ""
 ":ref:`paths relative to directory descriptors <dir_fd>`, and :ref:`not "
 "following symlinks <follow_symlinks>`."
 msgstr ""
+"此函式支援\\ :ref:`指定檔案描述器 <path_fd>`\\ 、\\ :ref:`相對於目錄描述器的路徑 <dir_fd>`\\ 與\\ "
+":ref:`不追蹤符號連結 <follow_symlinks>`\\ 。"
 
 #: ../../library/os.rst:3473 ../../library/os.rst:3730
 msgid "The :manpage:`statx(2)` man page."
@@ -3943,21 +3987,22 @@ msgstr ":manpage:`statx(2)` 使用手冊。"
 
 #: ../../library/os.rst:3482
 msgid "Information about a file returned by :func:`os.statx`."
-msgstr ""
+msgstr ":func:`os.statx` 所回傳的檔案資訊。"
 
 #: ../../library/os.rst:3484
 msgid ":class:`!statx_result` has the following attributes:"
-msgstr ""
+msgstr ":class:`!statx_result` 具有下列屬性："
 
 #: ../../library/os.rst:3490 ../../library/os.rst:3497
 msgid ""
 "Equal to ``None`` if :data:`STATX_ATIME` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_ATIME`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3502
 msgid "Maximum iovecs for direct I/O with torn-write protection."
-msgstr ""
+msgstr "具撕裂寫入 (torn-write) 保護之直接 I/O 的最大 iovec 數量。"
 
 #: ../../library/os.rst:3504 ../../library/os.rst:3514
 #: ../../library/os.rst:3524 ../../library/os.rst:3534
@@ -3965,174 +4010,189 @@ msgid ""
 "Equal to ``None`` if :data:`STATX_WRITE_ATOMIC` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_WRITE_ATOMIC`\\ ，則為 "
+"``None``\\ 。"
 
 #: ../../library/os.rst:3512
 msgid "Maximum size for direct I/O with torn-write protection."
-msgstr ""
+msgstr "具撕裂寫入 (torn-write) 保護之直接 I/O 的最大大小。"
 
 #: ../../library/os.rst:3522
 msgid "Maximum optimized size for direct I/O with torn-write protection."
-msgstr ""
+msgstr "具撕裂寫入 (torn-write) 保護之直接 I/O 的最大最佳化大小。"
 
 #: ../../library/os.rst:3532
 msgid "Minimum size for direct I/O with torn-write protection."
-msgstr ""
+msgstr "具撕裂寫入 (torn-write) 保護之直接 I/O 的最小大小。"
 
 #: ../../library/os.rst:3542
 msgid ""
 "Bitmask of :const:`STATX_ATTR_* <stat.STATX_ATTR_COMPRESSED>` constants "
 "specifying the attributes of this file."
-msgstr ""
+msgstr ":const:`STATX_ATTR_* <stat.STATX_ATTR_COMPRESSED>` 常數的位元遮罩，指定此檔案的屬性。"
 
 #: ../../library/os.rst:3547
 msgid ""
 "A mask indicating which bits in :attr:`stx_attributes` are supported by the "
 "VFS and the filesystem."
-msgstr ""
+msgstr "一個遮罩，指出 :attr:`stx_attributes` 中哪些位元受 VFS 與檔案系統支援。"
 
 #: ../../library/os.rst:3557
 msgid ""
 "Number of 512-byte blocks allocated for file. This may be smaller than "
 ":attr:`stx_size`/512 when the file has holes."
-msgstr ""
+msgstr "為檔案配置的 512 位元組區塊數量。當檔案有空洞時，此值可能小於 :attr:`stx_size`/512。"
 
 #: ../../library/os.rst:3560
 msgid ""
 "Equal to ``None`` if :data:`STATX_BLOCKS` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_BLOCKS`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3565
 msgid "Time of file creation expressed in seconds."
-msgstr ""
+msgstr "以秒表示的檔案建立時間。"
 
 #: ../../library/os.rst:3567 ../../library/os.rst:3574
 msgid ""
 "Equal to ``None`` if :data:`STATX_BTIME` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_BTIME`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3572
 msgid "Time of file creation expressed in nanoseconds as an integer."
-msgstr ""
+msgstr "以奈秒整數表示的檔案建立時間。"
 
 #: ../../library/os.rst:3581 ../../library/os.rst:3589
 msgid ""
 "Equal to ``None`` if :data:`STATX_CTIME` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_CTIME`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3598
 msgid "Major number of the device on which this file resides."
-msgstr ""
+msgstr "此檔案所在裝置的主要編號。"
 
 #: ../../library/os.rst:3602
 msgid "Minor number of the device on which this file resides."
-msgstr ""
+msgstr "此檔案所在裝置的次要編號。"
 
 #: ../../library/os.rst:3606
 msgid "Direct I/O memory buffer alignment requirement."
-msgstr ""
+msgstr "直接 I/O 記憶體緩衝區的對齊要求。"
 
 #: ../../library/os.rst:3608 ../../library/os.rst:3618
 msgid ""
 "Equal to ``None`` if :data:`STATX_DIOALIGN` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_DIOALIGN`\\ ，則為 ``None``\\ "
+"。"
 
 #: ../../library/os.rst:3616
 msgid "Direct I/O file offset alignment requirement."
-msgstr ""
+msgstr "直接 I/O 檔案偏移量的對齊要求。"
 
 #: ../../library/os.rst:3626
 msgid "Direct I/O file offset alignment requirement for reads."
-msgstr ""
+msgstr "讀取時直接 I/O 檔案偏移量的對齊要求。"
 
 #: ../../library/os.rst:3628
 msgid ""
 "Equal to ``None`` if :data:`STATX_DIO_READ_ALIGN` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_DIO_READ_ALIGN`\\ ，則為 "
+"``None``\\ 。"
 
 #: ../../library/os.rst:3638
 msgid ""
 "Equal to ``None`` if :data:`STATX_GID` is missing from "
 ":attr:`~statx_result.stx_mask`."
-msgstr ""
+msgstr "若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_GID`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3643
 msgid "Inode number."
-msgstr ""
+msgstr "Inode 編號。"
 
 #: ../../library/os.rst:3645
 msgid ""
 "Equal to ``None`` if :data:`STATX_INO` is missing from "
 ":attr:`~statx_result.stx_mask`."
-msgstr ""
+msgstr "若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_INO`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3650
 msgid ""
 "Bitmask of :const:`STATX_* <STATX_TYPE>` constants specifying the "
 "information retrieved, which may differ from what was requested."
-msgstr ""
+msgstr ":const:`STATX_* <STATX_TYPE>` 常數的位元遮罩，指定所取得的資訊，可能與所請求的不同。"
 
 #: ../../library/os.rst:3655
 msgid "Mount identifier."
-msgstr ""
+msgstr "掛載識別碼。"
 
 #: ../../library/os.rst:3657
 msgid ""
 "Equal to ``None`` if :data:`STATX_MNT_ID` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_MNT_ID`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3667
 msgid ""
 "Equal to ``None`` if :data:`STATX_TYPE | STATX_MODE <STATX_TYPE>` is missing"
 " from :attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_TYPE | STATX_MODE "
+"<STATX_TYPE>`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3674 ../../library/os.rst:3682
 msgid ""
 "Equal to ``None`` if :data:`STATX_MTIME` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_MTIME`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3689
 msgid ""
 "Equal to ``None`` if :data:`STATX_NLINK` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_NLINK`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3698
 msgid "Major number of the device this file represents."
-msgstr ""
+msgstr "此檔案所代表之裝置的主要編號。"
 
 #: ../../library/os.rst:3702
 msgid "Minor number of the device this file represents."
-msgstr ""
+msgstr "此檔案所代表之裝置的次要編號。"
 
 #: ../../library/os.rst:3710
 msgid ""
 "Equal to ``None`` if :data:`STATX_SIZE` is missing from "
 ":attr:`~statx_result.stx_mask`."
-msgstr ""
+msgstr "若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_SIZE`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3715
 msgid "Subvolume identifier."
-msgstr ""
+msgstr "子卷識別碼。"
 
 #: ../../library/os.rst:3717
 msgid ""
 "Equal to ``None`` if :data:`STATX_SUBVOL` is missing from "
 ":attr:`~statx_result.stx_mask`."
 msgstr ""
+"若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_SUBVOL`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3727
 msgid ""
 "Equal to ``None`` if :data:`STATX_UID` is missing from "
 ":attr:`~statx_result.stx_mask`."
-msgstr ""
+msgstr "若 :attr:`~statx_result.stx_mask` 中缺少 :data:`STATX_UID`\\ ，則為 ``None``\\ 。"
 
 #: ../../library/os.rst:3757
 msgid ""
@@ -4140,6 +4200,8 @@ msgid ""
 " flags may be available even when their corresponding members in "
 ":class:`statx_result` are not available."
 msgstr ""
+"用於 :func:`os.statx` 之 *mask* 參數的位元旗標。即使 :class:`statx_result` "
+"中對應的成員不可用，其中某些旗標仍可能可用。"
 
 #: ../../library/os.rst:3767
 msgid ""
@@ -4147,12 +4209,13 @@ msgid ""
 "up-to-date information even when doing so is expensive (for example, "
 "requiring a round trip to the server for a file on a network filesystem)."
 msgstr ""
+":func:`os.statx` 函式的旗標。要求核心回傳最新的資訊，即使這麼做的成本很高（例如對於網路檔案系統上的檔案，需要與伺服器進行一次往返）。"
 
 #: ../../library/os.rst:3777
 msgid ""
 "A flag for the :func:`os.statx` function.  Requests that the kernel return "
 "cached information if possible."
-msgstr ""
+msgstr ":func:`os.statx` 函式的旗標。要求核心盡可能回傳快取的資訊。"
 
 #: ../../library/os.rst:3786
 msgid ""
@@ -4162,6 +4225,9 @@ msgid ""
 "In the absence of the other two flags, the kernel will generally return "
 "information as fresh as :func:`os.stat` would return."
 msgstr ""
+":func:`os.statx` 函式的旗標。此旗標定義為 ``0``\\ ，因此沒有任何作用，但可用來明確表示既未傳入 "
+":data:`AT_STATX_FORCE_SYNC` 也未傳入 :data:`AT_STATX_DONT_SYNC`\\ "
+"。在沒有這兩個旗標的情況下，核心通常會回傳與 :func:`os.stat` 一樣新的資訊。"
 
 #: ../../library/os.rst:3799
 msgid ""
@@ -4170,6 +4236,8 @@ msgid ""
 ":func:`os.stat`, :func:`os.fstat` and :func:`os.lstat` always behave this "
 "way."
 msgstr ""
+"若路徑的最後一個組成部分是自動掛載點，則對該自動掛載點本身進行操作，而不執行自動掛載。在 Linux 上，:func:`os.stat`\\ "
+"、:func:`os.fstat` 和 :func:`os.lstat` 總是以這種方式運作。"
 
 #: ../../library/os.rst:3811
 msgid ""
@@ -4492,6 +4560,8 @@ msgid ""
 "mtime)`` where each member is a real number expressing seconds, rounded down"
 " to nanoseconds."
 msgstr ""
+"若 *times* 不是 ``None``\\ ，則必須是 ``(atime, mtime)`` 形式的 2 "
+"元組，其中每個成員都是以秒表示的實數，並向下捨入至奈秒。"
 
 #: ../../library/os.rst:4175
 msgid ""
@@ -4530,7 +4600,7 @@ msgstr ""
 
 #: ../../library/os.rst:4201
 msgid "Accepts any real numbers as *times*, not only integers or floats."
-msgstr ""
+msgstr "*times* 接受任何實數，而不僅限於整數或浮點數。"
 
 #: ../../library/os.rst:4211
 msgid ""
@@ -5037,6 +5107,9 @@ msgid ""
 "elapsed since the previous expiration. If *interval* is less than zero, it "
 "raises :class:`OSError` with ``errno`` set to :const:`errno.EINVAL`."
 msgstr ""
+"計時器的間隔由實數 *interval* 設定。若 *interval* 為零，計時器只會在初次到期時觸發一次。若 *interval* "
+"大於零，則每當自上次到期以來經過 *interval* 秒時，計時器就會觸發。若 *interval* 小於零，則會引發 "
+":class:`OSError`\\ ，且 ``errno`` 設為 :const:`errno.EINVAL`\\ 。"
 
 #: ../../library/os.rst:4616
 msgid ""
@@ -5188,7 +5261,7 @@ msgstr "引發一個附帶引數 ``path`` 的\\ :ref:`稽核事件 <auditing>` `
 msgid ""
 "``os.listxattr(-1)`` now fails with ``OSError(errno.EBADF)`` rather than "
 "listing extended attributes of the current directory."
-msgstr ""
+msgstr "``os.listxattr(-1)`` 現在會以 ``OSError(errno.EBADF)`` 失敗，而不是列出目前目錄的擴充屬性。"
 
 #: ../../library/os.rst:4769
 msgid ""
@@ -5277,6 +5350,9 @@ msgid ""
 "function will not call the Python signal handler registered for "
 ":const:`~signal.SIGABRT` with :func:`signal.signal`."
 msgstr ""
+"對目前行程產生一個 :const:`~signal.SIGABRT` 訊號。在 Unix 上，預設行為是產生核心傾印 (core dump)；在 "
+"Windows 上，行程會立即回傳結束碼 ``3``\\ 。請注意，呼叫此函式不會呼叫以 :func:`signal.signal` 為 "
+":const:`~signal.SIGABRT` 註冊的 Python 訊號處理器。"
 
 #: ../../library/os.rst:4853
 msgid "Add a path to the DLL search path."
@@ -5591,7 +5667,7 @@ msgstr ""
 msgid ""
 "The returned file descriptor *fd* is :ref:`non-inheritable "
 "<fd_inheritance>`."
-msgstr ""
+msgstr "回傳的檔案描述器 *fd* 是\\ :ref:`不可繼承的 <fd_inheritance>`\\ 。"
 
 #: ../../library/os.rst:5153
 msgid ""
@@ -5613,7 +5689,7 @@ msgstr ""
 
 #: ../../library/os.rst:5169
 msgid "The returned file descriptor is now made non-inheritable."
-msgstr ""
+msgstr "回傳的檔案描述器現在是不可繼承的。"
 
 #: ../../library/os.rst:5181
 msgid ""
@@ -5850,6 +5926,8 @@ msgid ""
 "set specified. This argument corresponds to the C library "
 ":c:macro:`!POSIX_SPAWN_SETSIGDEF` flag."
 msgstr ""
+"*setsigdef* 引數會將指定集合中所有訊號的處置方式重設。此引數對應於 C 函式庫的 "
+":c:macro:`!POSIX_SPAWN_SETSIGDEF` 旗標。"
 
 #: ../../library/os.rst:5375
 msgid ""
@@ -5939,7 +6017,7 @@ msgstr ""
 
 #: ../../library/os.rst:5454
 msgid "Execute the program *file* in a new process."
-msgstr ""
+msgstr "在新的行程中執行程式 *file* 。"
 
 #: ../../library/os.rst:5456
 msgid ""
@@ -5988,6 +6066,11 @@ msgid ""
 "not use the :envvar:`PATH` variable to locate the executable; *file* must "
 "contain an appropriate absolute or relative path."
 msgstr ""
+"在名稱結尾附近帶有第二個 \"p\" 的變體（:func:`spawnlp`\\ 、:func:`spawnlpe`\\ 、:func:`spawnvp`"
+" 和 :func:`spawnvpe`\\ ）會使用 :envvar:`PATH` 環境變數來尋找程式 *file* 。當環境被替換時（使用 "
+":func:`spawn\\*e <spawnl>` 變體之一，將於下一段討論），新的環境會作為 :envvar:`PATH` 變數的來源。其他變體 "
+":func:`spawnl`\\ 、:func:`spawnle`\\ 、:func:`spawnv` 和 :func:`spawnve` 則不會使用 "
+":envvar:`PATH` 變數來尋找可執行檔；*file* 必須包含適當的絕對或相對路徑。"
 
 #: ../../library/os.rst:5489
 msgid ""
@@ -6175,7 +6258,7 @@ msgstr ""
 msgid ""
 "The executed command inherits file descriptors according to their "
 "inheritable flag, as described in :ref:`fd_inheritance`."
-msgstr ""
+msgstr "被執行的命令會依據檔案描述器的可繼承旗標來繼承它們，如 :ref:`fd_inheritance` 中所述。"
 
 #: ../../library/os.rst:5628
 msgid ""
@@ -7005,7 +7088,7 @@ msgstr ""
 msgid ""
 "On other Unix-like systems, the C ``getrandom()`` function is used if it is "
 "available, otherwise the C ``getentropy()`` function."
-msgstr ""
+msgstr "在其他類 Unix 系統上，若 C ``getrandom()`` 函式可用則使用它，否則使用 C ``getentropy()`` 函式。"
 
 #: ../../library/os.rst:6387
 msgid ""
@@ -7013,6 +7096,8 @@ msgid ""
 "``/dev/urandom`` device. If the ``/dev/urandom`` device is not available or "
 "not readable, the :exc:`NotImplementedError` exception is raised."
 msgstr ""
+"若以上函式皆無法使用，則從 ``/dev/urandom`` 裝置讀取隨機位元組。若 ``/dev/urandom`` 裝置不存在或無法讀取，則會引發 "
+":exc:`NotImplementedError` 例外。"
 
 #: ../../library/os.rst:6391
 msgid "On Windows, it will use ``BCryptGenRandom()``."

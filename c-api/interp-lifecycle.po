@@ -607,6 +607,8 @@ msgid ""
 "completed, including import of the :mod:`site` module.  Previously it could "
 "return true while :c:func:`Py_Initialize` was still running."
 msgstr ""
+"此函式現在會等到初始化完全完成（包括引入 :mod:`site` 模組）後才回傳 true。先前在 :c:func:`Py_Initialize` "
+"仍在執行時，它就可能回傳 true。"
 
 #: ../../c-api/interp-lifecycle.rst:420
 msgid ""
@@ -768,6 +770,8 @@ msgid ""
 "the interpreter together with the bytecode of the program's modules, as "
 "produced by the :program:`freeze` utility; see :source:`Tools/freeze`)."
 msgstr ""
+"「凍結」Python 程式的主程式（凍結程式是一個將直譯器與程式模組的位元組碼嵌入在一起的可執行檔，由 :program:`freeze` "
+"工具程式產生；請參閱 :source:`Tools/freeze`\\ ）。"
 
 #: ../../c-api/interp-lifecycle.rst:546
 msgid ""
@@ -776,6 +780,8 @@ msgid ""
 "been registered in :c:var:`PyImport_FrozenModules` before calling this "
 "function; it is a fatal error if ``__main__`` is not among them."
 msgstr ""
+"此函式會初始化直譯器、引入名為 ``__main__`` 的凍結模組，然後最終化直譯器。在呼叫此函式之前，凍結模組必須已在 "
+":c:var:`PyImport_FrozenModules` 中註冊；如果其中沒有 ``__main__``\\ ，則會發生嚴重錯誤。"
 
 #: ../../c-api/interp-lifecycle.rst:552
 msgid ""
@@ -792,6 +798,14 @@ msgid ""
 "terminal, an interactive prompt is run after ``__main__`` has finished, as "
 "with the :option:`-i` option."
 msgstr ""
+"*argc* 和 *argv* 是位元組字串，就像 C 程式 ``main`` 函式的引數一樣，並透過 "
+":c:func:`PyConfig_SetBytesArgv` 傳給直譯器。與 :c:func:`Py_Main` 不同，這些引數不會被當作 Python"
+" 命令列選項剖析（:c:member:`PyConfig.parse_argv` 為 ``0``\\ ），因此所有引數都會透過 "
+":data:`sys.argv` 提供給程式。除此之外，直譯器使用的是 :ref:`Python 設定 <init-python-config>`\\ "
+"，因此會遵循 :envvar:`PYTHONPATH` "
+"等環境變數。關於路徑設定的警告（:c:member:`PyConfig.pathconfig_warnings`\\ ）會被抑制。如果設定了 "
+":envvar:`PYTHONINSPECT` 且標準輸入是終端機，則會在 ``__main__`` 執行完畢後執行互動式提示字元，就像使用 "
+":option:`-i` 選項一樣。"
 
 #: ../../c-api/interp-lifecycle.rst:567
 msgid ""
@@ -801,6 +815,9 @@ msgid ""
 "process. If the interpreter cannot be initialized, the process exits "
 "via :c:func:`Py_ExitStatusException`."
 msgstr ""
+"如果 ``__main__`` 執行時沒有未處理的例外則回傳 ``0``\\ ，否則回傳 ``1``\\ ，如果最終化直譯器失敗則回傳 ``120``\\"
+" （請參閱 :c:func:`Py_FinalizeEx`\\ ）。未處理的 :exc:`SystemExit` "
+"會終止行程。如果直譯器無法被初始化，行程會透過 :c:func:`Py_ExitStatusException` 結束。"
 
 #: ../../c-api/interp-lifecycle.rst:574
 msgid ""
@@ -809,6 +826,8 @@ msgid ""
 "frozen program instead, together with the Windows-specific hooks that the "
 "function requires."
 msgstr ""
+"在 Windows 上，此函式不會由 Python DLL 匯出。:program:`freeze` 工具程式會改為將 "
+":file:`Python/frozenmain.c` 連同此函式所需的 Windows 特定掛鉤一起編譯進凍結程式中。"
 
 #: ../../c-api/interp-lifecycle.rst:582
 msgid "Executes the main module in a fully configured CPython runtime."
@@ -867,7 +886,7 @@ msgstr ""
 
 #: ../../c-api/interp-lifecycle.rst:623
 msgid "Cautions regarding interpreter finalization"
-msgstr ""
+msgstr "關於直譯器最終化的注意事項"
 
 #: ../../c-api/interp-lifecycle.rst:625
 msgid ""
@@ -880,6 +899,11 @@ msgid ""
 "typically the main thread) is allowed to :term:`attach <attached thread "
 "state>` a thread state."
 msgstr ""
+"在\\ :term:`interpreter shutdown`\\ 的後期階段，在嘗試等待非常駐執行緒結束（但這可能會被 "
+":class:`KeyboardInterrupt` 中斷）並執行 :mod:`atexit` 函式之後，runtime 會被標記為正在最終化，這表示 "
+":c:func:`Py_IsFinalizing` 和 :func:`sys.is_finalizing` 會回傳 "
+"true。此時，只有最終化執行緒（發起最終化的執行緒，通常是主執行緒）被允許\\ :term:`附加 <attached thread state>`\\"
+" 執行緒狀態。"
 
 #: ../../c-api/interp-lifecycle.rst:633
 msgid ""
@@ -891,27 +915,32 @@ msgid ""
 "a thread may be permanently blocked while holding a lock, meaning that the "
 "finalization thread can never acquire that lock."
 msgstr ""
+"在最終化期間嘗試附加的其他執行緒，無論是明確地（例如透過 :c:func:`PyThreadState_Ensure` 或 "
+":c:macro:`Py_END_ALLOW_THREADS`\\ ）還是隱式地（例如在位元組碼指令之間），都會進入\\ **永久阻塞狀態** "
+"。一般來說這是無害的，但可能會導致死結。例如，一個執行緒可能在持有鎖的情況下被永久阻塞，導致最終化執行緒永遠無法取得該鎖。"
 
 #: ../../c-api/interp-lifecycle.rst:641
 msgid ""
 "Prior to CPython 3.13, the thread would exit instead of hanging, which led "
 "to other issues (see the warning note at :c:func:`PyThread_exit_thread`)."
 msgstr ""
+"在 CPython 3.13 之前，執行緒會結束而不是停住，這導致了其他問題（請參閱 :c:func:`PyThread_exit_thread` "
+"中的警告說明）。"
 
 #: ../../c-api/interp-lifecycle.rst:645
 msgid ""
 "Gross? Yes. Starting in Python 3.15, there are a number of C APIs that make "
 "it possible to avoid these issues by temporarily preventing finalization:"
-msgstr ""
+msgstr "很糟嗎？是的。從 Python 3.15 開始，有一些 C API 可以透過暫時阻止最終化來避免這些問題："
 
 #: ../../c-api/interp-lifecycle.rst:652
 msgid ""
 ":pep:`788` explains the design, motivation and rationale for these APIs."
-msgstr ""
+msgstr ":pep:`788` 說明了這些 API 的設計、動機與理由。"
 
 #: ../../c-api/interp-lifecycle.rst:657
 msgid "An opaque interpreter guard structure."
-msgstr ""
+msgstr "一個不透明的直譯器防護 (guard) 結構。"
 
 #: ../../c-api/interp-lifecycle.rst:659
 msgid ""
@@ -919,6 +948,8 @@ msgid ""
 "will not finalize until the guard is closed "
 "(through :c:func:`PyInterpreterGuard_Close`)."
 msgstr ""
+"藉由持有直譯器防護，呼叫者可以確保在防護被關閉（透過 :c:func:`PyInterpreterGuard_Close`\\ "
+"）之前，直譯器不會被最終化。"
 
 #: ../../c-api/interp-lifecycle.rst:663
 msgid ""
@@ -928,6 +959,8 @@ msgid ""
 "that interpreter. This means that if you forget to close an interpreter "
 "guard, the process will **permanently hang** during finalization!"
 msgstr ""
+"當有防護被持有時，嘗試最終化直譯器的執行緒會在開始最終化之前阻塞，直到防護被關閉為止。最終化開始之後，執行緒將永遠無法再取得該直譯器的防護。這表示如果你忘記關閉直譯器防護，行程將在最終化期間\\"
+" **永久停住** ！"
 
 #: ../../c-api/interp-lifecycle.rst:670
 msgid ""
@@ -936,16 +969,18 @@ msgid ""
 "automatically after all guards are released: it requires an "
 "explicit :c:func:`Py_EndInterpreter` call."
 msgstr ""
+"持有直譯器的防護類似於持有對 Python 物件的 :term:`strong reference`\\ "
+"，差別在於所有防護都被釋放後，最終化不會自動發生：它需要明確地呼叫 :c:func:`Py_EndInterpreter`\\ 。"
 
 #: ../../c-api/interp-lifecycle.rst:680
 msgid ""
 "Create a finalization guard for the current interpreter. This will prevent "
 "finalization until the guard is closed."
-msgstr ""
+msgstr "為目前的直譯器建立一個最終化防護。這會在防護被關閉之前阻止最終化。"
 
 #: ../../c-api/interp-lifecycle.rst:683
 msgid "For example:"
-msgstr ""
+msgstr "舉例來說："
 
 #: ../../c-api/interp-lifecycle.rst:685
 msgid ""
@@ -985,13 +1020,13 @@ msgstr ""
 msgid ""
 "On success, this function returns a guard for the current interpreter; on "
 "failure, it returns ``NULL`` with an exception set."
-msgstr ""
+msgstr "成功時，此函式會回傳目前直譯器的防護；失敗時，它會回傳 ``NULL`` 並設定例外。"
 
 #: ../../c-api/interp-lifecycle.rst:706
 msgid ""
 "This function will fail only if the current interpreter has already started "
 "finalizing, or if the process is out of memory."
-msgstr ""
+msgstr "只有在目前的直譯器已經開始最終化，或行程記憶體不足時，此函式才會失敗。"
 
 #: ../../c-api/interp-lifecycle.rst:709
 msgid ""
@@ -999,6 +1034,7 @@ msgid ""
 "with :c:func:`PyInterpreterGuard_Close`; failing to do so will result in the "
 "Python process infinitely hanging."
 msgstr ""
+"此函式回傳的防護指標最終必須以 :c:func:`PyInterpreterGuard_Close` 關閉；否則會導致 Python 行程無限期停住。"
 
 #: ../../c-api/interp-lifecycle.rst:713 ../../c-api/interp-lifecycle.rst:780
 msgid "The caller must hold an :term:`attached thread state`."
@@ -1006,7 +1042,7 @@ msgstr "呼叫者必須擁有一個 :term:`attached thread state`。"
 
 #: ../../c-api/interp-lifecycle.rst:720
 msgid "Create a finalization guard for an interpreter through a view."
-msgstr ""
+msgstr "透過檢視為直譯器建立最終化防護。"
 
 #: ../../c-api/interp-lifecycle.rst:722
 msgid ""
@@ -1014,12 +1050,14 @@ msgid ""
 "*view*. The view is still valid after calling this function. The guard must "
 "eventually be closed with :c:func:`PyInterpreterGuard_Close`."
 msgstr ""
+"成功時，此函式會回傳由 *view* 所代表之直譯器的防護。呼叫此函式之後，該檢視仍然有效。該防護最終必須以 "
+":c:func:`PyInterpreterGuard_Close` 關閉。"
 
 #: ../../c-api/interp-lifecycle.rst:727
 msgid ""
 "If the interpreter no longer exists, is already finalizing, or out of "
 "memory, then this function returns ``NULL`` without setting an exception."
-msgstr ""
+msgstr "如果直譯器已不存在、已經在最終化，或記憶體不足，則此函式會回傳 ``NULL`` 且不設定例外。"
 
 #: ../../c-api/interp-lifecycle.rst:730 ../../c-api/interp-lifecycle.rst:816
 msgid "The caller does not need to hold an :term:`attached thread state`."
@@ -1030,44 +1068,44 @@ msgid ""
 "Close an interpreter guard, allowing the interpreter to start finalization "
 "if no other guards remain. If an interpreter guard is never closed, the "
 "interpreter will infinitely wait when trying to enter finalization!"
-msgstr ""
+msgstr "關閉直譯器防護，如果沒有其他防護剩餘，便允許直譯器開始最終化。如果直譯器防護從未被關閉，直譯器在嘗試進入最終化時將會無限期等待！"
 
 #: ../../c-api/interp-lifecycle.rst:742
 msgid ""
 "After an interpreter guard is closed, it may not be used "
 "in :c:func:`PyThreadState_Ensure`. Doing so will result in undefined "
 "behavior."
-msgstr ""
+msgstr "直譯器防護被關閉之後，就不可以再用於 :c:func:`PyThreadState_Ensure`\\ 。這樣做會導致未定義行為。"
 
 #: ../../c-api/interp-lifecycle.rst:746 ../../c-api/interp-lifecycle.rst:793
 msgid ""
 "This function cannot fail, and the caller doesn't need to hold "
 "an :term:`attached thread state`."
-msgstr ""
+msgstr "此函式不會失敗，且呼叫者不需擁有 :term:`attached thread state`\\ 。"
 
 #: ../../c-api/interp-lifecycle.rst:755
 msgid "Interpreter views"
-msgstr ""
+msgstr "直譯器檢視"
 
 #: ../../c-api/interp-lifecycle.rst:757
 msgid ""
 "In some cases, it may be necessary to access an interpreter that may have "
 "been deleted. This can be done using interpreter views."
-msgstr ""
+msgstr "在某些情況下，可能需要存取一個可能已被刪除的直譯器。這可以透過直譯器檢視來達成。"
 
 #: ../../c-api/interp-lifecycle.rst:762
 msgid "An opaque view of an interpreter."
-msgstr ""
+msgstr "一個不透明的直譯器檢視。"
 
 #: ../../c-api/interp-lifecycle.rst:764
 msgid ""
 "This is a thread-safe way to access an interpreter that may be finalizing or "
 "already destroyed."
-msgstr ""
+msgstr "這是存取可能正在最終化或已被銷毀之直譯器的執行緒安全方式。"
 
 #: ../../c-api/interp-lifecycle.rst:772
 msgid "Create a view to the current interpreter."
-msgstr ""
+msgstr "建立目前直譯器的檢視。"
 
 #: ../../c-api/interp-lifecycle.rst:774
 msgid ""
@@ -1075,36 +1113,39 @@ msgid ""
 "alongside :c:func:`PyInterpreterGuard_FromView` "
 "or :c:func:`PyThreadState_EnsureFromView`."
 msgstr ""
+"此函式通常與 :c:func:`PyInterpreterGuard_FromView` 或 "
+":c:func:`PyThreadState_EnsureFromView` 搭配使用。"
 
 #: ../../c-api/interp-lifecycle.rst:777
 msgid ""
 "On success, this function returns a view to the current interpreter; on "
 "failure, it returns ``NULL`` with an exception set."
-msgstr ""
+msgstr "成功時，此函式會回傳目前直譯器的檢視；失敗時，它會回傳 ``NULL`` 並設定例外。"
 
 #: ../../c-api/interp-lifecycle.rst:787
 msgid "Close an interpreter view."
-msgstr ""
+msgstr "關閉直譯器檢視。"
 
 #: ../../c-api/interp-lifecycle.rst:789
 msgid ""
 "If an interpreter view is never closed, the view's memory will never be "
 "freed, but there are no other consequences. (In contrast, forgetting to "
 "close a guard will infinitely hang the main thread during finalization.)"
-msgstr ""
+msgstr "如果直譯器檢視從未被關閉，該檢視的記憶體將永遠不會被釋放，但不會有其他後果。（相較之下，忘記關閉防護會使主執行緒在最終化期間無限期停住。）"
 
 #: ../../c-api/interp-lifecycle.rst:801
 msgid ""
 "Create a view for the main interpreter (the first and default interpreter in "
 "a Python process; see :c:func:`PyInterpreterState_Main`)."
 msgstr ""
+"為主直譯器（Python 行程中第一個且預設的直譯器；請參閱 :c:func:`PyInterpreterState_Main`\\ ）建立檢視。"
 
 #: ../../c-api/interp-lifecycle.rst:805
 msgid ""
 "On success, this function returns a view to the main interpreter; on "
 "failure, it returns ``NULL`` without an exception set. Failure indicates "
 "that the process is out of memory."
-msgstr ""
+msgstr "成功時，此函式會回傳主直譯器的檢視；失敗時，它會回傳 ``NULL`` 且不設定例外。失敗表示行程記憶體不足。"
 
 #: ../../c-api/interp-lifecycle.rst:809
 msgid ""
@@ -1115,6 +1156,9 @@ msgid ""
 "prefer :c:func:`PyInterpreterView_FromCurrent` so the guard tracks the "
 "calling interpreter rather than the main one."
 msgstr ""
+"當呼叫者無法提供直譯器指標或檢視時使用此函式，例如當原生執行緒函式庫沒有提供可以攜帶 :c:type:`PyInterpreterGuard` 或 "
+":c:type:`PyInterpreterView` 的 ``void *arg`` 參數時。在支援子直譯器的程式碼中，建議使用 "
+":c:func:`PyInterpreterView_FromCurrent`\\ ，讓防護追蹤的是呼叫端的直譯器而不是主直譯器。"
 
 #: ../../c-api/interp-lifecycle.rst:822
 msgid "Process-wide parameters"
@@ -1139,6 +1183,10 @@ msgid ""
 "will not change for the duration of the program's execution.  No code in the "
 "Python interpreter will change the contents of this storage."
 msgstr ""
+"如果要呼叫此函式，應在第一次呼叫 :c:func:`Py_Initialize` 之前呼叫。它會告訴直譯器程式 :c:func:`main` 函式的 "
+"``argv[0]`` 引數值（已轉換為寬字元）。下面的一些其他函式會使用它來尋找相對於直譯器執行檔的 Python runtime 函式庫。預設值為 "
+"``'python'``\\ 。引數應指向靜態儲存區中以零結尾的寬字元字串，其內容在程式執行期間不會改變。Python "
+"直譯器中的任何程式碼都不會變更此儲存區的內容。"
 
 #: ../../c-api/interp-lifecycle.rst:845 ../../c-api/interp-lifecycle.rst:953
 #: ../../c-api/interp-lifecycle.rst:986 ../../c-api/interp-lifecycle.rst:1012
@@ -1180,6 +1228,9 @@ msgid ""
 "into static storage; the caller should not modify its value.  The value is "
 "available to Python code as ``sys.platform``."
 msgstr ""
+"回傳目前平台的平台識別字。在 Unix 上，它是由作業系統的「官方」名稱轉為小寫，後面接著主要修訂版本號所組成；例如，對於 Solaris 2.x（也稱為"
+" SunOS 5.x），其值為 ``'sunos5'``\\ 。在 macOS 上為 ``'darwin'``\\ 。在 Windows 上為 "
+"``'win32'``\\ 。回傳的字串指向靜態儲存區；呼叫者不應修改其值。Python 程式碼可透過 ``sys.platform`` 取得此值。"
 
 #: ../../c-api/interp-lifecycle.rst:883
 msgid ""
@@ -1371,7 +1422,7 @@ msgstr "Py_FinalizeEx（C 函式）"
 
 #: ../../c-api/interp-lifecycle.rst:540
 msgid "freeze utility"
-msgstr ""
+msgstr "freeze utility（凍結工具程式）"
 
 #: ../../c-api/interp-lifecycle.rst:826
 msgid "Py_Initialize()"

@@ -26,7 +26,7 @@ msgid ""
 "This guide seeks to help you build a sturdy mental model of "
 "how :mod:`asyncio` fundamentally works, helping you understand the how and "
 "why behind the recommended patterns."
-msgstr ""
+msgstr "本指南旨在幫助你建立一個穩固的心智模型，了解 :mod:`asyncio` 在根本上如何運作，幫助你理解推薦模式背後的方法與原因。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:11
 msgid ""
@@ -56,6 +56,9 @@ msgid ""
 "The `guide <https://github.com/anordin95/a-conceptual-overview-of-asyncio/ "
 "tree/main>`_ by Alexander Nordin that inspired this guide."
 msgstr ""
+"啟發本指南的、由 Alexander Nordin 撰寫的\\ `指南 "
+"<https://github.com/anordin95/a-conceptual-overview-of-asyncio/ "
+"tree/main>`_\\ 。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:25
 msgid ""
@@ -94,6 +97,8 @@ msgid ""
 "explicitly granted to it, but a lot of its ability to get things done comes "
 "from the respect and cooperation of its band members."
 msgstr ""
+":mod:`!asyncio` "
+"中的一切都是相對於事件迴圈發生的。它是這場演出的主角，但喜歡在幕後工作，管理與協調各種資源。它就像一位管弦樂團的指揮。它有一些權力是被明確賦予的，但它能把事情完成的能力，很大一部分來自於團員們的尊重與合作。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:50
 msgid ""
@@ -111,6 +116,11 @@ msgid ""
 "there's more work to be done, such as when I/O operations complete or timers "
 "expire."
 msgstr ""
+"用更技術性的說法，事件迴圈包含一組待執行的工作。有些工作是由你直接加入的，有些則是由 :mod:`!asyncio` "
+"間接加入的。事件迴圈會從待辦工作中取出一個工作並叫用它（或者說「把控制權交給它」），類似於呼叫一個函式，然後該工作開始執行。一旦它暫停或完成，就會將控制權交還給事件迴圈。接著事件迴圈會從工作池中選出另一個工作並叫用它。你可以\\"
+" *大致*\\ "
+"將這組工作想成一個佇列：工作被加入後，一次處理一個，通常（但不總是）依照順序。這個過程會無限重複，事件迴圈會不停地循環下去。如果沒有更多待執行的工作，事件迴圈夠聰明，會進入休息狀態以避免不必要地浪費"
+" CPU 週期，並在有更多工作要做時回來，例如 I/O 操作完成或計時器到期時。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:64
 msgid ""
@@ -303,6 +313,9 @@ msgid ""
 "callback functions whose importance will become clear in a moment when we "
 "discuss :keyword:`await`."
 msgstr ""
+"粗略地說，\\ :ref:`任務 <asyncio-task-obj>`\\ "
+"是綁定到事件迴圈的協程（而非協程函式）。任務還會維護一個回呼函式的串列，這些回呼函式的重要性在我們稍後討論 :keyword:`await` "
+"時就會變得清楚。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:174
 msgid ""
@@ -311,6 +324,8 @@ msgid ""
 "jobs). The recommended way to create tasks is "
 "via :func:`asyncio.create_task`."
 msgstr ""
+"建立任務會自動排程它的執行（藉由在事件迴圈的待辦清單，也就是工作集合中，加入一個執行它的回呼）。建立任務的推薦方式是透過 "
+":func:`asyncio.create_task`\\ 。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:178
 msgid ""
@@ -415,7 +430,7 @@ msgstr ""
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:258
 msgid "Awaiting tasks"
-msgstr ""
+msgstr "等待任務"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:260
 msgid ""
@@ -572,6 +587,9 @@ msgid ""
 "large program with many ``await``\\ s, that overhead can add up to a non-"
 "negligible performance drag."
 msgstr ""
+"這個設計刻意犧牲了一些 ``await`` "
+"用法上的概念清晰度，以換取更好的效能。每次等待一個任務時，控制權都需要沿著呼叫堆疊一路往上傳遞到事件迴圈。接著，事件迴圈需要管理其內部狀態，並執行其處理邏輯來恢復下一個工作。這聽起來可能微不足道，但在一個有許多"
+" ``await`` 的大型程式中，這些額外負擔累積起來可能會造成不可忽視的效能拖累。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:368
 msgid "A conceptual overview part 2: the nuts and bolts"
@@ -592,7 +610,7 @@ msgstr ""
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:380
 msgid ""
 ":mod:`!asyncio` leverages four components of Python to pass around control."
-msgstr ""
+msgstr ":mod:`!asyncio` 利用 Python 的四個元件來傳遞控制權。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:383
 msgid ""
@@ -730,6 +748,10 @@ msgid ""
 "``yield`` was barred as well, but was re-accepted to allow for async "
 "generators."
 msgstr ""
+"2. 那麼在協程函式中對一個（普通的）產生器使用 :ref:`yield from <yieldexpr>` 呢？這會導致錯誤：\\ "
+"``SyntaxError: yield from not allowed in a coroutine.``\\ "
+"。這是為了簡單起見而刻意設計的——只規定一種使用協程的方式。儘管如此，\\ ``yield from`` 和 ``await`` "
+"實際上做的是同一件事。最初 ``yield`` 也是被禁止的，但後來為了支援非同步產生器而重新被接受。"
 
 #: ../../howto/a-conceptual-overview-of-asyncio.rst:471
 msgid "Futures"

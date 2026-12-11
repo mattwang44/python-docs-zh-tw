@@ -18,15 +18,15 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:7
 msgid ":mod:`!profiling.sampling` --- Statistical profiler"
-msgstr ""
+msgstr ":mod:`!profiling.sampling` --- 統計式分析器"
 
 #: ../../library/profiling.sampling.rst:14
 msgid "**Source code:** :source:`Lib/profiling/sampling/`"
-msgstr ""
+msgstr "**原始碼：**\\ :source:`Lib/profiling/sampling/`"
 
 #: ../../library/profiling.sampling.rst:20
 msgid "Tachyon logo"
-msgstr ""
+msgstr "Tachyon 標誌"
 
 #: ../../library/profiling.sampling.rst:25
 msgid ""
@@ -37,6 +37,9 @@ msgid ""
 "externally to the target process, overhead is virtually zero, making Tachyon "
 "suitable for both development and production environments."
 msgstr ""
+":mod:`!profiling.sampling` 模組名為 **Tachyon** ，透過定期取樣堆疊，為 Python "
+"程式提供統計式效能分析。Tachyon 可以直接執行腳本，或附加到任何正在執行的 Python "
+"行程，無需修改程式碼或重新啟動。由於取樣是在目標行程外部進行，開銷幾乎為零，使 Tachyon 同時適用於開發與正式環境。"
 
 #: ../../library/profiling.sampling.rst:32
 msgid ""
@@ -46,10 +49,14 @@ msgid ""
 "and `rbspy <https://github.com/rbspy/rbspy>`__. We thank their authors and "
 "the wider profiling community for their work and ideas."
 msgstr ""
+"Tachyon 承襲了先前外部取樣分析器的成果，例如 `Austin <https://github.com/P403n1x87/austin>`__\\"
+" 、`py-spy <https://github.com/benfred/py-spy>`__\\ 、`Pyflame "
+"<https://github.com/uber-archive/pyflame>`__ 與 `rbspy "
+"<https://github.com/rbspy/rbspy>`__\\ 。我們感謝這些工具的作者以及更廣大的效能分析社群所貢獻的成果與想法。"
 
 #: ../../library/profiling.sampling.rst:41
 msgid "What is statistical profiling?"
-msgstr ""
+msgstr "什麼是統計式效能分析？"
 
 #: ../../library/profiling.sampling.rst:43
 msgid ""
@@ -58,6 +65,8 @@ msgid ""
 "function call and return as deterministic profilers do, Tachyon reads the "
 "call stack at regular intervals to record what code is currently running."
 msgstr ""
+"統計式效能分析透過定期擷取呼叫堆疊的快照，來建立程式行為的全貌。Tachyon "
+"不像確定性分析器那樣監測每一個函式呼叫與回傳，而是以固定間隔讀取呼叫堆疊，記錄目前正在執行的程式碼。"
 
 #: ../../library/profiling.sampling.rst:48
 msgid ""
@@ -67,6 +76,8 @@ msgid ""
 "an accurate statistical estimate of where time is spent. The more samples "
 "collected, the more precise this estimate becomes."
 msgstr ""
+"這種方法建立在一個簡單的原則上：消耗大量 CPU 時間的函式會頻繁出現在收集到的取樣中。透過在一次效能分析期間收集數千個取樣，Tachyon "
+"能建構出時間花費位置的準確統計估計。收集的取樣越多，估計就越精確。"
 
 #: ../../library/profiling.sampling.rst:56
 msgid ""
@@ -75,16 +86,18 @@ msgid ""
 "profiler periodically captures snapshots of the call stack. Adjust the "
 "**sample interval** to see how sampling frequency affects the results."
 msgstr ""
+"下方的互動式視覺化展示了取樣效能分析的運作方式。按下 **Play** 觀看 Python 程式的執行，並觀察分析器如何定期擷取呼叫堆疊的快照。調整 "
+"**sample interval** 以了解取樣頻率如何影響結果。"
 
 #: ../../library/profiling.sampling.rst:68
 msgid ""
 "An interactive visualization of sampling profiling is available in the HTML "
 "version of this documentation."
-msgstr ""
+msgstr "本文件的 HTML 版本中提供取樣效能分析的互動式視覺化。"
 
 #: ../../library/profiling.sampling.rst:73
 msgid "How time is estimated"
-msgstr ""
+msgstr "時間的估計方式"
 
 #: ../../library/profiling.sampling.rst:75
 msgid ""
@@ -93,6 +106,8 @@ msgid ""
 "function appears in the collected samples, then multiplies by the sampling "
 "interval to estimate time."
 msgstr ""
+"Tachyon 輸出中顯示的時間值是\\ **根據取樣次數推導出的估計值** ，而非直接測量值。Tachyon "
+"會計算每個函式在收集到的取樣中出現的次數，再乘以取樣間隔來估計時間。"
 
 #: ../../library/profiling.sampling.rst:80
 msgid ""
@@ -102,6 +117,8 @@ msgid ""
 "duration, or about 500 milliseconds. This is a statistical estimate, not a "
 "precise measurement."
 msgstr ""
+"例如，以 10 kHz 的取樣率進行 10 秒的效能分析，Tachyon 大約會收集 100,000 個取樣。若某個函式出現在 5,000 "
+"個取樣中（佔總數的 5%），Tachyon 會估計它消耗了 10 秒中的 5%，也就是約 500 毫秒。這是統計估計，而非精確測量。"
 
 #: ../../library/profiling.sampling.rst:86
 msgid ""
@@ -110,6 +127,8 @@ msgid ""
 "only 1,000 samples, the same 5% measurement could actually represent "
 "anywhere from 3% to 7% of real time."
 msgstr ""
+"這些估計的準確度取決於取樣次數。在 100,000 個取樣下，顯示為 5% 的函式誤差範圍約為 ±0.5%。若只有 1,000 個取樣，同樣 5% "
+"的測量值實際上可能代表 3% 到 7% 之間任何比例的實際時間。"
 
 #: ../../library/profiling.sampling.rst:91
 msgid ""
@@ -118,6 +137,7 @@ msgid ""
 "performance analysis, the default settings provide sufficient accuracy to "
 "identify bottlenecks and guide optimization efforts."
 msgstr ""
+"這就是為什麼較長的效能分析時間與較短的取樣間隔能產生較可靠的結果——它們收集了更多取樣。對於大多數效能分析而言，預設設定已提供足夠的準確度，足以找出瓶頸並引導最佳化工作。"
 
 #: ../../library/profiling.sampling.rst:96
 msgid ""
@@ -126,14 +146,16 @@ msgid ""
 "normal and expected. Focus on the overall pattern rather than exact "
 "percentages, and don't worry about small variations between runs."
 msgstr ""
+"由於取樣是統計性的，每次執行的結果會略有不同。某個函式在一次執行中顯示 12%，在下一次可能顯示 11% 或 "
+"13%。這是正常且預期中的情況。請關注整體模式而非精確的百分比，不必在意每次執行之間的微小差異。"
 
 #: ../../library/profiling.sampling.rst:103
 msgid "When to use a different approach"
-msgstr ""
+msgstr "何時應使用其他方法"
 
 #: ../../library/profiling.sampling.rst:105
 msgid "Statistical sampling is not ideal for every situation."
-msgstr ""
+msgstr "統計式取樣並非適用於所有情況。"
 
 #: ../../library/profiling.sampling.rst:107
 msgid ""
@@ -142,6 +164,8 @@ msgid ""
 "Use :mod:`profiling.tracing` instead, or run the script in a loop to extend "
 "profiling time."
 msgstr ""
+"對於在一秒內就執行完畢的極短腳本，分析器可能無法收集到足夠的取樣以取得可靠的結果。請改用 :mod:`profiling.tracing`\\ "
+"，或將腳本放在迴圈中執行以延長效能分析時間。"
 
 #: ../../library/profiling.sampling.rst:111
 msgid ""
@@ -149,6 +173,8 @@ msgid ""
 "estimates frequency from snapshots, so if you need to know precisely how "
 "many times a function was called, use :mod:`profiling.tracing`."
 msgstr ""
+"當你需要精確的呼叫次數時，取樣無法提供。取樣是從快照中估計頻率，因此若你需要確切知道某個函式被呼叫了幾次，請使用 "
+":mod:`profiling.tracing`\\ 。"
 
 #: ../../library/profiling.sampling.rst:115
 msgid ""
@@ -156,6 +182,8 @@ msgid ""
 "sampling noise can obscure real differences. Use :mod:`timeit` for micro-"
 "benchmarks or :mod:`profiling.tracing` for precise measurements."
 msgstr ""
+"比較兩種實作且差異可能只有 1-2% 時，取樣雜訊可能會掩蓋真正的差異。請使用 :mod:`timeit` 進行微基準測試，或使用 "
+":mod:`profiling.tracing` 進行精確測量。"
 
 #: ../../library/profiling.sampling.rst:120
 msgid ""
@@ -168,6 +196,8 @@ msgid ""
 "and write down every step you take, while sampling is like taking "
 "photographs every second and inferring your path from those snapshots."
 msgstr ""
+"與 :mod:`profiling.tracing` "
+"的關鍵差異在於測量的方式。追蹤分析器會監測你的程式碼，記錄每一個函式呼叫與回傳。這能提供精確的呼叫次數與準確的計時，但會為每次函式呼叫增加開銷。相對地，取樣分析器以固定間隔從外部觀察程式，不會修改其執行。可以這樣想像兩者的差異：追蹤就像有人跟在你身後，記下你走的每一步；而取樣則像是每秒拍一張照片，再從這些快照推斷你的路徑。"
 
 #: ../../library/profiling.sampling.rst:129
 msgid ""
@@ -180,6 +210,9 @@ msgid ""
 "it was observed. The trade-off is that very short-lived functions may be "
 "missed if they happen to complete between samples."
 msgstr ""
+"這種外部觀察模式讓取樣效能分析在正式環境中切實可行。被分析的程式以全速執行，因為其中沒有任何監測程式碼在運作，且目標行程在取樣期間從不會被停止或暫停——Tachyon"
+" "
+"會在行程持續執行的同時，直接從其記憶體讀取呼叫堆疊。你可以附加到正在運行的伺服器、收集資料，然後分離，應用程式完全不會察覺自己被觀察過。其代價是，若極短暫的函式恰好在兩次取樣之間完成，就可能被遺漏。"
 
 #: ../../library/profiling.sampling.rst:138
 msgid ""
@@ -188,14 +221,16 @@ msgid ""
 "code where deterministic profiling overhead would be unacceptable. For exact "
 "call counts and complete call graphs, use :mod:`profiling.tracing` instead."
 msgstr ""
+"統計式效能分析擅長回答「我的程式把時間花在哪裡？」這個問題。它能揭示正式環境程式碼中的熱點與瓶頸，而在這些場合確定性效能分析的開銷是無法接受的。若需要精確的呼叫次數與完整的呼叫圖，請改用"
+" :mod:`profiling.tracing`\\ 。"
 
 #: ../../library/profiling.sampling.rst:145
 msgid "Quick examples"
-msgstr ""
+msgstr "快速範例"
 
 #: ../../library/profiling.sampling.rst:147
 msgid "Profile a script and see the results immediately::"
-msgstr ""
+msgstr "分析腳本並立即查看結果： ::"
 
 #: ../../library/profiling.sampling.rst:149
 msgid "python -m profiling.sampling run script.py"
@@ -203,7 +238,7 @@ msgstr "python -m profiling.sampling run script.py"
 
 #: ../../library/profiling.sampling.rst:151
 msgid "Profile a module with arguments::"
-msgstr ""
+msgstr "帶引數分析模組： ::"
 
 #: ../../library/profiling.sampling.rst:153
 msgid "python -m profiling.sampling run -m mypackage.module arg1 arg2"
@@ -211,7 +246,7 @@ msgstr "python -m profiling.sampling run -m mypackage.module arg1 arg2"
 
 #: ../../library/profiling.sampling.rst:155
 msgid "Generate an interactive flame graph::"
-msgstr ""
+msgstr "產生互動式火焰圖： ::"
 
 #: ../../library/profiling.sampling.rst:157
 msgid "python -m profiling.sampling run --flamegraph -o profile.html script.py"
@@ -220,7 +255,7 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:159
 msgid "Attach to a running process by PID::"
-msgstr ""
+msgstr "透過 PID 附加到正在執行的行程： ::"
 
 #: ../../library/profiling.sampling.rst:161
 #: ../../library/profiling.sampling.rst:216
@@ -229,7 +264,7 @@ msgstr "python -m profiling.sampling attach 12345"
 
 #: ../../library/profiling.sampling.rst:163
 msgid "Print a single snapshot of a running process's stack::"
-msgstr ""
+msgstr "印出正在執行之行程的單一堆疊快照： ::"
 
 #: ../../library/profiling.sampling.rst:165
 #: ../../library/profiling.sampling.rst:240
@@ -238,7 +273,7 @@ msgstr "python -m profiling.sampling dump 12345"
 
 #: ../../library/profiling.sampling.rst:167
 msgid "Use live mode for real-time monitoring (press ``q`` to quit)::"
-msgstr ""
+msgstr "使用即時模式進行即時監控（按 ``q`` 離開）： ::"
 
 #: ../../library/profiling.sampling.rst:169
 msgid "python -m profiling.sampling run --live script.py"
@@ -246,7 +281,7 @@ msgstr "python -m profiling.sampling run --live script.py"
 
 #: ../../library/profiling.sampling.rst:171
 msgid "Profile for 60 seconds with a faster sampling rate::"
-msgstr ""
+msgstr "以較快的取樣率分析 60 秒： ::"
 
 #: ../../library/profiling.sampling.rst:173
 msgid "python -m profiling.sampling run -d 60 -r 20khz script.py"
@@ -254,7 +289,7 @@ msgstr "python -m profiling.sampling run -d 60 -r 20khz script.py"
 
 #: ../../library/profiling.sampling.rst:175
 msgid "Generate a line-by-line heatmap::"
-msgstr ""
+msgstr "產生逐行熱圖： ::"
 
 #: ../../library/profiling.sampling.rst:177
 msgid "python -m profiling.sampling run --heatmap script.py"
@@ -264,7 +299,7 @@ msgstr "python -m profiling.sampling run --heatmap script.py"
 msgid ""
 "Enable opcode-level profiling to see which bytecode instructions are "
 "executing::"
-msgstr ""
+msgstr "啟用操作碼層級的效能分析，以查看正在執行哪些位元組碼指令： ::"
 
 #: ../../library/profiling.sampling.rst:181
 #: ../../library/profiling.sampling.rst:576
@@ -273,7 +308,7 @@ msgstr "python -m profiling.sampling run --opcodes --flamegraph script.py"
 
 #: ../../library/profiling.sampling.rst:185
 msgid "Commands"
-msgstr ""
+msgstr "命令"
 
 #: ../../library/profiling.sampling.rst:187
 msgid ""
@@ -281,16 +316,18 @@ msgid ""
 "samples over time; ``dump`` captures a single snapshot; ``replay`` converts "
 "binary profiles to other formats."
 msgstr ""
+"Tachyon 透過數個子命令運作。``run`` 與 ``attach`` 會在一段時間內收集取樣；``dump`` 擷取單一快照；``replay``"
+" 則將二進位分析檔轉換為其他格式。"
 
 #: ../../library/profiling.sampling.rst:193
 msgid "The ``run`` command"
-msgstr ""
+msgstr "``run`` 命令"
 
 #: ../../library/profiling.sampling.rst:195
 msgid ""
 "The ``run`` command launches a Python script or module and profiles it from "
 "startup::"
-msgstr ""
+msgstr "``run`` 命令會啟動 Python 腳本或模組，並從啟動時開始進行分析： ::"
 
 #: ../../library/profiling.sampling.rst:198
 msgid ""
@@ -308,6 +345,8 @@ msgid ""
 "-m``). Arguments after the target are passed through to the profiled "
 "program::"
 msgstr ""
+"分析腳本時，分析器會在子行程中啟動目標，等待其初始化，然後開始收集取樣。``-m`` 旗標表示目標應以模組方式執行（等同於 ``python -m``\\"
+" ）。目標之後的引數會傳遞給被分析的程式： ::"
 
 #: ../../library/profiling.sampling.rst:207
 msgid "python -m profiling.sampling run script.py --config settings.yaml"
@@ -315,13 +354,13 @@ msgstr "python -m profiling.sampling run script.py --config settings.yaml"
 
 #: ../../library/profiling.sampling.rst:211
 msgid "The ``attach`` command"
-msgstr ""
+msgstr "``attach`` 命令"
 
 #: ../../library/profiling.sampling.rst:213
 msgid ""
 "The ``attach`` command connects to an already-running Python process by its "
 "process ID::"
-msgstr ""
+msgstr "``attach`` 命令透過行程 ID 連接到已在執行中的 Python 行程： ::"
 
 #: ../../library/profiling.sampling.rst:218
 msgid ""
@@ -330,6 +369,7 @@ msgid ""
 "not be restarted. The profiler attaches, collects samples for the specified "
 "duration, then detaches and produces output."
 msgstr ""
+"此命令對於調查正式環境系統中的效能問題特別有用。目標行程不需要任何修改，也不必重新啟動。分析器會附加上去，在指定的期間內收集取樣，然後分離並產生輸出。"
 
 #: ../../library/profiling.sampling.rst:225
 msgid ""
@@ -344,17 +384,17 @@ msgid ""
 "On most systems, attaching to another process requires appropriate "
 "permissions. See :ref:`profiling-permissions` for platform-specific "
 "requirements."
-msgstr ""
+msgstr "在大多數系統上，附加到另一個行程需要適當的權限。各平台的需求請參閱 :ref:`profiling-permissions`\\ 。"
 
 #: ../../library/profiling.sampling.rst:235
 msgid "The ``dump`` command"
-msgstr ""
+msgstr "``dump`` 命令"
 
 #: ../../library/profiling.sampling.rst:237
 msgid ""
 "The ``dump`` command prints a single snapshot of a running process's Python "
 "stack and exits, similar to a traceback::"
-msgstr ""
+msgstr "``dump`` 命令會印出正在執行之行程的 Python 堆疊單一快照後結束，類似於 traceback： ::"
 
 #: ../../library/profiling.sampling.rst:242
 msgid ""
@@ -362,6 +402,8 @@ msgid ""
 "once. This is useful for investigating hung or unresponsive processes, or "
 "for answering \"what is this process doing right now?\"."
 msgstr ""
+"與 ``attach`` 不同，``dump`` "
+"不會執行取樣迴圈：它只讀取堆疊一次。這對於調查停滯或無回應的行程，或回答「這個行程現在正在做什麼？」很有用。"
 
 #: ../../library/profiling.sampling.rst:246
 msgid ""
@@ -369,6 +411,8 @@ msgid ""
 "thread with its current state (main thread, has GIL, on CPU, waiting for "
 "GIL, has exception, or idle):"
 msgstr ""
+"輸出的形式與 traceback 相同（最近一次呼叫在最後），並以每個執行緒的目前狀態加以標註（主執行緒、持有 GIL、在 CPU 上、等待 "
+"GIL、有例外，或閒置）："
 
 #: ../../library/profiling.sampling.rst:250
 msgid ""
@@ -390,17 +434,18 @@ msgstr ""
 msgid ""
 "When the target's source files are readable, ``dump`` prints the source line "
 "for each frame and highlights the executing expression."
-msgstr ""
+msgstr "當目標的原始碼檔案可讀取時，``dump`` 會印出每個 frame 的原始碼行，並標示正在執行的運算式。"
 
 #: ../../library/profiling.sampling.rst:261
 msgid ""
 "Like ``attach``, ``dump`` requires permission to read the target process's "
 "memory. See :ref:`profiling-permissions`."
 msgstr ""
+"與 ``attach`` 一樣，``dump`` 需要讀取目標行程記憶體的權限。請參閱 :ref:`profiling-permissions`\\ 。"
 
 #: ../../library/profiling.sampling.rst:264
 msgid "The ``dump`` command supports the following options:"
-msgstr ""
+msgstr "``dump`` 命令支援下列選項："
 
 #: ../../library/profiling.sampling.rst:266
 msgid "``-a``, ``--all-threads``"
@@ -410,7 +455,7 @@ msgstr "``-a``, ``--all-threads``"
 msgid ""
 "Dump every thread in the target process. Without this flag only the main "
 "thread is shown."
-msgstr ""
+msgstr "傾印目標行程中的每一個執行緒。若無此旗標，只會顯示主執行緒。"
 
 #: ../../library/profiling.sampling.rst:270
 msgid "``--native``"
@@ -420,7 +465,7 @@ msgstr "``--native``"
 msgid ""
 "Include synthetic ``<native>`` frames marking transitions into C extensions "
 "or other non-Python code."
-msgstr ""
+msgstr "包含合成的 ``<native>`` frame，用以標示轉入 C 擴充或其他非 Python 程式碼的位置。"
 
 #: ../../library/profiling.sampling.rst:274
 msgid "``--no-gc``"
@@ -428,7 +473,7 @@ msgstr "``--no-gc``"
 
 #: ../../library/profiling.sampling.rst:275
 msgid "Hide the synthetic ``<GC>`` frames that mark active garbage collection."
-msgstr ""
+msgstr "隱藏用來標示正在進行垃圾回收的合成 ``<GC>`` frame。"
 
 #: ../../library/profiling.sampling.rst:277
 msgid "``--opcodes``"
@@ -441,6 +486,8 @@ msgid ""
 "investigation, including identifying specializations chosen by the adaptive "
 "interpreter."
 msgstr ""
+"以執行緒目前正在執行的位元組碼操作碼標註每個 frame（例如 ``opcode=CALL_KW``\\ "
+"）。適用於指令層級的調查，包括辨識自適應直譯器所選擇的特化版本。"
 
 #: ../../library/profiling.sampling.rst:283
 msgid "``--async-aware``"
@@ -452,6 +499,7 @@ msgid ""
 "graph and emits one section per task, with ``<task>`` markers separating "
 "coroutines awaiting each other."
 msgstr ""
+"跨越 ``await`` 邊界重建堆疊。``dump`` 會走訪任務圖，並為每個任務輸出一個區段，以 ``<task>`` 標記分隔彼此等待的協程。"
 
 #: ../../library/profiling.sampling.rst:288
 msgid "``--async-mode {running,all}``"
@@ -466,6 +514,9 @@ msgid ""
 "``all`` because a single snapshot is most useful when it shows the full task "
 "graph."
 msgstr ""
+"控制啟用 ``--async-aware`` 時要包含哪些任務。``running`` 只顯示每個執行緒上目前正在執行的任務；``all``\\ "
+"（``dump`` 的預設值）還會包含暫停等待中的任務。``attach`` 對此旗標的預設值為 ``running``\\ ；``dump`` 預設為 "
+"``all``\\ ，因為單一快照在顯示完整任務圖時最有用。"
 
 #: ../../library/profiling.sampling.rst:296
 msgid "``--blocking``"
@@ -478,16 +529,18 @@ msgid ""
 "stopping the target. Without it, ``dump`` reads memory while the target "
 "keeps running, which is faster but can occasionally produce a torn stack."
 msgstr ""
+"在讀取目標的堆疊時暫停其中的每一個執行緒，讀取後再恢復。能保證快照完全一致，代價是短暫停止目標。若不使用此選項，``dump`` "
+"會在目標持續執行時讀取記憶體，速度較快，但偶爾可能產生撕裂（不一致）的堆疊。"
 
 #: ../../library/profiling.sampling.rst:307
 msgid "The ``replay`` command"
-msgstr ""
+msgstr "``replay`` 命令"
 
 #: ../../library/profiling.sampling.rst:309
 msgid ""
 "The ``replay`` command converts binary profile files to other output "
 "formats::"
-msgstr ""
+msgstr "``replay`` 命令會將二進位分析檔轉換為其他輸出格式： ::"
 
 #: ../../library/profiling.sampling.rst:311
 msgid ""
@@ -504,6 +557,7 @@ msgid ""
 "Binary profiles can be replayed multiple times to different formats without "
 "re-profiling."
 msgstr ""
+"當你已用二進位格式擷取效能分析資料，並想稍後再分析或將其轉換為視覺化格式時，此命令很有用。二進位分析檔可以多次重播為不同格式，無需重新進行效能分析。"
 
 #: ../../library/profiling.sampling.rst:321
 msgid ""
@@ -533,7 +587,7 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:335
 msgid "Profiling in production"
-msgstr ""
+msgstr "在正式環境中進行效能分析"
 
 #: ../../library/profiling.sampling.rst:337
 msgid ""
@@ -542,10 +596,11 @@ msgid ""
 "rather than instrumenting code. The target application continues running at "
 "full speed and is unaware it is being profiled."
 msgstr ""
+"取樣分析器是為正式環境使用而設計的。由於它是從外部讀取記憶體，而非在程式碼中插入監測，因此不會對目標行程造成可測量的開銷。目標應用程式會持續全速執行，且不會察覺自己正被分析。"
 
 #: ../../library/profiling.sampling.rst:342
 msgid "When profiling production systems, keep these guidelines in mind:"
-msgstr ""
+msgstr "分析正式環境系統時，請記住以下準則："
 
 #: ../../library/profiling.sampling.rst:344
 msgid ""
@@ -554,13 +609,14 @@ msgid ""
 "until the target process completes, which is usually sufficient to identify "
 "major hotspots."
 msgstr ""
+"先從較短的時間（10-30 秒）開始以快速取得結果，若需要更高的統計準確度再延長。預設情況下，效能分析會持續到目標行程結束為止，這通常足以找出主要的熱點。"
 
 #: ../../library/profiling.sampling.rst:348
 msgid ""
 "If possible, profile during representative load rather than peak traffic. "
 "Profiles collected during normal operation are easier to interpret than "
 "those collected during unusual spikes."
-msgstr ""
+msgstr "可能的話，請在具代表性的負載下進行分析，而非在流量高峰時。在正常運作期間收集的分析資料，會比在異常尖峰期間收集的更容易解讀。"
 
 #: ../../library/profiling.sampling.rst:352
 msgid ""
@@ -568,52 +624,55 @@ msgid ""
 "the target process). On the same machine, this is typically negligible. When "
 "profiling remote processes, network latency does not affect the target."
 msgstr ""
+"分析器本身會消耗其所在機器上的一些 CPU（而非目標行程的 CPU）。在同一台機器上，這通常可以忽略不計。分析遠端行程時，網路延遲不會影響目標。"
 
 #: ../../library/profiling.sampling.rst:356
 msgid ""
 "Results from production may differ from development due to different data "
 "sizes, concurrent load, or caching effects. This is expected and is often "
 "exactly what you want to capture."
-msgstr ""
+msgstr "由於資料量、並行負載或快取效應不同，正式環境的結果可能與開發環境不同。這是預期中的情況，而且通常正是你想要捕捉的。"
 
 #: ../../library/profiling.sampling.rst:364
 msgid "Platform requirements"
-msgstr ""
+msgstr "平台需求"
 
 #: ../../library/profiling.sampling.rst:366
 msgid ""
 "The profiler reads the target process's memory to capture stack traces. This "
 "requires elevated permissions on most operating systems."
-msgstr ""
+msgstr "分析器會讀取目標行程的記憶體以擷取堆疊追蹤。在大多數作業系統上，這需要提升的權限。"
 
 #: ../../library/profiling.sampling.rst:369
 msgid "**Linux**"
-msgstr ""
+msgstr "**Linux**"
 
 #: ../../library/profiling.sampling.rst:371
 msgid ""
 "On Linux, the profiler uses ``ptrace`` or ``process_vm_readv`` to read the "
 "target process's memory. This typically requires one of:"
 msgstr ""
+"在 Linux 上，分析器使用 ``ptrace`` 或 ``process_vm_readv`` 來讀取目標行程的記憶體。這通常需要下列其中一項："
 
 #: ../../library/profiling.sampling.rst:374
 #: ../../library/profiling.sampling.rst:388
 msgid "Running as root"
-msgstr ""
+msgstr "以 root 身分執行"
 
 #: ../../library/profiling.sampling.rst:375
 msgid "Having the ``CAP_SYS_PTRACE`` capability"
-msgstr ""
+msgstr "擁有 ``CAP_SYS_PTRACE`` 能力 (capability)"
 
 #: ../../library/profiling.sampling.rst:376
 msgid "Adjusting the Yama ptrace scope: ``/proc/sys/kernel/yama/ptrace_scope``"
-msgstr ""
+msgstr "調整 Yama ptrace 範圍：``/proc/sys/kernel/yama/ptrace_scope``"
 
 #: ../../library/profiling.sampling.rst:378
 msgid ""
 "The default ptrace_scope of 1 restricts ptrace to parent processes only. To "
 "allow attaching to any process owned by the same user, set it to 0::"
 msgstr ""
+"預設的 ptrace_scope 為 1，會將 ptrace 限制為僅限父行程使用。若要允許附加到同一使用者擁有的任何行程，請將其設為 0： ::"
 
 #: ../../library/profiling.sampling.rst:381
 msgid "echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope"
@@ -621,36 +680,36 @@ msgstr "echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope"
 
 #: ../../library/profiling.sampling.rst:383
 msgid "**macOS**"
-msgstr ""
+msgstr "**macOS**"
 
 #: ../../library/profiling.sampling.rst:385
 msgid ""
 "On macOS, the profiler uses ``task_for_pid()`` to access the target process. "
 "This requires one of:"
-msgstr ""
+msgstr "在 macOS 上，分析器使用 ``task_for_pid()`` 來存取目標行程。這需要下列其中一項："
 
 #: ../../library/profiling.sampling.rst:389
 msgid ""
 "The profiler binary having the ``com.apple.security.cs.debugger`` entitlement"
-msgstr ""
+msgstr "分析器的二進位檔擁有 ``com.apple.security.cs.debugger`` 授權 (entitlement)"
 
 #: ../../library/profiling.sampling.rst:390
 msgid "System Integrity Protection (SIP) being disabled (not recommended)"
-msgstr ""
+msgstr "停用系統完整性保護 (SIP)（不建議）"
 
 #: ../../library/profiling.sampling.rst:392
 msgid "**Windows**"
-msgstr ""
+msgstr "**Windows**"
 
 #: ../../library/profiling.sampling.rst:394
 msgid ""
 "On Windows, the profiler requires administrative privileges or the "
 "``SeDebugPrivilege`` privilege to read another process's memory."
-msgstr ""
+msgstr "在 Windows 上，分析器需要系統管理員權限或 ``SeDebugPrivilege`` 權限，才能讀取其他行程的記憶體。"
 
 #: ../../library/profiling.sampling.rst:399
 msgid "Version compatibility"
-msgstr ""
+msgstr "版本相容性"
 
 #: ../../library/profiling.sampling.rst:401
 msgid ""
@@ -658,6 +717,8 @@ msgid ""
 "example, both Python 3.15). Attaching from Python 3.14 to a Python 3.15 "
 "process is not supported."
 msgstr ""
+"分析器與目標行程必須執行相同的 Python 次要版本（例如兩者皆為 Python 3.15）。不支援從 Python 3.14 附加到 Python "
+"3.15 的行程。"
 
 #: ../../library/profiling.sampling.rst:405
 msgid ""
@@ -665,16 +726,18 @@ msgid ""
 "profiler or target is running a pre-release (alpha, beta, or release "
 "candidate), both must run the exact same version."
 msgstr ""
+"預發布的 Python 版本還有額外的限制：若分析器或目標其中之一執行的是預發布版本（alpha、beta 或 release "
+"candidate），兩者必須執行完全相同的版本。"
 
 #: ../../library/profiling.sampling.rst:409
 msgid ""
 "On free-threaded Python builds, the profiler cannot attach from a free-"
 "threaded build to a standard build, or vice versa."
-msgstr ""
+msgstr "在自由執行緒的 Python 建置上，分析器無法從自由執行緒建置附加到標準建置，反之亦然。"
 
 #: ../../library/profiling.sampling.rst:414
 msgid "Sampling configuration"
-msgstr ""
+msgstr "取樣設定"
 
 #: ../../library/profiling.sampling.rst:416
 msgid ""
@@ -684,10 +747,11 @@ msgid ""
 "collected, how long profiling runs, which threads are observed, and what "
 "additional context is captured in each sample."
 msgstr ""
+"在探索各種輸出格式與視覺化選項之前，先了解如何設定取樣過程本身是很重要的。分析器提供數個選項，用以控制收集取樣的頻率、效能分析的執行時間、要觀察哪些執行緒，以及每個取樣中要擷取哪些額外的情境資訊。"
 
 #: ../../library/profiling.sampling.rst:422
 msgid "The default configuration works well for most use cases:"
-msgstr ""
+msgstr "預設設定適用於大多數使用情境："
 
 #: ../../library/profiling.sampling.rst:428
 msgid "Option"
@@ -699,89 +763,91 @@ msgstr "預設"
 
 #: ../../library/profiling.sampling.rst:430
 msgid "Default for ``--sampling-rate`` / ``-r``"
-msgstr ""
+msgstr "``--sampling-rate`` / ``-r`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:431
 msgid "1 kHz"
-msgstr ""
+msgstr "1 kHz"
 
 #: ../../library/profiling.sampling.rst:432
 msgid "Default for ``--duration`` / ``-d``"
-msgstr ""
+msgstr "``--duration`` / ``-d`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:433
 msgid "Run to completion"
-msgstr ""
+msgstr "執行至完成"
 
 #: ../../library/profiling.sampling.rst:434
 msgid "Default for ``--all-threads`` / ``-a``"
-msgstr ""
+msgstr "``--all-threads`` / ``-a`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:435
 msgid "Main thread only"
-msgstr ""
+msgstr "僅主執行緒"
 
 #: ../../library/profiling.sampling.rst:436
 msgid "Default for ``--native``"
-msgstr ""
+msgstr "``--native`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:437
 msgid "No ``<native>`` frames (C code time attributed to caller)"
-msgstr ""
+msgstr "沒有 ``<native>`` frame（C 程式碼的時間歸屬於呼叫者）"
 
 #: ../../library/profiling.sampling.rst:438
 msgid "Default for ``--no-gc``"
-msgstr ""
+msgstr "``--no-gc`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:439
 msgid "``<GC>`` frames included when garbage collection is active"
-msgstr ""
+msgstr "進行垃圾回收時包含 ``<GC>`` frame"
 
 #: ../../library/profiling.sampling.rst:440
 msgid "Default for ``--mode``"
-msgstr ""
+msgstr "``--mode`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:441
 msgid "Wall-clock mode (all samples recorded)"
-msgstr ""
+msgstr "掛鐘模式（記錄所有取樣）"
 
 #: ../../library/profiling.sampling.rst:442
 msgid "Default for ``--realtime-stats``"
-msgstr ""
+msgstr "``--realtime-stats`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:443
 #: ../../library/profiling.sampling.rst:445
 msgid "Disabled"
-msgstr ""
+msgstr "停用"
 
 #: ../../library/profiling.sampling.rst:444
 msgid "Default for ``--subprocesses``"
-msgstr ""
+msgstr "``--subprocesses`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:446
 msgid "Default for ``--blocking``"
-msgstr ""
+msgstr "``--blocking`` 的預設值"
 
 #: ../../library/profiling.sampling.rst:447
 msgid "Disabled (non-blocking sampling)"
-msgstr ""
+msgstr "停用（非阻塞取樣）"
 
 #: ../../library/profiling.sampling.rst:451
 msgid "Sampling rate and duration"
-msgstr ""
+msgstr "取樣率與持續時間"
 
 #: ../../library/profiling.sampling.rst:453
 msgid ""
 "The two most fundamental parameters are the sampling rate and duration. "
 "Together, these determine how many samples will be collected during a "
 "profiling session."
-msgstr ""
+msgstr "最基本的兩個參數是取樣率與持續時間。兩者共同決定一次效能分析期間會收集多少取樣。"
 
 #: ../../library/profiling.sampling.rst:457
 msgid ""
 "The :option:`--sampling-rate` option (:option:`-r`) sets how frequently "
 "samples are collected. The default is 1 kHz (1,000 samples per second)::"
 msgstr ""
+":option:`--sampling-rate` 選項（:option:`-r`\\ ）設定收集取樣的頻率。預設為 1 kHz（每秒 1,000 "
+"個取樣）： ::"
 
 #: ../../library/profiling.sampling.rst:460
 msgid "python -m profiling.sampling run -r 20khz script.py"
@@ -794,6 +860,8 @@ msgid ""
 "but may miss short-lived functions. For most applications, the default rate "
 "provides a good balance between accuracy and overhead."
 msgstr ""
+"較高的取樣率能收集更多取樣並提供更細緻的資料，代價是分析器的 CPU "
+"使用量會略微增加。較低的取樣率能降低分析器的開銷，但可能會遺漏短暫的函式。對於大多數應用程式，預設的取樣率在準確度與開銷之間提供了良好的平衡。"
 
 #: ../../library/profiling.sampling.rst:467
 msgid ""
@@ -801,6 +869,8 @@ msgid ""
 "seconds. By default, profiling continues until the target process exits or "
 "is interrupted::"
 msgstr ""
+":option:`--duration` 選項（:option:`-d`\\ "
+"）以秒為單位設定效能分析的時間長度。預設情況下，效能分析會持續到目標行程結束或被中斷為止： ::"
 
 #: ../../library/profiling.sampling.rst:470
 msgid "python -m profiling.sampling run -d 60 script.py"
@@ -812,18 +882,18 @@ msgid ""
 "when you want to limit profiling to a specific time window. When profiling a "
 "script, the default behavior of running to completion is usually what you "
 "want."
-msgstr ""
+msgstr "在附加到長時間執行的行程，或想將效能分析限制在特定時間範圍內時，指定持續時間很有用。分析腳本時，預設的執行至完成行為通常就是你想要的。"
 
 #: ../../library/profiling.sampling.rst:478
 msgid "Thread selection"
-msgstr ""
+msgstr "執行緒選擇"
 
 #: ../../library/profiling.sampling.rst:480
 msgid ""
 "Python programs often use multiple threads, whether explicitly through "
 "the :mod:`threading` module or implicitly through libraries that manage "
 "thread pools."
-msgstr ""
+msgstr "Python 程式經常使用多個執行緒，無論是明確地透過 :mod:`threading` 模組，或是隱含地透過管理執行緒池的函式庫。"
 
 #: ../../library/profiling.sampling.rst:484
 msgid ""
@@ -831,6 +901,7 @@ msgid ""
 "threads` option (:option:`-a`) enables sampling of all threads in the "
 "process::"
 msgstr ""
+"分析器預設只取樣主執行緒。:option:`--all-threads` 選項（:option:`-a`\\ ）會啟用對行程中所有執行緒的取樣： ::"
 
 #: ../../library/profiling.sampling.rst:487
 msgid "python -m profiling.sampling run -a script.py"
@@ -844,10 +915,11 @@ msgid ""
 "formats. This option is particularly useful when investigating concurrency "
 "issues or when work is distributed across a thread pool."
 msgstr ""
+"多執行緒效能分析能揭示工作如何分配到各個執行緒，並能找出被阻塞或飢餓的執行緒。每個執行緒的取樣會在輸出中合併，部分格式可依執行緒進行篩選。此選項在調查並行問題，或工作分散在執行緒池中時特別有用。"
 
 #: ../../library/profiling.sampling.rst:499
 msgid "Blocking mode"
-msgstr ""
+msgstr "阻塞模式"
 
 #: ../../library/profiling.sampling.rst:501
 msgid ""
@@ -856,6 +928,8 @@ msgid ""
 "imposes virtually zero overhead on the target application: the profiled "
 "program runs at full speed and is unaware it is being observed."
 msgstr ""
+"預設情況下，Tachyon "
+"會在不停止目標行程的情況下讀取其記憶體。這種非阻塞方式適用於大多數效能分析情境，因為它對目標應用程式幾乎不造成任何開銷：被分析的程式以全速執行，且不會察覺自己正被觀察。"
 
 #: ../../library/profiling.sampling.rst:506
 msgid ""
@@ -866,12 +940,15 @@ msgid ""
 "end of a single stack read, resulting in reconstructed stacks that mix "
 "frames from different execution states or that never actually existed."
 msgstr ""
+"然而，在擁有大量產生器或協程、且會在 yield "
+"點之間快速切換的應用程式中，或是在呼叫堆疊變化極快、函式在單次堆疊讀取的開始與結束之間就進入並離開的程式中，非阻塞取樣偶爾可能產生不完整或不一致的堆疊追蹤，導致重建出的堆疊混雜了來自不同執行狀態的"
+" frame，或是根本不曾實際存在過的堆疊。"
 
 #: ../../library/profiling.sampling.rst:513
 msgid ""
 "For these cases, the :option:`--blocking` option stops the target process "
 "during each sample::"
-msgstr ""
+msgstr "在這些情況下，:option:`--blocking` 選項會在每次取樣時停止目標行程： ::"
 
 #: ../../library/profiling.sampling.rst:516
 msgid ""
@@ -889,6 +966,7 @@ msgid ""
 "instant. The trade-off is that the target process runs slower because it is "
 "repeatedly paused."
 msgstr ""
+"啟用阻塞模式時，分析器會暫停目標行程、讀取其堆疊，然後恢復執行。這能保證每個擷取到的堆疊都是該行程在當下所做之事的真實且一致的快照。其代價是目標行程因反覆被暫停而執行得較慢。"
 
 #: ../../library/profiling.sampling.rst:527
 msgid ""
@@ -899,6 +977,9 @@ msgid ""
 "are recommended. The default 100 microsecond interval may cause noticeable "
 "slowdown in the target application."
 msgstr ""
+"不要在阻塞模式下使用非常高的取樣率（較低的 ``--interval`` "
+"值）。暫停與恢復行程需要時間，若取樣間隔太短，目標停止的時間會比執行的時間還多。在阻塞模式下，建議使用 1000 微秒（1 毫秒）或更長的間隔。預設的 "
+"100 微秒間隔可能會使目標應用程式明顯變慢。"
 
 #: ../../library/profiling.sampling.rst:534
 msgid ""
@@ -907,10 +988,11 @@ msgid ""
 "most applications, the default non-blocking mode provides accurate results "
 "with zero impact on the target process."
 msgstr ""
+"只有在你觀察到分析結果中的堆疊不一致時才使用阻塞模式，特別是在大量使用產生器或協程的程式碼中。對於大多數應用程式，預設的非阻塞模式能提供準確的結果，且對目標行程毫無影響。"
 
 #: ../../library/profiling.sampling.rst:541
 msgid "Special frames"
-msgstr ""
+msgstr "特殊 frame"
 
 #: ../../library/profiling.sampling.rst:543
 msgid ""
@@ -919,6 +1001,8 @@ msgid ""
 "each sample is taken. These synthetic frames help distinguish different "
 "types of execution that would otherwise be invisible."
 msgstr ""
+"分析器可以在擷取到的堆疊中注入人造的 frame，以提供每次取樣當下直譯器正在做什麼的額外情境。這些合成的 frame "
+"有助於區分原本無法看見的不同執行類型。"
 
 #: ../../library/profiling.sampling.rst:548
 msgid ""
@@ -926,6 +1010,8 @@ msgid ""
 "Python has called into C code (extension modules, built-in functions, or the "
 "interpreter itself)::"
 msgstr ""
+":option:`--native` 選項會加入 ``<native>`` 幀，用以標示 Python 呼叫進 C "
+"程式碼（擴充模組、內建函式或直譯器本身）的時機： ::"
 
 #: ../../library/profiling.sampling.rst:552
 msgid "python -m profiling.sampling run --native script.py"
@@ -938,12 +1024,14 @@ msgid ""
 "in the Python function that made the call. This is useful when optimizing "
 "code that makes heavy use of C extensions like NumPy or database drivers."
 msgstr ""
+"這些幀有助於區分花在 Python 程式碼與花在原生函式庫中的時間。若不使用此選項，原生程式碼的執行時間會算在發出呼叫的 Python "
+"函式上。在最佳化大量使用 C 擴充（例如 NumPy 或資料庫驅動程式）的程式碼時，這個選項特別有用。"
 
 #: ../../library/profiling.sampling.rst:559
 msgid ""
 "By default, the profiler includes ``<GC>`` frames when garbage collection is "
 "active. The :option:`--no-gc` option suppresses these frames::"
-msgstr ""
+msgstr "預設情況下，分析器會在垃圾回收進行時加入 ``<GC>`` 幀。:option:`--no-gc` 選項可隱藏這些幀： ::"
 
 #: ../../library/profiling.sampling.rst:562
 msgid "python -m profiling.sampling run --no-gc script.py"
@@ -956,16 +1044,18 @@ msgid ""
 "optimizing. If you see substantial time in ``<GC>`` frames, consider "
 "investigating object allocation rates or using object pooling."
 msgstr ""
+"GC 幀有助於找出垃圾回收耗費大量時間的程式，這可能代表其記憶體配置模式值得最佳化。如果你看到大量時間花在 ``<GC>`` "
+"幀上，可以考慮檢查物件配置的頻率，或改用物件池 (object pooling)。"
 
 #: ../../library/profiling.sampling.rst:571
 msgid "Opcode-aware profiling"
-msgstr ""
+msgstr "感知操作碼的效能分析"
 
 #: ../../library/profiling.sampling.rst:573
 msgid ""
 "The :option:`--opcodes` option enables instruction-level profiling that "
 "captures which Python bytecode instructions are executing at each sample::"
-msgstr ""
+msgstr ":option:`--opcodes` 選項會啟用指令層級的效能分析，在每次取樣時記錄正在執行哪些 Python 位元組碼指令： ::"
 
 #: ../../library/profiling.sampling.rst:578
 msgid ""
@@ -975,58 +1065,61 @@ msgid ""
 "``LOAD_ATTR_INSTANCE_VALUE``, the profiler shows both the specialized name "
 "and the base instruction."
 msgstr ""
+"此功能讓你能觀察 Python 位元組碼的執行情況，包括自適應特化 (adaptive specialization) 最佳化。當 "
+"``LOAD_ATTR`` 這類通用指令在執行期被特化為 ``LOAD_ATTR_INSTANCE_VALUE`` "
+"等更有效率的變體時，分析器會同時顯示特化後的名稱與基礎指令。"
 
 #: ../../library/profiling.sampling.rst:584
 msgid "Opcode information appears in several output formats:"
-msgstr ""
+msgstr "操作碼資訊會出現在數種輸出格式中："
 
 #: ../../library/profiling.sampling.rst:586
 msgid ""
 "**Flame graphs**: Hovering over a frame displays a tooltip with a bytecode "
 "instruction breakdown, showing which opcodes consumed time in that function"
-msgstr ""
+msgstr "**火焰圖** ：將游標停在某個幀上會顯示工具提示，列出位元組碼指令的細目，呈現該函式中哪些操作碼耗用了時間"
 
 #: ../../library/profiling.sampling.rst:588
 msgid ""
 "**Heatmap**: Expandable bytecode panels per source line show instruction "
 "breakdown with specialization percentages"
-msgstr ""
+msgstr "**熱圖** ：每一行原始碼都有可展開的位元組碼面板，顯示指令細目與特化百分比"
 
 #: ../../library/profiling.sampling.rst:590
 msgid ""
 "**Live mode**: An opcode panel shows instruction-level statistics for the "
 "selected function, accessible via keyboard navigation"
-msgstr ""
+msgstr "**即時模式** ：操作碼面板會顯示所選函式的指令層級統計資料，可透過鍵盤導覽存取"
 
 #: ../../library/profiling.sampling.rst:592
 msgid ""
 "**Gecko format**: Opcode transitions are emitted as interval markers in the "
 "Firefox Profiler timeline"
-msgstr ""
+msgstr "**Gecko 格式** ：操作碼的轉換會以區間標記的形式輸出到 Firefox Profiler 的時間軸中"
 
 #: ../../library/profiling.sampling.rst:595
 msgid "This level of detail is particularly useful for:"
-msgstr ""
+msgstr "這種細節層級特別適用於："
 
 #: ../../library/profiling.sampling.rst:597
 msgid ""
 "Understanding the performance impact of Python's adaptive specialization"
-msgstr ""
+msgstr "了解 Python 自適應特化對效能的影響"
 
 #: ../../library/profiling.sampling.rst:598
 msgid ""
 "Identifying hot bytecode instructions that might benefit from optimization"
-msgstr ""
+msgstr "找出可能受益於最佳化的熱門位元組碼指令"
 
 #: ../../library/profiling.sampling.rst:599
 msgid ""
 "Analyzing the effectiveness of different code patterns at the instruction "
 "level"
-msgstr ""
+msgstr "在指令層級分析不同程式碼模式的效果"
 
 #: ../../library/profiling.sampling.rst:600
 msgid "Debugging performance issues that occur at the bytecode level"
-msgstr ""
+msgstr "除錯發生在位元組碼層級的效能問題"
 
 #: ../../library/profiling.sampling.rst:602
 msgid ""
@@ -1036,16 +1129,19 @@ msgid ""
 "slightly reduce sampling performance, but provides unprecedented visibility "
 "into Python's execution model."
 msgstr ""
+":option:`--opcodes` 選項可與 :option:`--live`\\ 、:option:`--flamegraph`\\ "
+"、:option:`--heatmap` 和 :option:`--gecko` "
+"格式搭配使用。它需要額外的記憶體來儲存操作碼資訊，也可能稍微降低取樣效能，但能讓你前所未有地深入觀察 Python 的執行模型。"
 
 #: ../../library/profiling.sampling.rst:609
 msgid "Real-time statistics"
-msgstr ""
+msgstr "即時統計資料"
 
 #: ../../library/profiling.sampling.rst:611
 msgid ""
 "The :option:`--realtime-stats` option displays sampling rate statistics "
 "during profiling::"
-msgstr ""
+msgstr ":option:`--realtime-stats` 選項會在效能分析期間顯示取樣率統計資料： ::"
 
 #: ../../library/profiling.sampling.rst:614
 msgid "python -m profiling.sampling run --realtime-stats script.py"
@@ -1059,16 +1155,18 @@ msgid ""
 "collected. See :ref:`sampling-efficiency` for details on interpreting these "
 "metrics."
 msgstr ""
+"這會顯示實際達到的取樣率；若分析器跟不上，實際取樣率可能低於所要求的值。這些統計資料有助於確認效能分析運作正常，且收集到足夠的樣本。關於如何解讀這些指標，請參閱"
+" :ref:`sampling-efficiency`\\ 。"
 
 #: ../../library/profiling.sampling.rst:623
 msgid "Subprocess profiling"
-msgstr ""
+msgstr "子行程效能分析"
 
 #: ../../library/profiling.sampling.rst:625
 msgid ""
 "The :option:`--subprocesses` option enables automatic profiling of "
 "subprocesses spawned by the target::"
-msgstr ""
+msgstr ":option:`--subprocesses` 選項會自動對目標所產生的子行程進行效能分析： ::"
 
 #: ../../library/profiling.sampling.rst:628
 msgid ""
@@ -1088,6 +1186,10 @@ msgid ""
 "with :class:`~concurrent.futures.ProcessPoolExecutor`, or other process "
 "spawning mechanisms."
 msgstr ""
+"啟用後，分析器會監控目標行程是否建立子行程。一旦偵測到新的 Python 子行程，就會自動產生另一個分析器實例來分析它。這對於使用 "
+":mod:`multiprocessing`\\ 、:mod:`subprocess`\\ 、搭配 "
+":class:`~concurrent.futures.ProcessPoolExecutor` 的 :mod:`concurrent.futures` "
+"或其他產生行程機制的應用程式很有用。"
 
 #: ../../library/profiling.sampling.rst:638
 msgid "worker_pool.py"
@@ -1137,31 +1239,35 @@ msgid ""
 "process: ``flamegraph_<main_pid>.html``, ``flamegraph_<worker1_pid>.html``, "
 "and so on."
 msgstr ""
+"這會為主行程與每個工作行程分別產生火焰圖：``flamegraph_<main_pid>.html``\\ "
+"、``flamegraph_<worker1_pid>.html``\\ ，依此類推。"
 
 #: ../../library/profiling.sampling.rst:664
 msgid ""
 "Each subprocess receives its own output file. The filename is derived from "
 "the specified output path (or the default) with the subprocess's process ID "
 "appended:"
-msgstr ""
+msgstr "每個子行程都會有自己的輸出檔案。檔名是由指定的輸出路徑（或預設路徑）再附加上子行程的行程 ID 而得："
 
 #: ../../library/profiling.sampling.rst:668
 msgid ""
 "If you specify ``-o profile.html``, subprocesses produce "
 "``profile_12345.html``, ``profile_12346.html``, and so on"
 msgstr ""
+"如果你指定 ``-o profile.html``\\ ，子行程會產生 ``profile_12345.html``\\ "
+"、``profile_12346.html``\\ ，依此類推"
 
 #: ../../library/profiling.sampling.rst:670
 msgid ""
 "With default output, subprocesses produce files like "
 "``flamegraph_12345.html`` or directories like ``heatmap_12345``"
-msgstr ""
+msgstr "使用預設輸出時，子行程會產生如 ``flamegraph_12345.html`` 的檔案或如 ``heatmap_12345`` 的目錄"
 
 #: ../../library/profiling.sampling.rst:672
 msgid ""
 "For pstats format (which defaults to stdout), subprocesses produce files "
 "like ``profile_12345.pstats``"
-msgstr ""
+msgstr "對於 pstats 格式（預設輸出至 stdout），子行程會產生如 ``profile_12345.pstats`` 的檔案"
 
 #: ../../library/profiling.sampling.rst:675
 msgid ""
@@ -1170,6 +1276,8 @@ msgid ""
 "aware mode, and output format). All Python descendant processes are profiled "
 "recursively, including grandchildren and further descendants."
 msgstr ""
+"子行程的分析器會從父行程繼承大部分的取樣選項（取樣率、持續時間、執行緒選擇、原生幀、GC 幀、async 感知模式及輸出格式）。所有 Python "
+"後代行程都會被遞迴地分析，包括孫行程及更下層的後代行程。"
 
 #: ../../library/profiling.sampling.rst:680
 msgid ""
@@ -1178,13 +1286,15 @@ msgid ""
 "by probing the process memory for Python runtime structures. Non-Python "
 "subprocesses (such as shell commands or external tools) are ignored."
 msgstr ""
+"子行程偵測的運作方式是定期掃描目標行程的新後代行程，並透過探測行程記憶體中是否有 Python runtime 結構，來檢查每個新行程是否為 Python"
+" 行程。非 Python 的子行程（例如 shell 命令或外部工具）會被忽略。"
 
 #: ../../library/profiling.sampling.rst:685
 msgid ""
 "There is a limit of 100 concurrent subprocess profilers to prevent resource "
 "exhaustion in programs that spawn many processes. If this limit is reached, "
 "additional subprocesses are not profiled and a warning is printed."
-msgstr ""
+msgstr "同時運作的子行程分析器上限為 100 個，以避免產生大量行程的程式耗盡資源。若達到此上限，額外的子行程將不會被分析，並會印出警告。"
 
 #: ../../library/profiling.sampling.rst:689
 msgid ""
@@ -1192,17 +1302,19 @@ msgid ""
 "mode because live mode uses an interactive terminal interface that cannot "
 "accommodate multiple concurrent profiler displays."
 msgstr ""
+":option:`--subprocesses` 選項與 :option:`--live` "
+"模式不相容，因為即時模式使用的互動式終端介面無法同時容納多個分析器的顯示畫面。"
 
 #: ../../library/profiling.sampling.rst:697
 msgid "Sampling efficiency"
-msgstr ""
+msgstr "取樣效率"
 
 #: ../../library/profiling.sampling.rst:699
 msgid ""
 "Sampling efficiency metrics help assess the quality of the collected data. "
 "These metrics appear in the profiler's terminal output and in the flame "
 "graph sidebar."
-msgstr ""
+msgstr "取樣效率指標有助於評估所收集資料的品質。這些指標會出現在分析器的終端輸出以及火焰圖的側邊欄中。"
 
 #: ../../library/profiling.sampling.rst:703
 msgid ""
@@ -1214,6 +1326,8 @@ msgid ""
 "profiler could not keep up with the requested sampling rate, often due to "
 "system load or an overly aggressive interval setting."
 msgstr ""
+"**取樣效率 (Sampling efficiency)** "
+"是成功取樣嘗試所佔的百分比。每次取樣嘗試都會從記憶體讀取目標行程的呼叫堆疊。若行程在讀取當下處於不一致的狀態，例如正在進行情境切換，或直譯器正在更新其內部結構，該次嘗試就可能失敗。效率偏低可能代表分析器跟不上所要求的取樣率，通常是因為系統負載過高或間隔設定過於激進。"
 
 #: ../../library/profiling.sampling.rst:711
 msgid ""
@@ -1224,6 +1338,8 @@ msgid ""
 "heavy load. A small percentage of missed samples is normal and does not "
 "significantly affect the statistical accuracy of the profile."
 msgstr ""
+"**遺漏樣本 (Missed samples)** "
+"是預期中未被收集到的樣本所佔的百分比。分析器會根據設定的間隔與持續時間，預期收集一定數量的樣本。如果分析器落後於排程，例如系統負載很重時，就可能遺漏部分樣本。少量的遺漏樣本是正常的，不會顯著影響效能分析結果的統計準確度。"
 
 #: ../../library/profiling.sampling.rst:718
 msgid ""
@@ -1232,10 +1348,11 @@ msgid ""
 "were collected. The profiler reports the actual number of samples captured, "
 "which you can use to judge whether the data is sufficient for your analysis."
 msgstr ""
+"這兩個指標都僅供參考。即使有部分嘗試失敗或遺漏樣本，只要收集到足夠的樣本，效能分析結果在統計上仍然有效。分析器會回報實際擷取到的樣本數，你可以據此判斷資料是否足以進行分析。"
 
 #: ../../library/profiling.sampling.rst:725
 msgid "Profiling modes"
-msgstr ""
+msgstr "效能分析模式"
 
 #: ../../library/profiling.sampling.rst:727
 msgid ""
@@ -1244,10 +1361,11 @@ msgid ""
 "CPU execution time, time spent holding the global interpreter lock, or "
 "exception handling."
 msgstr ""
+"取樣分析器支援四種模式，用以控制要記錄哪些樣本。模式決定了效能分析所量測的內容：總經過時間、CPU 執行時間、持有全域直譯器鎖的時間，或例外處理。"
 
 #: ../../library/profiling.sampling.rst:734
 msgid "Wall-clock mode"
-msgstr ""
+msgstr "掛鐘模式"
 
 #: ../../library/profiling.sampling.rst:736
 msgid ""
@@ -1255,6 +1373,8 @@ msgid ""
 "regardless of what the thread is doing. This is the default mode and "
 "provides a complete picture of where time passes during program execution::"
 msgstr ""
+"掛鐘模式 (:option:`--mode`\\ ``=wall``) "
+"會擷取所有樣本，不論執行緒正在做什麼。這是預設模式，能完整呈現程式執行期間時間花在哪裡： ::"
 
 #: ../../library/profiling.sampling.rst:740
 msgid "python -m profiling.sampling run --mode=wall script.py"
@@ -1267,6 +1387,8 @@ msgid ""
 "makes wall-clock profiling ideal for understanding the overall time "
 "distribution in your program, including time spent waiting."
 msgstr ""
+"在掛鐘模式下，無論執行緒是正在執行 Python 程式碼、等待 "
+"I/O、因鎖而阻塞，還是在睡眠，都會記錄樣本。這使得掛鐘效能分析非常適合用來了解程式整體的時間分布，包括等待所花的時間。"
 
 #: ../../library/profiling.sampling.rst:747
 msgid ""
@@ -1275,16 +1397,17 @@ msgid ""
 "calling function. This is often exactly what you want when optimizing end-to-"
 "end latency."
 msgstr ""
+"如果你的程式在 I/O 操作、網路呼叫或睡眠上花費大量時間，掛鐘模式會將這些等待時間算在發出呼叫的函式上。在最佳化端對端延遲時，這通常正是你想要的結果。"
 
 #: ../../library/profiling.sampling.rst:754
 msgid "CPU mode"
-msgstr ""
+msgstr "CPU 模式"
 
 #: ../../library/profiling.sampling.rst:756
 msgid ""
 "CPU mode (:option:`--mode`\\ ``=cpu``) records samples only when the thread "
 "is actually executing on a CPU core::"
-msgstr ""
+msgstr "CPU 模式 (:option:`--mode`\\ ``=cpu``) 只在執行緒實際於 CPU 核心上執行時才記錄樣本： ::"
 
 #: ../../library/profiling.sampling.rst:759
 msgid "python -m profiling.sampling run --mode=cpu script.py"
@@ -1295,7 +1418,7 @@ msgid ""
 "Samples taken while the thread is sleeping, blocked on I/O, or waiting for a "
 "lock are discarded. The resulting profile shows where CPU cycles are "
 "consumed, filtering out idle time."
-msgstr ""
+msgstr "執行緒在睡眠、因 I/O 阻塞或等待鎖時所取得的樣本都會被捨棄。所產生的效能分析結果會顯示 CPU 週期耗用在哪裡，並濾除閒置時間。"
 
 #: ../../library/profiling.sampling.rst:765
 msgid ""
@@ -1304,23 +1427,24 @@ msgid ""
 "computation and network calls, CPU mode reveals which computational sections "
 "are most expensive."
 msgstr ""
+"當你想專注於計算熱點、不被 I/O 等待干擾時，CPU 模式很有用。如果你的程式在計算與網路呼叫之間交替進行，CPU 模式可以揭示哪些計算區段的成本最高。"
 
 #: ../../library/profiling.sampling.rst:772
 msgid "Comparing wall-clock and CPU profiles"
-msgstr ""
+msgstr "比較掛鐘與 CPU 效能分析結果"
 
 #: ../../library/profiling.sampling.rst:774
 msgid ""
 "Running both wall-clock and CPU mode profiles can reveal whether a "
 "function's time is spent computing or waiting."
-msgstr ""
+msgstr "同時執行掛鐘模式與 CPU 模式的效能分析，可以看出函式的時間是花在計算還是等待上。"
 
 #: ../../library/profiling.sampling.rst:777
 msgid ""
 "If a function appears prominently in both profiles, it is a true "
 "computational hotspot---actively using the CPU. Optimization should focus on "
 "algorithmic improvements or more efficient code."
-msgstr ""
+msgstr "如果某個函式在兩種效能分析結果中都很顯著，它就是真正的計算熱點——正積極使用 CPU。最佳化應著重於演算法的改進或更有效率的程式碼。"
 
 #: ../../library/profiling.sampling.rst:781
 msgid ""
@@ -1329,6 +1453,8 @@ msgid ""
 "waiting for network, disk, locks, or sleep. CPU optimization won't help "
 "here; consider async I/O, connection pooling, or reducing wait time instead."
 msgstr ""
+"如果某個函式在掛鐘模式中比例很高，但在 CPU 模式中很低或沒有出現，它就是\\ :term:`I/O 密集型 <I/O-bound>`\\ "
+"或正在等待。該函式大部分時間都在等待網路、磁碟、鎖或睡眠。CPU 最佳化在此幫不上忙；請改為考慮非同步 I/O、連線池或減少等待時間。"
 
 #: ../../library/profiling.sampling.rst:787
 msgid ""
@@ -1370,13 +1496,13 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:808
 msgid "GIL mode"
-msgstr ""
+msgstr "GIL 模式"
 
 #: ../../library/profiling.sampling.rst:810
 msgid ""
 "GIL mode (:option:`--mode`\\ ``=gil``) records samples only when the thread "
 "holds Python's global interpreter lock::"
-msgstr ""
+msgstr "GIL 模式 (:option:`--mode`\\ ``=gil``) 只在執行緒持有 Python 的全域直譯器鎖時才記錄樣本： ::"
 
 #: ../../library/profiling.sampling.rst:813
 msgid "python -m profiling.sampling run --mode=gil script.py"
@@ -1389,6 +1515,8 @@ msgid ""
 "typically released. This means GIL mode effectively measures time spent "
 "running Python code specifically, filtering out time in native libraries."
 msgstr ""
+"GIL 只在執行 Python 位元組碼時被持有。當 Python 呼叫進 C 擴充、執行 I/O 操作或執行原生程式碼時，GIL 通常會被釋放。這表示 "
+"GIL 模式實際上專門量測執行 Python 程式碼所花的時間，並濾除花在原生函式庫中的時間。"
 
 #: ../../library/profiling.sampling.rst:820
 msgid ""
@@ -1397,6 +1525,8 @@ msgid ""
 "at a time, functions that appear frequently in GIL mode profiles are "
 "monopolizing the interpreter."
 msgstr ""
+"在多執行緒程式中，GIL 模式可以揭示哪些程式碼阻礙了其他執行緒執行 Python 位元組碼。由於一次只有一個執行緒能持有 GIL，在 GIL "
+"模式效能分析結果中頻繁出現的函式就是在獨佔直譯器。"
 
 #: ../../library/profiling.sampling.rst:825
 msgid ""
@@ -1405,6 +1535,8 @@ msgid ""
 "single-threaded programs to distinguish Python execution time from time "
 "spent in C extensions or I/O."
 msgstr ""
+"GIL 模式有助於回答像是「哪些函式獨佔了 GIL？」和「為什麼我的其他執行緒會飢餓？」這類問題。在單執行緒程式中，它也能用來區分 Python "
+"執行時間與花在 C 擴充或 I/O 上的時間。"
 
 #: ../../library/profiling.sampling.rst:830
 msgid ""
@@ -1454,13 +1586,13 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:855
 msgid "Exception mode"
-msgstr ""
+msgstr "例外模式"
 
 #: ../../library/profiling.sampling.rst:857
 msgid ""
 "Exception mode (``--mode=exception``) records samples only when a thread has "
 "an active exception::"
-msgstr ""
+msgstr "例外模式 (``--mode=exception``) 只在執行緒有作用中的例外時才記錄樣本： ::"
 
 #: ../../library/profiling.sampling.rst:860
 msgid "python -m profiling.sampling run --mode=exception script.py"
@@ -1473,10 +1605,12 @@ msgid ""
 "when code is executing inside an ``except`` block where exception "
 "information is still present in the thread state."
 msgstr ""
+"樣本會在兩種情況下被記錄：例外正沿著呼叫堆疊向上傳遞時（在 ``raise`` 之後、被捕捉之前），或程式碼正在 ``except`` "
+"區塊內執行、而執行緒狀態中仍存有例外資訊時。"
 
 #: ../../library/profiling.sampling.rst:867
 msgid "The following example illustrates which code regions are captured:"
-msgstr ""
+msgstr "以下範例說明哪些程式碼區域會被捕捉："
 
 #: ../../library/profiling.sampling.rst:869
 msgid ""
@@ -1537,6 +1671,9 @@ msgid ""
 "execution (when no exception was raised) are not captured because no "
 "exception state is present."
 msgstr ""
+"請注意，``finally`` 區塊只有在例外正在其中傳遞時才會被捕捉。一旦 ``except`` 區塊執行完畢，Python 會在執行後續的 "
+"``finally`` 區塊之前清除例外資訊。同樣地，在正常執行期間（未引發例外時）執行的 ``finally`` "
+"區塊也不會被捕捉，因為不存在任何例外狀態。"
 
 #: ../../library/profiling.sampling.rst:900
 msgid ""
@@ -1546,6 +1683,8 @@ msgid ""
 "iterators) or in applications that process many error conditions (such as "
 "network servers handling connection failures)."
 msgstr ""
+"此模式有助於了解程式在處理錯誤上花了多少時間。在使用例外進行流程控制的程式碼中（例如疊代器中的 ``StopIteration``\\ "
+"），或在處理大量錯誤狀況的應用程式中（例如處理連線失敗的網路伺服器），例外處理可能是相當大的額外負擔來源。"
 
 #: ../../library/profiling.sampling.rst:906
 msgid ""
@@ -1557,27 +1696,28 @@ msgid ""
 "this mode will capture time spent in those handlers even if the calling code "
 "never sees the exceptions."
 msgstr ""
+"例外模式有助於回答像是「處理例外花了多少時間？」和「哪些例外處理程式的成本最高？」這類問題。它可以揭示捕捉並處理大量例外的程式碼中隱藏的效能成本，即使這些例外都被妥善處理也一樣。舉例來說，如果某個剖析函式庫在內部使用例外來表示格式錯誤，即使呼叫端程式碼從未看到這些例外，此模式也會捕捉到花在那些處理程式中的時間。"
 
 #: ../../library/profiling.sampling.rst:916
 msgid "Output formats"
-msgstr ""
+msgstr "輸出格式"
 
 #: ../../library/profiling.sampling.rst:918
 msgid ""
 "The profiler produces output in several formats, each suited to different "
 "analysis workflows. The format is selected with a command-line flag, and "
 "output goes to stdout, a file, or a directory depending on the format."
-msgstr ""
+msgstr "分析器能以數種格式產生輸出，各自適合不同的分析流程。格式由命令列旗標選擇，輸出會依格式送往 stdout、檔案或目錄。"
 
 #: ../../library/profiling.sampling.rst:924
 msgid "pstats format"
-msgstr ""
+msgstr "pstats 格式"
 
 #: ../../library/profiling.sampling.rst:926
 msgid ""
 "The pstats format (:option:`--pstats`) produces a text table similar to what "
 "deterministic profilers generate. This is the default output format::"
-msgstr ""
+msgstr "pstats 格式 (:option:`--pstats`) 會產生類似確定性分析器所產生的文字表格。這是預設的輸出格式： ::"
 
 #: ../../library/profiling.sampling.rst:929
 msgid ""
@@ -1589,17 +1729,17 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:932
 msgid "Tachyon pstats terminal output"
-msgstr ""
+msgstr "Tachyon pstats 終端輸出"
 
 #: ../../library/profiling.sampling.rst:937
 msgid ""
 "The pstats format displays profiling results in a color-coded table showing "
 "function hotspots, sample counts, and timing estimates."
-msgstr ""
+msgstr "pstats 格式會以色彩標示的表格顯示效能分析結果，呈現函式熱點、樣本數與時間估計值。"
 
 #: ../../library/profiling.sampling.rst:940
 msgid "Output appears on stdout by default::"
-msgstr ""
+msgstr "預設輸出至 stdout： ::"
 
 #: ../../library/profiling.sampling.rst:942
 msgid ""
@@ -1625,7 +1765,7 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:948
 msgid "The columns show sampling counts and estimated times:"
-msgstr ""
+msgstr "各欄位顯示取樣次數與估計時間："
 
 #: ../../library/profiling.sampling.rst:950
 msgid ""
@@ -1636,12 +1776,16 @@ msgid ""
 "shows ``10/50``, it was directly executing in 10 samples and was on the call "
 "stack in 50 samples total."
 msgstr ""
+"**nsamples** ：以 ``direct/cumulative`` 的形式顯示（例如 ``10/50``\\ ）。直接樣本 (direct "
+"samples) 是函式位於堆疊頂端、正在執行時的樣本。累計樣本 (cumulative samples) "
+"是函式出現在堆疊中任何位置時的樣本，包括它在等待其所呼叫的函式時。如果某個函式顯示 ``10/50``\\ ，表示它在 10 "
+"個樣本中正在直接執行，並在總共 50 個樣本中位於呼叫堆疊上。"
 
 #: ../../library/profiling.sampling.rst:957
 msgid ""
 "**sample%** and **cumul%**: Percentages of total samples for direct and "
 "cumulative counts respectively."
-msgstr ""
+msgstr "**sample%** 與 **cumul%** ：分別為直接計數與累計計數佔總樣本數的百分比。"
 
 #: ../../library/profiling.sampling.rst:960
 msgid ""
@@ -1650,12 +1794,14 @@ msgid ""
 "based on the magnitude: seconds for large values, milliseconds for moderate "
 "values, or microseconds for small values."
 msgstr ""
+"**tottime** 與 **cumtime** "
+"：根據樣本數與效能分析持續時間所估計的掛鐘時間。時間單位會依數值大小自動選擇：大數值使用秒、中等數值使用毫秒、小數值使用微秒。"
 
 #: ../../library/profiling.sampling.rst:965
 msgid ""
 "The output includes a legend explaining each column and a summary of "
 "interesting functions that highlights:"
-msgstr ""
+msgstr "輸出包含說明各欄位的圖例，以及一份值得注意之函式的摘要，其中會標示："
 
 #: ../../library/profiling.sampling.rst:968
 msgid ""
@@ -1664,6 +1810,8 @@ msgid ""
 "code rather than waiting for callees. High ratios indicate where CPU time is "
 "actually consumed."
 msgstr ""
+"**熱點 (Hot spots)** ：直接／累計樣本比例很高（比例接近 "
+"1.0）的函式。這些函式大部分時間都在執行自身的程式碼，而非等待被呼叫者。比例高代表 CPU 時間實際耗用的地方。"
 
 #: ../../library/profiling.sampling.rst:973
 msgid ""
@@ -1671,6 +1819,8 @@ msgid ""
 "direct samples. These are orchestration functions that delegate work to "
 "other functions. They appear frequently on the stack but rarely at the top."
 msgstr ""
+"**間接呼叫 (Indirect calls)** "
+"：累計樣本與直接樣本差距很大的函式。這些是將工作委派給其他函式的協調函式。它們經常出現在堆疊上，但很少位於頂端。"
 
 #: ../../library/profiling.sampling.rst:977
 msgid ""
@@ -1678,15 +1828,17 @@ msgid ""
 "samples (high cumulative/direct multiplier). These are frequently-nested "
 "functions that appear deep in many call chains."
 msgstr ""
+"**呼叫放大 (Call magnification)** "
+"：累計樣本遠多於直接樣本（累計／直接倍數很高）的函式。這些是經常被巢狀呼叫的函式，會出現在許多呼叫鏈的深處。"
 
 #: ../../library/profiling.sampling.rst:981
 msgid ""
 "Use :option:`--no-summary` to suppress both the legend and summary sections."
-msgstr ""
+msgstr "使用 :option:`--no-summary` 可同時隱藏圖例與摘要區段。"
 
 #: ../../library/profiling.sampling.rst:983
 msgid "To save pstats output to a binary file instead of stdout::"
-msgstr ""
+msgstr "若要將 pstats 輸出儲存為二進位檔案而非輸出至 stdout： ::"
 
 #: ../../library/profiling.sampling.rst:985
 msgid "python -m profiling.sampling run -o profile.pstats script.py"
@@ -1696,7 +1848,7 @@ msgstr "python -m profiling.sampling run -o profile.pstats script.py"
 msgid ""
 "The pstats format supports several options for controlling the display. "
 "The :option:`--sort` option determines the column used for ordering results::"
-msgstr ""
+msgstr "pstats 格式支援數個用於控制顯示的選項。:option:`--sort` 選項決定用來排序結果的欄位： ::"
 
 #: ../../library/profiling.sampling.rst:990
 msgid ""
@@ -1710,7 +1862,7 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:994
 msgid "The :option:`--limit` option restricts output to the top N entries::"
-msgstr ""
+msgstr ":option:`--limit` 選項將輸出限制為前 N 個項目： ::"
 
 #: ../../library/profiling.sampling.rst:996
 msgid "python -m profiling.sampling run --limit=30 script.py"
@@ -1720,17 +1872,17 @@ msgstr "python -m profiling.sampling run --limit=30 script.py"
 msgid ""
 "The :option:`--no-summary` option suppresses the header summary that "
 "precedes the statistics table."
-msgstr ""
+msgstr ":option:`--no-summary` 選項會隱藏統計表格之前的標頭摘要。"
 
 #: ../../library/profiling.sampling.rst:1003
 msgid "Collapsed stacks format"
-msgstr ""
+msgstr "摺疊堆疊格式"
 
 #: ../../library/profiling.sampling.rst:1005
 msgid ""
 "Collapsed stacks format (:option:`--collapsed`) produces one line per unique "
 "call stack, with a count of how many times that stack was sampled::"
-msgstr ""
+msgstr "摺疊堆疊格式 (:option:`--collapsed`) 會為每個不重複的呼叫堆疊產生一行，並附上該堆疊被取樣的次數： ::"
 
 #: ../../library/profiling.sampling.rst:1008
 msgid "python -m profiling.sampling run --collapsed script.py"
@@ -1738,7 +1890,7 @@ msgstr "python -m profiling.sampling run --collapsed script.py"
 
 #: ../../library/profiling.sampling.rst:1010
 msgid "The output looks like:"
-msgstr ""
+msgstr "輸出看起來像這樣："
 
 #: ../../library/profiling.sampling.rst:1012
 msgid ""
@@ -1757,10 +1909,12 @@ msgid ""
 "format is designed for compatibility with external flame graph tools, "
 "particularly Brendan Gregg's ``flamegraph.pl`` script."
 msgstr ""
+"每一行包含以分號分隔、由下而上表示呼叫堆疊的函式名稱，後面接著一個空格與樣本數。此格式是為了與外部火焰圖工具相容而設計，特別是 Brendan Gregg"
+" 的 ``flamegraph.pl`` 腳本。"
 
 #: ../../library/profiling.sampling.rst:1023
 msgid "To generate a flame graph from collapsed stacks::"
-msgstr ""
+msgstr "從摺疊堆疊產生火焰圖： ::"
 
 #: ../../library/profiling.sampling.rst:1025
 msgid ""
@@ -1775,17 +1929,17 @@ msgid ""
 "The resulting SVG can be viewed in any web browser and provides an "
 "interactive visualization where you can click to zoom into specific call "
 "paths."
-msgstr ""
+msgstr "產生的 SVG 可以在任何網頁瀏覽器中檢視，並提供互動式視覺化，讓你點擊以放大特定的呼叫路徑。"
 
 #: ../../library/profiling.sampling.rst:1033
 msgid "Flame graph format"
-msgstr ""
+msgstr "火焰圖格式"
 
 #: ../../library/profiling.sampling.rst:1035
 msgid ""
 "Flame graph format (:option:`--flamegraph`) produces a self-contained HTML "
 "file with an interactive flame graph visualization::"
-msgstr ""
+msgstr "火焰圖格式 (:option:`--flamegraph`) 會產生獨立的 HTML 檔案，其中包含互動式火焰圖視覺化： ::"
 
 #: ../../library/profiling.sampling.rst:1038
 msgid ""
@@ -1797,14 +1951,14 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:1041
 msgid "Tachyon interactive flame graph"
-msgstr ""
+msgstr "Tachyon 互動式火焰圖"
 
 #: ../../library/profiling.sampling.rst:1046
 msgid ""
 "The flame graph visualization shows call stacks as nested rectangles, with "
 "width proportional to time spent. The sidebar displays runtime statistics, "
 "GIL metrics, and hotspot functions."
-msgstr ""
+msgstr "火焰圖視覺化以巢狀矩形呈現呼叫堆疊，寬度與所花費的時間成正比。側邊欄會顯示 runtime 統計資料、GIL 指標與熱點函式。"
 
 #: ../../library/profiling.sampling.rst:1052
 msgid ""
@@ -1816,7 +1970,7 @@ msgstr ""
 msgid ""
 "If no output file is specified, the profiler generates a filename based on "
 "the process ID (for example, ``flamegraph_12345.html``)."
-msgstr ""
+msgstr "如果未指定輸出檔案，分析器會根據行程 ID 產生檔名（例如 ``flamegraph_12345.html``\\ ）。"
 
 #: ../../library/profiling.sampling.rst:1057
 msgid ""
@@ -1826,64 +1980,66 @@ msgid ""
 "shows details about that function including source code context, and "
 "clicking zooms into that portion of the call tree."
 msgstr ""
+"產生的 HTML "
+"檔案不需要任何外部相依套件，可以直接在網頁瀏覽器中開啟。此視覺化以巢狀矩形呈現呼叫堆疊，寬度與所花費的時間成正比。將游標停在矩形上會顯示該函式的詳細資訊，包括原始碼上下文；點擊則會放大呼叫樹的該部分。"
 
 #: ../../library/profiling.sampling.rst:1063
 msgid "The flame graph interface includes:"
-msgstr ""
+msgstr "火焰圖介面包含："
 
 #: ../../library/profiling.sampling.rst:1065
 msgid ""
 "A sidebar showing profile summary, thread statistics, sampling efficiency "
 "metrics (see :ref:`sampling-efficiency`), and top hotspot functions"
-msgstr ""
+msgstr "側邊欄，顯示效能分析摘要、執行緒統計資料、取樣效率指標（請參閱 :ref:`sampling-efficiency`\\ ）以及前幾名的熱點函式"
 
 #: ../../library/profiling.sampling.rst:1067
 msgid ""
 "Search functionality supporting both function name matching and "
 "``file.py:42`` line patterns"
-msgstr ""
+msgstr "搜尋功能，支援函式名稱比對與 ``file.py:42`` 行號模式"
 
 #: ../../library/profiling.sampling.rst:1069
 msgid "Per-thread filtering via dropdown"
-msgstr ""
+msgstr "透過下拉選單依執行緒篩選"
 
 #: ../../library/profiling.sampling.rst:1070
 msgid "Dark/light theme toggle (preference saved across sessions)"
-msgstr ""
+msgstr "深色／淺色主題切換（偏好設定會跨工作階段保存）"
 
 #: ../../library/profiling.sampling.rst:1071
 msgid "SVG export for saving the current view"
-msgstr ""
+msgstr "匯出 SVG 以儲存目前的檢視"
 
 #: ../../library/profiling.sampling.rst:1073
 msgid "The thread statistics section shows runtime behavior metrics:"
-msgstr ""
+msgstr "執行緒統計區段會顯示 runtime 行為指標："
 
 #: ../../library/profiling.sampling.rst:1075
 msgid ""
 "**GIL Held**: percentage of samples where a thread held the global "
 "interpreter lock (actively running Python code)"
-msgstr ""
+msgstr "**GIL Held** ：某個執行緒持有全域直譯器鎖（正在執行 Python 程式碼）的樣本百分比"
 
 #: ../../library/profiling.sampling.rst:1077
 msgid "**GIL Released**: percentage of samples where no thread held the GIL"
-msgstr ""
+msgstr "**GIL Released** ：沒有任何執行緒持有 GIL 的樣本百分比"
 
 #: ../../library/profiling.sampling.rst:1078
 msgid ""
 "**Waiting GIL**: percentage of samples where a thread was waiting to acquire "
 "the GIL"
-msgstr ""
+msgstr "**Waiting GIL** ：某個執行緒正在等待取得 GIL 的樣本百分比"
 
 #: ../../library/profiling.sampling.rst:1080
 msgid "**GC**: percentage of samples during garbage collection"
-msgstr ""
+msgstr "**GC** ：垃圾回收期間的樣本百分比"
 
 #: ../../library/profiling.sampling.rst:1082
 msgid ""
 "These statistics help identify GIL contention and understand how time is "
 "distributed between Python execution, native code, and waiting."
-msgstr ""
+msgstr "這些統計資料有助於找出 GIL 爭用，並了解時間在 Python 執行、原生程式碼與等待之間如何分配。"
 
 #: ../../library/profiling.sampling.rst:1085
 msgid ""
@@ -1891,18 +2047,18 @@ msgid ""
 "understanding the hierarchical structure of time consumption. Wide "
 "rectangles at the top indicate functions that consume significant time "
 "either directly or through their callees."
-msgstr ""
+msgstr "火焰圖特別適合用來找出很深的呼叫堆疊，以及了解時間消耗的階層結構。頂端的寬矩形代表直接或透過其被呼叫者耗用大量時間的函式。"
 
 #: ../../library/profiling.sampling.rst:1092
 msgid "Differential flame graphs"
-msgstr ""
+msgstr "差異火焰圖"
 
 #: ../../library/profiling.sampling.rst:1094
 msgid ""
 "Differential flame graphs compare two profiling runs to highlight where "
 "performance changed. This helps identify regressions introduced by code "
 "changes and validate that optimizations achieved their intended effect::"
-msgstr ""
+msgstr "差異火焰圖會比較兩次效能分析的執行結果，以凸顯效能變化之處。這有助於找出程式碼變更所引入的效能退化，並驗證最佳化是否達到預期效果： ::"
 
 #: ../../library/profiling.sampling.rst:1098
 msgid ""
@@ -1925,31 +2081,31 @@ msgid ""
 "The visualization draws the current profile with frame widths showing "
 "current time consumption, then applies color to indicate how each function "
 "changed relative to the baseline."
-msgstr ""
+msgstr "此視覺化會繪製目前的效能分析結果，幀的寬度表示目前的時間消耗，再以顏色標示每個函式相對於基準的變化。"
 
 #: ../../library/profiling.sampling.rst:1108
 msgid "**Color coding**:"
-msgstr ""
+msgstr "**色彩標示** ："
 
 #: ../../library/profiling.sampling.rst:1110
 msgid ""
 "**Red**: Functions consuming more time (regressions). Lighter shades "
 "indicate modest increases, while darker shades show severe regressions."
-msgstr ""
+msgstr "**紅色** ：耗用更多時間的函式（效能退化）。較淺的色調表示小幅增加，較深的色調則表示嚴重退化。"
 
 #: ../../library/profiling.sampling.rst:1113
 msgid ""
 "**Blue**: Functions consuming less time (improvements). Lighter shades for "
 "modest reductions, darker shades for significant speedups."
-msgstr ""
+msgstr "**藍色** ：耗用較少時間的函式（效能改善）。較淺的色調表示小幅減少，較深的色調表示顯著加速。"
 
 #: ../../library/profiling.sampling.rst:1116
 msgid "**Gray**: Minimal or no change."
-msgstr ""
+msgstr "**灰色** ：變化極小或沒有變化。"
 
 #: ../../library/profiling.sampling.rst:1118
 msgid "**Purple**: New functions not present in the baseline."
-msgstr ""
+msgstr "**紫色** ：基準中不存在的新函式。"
 
 #: ../../library/profiling.sampling.rst:1120
 msgid ""
@@ -1958,6 +2114,8 @@ msgid ""
 "callees. Hovering over a frame shows comparison details including baseline "
 "time, current time, and the percentage change."
 msgstr ""
+"幀的顏色表示的是\\ **直接時間** "
+"（函式位於堆疊頂端、正在執行的時間）的變化，而非包含被呼叫者的累計時間。將游標停在幀上會顯示比較細節，包括基準時間、目前時間及變化百分比。"
 
 #: ../../library/profiling.sampling.rst:1125
 msgid ""
@@ -1967,16 +2125,18 @@ msgid ""
 "toggle appears allowing you to switch between the main differential view and "
 "an elided-only view that shows just the removed paths (colored purple)."
 msgstr ""
+"有些呼叫路徑在兩次效能分析之間可能完全消失。這些稱為\\ **省略的堆疊 (elided stacks)** "
+"，發生在最佳化消除了程式碼路徑，或某些分支不再執行時。如果存在省略的堆疊，會出現一個省略切換按鈕，讓你在主要差異檢視與只顯示被移除路徑（以紫色標示）的省略檢視之間切換。"
 
 #: ../../library/profiling.sampling.rst:1133
 msgid "Gecko format"
-msgstr ""
+msgstr "Gecko 格式"
 
 #: ../../library/profiling.sampling.rst:1135
 msgid ""
 "Gecko format (:option:`--gecko`) produces JSON output compatible with the "
 "Firefox Profiler::"
-msgstr ""
+msgstr "Gecko 格式 (:option:`--gecko`) 會產生與 Firefox Profiler 相容的 JSON 輸出： ::"
 
 #: ../../library/profiling.sampling.rst:1138
 msgid ""
@@ -1995,6 +2155,9 @@ msgid ""
 "documentation <https://profiler.firefox.com/docs/#/>`__ for detailed usage "
 "instructions."
 msgstr ""
+"`Firefox Profiler <https://profiler.firefox.com>`__ 是一個精密的網頁工具，最初是為了對 Firefox"
+" 本身進行效能分析而打造。除了基本的火焰圖之外，它還提供時間軸檢視、呼叫樹探索與標記視覺化等功能。詳細的使用說明請參閱 `Firefox Profiler"
+" 文件 <https://profiler.firefox.com/docs/#/>`__。"
 
 #: ../../library/profiling.sampling.rst:1148
 msgid ""
@@ -2002,6 +2165,8 @@ msgid ""
 "JSON file. The profiler runs entirely client-side, so your profiling data "
 "never leaves your machine."
 msgstr ""
+"若要使用輸出結果，請在瀏覽器中開啟 Firefox Profiler 並載入該 JSON "
+"檔案。此分析器完全在用戶端執行，因此你的效能分析資料永遠不會離開你的電腦。"
 
 #: ../../library/profiling.sampling.rst:1152
 msgid ""
@@ -2010,56 +2175,58 @@ msgid ""
 "model. The profiler emits interval markers that appear as colored bands in "
 "the Firefox Profiler timeline:"
 msgstr ""
+"Gecko 格式會自動收集關於 GIL 狀態與 CPU 活動的額外詮釋資料，以支援 Python 執行緒模型特有的分析功能。分析器會發出區間標記，在 "
+"Firefox Profiler 時間軸中顯示為彩色帶狀區塊："
 
 #: ../../library/profiling.sampling.rst:1157
 msgid ""
 "**GIL markers**: show when threads hold or release the global interpreter "
 "lock"
-msgstr ""
+msgstr "**GIL 標記** ：顯示執行緒何時持有或釋放全域直譯器鎖"
 
 #: ../../library/profiling.sampling.rst:1158
 msgid "**CPU markers**: show when threads are executing on CPU versus idle"
-msgstr ""
+msgstr "**CPU 標記** ：顯示執行緒何時在 CPU 上執行、何時閒置"
 
 #: ../../library/profiling.sampling.rst:1159
 msgid ""
 "**Code type markers**: distinguish Python code from native (C extension) code"
-msgstr ""
+msgstr "**程式碼類型標記** ：區分 Python 程式碼與原生（C 擴充）程式碼"
 
 #: ../../library/profiling.sampling.rst:1160
 msgid "**GC markers**: indicate garbage collection activity"
-msgstr ""
+msgstr "**GC 標記** ：表示垃圾回收活動"
 
 #: ../../library/profiling.sampling.rst:1162
 msgid ""
 "For this reason, the :option:`--mode` option is not available with Gecko "
 "format; all relevant data is captured automatically."
-msgstr ""
+msgstr "因此，:option:`--mode` 選項不適用於 Gecko 格式；所有相關資料都會自動擷取。"
 
 #: ../../library/profiling.sampling.rst:1165
 msgid "Firefox Profiler Call Tree view"
-msgstr ""
+msgstr "Firefox Profiler 呼叫樹檢視"
 
 #: ../../library/profiling.sampling.rst:1170
 msgid ""
 "The Call Tree view shows the complete call hierarchy with sample counts and "
 "percentages. The sidebar displays detailed statistics for the selected "
 "function including running time and sample distribution."
-msgstr ""
+msgstr "呼叫樹 (Call Tree) 檢視會顯示完整的呼叫階層，並附上樣本數與百分比。側邊欄會顯示所選函式的詳細統計資料，包括執行時間與樣本分布。"
 
 #: ../../library/profiling.sampling.rst:1174
 msgid "Firefox Profiler Flame Graph view"
-msgstr ""
+msgstr "Firefox Profiler 火焰圖檢視"
 
 #: ../../library/profiling.sampling.rst:1179
 msgid ""
 "The Flame Graph visualization shows call stacks as nested rectangles. "
 "Functions names are visible in the call hierarchy."
-msgstr ""
+msgstr "火焰圖 (Flame Graph) 視覺化以巢狀矩形呈現呼叫堆疊。函式名稱會顯示在呼叫階層中。"
 
 #: ../../library/profiling.sampling.rst:1182
 msgid "Firefox Profiler Marker Chart with opcodes"
-msgstr ""
+msgstr "帶有操作碼的 Firefox Profiler 標記圖表"
 
 #: ../../library/profiling.sampling.rst:1187
 msgid ""
@@ -2068,16 +2235,19 @@ msgid ""
 "``BINARY_OP_ADD_FLOAT``, ``CALL_PY_EXACT_ARGS``, and ``CALL_LIST_APPEND`` "
 "appear as markers showing execution over time."
 msgstr ""
+"標記圖表 (Marker Chart) 會顯示區間標記，包括 CPU 狀態、GIL 狀態與操作碼。啟用 ``--opcodes`` "
+"時，``BINARY_OP_ADD_FLOAT``\\ 、``CALL_PY_EXACT_ARGS`` 和 ``CALL_LIST_APPEND`` "
+"等位元組碼指令會以標記形式出現，呈現隨時間變化的執行情況。"
 
 #: ../../library/profiling.sampling.rst:1194
 msgid "Heatmap format"
-msgstr ""
+msgstr "熱圖格式"
 
 #: ../../library/profiling.sampling.rst:1196
 msgid ""
 "Heatmap format (:option:`--heatmap`) generates an interactive HTML "
 "visualization showing sample counts at the source line level::"
-msgstr ""
+msgstr "熱圖格式 (:option:`--heatmap`) 會產生互動式 HTML 視覺化，以原始碼行為單位顯示樣本數： ::"
 
 #: ../../library/profiling.sampling.rst:1199
 msgid ""
@@ -2089,14 +2259,14 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:1202
 msgid "Tachyon heatmap visualization"
-msgstr ""
+msgstr "Tachyon 熱圖視覺化"
 
 #: ../../library/profiling.sampling.rst:1207
 msgid ""
 "The heatmap overlays sample counts directly on your source code. Lines are "
 "color-coded from cool (few samples) to hot (many samples). Navigation "
 "buttons (▲▼) let you jump between callers and callees."
-msgstr ""
+msgstr "熱圖會將樣本數直接疊加在你的原始碼上。各行依冷（樣本少）到熱（樣本多）以顏色標示。導覽按鈕 (▲▼) 讓你在呼叫者與被呼叫者之間跳轉。"
 
 #: ../../library/profiling.sampling.rst:1211
 msgid ""
@@ -2104,6 +2274,8 @@ msgid ""
 "directory containing HTML files for each profiled source file. If no output "
 "path is specified, the directory is named ``heatmap_PID``."
 msgstr ""
+"不同於產生單一檔案的其他格式，熱圖輸出會建立一個目錄，其中包含每個被分析之原始碼檔案的 HTML 檔案。如果未指定輸出路徑，目錄會命名為 "
+"``heatmap_PID``\\ 。"
 
 #: ../../library/profiling.sampling.rst:1215
 msgid ""
@@ -2113,20 +2285,21 @@ msgid ""
 "in cool colors. This view helps pinpoint exactly which lines of code are "
 "responsible for time consumption."
 msgstr ""
+"熱圖視覺化會以漸層色彩顯示你的原始碼，表示每一行收集到多少樣本。熱的行（樣本多）以暖色顯示，冷的行（樣本少或沒有樣本）則以冷色顯示。此檢視有助於精確找出哪幾行程式碼耗用了時間。"
 
 #: ../../library/profiling.sampling.rst:1221
 msgid "The heatmap interface provides several interactive features:"
-msgstr ""
+msgstr "熱圖介面提供數種互動功能："
 
 #: ../../library/profiling.sampling.rst:1223
 msgid ""
 "**Coloring modes**: toggle between \"Self Time\" (direct execution) and "
 "\"Total Time\" (cumulative, including time in called functions)"
-msgstr ""
+msgstr "**著色模式** ：在「Self Time」（直接執行）與「Total Time」（累計，包括花在被呼叫函式中的時間）之間切換"
 
 #: ../../library/profiling.sampling.rst:1225
 msgid "**Cold code filtering**: show all lines or only lines with samples"
-msgstr ""
+msgstr "**冷程式碼篩選** ：顯示所有行，或只顯示有樣本的行"
 
 #: ../../library/profiling.sampling.rst:1226
 msgid ""
@@ -2135,43 +2308,45 @@ msgid ""
 "code. When multiple functions called or were called from a line, a menu "
 "appears showing all options with their sample counts."
 msgstr ""
+"**呼叫圖導覽** ：每一行都會顯示導覽按鈕（▲ 表示呼叫者，▼ "
+"表示被呼叫者），讓你追蹤程式碼中的執行路徑。當某一行呼叫了或被多個函式呼叫時，會出現一個選單，列出所有選項及其樣本數。"
 
 #: ../../library/profiling.sampling.rst:1230
 msgid ""
 "**Scroll minimap**: a vertical overview showing the heat distribution across "
 "the entire file"
-msgstr ""
+msgstr "**捲動小地圖** ：以垂直概覽顯示整個檔案的熱度分布"
 
 #: ../../library/profiling.sampling.rst:1232
 msgid ""
 "**Hierarchical index**: files organized by type (stdlib, site-packages, "
 "project) with aggregate sample counts per folder"
-msgstr ""
+msgstr "**階層式索引** ：檔案依類型（stdlib、site-packages、專案）分類，並顯示每個資料夾的樣本總數"
 
 #: ../../library/profiling.sampling.rst:1234
 msgid "**Dark/light theme**: toggle with preference saved across sessions"
-msgstr ""
+msgstr "**深色／淺色主題** ：可切換，偏好設定會跨工作階段保存"
 
 #: ../../library/profiling.sampling.rst:1235
 msgid "**Line linking**: click line numbers to create shareable URLs"
-msgstr ""
+msgstr "**行連結** ：點擊行號可建立可分享的 URL"
 
 #: ../../library/profiling.sampling.rst:1237
 msgid ""
 "When opcode-level profiling is enabled with :option:`--opcodes`, each hot "
 "line can be expanded to show which bytecode instructions consumed time:"
-msgstr ""
+msgstr "使用 :option:`--opcodes` 啟用操作碼層級的效能分析時，每個熱的行都可以展開，顯示哪些位元組碼指令耗用了時間："
 
 #: ../../library/profiling.sampling.rst:1240
 msgid "Heatmap with expanded bytecode panel"
-msgstr ""
+msgstr "展開位元組碼面板的熱圖"
 
 #: ../../library/profiling.sampling.rst:1245
 msgid ""
 "Expanding a hot line reveals the bytecode instructions executed, including "
 "specialized variants. The panel shows sample counts per instruction and the "
 "overall specialization percentage for the line."
-msgstr ""
+msgstr "展開熱的行會顯示所執行的位元組碼指令，包括特化變體。此面板會顯示每個指令的樣本數，以及該行整體的特化百分比。"
 
 #: ../../library/profiling.sampling.rst:1251
 msgid ""
@@ -2188,16 +2363,17 @@ msgid ""
 "heatmaps provide an intuitive view that shows exactly where time is spent "
 "without requiring interpretation of hierarchical visualizations."
 msgstr ""
+"當你知道哪個檔案有效能問題、但需要找出具體是哪幾行時，熱圖特別有用。許多開發者偏好此格式，因為它直接對應到原始碼，易於閱讀與瀏覽。對於較小的腳本與聚焦的分析，熱圖提供了直觀的檢視，能準確顯示時間花在哪裡，而不需要解讀階層式的視覺化。"
 
 #: ../../library/profiling.sampling.rst:1262
 msgid "Binary format"
-msgstr ""
+msgstr "二進位格式"
 
 #: ../../library/profiling.sampling.rst:1264
 msgid ""
 "Binary format (:option:`--binary`) produces a compact binary file for "
 "efficient storage of profiling data::"
-msgstr ""
+msgstr "二進位格式 (:option:`--binary`) 會產生精簡的二進位檔案，以有效率地儲存效能分析資料： ::"
 
 #: ../../library/profiling.sampling.rst:1267
 msgid ""
@@ -2209,22 +2385,22 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:1270
 msgid "The :option:`--compression` option controls data compression:"
-msgstr ""
+msgstr ":option:`--compression` 選項控制資料壓縮方式："
 
 #: ../../library/profiling.sampling.rst:1272
 msgid ""
 "``auto`` (default): Use zstd compression if available, otherwise no "
 "compression"
-msgstr ""
+msgstr "``auto``\\ （預設）：若可用則使用 zstd 壓縮，否則不壓縮"
 
 #: ../../library/profiling.sampling.rst:1274
 msgid ""
 "``zstd``: Force zstd compression (requires :mod:`compression.zstd` support)"
-msgstr ""
+msgstr "``zstd``\\ ：強制使用 zstd 壓縮（需要 :mod:`compression.zstd` 的支援）"
 
 #: ../../library/profiling.sampling.rst:1275
 msgid "``none``: Disable compression"
-msgstr ""
+msgstr "``none``\\ ：停用壓縮"
 
 #: ../../library/profiling.sampling.rst:1279
 msgid ""
@@ -2239,10 +2415,12 @@ msgid ""
 "To analyze binary profiles, use the :ref:`replay command <replay-command>` "
 "to convert them to other formats like flame graphs or pstats output."
 msgstr ""
+"若要分析二進位效能分析檔，請使用 :ref:`replay 命令 <replay-command>`\\ 將其轉換為火焰圖或 pstats "
+"輸出等其他格式。"
 
 #: ../../library/profiling.sampling.rst:1286
 msgid "Record and replay workflow"
-msgstr ""
+msgstr "記錄與重播流程"
 
 #: ../../library/profiling.sampling.rst:1288
 msgid ""
@@ -2251,33 +2429,35 @@ msgid ""
 "generating visualizations during profiling, you capture raw data to a "
 "compact binary file and convert it to different formats later."
 msgstr ""
+"二進位格式結合 replay "
+"命令，可實現將資料擷取與分析分開的「記錄後重播」流程。你不必在效能分析期間產生視覺化，而是將原始資料擷取到精簡的二進位檔案中，之後再轉換成不同的格式。"
 
 #: ../../library/profiling.sampling.rst:1293
 msgid "This approach has three main benefits:"
-msgstr ""
+msgstr "這種做法有三個主要好處："
 
 #: ../../library/profiling.sampling.rst:1295
 msgid ""
 "Sampling runs faster because the work of building data structures for "
 "visualization is deferred until replay."
-msgstr ""
+msgstr "取樣執行得更快，因為建構視覺化所需資料結構的工作會延後到重播時才進行。"
 
 #: ../../library/profiling.sampling.rst:1297
 msgid ""
 "A single binary capture can be converted to multiple output formats without "
 "re-profiling: pstats for a quick overview, flame graph for visual "
 "exploration, heatmap for line-level detail."
-msgstr ""
+msgstr "單一次二進位擷取可以轉換成多種輸出格式，而不需要重新進行效能分析：pstats 用於快速概覽、火焰圖用於視覺化探索、熱圖用於逐行細節。"
 
 #: ../../library/profiling.sampling.rst:1300
 msgid ""
 "Binary files are compact and easy to share with colleagues who can convert "
 "them to their preferred format."
-msgstr ""
+msgstr "二進位檔案精簡且易於分享給同事，他們可以將其轉換成自己偏好的格式。"
 
 #: ../../library/profiling.sampling.rst:1303
 msgid "A typical workflow::"
-msgstr ""
+msgstr "典型的流程： ::"
 
 #: ../../library/profiling.sampling.rst:1305
 msgid ""
@@ -2301,13 +2481,13 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:1315
 msgid "Live mode"
-msgstr ""
+msgstr "即時模式"
 
 #: ../../library/profiling.sampling.rst:1317
 msgid ""
 "Live mode (:option:`--live`) provides a terminal-based real-time view of "
 "profiling data, similar to the ``top`` command for system processes::"
-msgstr ""
+msgstr "即時模式 (:option:`--live`) 提供以終端機為基礎的效能分析資料即時檢視，類似用於系統行程的 ``top`` 命令： ::"
 
 #: ../../library/profiling.sampling.rst:1320
 msgid ""
@@ -2319,13 +2499,13 @@ msgstr ""
 
 #: ../../library/profiling.sampling.rst:1325
 msgid "Tachyon live mode showing all threads"
-msgstr ""
+msgstr "顯示所有執行緒的 Tachyon 即時模式"
 
 #: ../../library/profiling.sampling.rst:1333
 msgid ""
 "Live mode displays real-time profiling statistics, showing combined data "
 "from multiple threads in a multi-threaded application."
-msgstr ""
+msgstr "即時模式會顯示即時的效能分析統計資料，並在多執行緒應用程式中呈現多個執行緒的合併資料。"
 
 #: ../../library/profiling.sampling.rst:1336
 msgid ""
@@ -2335,6 +2515,8 @@ msgid ""
 "least 60 columns wide and 12 lines tall; larger terminals display more "
 "columns."
 msgstr ""
+"畫面會隨著新樣本到來而持續更新，顯示目前最熱門的函式。此模式需要 :mod:`curses` 模組，該模組在類 Unix 系統上可用，但在 Windows"
+" 上無法使用。終端機至少須有 60 欄寬、12 行高；較大的終端機會顯示更多欄位。"
 
 #: ../../library/profiling.sampling.rst:1341
 msgid ""
@@ -2343,6 +2525,8 @@ msgid ""
 "time). The main table shows function statistics with the currently sorted "
 "column indicated by an arrow (▼)."
 msgstr ""
+"標頭會顯示前 3 個最熱門的函式、取樣效率指標以及執行緒狀態統計資料（持有 GIL 的百分比、CPU 使用率、GC "
+"時間）。主表格顯示函式統計資料，目前用於排序的欄位會以箭頭 (▼) 標示。"
 
 #: ../../library/profiling.sampling.rst:1346
 msgid ""
@@ -2352,24 +2536,26 @@ msgid ""
 "executing most frequently, including specialized variants and their base "
 "opcodes."
 msgstr ""
+"啟用 :option:`--opcodes` "
+"時，主表格下方會多出一個操作碼面板，顯示目前所選函式的指令層級統計資料。此面板會顯示哪些位元組碼指令執行得最頻繁，包括特化變體及其基礎操作碼。"
 
 #: ../../library/profiling.sampling.rst:1353
 msgid "Tachyon live mode with opcode panel"
-msgstr ""
+msgstr "帶有操作碼面板的 Tachyon 即時模式"
 
 #: ../../library/profiling.sampling.rst:1361
 msgid ""
 "Live mode with ``--opcodes`` enabled shows an opcode panel with a bytecode "
 "instruction breakdown for the selected function."
-msgstr ""
+msgstr "啟用 ``--opcodes`` 的即時模式會顯示操作碼面板，列出所選函式的位元組碼指令細目。"
 
 #: ../../library/profiling.sampling.rst:1366
 msgid "Keyboard commands"
-msgstr ""
+msgstr "鍵盤命令"
 
 #: ../../library/profiling.sampling.rst:1368
 msgid "Within live mode, keyboard commands control the display:"
-msgstr ""
+msgstr "在即時模式中，可用鍵盤命令控制顯示畫面："
 
 #: ../../library/profiling.sampling.rst:1370
 msgid ":kbd:`q`"
@@ -2377,7 +2563,7 @@ msgstr ":kbd:`q`"
 
 #: ../../library/profiling.sampling.rst:1371
 msgid "Quit the profiler and return to the shell."
-msgstr ""
+msgstr "結束分析器並回到 shell。"
 
 #: ../../library/profiling.sampling.rst:1373
 msgid ":kbd:`s` / :kbd:`S`"
@@ -2387,7 +2573,7 @@ msgstr ":kbd:`s` / :kbd:`S`"
 msgid ""
 "Cycle through sort orders forward/backward (sample count, percentage, total "
 "time, cumulative percentage, cumulative time)."
-msgstr ""
+msgstr "向前／向後循環切換排序方式（樣本數、百分比、總時間、累計百分比、累計時間）。"
 
 #: ../../library/profiling.sampling.rst:1377
 msgid ":kbd:`p`"
@@ -2398,7 +2584,7 @@ msgid ""
 "Pause or resume display updates. Sampling continues in the background while "
 "the display is paused, so you can freeze the view to examine results without "
 "stopping data collection."
-msgstr ""
+msgstr "暫停或繼續更新畫面。畫面暫停時取樣仍會在背景繼續進行，因此你可以凍結畫面來檢視結果，而不必停止資料收集。"
 
 #: ../../library/profiling.sampling.rst:1382
 msgid ":kbd:`r`"
@@ -2408,7 +2594,7 @@ msgstr ":kbd:`r`"
 msgid ""
 "Reset all statistics and start fresh. This is disabled after profiling "
 "finishes to prevent accidental data loss."
-msgstr ""
+msgstr "重設所有統計資料並重新開始。效能分析結束後此功能會停用，以防意外遺失資料。"
 
 #: ../../library/profiling.sampling.rst:1386
 msgid ":kbd:`/`"
@@ -2421,6 +2607,8 @@ msgid ""
 "a pattern and press Enter to apply, or Escape to cancel. Glob patterns and "
 "regular expressions are not supported."
 msgstr ""
+"進入篩選模式，依名稱搜尋函式。篩選器會對檔名與函式名稱進行不分大小寫的子字串比對。輸入模式後按 Enter 套用，或按 Escape 取消。不支援 "
+"glob 模式與正規表示式。"
 
 #: ../../library/profiling.sampling.rst:1392
 msgid ":kbd:`c`"
@@ -2428,7 +2616,7 @@ msgstr ":kbd:`c`"
 
 #: ../../library/profiling.sampling.rst:1393
 msgid "Clear the current filter and show all functions again."
-msgstr ""
+msgstr "清除目前的篩選條件並重新顯示所有函式。"
 
 #: ../../library/profiling.sampling.rst:1395
 msgid ":kbd:`t`"
@@ -2440,16 +2628,18 @@ msgid ""
 "thread mode, a thread counter (for example, ``1/4``) appears showing your "
 "position among the available threads."
 msgstr ""
+"在檢視所有執行緒的合併統計資料與各別執行緒的統計資料之間切換。在各別執行緒模式下，會出現執行緒計數器（例如 ``1/4``\\ "
+"），顯示你目前位於可用執行緒中的哪一個。"
 
 #: ../../library/profiling.sampling.rst:1400
 msgid ":kbd:`←` :kbd:`→` or :kbd:`↑` :kbd:`↓`"
-msgstr ""
+msgstr ":kbd:`←` :kbd:`→` or :kbd:`↑` :kbd:`↓`"
 
 #: ../../library/profiling.sampling.rst:1401
 msgid ""
 "In per-thread view, navigate between threads. Navigation wraps around from "
 "the last thread to the first and vice versa."
-msgstr ""
+msgstr "在各別執行緒檢視中，於執行緒之間切換。導覽會循環，從最後一個執行緒回到第一個，反之亦然。"
 
 #: ../../library/profiling.sampling.rst:1404
 msgid ":kbd:`+` / :kbd:`-`"
@@ -2461,6 +2651,8 @@ msgid ""
 "Hz, very responsive) to 1.0 second (1 Hz, lower overhead). Faster refresh "
 "rates use more CPU. The default is 0.1 seconds (10 Hz)."
 msgstr ""
+"提高或降低畫面更新頻率。範圍為 0.05 秒（20 Hz，反應非常靈敏）到 1.0 秒（1 Hz，額外負擔較低）。更新頻率越快，使用的 CPU "
+"越多。預設為 0.1 秒 (10 Hz)。"
 
 #: ../../library/profiling.sampling.rst:1409
 msgid ":kbd:`x`"
@@ -2471,26 +2663,26 @@ msgid ""
 "Toggle trend indicators that show whether functions are becoming hotter or "
 "cooler over time. When enabled, increasing metrics appear in green and "
 "decreasing metrics appear in red, comparing each update to the previous one."
-msgstr ""
+msgstr "切換趨勢指示器，顯示函式隨時間變得更熱或更冷。啟用後，每次更新都會與前一次比較，上升的指標以綠色顯示，下降的指標以紅色顯示。"
 
 #: ../../library/profiling.sampling.rst:1414
 msgid ":kbd:`h` or :kbd:`?`"
-msgstr ""
+msgstr ":kbd:`h` 或 :kbd:`?`"
 
 #: ../../library/profiling.sampling.rst:1415
 msgid "Show the help screen with all available commands."
-msgstr ""
+msgstr "顯示列出所有可用命令的說明畫面。"
 
 #: ../../library/profiling.sampling.rst:1417
 msgid ":kbd:`j` / :kbd:`k` (or :kbd:`Up` / :kbd:`Down`)"
-msgstr ""
+msgstr ":kbd:`j` / :kbd:`k`\\ （或 :kbd:`Up` / :kbd:`Down`\\ ）"
 
 #: ../../library/profiling.sampling.rst:1418
 msgid ""
 "Navigate through opcode entries in the opcode panel (when ``--opcodes`` is "
 "enabled). These keys scroll through the instruction-level statistics for the "
 "currently selected function."
-msgstr ""
+msgstr "在操作碼面板中瀏覽操作碼項目（啟用 ``--opcodes`` 時）。這些按鍵可捲動瀏覽目前所選函式的指令層級統計資料。"
 
 #: ../../library/profiling.sampling.rst:1422
 msgid ""
@@ -2499,6 +2691,8 @@ msgid ""
 "You can still navigate, sort, and filter the results before "
 "pressing :kbd:`q` to exit."
 msgstr ""
+"效能分析結束時（持續時間到期或目標行程結束），畫面會顯示「PROFILING COMPLETE」橫幅並凍結最終結果。在按下 :kbd:`q` "
+"離開之前，你仍然可以瀏覽、排序及篩選結果。"
 
 #: ../../library/profiling.sampling.rst:1426
 msgid ""
@@ -2506,10 +2700,12 @@ msgid ""
 "collapsed`, :option:`--flamegraph`, and so on) because it uses an "
 "interactive terminal interface rather than producing file output."
 msgstr ""
+"即時模式與輸出格式選項（:option:`--collapsed`\\ 、:option:`--flamegraph` "
+"等）不相容，因為它使用互動式終端介面，而不是產生檔案輸出。"
 
 #: ../../library/profiling.sampling.rst:1432
 msgid "Async-aware profiling"
-msgstr ""
+msgstr "async 感知的效能分析"
 
 #: ../../library/profiling.sampling.rst:1434
 msgid ""
@@ -2517,6 +2713,8 @@ msgid ""
 "(:option:`--async-aware`) that reconstructs call stacks based on the task "
 "structure rather than the raw Python frames::"
 msgstr ""
+"對於使用 :mod:`asyncio` 的程式，分析器提供 async 感知模式 (:option:`--async-"
+"aware`)，會根據任務結構而非原始的 Python 幀來重建呼叫堆疊： ::"
 
 #: ../../library/profiling.sampling.rst:1438
 msgid "python -m profiling.sampling run --async-aware async_script.py"
@@ -2529,6 +2727,8 @@ msgid ""
 "coroutines. Async-aware mode addresses this by tracking which task is "
 "running and presenting stacks that reflect the ``await`` chain."
 msgstr ""
+"對非同步程式碼進行標準效能分析可能會令人困惑，因為實體呼叫堆疊經常顯示的是事件迴圈的內部細節，而非你的協程的邏輯流程。async "
+"感知模式透過追蹤正在執行的任務，並呈現反映 ``await`` 鏈的堆疊來解決這個問題。"
 
 #: ../../library/profiling.sampling.rst:1445
 msgid ""
@@ -2572,16 +2772,18 @@ msgid ""
 "module loaded. If you profile a script before it imports asyncio, async-"
 "aware mode will not be able to capture task information."
 msgstr ""
+"async 感知的效能分析需要目標行程已載入 :mod:`asyncio` 模組。如果你在腳本引入 asyncio 之前就對其進行效能分析，async "
+"感知模式將無法擷取任務資訊。"
 
 #: ../../library/profiling.sampling.rst:1472
 msgid "Async modes"
-msgstr ""
+msgstr "async 模式"
 
 #: ../../library/profiling.sampling.rst:1474
 msgid ""
 "The :option:`--async-mode` option controls which tasks appear in the "
 "profile::"
-msgstr ""
+msgstr ":option:`--async-mode` 選項控制哪些任務會出現在效能分析結果中： ::"
 
 #: ../../library/profiling.sampling.rst:1476
 msgid ""
@@ -2601,6 +2803,8 @@ msgid ""
 "currently executing on the CPU is profiled. This shows where your program is "
 "actively spending time and is the typical choice for performance analysis."
 msgstr ""
+"使用 :option:`--async-mode`\\ ``=running``\\ （預設值）時，只會分析目前正在 CPU "
+"上執行的任務。這會顯示程式實際花費時間的地方，是效能分析的典型選擇。"
 
 #: ../../library/profiling.sampling.rst:1483
 msgid ""
@@ -2609,10 +2813,12 @@ msgid ""
 "understanding what your program is waiting on, but produces larger profiles "
 "since every suspended task appears in each sample."
 msgstr ""
+"使用 :option:`--async-mode`\\ ``=all`` 時，暫停中的任務（正在等待 "
+"I/O、鎖或其他任務）也會被納入。此模式有助於了解程式正在等待什麼，但由於每個暫停中的任務都會出現在每個樣本中，產生的效能分析結果也會較大。"
 
 #: ../../library/profiling.sampling.rst:1490
 msgid "Task markers and stack reconstruction"
-msgstr ""
+msgstr "任務標記與堆疊重建"
 
 #: ../../library/profiling.sampling.rst:1492
 msgid ""
@@ -2621,6 +2827,8 @@ msgid ""
 "to show the task structure. The task name appears as the function name in "
 "these frames."
 msgstr ""
+"在 async 感知的效能分析結果中，你會看到標示 asyncio 任務之間邊界的 ``<task>`` "
+"幀。這些是分析器為了呈現任務結構而插入的合成幀。任務名稱會作為這些幀中的函式名稱出現。"
 
 #: ../../library/profiling.sampling.rst:1497
 msgid ""
@@ -2630,6 +2838,8 @@ msgid ""
 "Tasks being awaited by other tasks appear as part of their awaiter's stack "
 "instead."
 msgstr ""
+"當某個任務等待另一個任務時，分析器會依循 ``await`` "
+"關係重建邏輯呼叫鏈。只有「葉」任務（目前沒有其他任務在等待的任務）會產生自己的堆疊項目。正被其他任務等待的任務，則會作為等待者堆疊的一部分出現。"
 
 #: ../../library/profiling.sampling.rst:1502
 msgid ""
@@ -2639,10 +2849,12 @@ msgid ""
 "indicates that alternate execution paths exist but are not shown in this "
 "particular stack."
 msgstr ""
+"如果某個任務有多個等待者（任務圖中的菱形模式），分析器會以確定性的方式選擇其中一個父任務，並在任務標記上註明父任務的數量，例如 ``MyTask (2 "
+"parents)``\\ 。這表示存在其他的執行路徑，只是沒有顯示在這個堆疊中。"
 
 #: ../../library/profiling.sampling.rst:1509
 msgid "Option restrictions"
-msgstr ""
+msgstr "選項限制"
 
 #: ../../library/profiling.sampling.rst:1511
 msgid ""
@@ -2650,6 +2862,9 @@ msgid ""
 "incompatible with: :option:`--native`, :option:`--no-gc`, :option:`--all-"
 "threads`, and :option:`--mode`\\ ``=cpu`` or :option:`--mode`\\ ``=gil``."
 msgstr ""
+"async 感知模式使用不同的堆疊重建機制，與下列選項不相容：:option:`--native`\\ 、:option:`--no-gc`\\ "
+"、:option:`--all-threads`\\ ，以及 :option:`--mode`\\ ``=cpu`` 或 "
+":option:`--mode`\\ ``=gil``\\ 。"
 
 #: ../../library/profiling.sampling.rst:1517
 msgid "Command-line interface"
@@ -2657,57 +2872,57 @@ msgstr "命令列介面"
 
 #: ../../library/profiling.sampling.rst:1521
 msgid "The complete command-line interface for reference."
-msgstr ""
+msgstr "完整的命令列介面參考。"
 
 #: ../../library/profiling.sampling.rst:1525
 msgid "Global options"
-msgstr ""
+msgstr "全域選項"
 
 #: ../../library/profiling.sampling.rst:1529
 msgid "Run and profile a Python script or module."
-msgstr ""
+msgstr "執行 Python 腳本或模組並對其進行效能分析。"
 
 #: ../../library/profiling.sampling.rst:1533
 msgid "Attach to and profile a running process by PID."
-msgstr ""
+msgstr "依 PID 附加到正在執行的行程並對其進行效能分析。"
 
 #: ../../library/profiling.sampling.rst:1537
 msgid "Print a single one-shot snapshot of a running process's Python stack."
-msgstr ""
+msgstr "印出正在執行之行程的 Python 堆疊的一次性快照。"
 
 #: ../../library/profiling.sampling.rst:1541
 msgid "Convert a binary profile file to another output format."
-msgstr ""
+msgstr "將二進位效能分析檔案轉換為其他輸出格式。"
 
 #: ../../library/profiling.sampling.rst:1545
 msgid "Dump options"
-msgstr ""
+msgstr "傾印選項"
 
 #: ../../library/profiling.sampling.rst:1547
 msgid "The following options apply to the ``dump`` subcommand:"
-msgstr ""
+msgstr "以下選項適用於 ``dump`` 子命令："
 
 #: ../../library/profiling.sampling.rst:1551
 msgid "Dump all threads in the target process instead of just the main thread."
-msgstr ""
+msgstr "傾印目標行程中的所有執行緒，而非只有主執行緒。"
 
 #: ../../library/profiling.sampling.rst:1555
 #: ../../library/profiling.sampling.rst:1602
 msgid "Include ``<native>`` frames for non-Python code."
-msgstr ""
+msgstr "為非 Python 程式碼加入 ``<native>`` 幀。"
 
 #: ../../library/profiling.sampling.rst:1559
 msgid "Exclude ``<GC>`` frames for active garbage collection."
-msgstr ""
+msgstr "排除表示垃圾回收進行中的 ``<GC>`` 幀。"
 
 #: ../../library/profiling.sampling.rst:1563
 msgid "Show bytecode opcode names when available."
-msgstr ""
+msgstr "在可取得時顯示位元組碼操作碼名稱。"
 
 #: ../../library/profiling.sampling.rst:1567
 msgid ""
 "Reconstruct the stack across ``await`` boundaries for asyncio applications."
-msgstr ""
+msgstr "為 asyncio 應用程式跨越 ``await`` 邊界重建堆疊。"
 
 #: ../../library/profiling.sampling.rst:1572
 msgid ""
@@ -2715,40 +2930,42 @@ msgid ""
 "including waiting). Defaults to ``all`` for ``dump``. Requires :option:`--"
 "async-aware`."
 msgstr ""
+"async 堆疊模式：``running``\\ （只有正在執行的任務）或 ``all``\\ （所有任務，包括等待中的任務）。``dump`` "
+"的預設值為 ``all``\\ 。需要 :option:`--async-aware`\\ 。"
 
 #: ../../library/profiling.sampling.rst:1578
 msgid "Pause all threads in the target process while reading the stack."
-msgstr ""
+msgstr "讀取堆疊時暫停目標行程中的所有執行緒。"
 
 #: ../../library/profiling.sampling.rst:1582
 msgid "Sampling options"
-msgstr ""
+msgstr "取樣選項"
 
 #: ../../library/profiling.sampling.rst:1586
 msgid ""
 "Sampling rate (for example, ``10000``, ``10khz``, ``10k``). Default: "
 "``1khz``."
-msgstr ""
+msgstr "取樣率（例如 ``10000``\\ 、``10khz``\\ 、``10k``\\ ）。預設值：``1khz``\\ 。"
 
 #: ../../library/profiling.sampling.rst:1590
 msgid "Profiling duration in seconds. Default: run to completion."
-msgstr ""
+msgstr "效能分析的持續時間（秒）。預設：執行至結束。"
 
 #: ../../library/profiling.sampling.rst:1594
 msgid "Sample all threads, not just the main thread."
-msgstr ""
+msgstr "對所有執行緒取樣，而非只有主執行緒。"
 
 #: ../../library/profiling.sampling.rst:1598
 msgid "Display sampling statistics during profiling."
-msgstr ""
+msgstr "在效能分析期間顯示取樣統計資料。"
 
 #: ../../library/profiling.sampling.rst:1606
 msgid "Exclude ``<GC>`` frames for garbage collection."
-msgstr ""
+msgstr "排除表示垃圾回收的 ``<GC>`` 幀。"
 
 #: ../../library/profiling.sampling.rst:1610
 msgid "Enable async-aware profiling for asyncio programs."
-msgstr ""
+msgstr "為 asyncio 程式啟用 async 感知的效能分析。"
 
 #: ../../library/profiling.sampling.rst:1614
 msgid ""
@@ -2757,12 +2974,14 @@ msgid ""
 "Compatible with ``--live``, ``--flamegraph``, ``--heatmap``, and ``--gecko`` "
 "formats only."
 msgstr ""
+"收集位元組碼操作碼資訊，以進行指令層級的效能分析。顯示正在執行哪些位元組碼指令，包括特化版本。僅可與 ``--live``\\ "
+"、``--flamegraph``\\ 、``--heatmap`` 和 ``--gecko`` 格式搭配使用。"
 
 #: ../../library/profiling.sampling.rst:1621
 msgid ""
 "Also profile subprocesses. Each subprocess gets its own profiler instance "
 "and output file. Incompatible with ``--live``."
-msgstr ""
+msgstr "同時對子行程進行效能分析。每個子行程都有自己的分析器實例與輸出檔案。與 ``--live`` 不相容。"
 
 #: ../../library/profiling.sampling.rst:1626
 msgid ""
@@ -2770,10 +2989,12 @@ msgid ""
 "traces at the cost of slowing down the target. Use with longer intervals "
 "(1000 µs or higher) to minimize impact. See :ref:`blocking-mode` for details."
 msgstr ""
+"在每次取樣期間暫停目標行程。這能確保堆疊追蹤的一致性，代價是會拖慢目標行程。請搭配較長的間隔（1000 µs 或更高）使用，以將影響降到最低。詳情請參閱 "
+":ref:`blocking-mode`\\ 。"
 
 #: ../../library/profiling.sampling.rst:1633
 msgid "Mode options"
-msgstr ""
+msgstr "模式選項"
 
 #: ../../library/profiling.sampling.rst:1637
 msgid ""
@@ -2781,55 +3002,58 @@ msgid ""
 "``cpu``, ``gil``, and ``exception`` modes are incompatible with ``--async-"
 "aware``."
 msgstr ""
+"取樣模式：``wall``\\ （預設）、``cpu``\\ 、``gil`` 或 ``exception``\\ 。``cpu``\\ 、``gil``"
+" 和 ``exception`` 模式與 ``--async-aware`` 不相容。"
 
 #: ../../library/profiling.sampling.rst:1643
 msgid ""
 "Async profiling mode: ``running`` (default) or ``all``. Requires ``--async-"
 "aware``."
-msgstr ""
+msgstr "async 效能分析模式：``running``\\ （預設）或 ``all``\\ 。需要 ``--async-aware``\\ 。"
 
 #: ../../library/profiling.sampling.rst:1648
 msgid "Output options"
-msgstr ""
+msgstr "輸出選項"
 
 #: ../../library/profiling.sampling.rst:1652
 msgid ""
 "Generate pstats statistics. This is the default. When written to stdout, the "
 "output is a text table; with :option:`-o`, it is a binary pstats file."
 msgstr ""
+"產生 pstats 統計資料。這是預設值。寫入 stdout 時，輸出為文字表格；使用 :option:`-o` 時則為二進位 pstats 檔案。"
 
 #: ../../library/profiling.sampling.rst:1658
 msgid "Generate collapsed stack format for external flame graph tools."
-msgstr ""
+msgstr "產生供外部火焰圖工具使用的摺疊堆疊格式。"
 
 #: ../../library/profiling.sampling.rst:1662
 msgid "Generate self-contained HTML flame graph."
-msgstr ""
+msgstr "產生獨立的 HTML 火焰圖。"
 
 #: ../../library/profiling.sampling.rst:1666
 msgid ""
 "Generate differential flamegraph comparing to a baseline binary profile."
-msgstr ""
+msgstr "產生與基準二進位效能分析檔比較的差異火焰圖。"
 
 #: ../../library/profiling.sampling.rst:1670
 msgid "Generate Gecko JSON format for Firefox Profiler."
-msgstr ""
+msgstr "產生供 Firefox Profiler 使用的 Gecko JSON 格式。"
 
 #: ../../library/profiling.sampling.rst:1674
 msgid "Generate HTML heatmap with line-level sample counts."
-msgstr ""
+msgstr "產生含有逐行樣本數的 HTML 熱圖。"
 
 #: ../../library/profiling.sampling.rst:1678
 msgid ""
 "Generate high-performance binary format for later conversion with the "
 "``replay`` command."
-msgstr ""
+msgstr "產生高效能的二進位格式，供之後以 ``replay`` 命令轉換。"
 
 #: ../../library/profiling.sampling.rst:1683
 msgid ""
 "Compression for binary format: ``auto`` (use zstd if available, default), "
 "``zstd``, or ``none``."
-msgstr ""
+msgstr "二進位格式的壓縮方式：``auto``\\ （若可用則使用 zstd，預設值）、``zstd`` 或 ``none``\\ 。"
 
 #: ../../library/profiling.sampling.rst:1688
 msgid ""
@@ -2839,6 +3063,9 @@ msgid ""
 "example, ``flamegraph_12345.html``). :option:`--heatmap` creates a directory "
 "named ``heatmap_<PID>``."
 msgstr ""
+"輸出檔案或目錄路徑。預設行為依格式而異：:option:`--pstats` 會將文字表格印至 stdout，而 ``-o`` 會寫入二進位 pstats"
+" 檔案。其他格式會產生名為 ``<format>_<PID>.<ext>`` 的檔案（例如 ``flamegraph_12345.html``\\ "
+"）。:option:`--heatmap` 會建立名為 ``heatmap_<PID>`` 的目錄。"
 
 #: ../../library/profiling.sampling.rst:1696
 msgid ""
@@ -2847,41 +3074,45 @@ msgid ""
 "with :option:`--subprocesses`, only the main process opens the browser; "
 "subprocess outputs are never auto-opened."
 msgstr ""
+"產生後自動在預設網頁瀏覽器中開啟 HTML 輸出（:option:`--flamegraph` 與 :option:`--heatmap`\\ ）。使用 "
+":option:`--subprocesses` 進行效能分析時，只有主行程會開啟瀏覽器；子行程的輸出永遠不會自動開啟。"
 
 #: ../../library/profiling.sampling.rst:1703
 msgid "pstats display options"
-msgstr ""
+msgstr "pstats 顯示選項"
 
 #: ../../library/profiling.sampling.rst:1705
 msgid "These options apply only to pstats format output."
-msgstr ""
+msgstr "這些選項僅適用於 pstats 格式的輸出。"
 
 #: ../../library/profiling.sampling.rst:1709
 msgid ""
 "Sort order: ``nsamples``, ``tottime``, ``cumtime``, ``sample-pct``, ``cumul-"
 "pct``, ``nsamples-cumul``, or ``name``. Default: ``nsamples``."
 msgstr ""
+"排序方式：``nsamples``\\ 、``tottime``\\ 、``cumtime``\\ 、``sample-pct``\\ 、``cumul-"
+"pct``\\ 、``nsamples-cumul`` 或 ``name``\\ 。預設值：``nsamples``\\ 。"
 
 #: ../../library/profiling.sampling.rst:1714
 msgid "Maximum number of entries to display. Default: 15."
-msgstr ""
+msgstr "要顯示的最大項目數。預設值：15。"
 
 #: ../../library/profiling.sampling.rst:1718
 msgid ""
 "Omit the Legend and Summary of Interesting Functions sections from output."
-msgstr ""
+msgstr "從輸出中省略 Legend 和 Summary of Interesting Functions 區段。"
 
 #: ../../library/profiling.sampling.rst:1722
 msgid "Run command options"
-msgstr ""
+msgstr "run 命令選項"
 
 #: ../../library/profiling.sampling.rst:1726
 msgid "Treat the target as a module name rather than a script path."
-msgstr ""
+msgstr "將目標視為模組名稱，而非腳本路徑。"
 
 #: ../../library/profiling.sampling.rst:1730
 msgid "Start interactive terminal interface instead of batch profiling."
-msgstr ""
+msgstr "啟動互動式終端介面，而非批次進行效能分析。"
 
 #: ../../library/profiling.sampling.rst:1735
 msgid ":mod:`profiling`"
@@ -2889,7 +3120,7 @@ msgstr ":mod:`profiling`"
 
 #: ../../library/profiling.sampling.rst:1736
 msgid "Overview of Python profiling tools and guidance on choosing a profiler."
-msgstr ""
+msgstr "Python 效能分析工具概覽，以及如何選擇分析器的指引。"
 
 #: ../../library/profiling.sampling.rst:1738
 msgid ":mod:`profiling.tracing`"
@@ -2897,7 +3128,7 @@ msgstr ":mod:`profiling.tracing`"
 
 #: ../../library/profiling.sampling.rst:1739
 msgid "Deterministic tracing profiler for exact call counts and timing."
-msgstr ""
+msgstr "確定性追蹤分析器，提供精確的呼叫次數與計時。"
 
 #: ../../library/profiling.sampling.rst:1741
 msgid ":mod:`pstats`"
@@ -2905,7 +3136,7 @@ msgstr ":mod:`pstats`"
 
 #: ../../library/profiling.sampling.rst:1742
 msgid "Statistics analysis for profile data."
-msgstr ""
+msgstr "效能分析資料的統計分析。"
 
 #: ../../library/profiling.sampling.rst:1744
 msgid "`Firefox Profiler <https://profiler.firefox.com>`__"
@@ -2916,6 +3147,8 @@ msgid ""
 "Web-based profiler that accepts Gecko format output. See the `documentation "
 "<https://profiler.firefox.com/docs/#/>`__ for usage details."
 msgstr ""
+"可接受 Gecko 格式輸出的網頁版分析器。用法詳情請參閱其\\ `文件 "
+"<https://profiler.firefox.com/docs/#/>`__。"
 
 #: ../../library/profiling.sampling.rst:1748
 msgid "`FlameGraph <https://github.com/brendangregg/FlameGraph>`__"
@@ -2923,4 +3156,4 @@ msgstr "`FlameGraph <https://github.com/brendangregg/FlameGraph>`__"
 
 #: ../../library/profiling.sampling.rst:1749
 msgid "Tools for generating flame graphs from collapsed stack format."
-msgstr ""
+msgstr "從摺疊堆疊格式產生火焰圖的工具。"

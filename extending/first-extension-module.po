@@ -18,13 +18,13 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:9
 msgid "Your first C API extension module"
-msgstr ""
+msgstr "你的第一個 C API 擴充模組"
 
 #: ../../extending/first-extension-module.rst:11
 msgid ""
 "This tutorial will take you through creating a simple Python extension "
 "module written in C or C++."
-msgstr ""
+msgstr "本教學將帶你建立一個以 C 或 C++ 撰寫的簡單 Python 擴充模組。"
 
 #: ../../extending/first-extension-module.rst:14
 msgid ""
@@ -32,6 +32,8 @@ msgid ""
 "extension modules, see the :ref:`recommended third party tools <c-api-"
 "tools>`."
 msgstr ""
+"我們將直接使用低階的 Python C API。若想用更簡便的方式建立擴充模組，請參閱\\ :ref:`推薦的第三方工具 <c-api-tools>`\\"
+" 。"
 
 #: ../../extending/first-extension-module.rst:18
 msgid ""
@@ -39,6 +41,8 @@ msgid ""
 "define functions in Python code before starting to write them in C. See "
 ":ref:`tutorial-index` for an introduction to Python itself."
 msgstr ""
+"本教學假設你具備 Python 的基本知識：在開始用 C 撰寫函式之前，你應該要會用 Python 程式碼定義函式。關於 Python 本身的介紹，請參閱"
+" :ref:`tutorial-index`\\ 。"
 
 #: ../../extending/first-extension-module.rst:22
 msgid ""
@@ -47,13 +51,15 @@ msgid ""
 "be expected to know, like ``static`` functions or linkage declarations, "
 "understanding these is not necessary for success."
 msgstr ""
+"任何能撰寫基本 C 函式庫的人應該都能看懂本教學。雖然我們會提到幾個 C 初學者不一定知道的概念，例如 ``static`` 函式或連結宣告 "
+"(linkage declaration)，但不需要理解這些也能順利完成。"
 
 #: ../../extending/first-extension-module.rst:27
 msgid ""
 "We will focus on giving you a \"feel\" of what Python's C API is like. It "
 "will not teach you important concepts, like error handling and reference "
 "counting, which are covered in later chapters."
-msgstr ""
+msgstr "我們著重於讓你「體會」Python 的 C API 是什麼樣子。本教學不會教授錯誤處理和參照計數等重要概念，這些會在後續章節中說明。"
 
 #: ../../extending/first-extension-module.rst:31
 msgid ""
@@ -61,6 +67,7 @@ msgid ""
 "or Windows. On other systems, you might need to adjust some details -- for "
 "example, a system command name."
 msgstr ""
+"我們假設你使用類 Unix 系統（包括 macOS 和 Linux）或 Windows。在其他系統上，你可能需要調整一些細節，例如系統指令的名稱。"
 
 #: ../../extending/first-extension-module.rst:36
 msgid ""
@@ -68,6 +75,8 @@ msgid ""
 "installed. On Linux, headers are often in a package like ``python3-dev`` or "
 "``python3-devel``."
 msgstr ""
+"你需要安裝合適的 C 編譯器和 Python 開發用標頭檔。在 Linux 上，標頭檔通常位於 ``python3-dev`` 或 "
+"``python3-devel`` 之類的套件中。"
 
 #: ../../extending/first-extension-module.rst:40
 msgid ""
@@ -77,13 +86,17 @@ msgid ""
 "<https://docs.astral.sh/uv/>`_ (``uv pip install``). Preferably, have a "
 ":ref:`virtual environment <venv-def>` activated."
 msgstr ""
+"你需要能夠安裝 Python 套件。本教學使用 `pip <https://pip.pypa.io/>`__\\ （\\ ``pip "
+"install``\\ ），但你也可以改用任何能建置並安裝基於 ``pyproject.toml`` 之專案的工具，例如 `uv "
+"<https://docs.astral.sh/uv/>`_\\ （\\ ``uv pip install``\\ ）。最好先啟用一個\\ "
+":ref:`虛擬環境 <venv-def>`\\ 。"
 
 #: ../../extending/first-extension-module.rst:49
 msgid ""
 "This tutorial uses APIs that were added in CPython 3.15. To create an "
 "extension that's compatible with earlier versions of CPython, please follow "
 "an earlier version of this documentation."
-msgstr ""
+msgstr "本教學使用的 API 是在 CPython 3.15 中新增的。若要建立與較早版本 CPython 相容的擴充，請參考本文件的較早版本。"
 
 #: ../../extending/first-extension-module.rst:53
 msgid ""
@@ -91,10 +104,11 @@ msgid ""
 "to be compatible with earlier standards, please follow tutorials in "
 "documentation for Python 3.14 or below."
 msgstr ""
+"本教學使用 C11 和 C++20 新增的 C 語法。如果你的擴充需要與較早的標準相容，請參考 Python 3.14 或更早版本說明文件中的教學。"
 
 #: ../../extending/first-extension-module.rst:59
 msgid "What we'll do"
-msgstr ""
+msgstr "我們要做什麼"
 
 #: ../../extending/first-extension-module.rst:61
 msgid ""
@@ -105,6 +119,10 @@ msgid ""
 "result value as an integer. A manual page for :c:func:`system` might "
 "summarize it this way::"
 msgstr ""
+"讓我們建立一個名為 ``spam`` [#why-spam]_ 的擴充模組，其中包含 C 標準函式庫函式 :c:func:`system` 的 "
+"Python 介面。這個函式定義在 ``stdlib.h`` 中。它接受一個 C "
+"字串作為引數，將該引數作為系統指令執行，並以整數回傳結果值。:c:func:`system` 的手冊頁面 (manual page) 可能會這樣概述它： "
+"::"
 
 #: ../../extending/first-extension-module.rst:69
 msgid ""
@@ -120,10 +138,12 @@ msgid ""
 "already exposed in Python. In production, use :py:func:`os.system` or "
 ":py:func:`subprocess.run` rather than the module you'll write here."
 msgstr ""
+"請注意，就像 C 標準函式庫中的許多函式一樣，這個函式其實已經在 Python 中公開了。在正式環境中，請使用 :py:func:`os.system` "
+"或 :py:func:`subprocess.run`\\ ，而不是你在這裡撰寫的模組。"
 
 #: ../../extending/first-extension-module.rst:77
 msgid "We want this function to be callable from Python as follows:"
-msgstr ""
+msgstr "我們希望這個函式能以如下方式從 Python 呼叫："
 
 #: ../../extending/first-extension-module.rst:79
 msgid ""
@@ -145,10 +165,11 @@ msgid ""
 "tutorials like this one because it has the same name on both Unix and "
 "Windows."
 msgstr ""
+"系統指令 ``whoami`` 會印出你的使用者名稱。它在像本教學這樣的教學中很有用，因為它在 Unix 和 Windows 上的名稱都相同。"
 
 #: ../../extending/first-extension-module.rst:95
 msgid "Start with the headers"
-msgstr ""
+msgstr "從標頭檔開始"
 
 #: ../../extending/first-extension-module.rst:97
 msgid ""
@@ -156,6 +177,8 @@ msgid ""
 "command line. Then, create a file named :file:`spammodule.c` in your "
 "directory. [#why-spammodule]_"
 msgstr ""
+"首先建立一個用於本教學的目錄，並在命令列中切換到該目錄。接著在目錄中建立一個名為 :file:`spammodule.c` 的檔案。[#why-"
+"spammodule]_"
 
 #: ../../extending/first-extension-module.rst:102
 msgid ""
@@ -163,10 +186,12 @@ msgid ""
 "declarations of the Python C API, and :file:`stdlib.h` for the "
 ":c:func:`system` function. [#stdlib-h]_"
 msgstr ""
+"在這個檔案中，我們會引入兩個標頭檔：用來引入 Python C API 所有宣告的 :file:`Python.h`\\ ，以及用於 "
+":c:func:`system` 函式的 :file:`stdlib.h`\\ 。[#stdlib-h]_"
 
 #: ../../extending/first-extension-module.rst:106
 msgid "Add the following lines to :file:`spammodule.c`:"
-msgstr ""
+msgstr "將以下幾行加入 :file:`spammodule.c`\\ ："
 
 #: ../../extending/first-extension-module.rst:108
 msgid ""
@@ -188,7 +213,7 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:119
 msgid "Running your build tool"
-msgstr ""
+msgstr "執行你的建置工具"
 
 #: ../../extending/first-extension-module.rst:121
 msgid ""
@@ -197,6 +222,8 @@ msgid ""
 "your build tool works, so that you can make and test incremental changes as "
 "you follow the rest of the text."
 msgstr ""
+"只有 include "
+"的話，你的擴充什麼事都不會做。不過，現在正是編譯它並嘗試引入的好時機。這能確保你的建置工具可以正常運作，讓你在依照本文其餘內容操作時，可以逐步修改並測試。"
 
 #: ../../extending/first-extension-module.rst:126
 msgid ""
@@ -205,14 +232,16 @@ msgid ""
 "use `meson-python`_. (If you want to use another one, see :ref:`first-"
 "extension-other-tools`.)"
 msgstr ""
+"CPython 本身並未附帶建置擴充模組的工具；建議為此使用第三方專案。在本教學中，我們將使用 `meson-python`_\\ "
+"。（若想使用其他工具，請參閱 :ref:`first-extension-other-tools`\\ 。）"
 
 #: ../../extending/first-extension-module.rst:135
 msgid "``meson-python`` requires defining a \"project\" using two extra files."
-msgstr ""
+msgstr "``meson-python`` 需要使用兩個額外的檔案來定義一個「專案」。"
 
 #: ../../extending/first-extension-module.rst:137
 msgid "First, add ``pyproject.toml`` with these contents:"
-msgstr ""
+msgstr "首先，新增 ``pyproject.toml``\\ ，內容如下："
 
 #: ../../extending/first-extension-module.rst:139
 msgid ""
@@ -238,7 +267,7 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:151
 msgid "Then, create ``meson.build`` containing the following:"
-msgstr ""
+msgstr "接著，建立包含以下內容的 ``meson.build``\\ ："
 
 #: ../../extending/first-extension-module.rst:153
 msgid ""
@@ -266,13 +295,13 @@ msgstr ""
 msgid ""
 "See the `meson-python documentation <meson-python_>`_ for details on "
 "configuration."
-msgstr ""
+msgstr "設定的詳細資訊請參閱 `meson-python 說明文件 <meson-python_>`_\\ 。"
 
 #: ../../extending/first-extension-module.rst:170
 msgid ""
 "Now, build install the *project in the current directory* (``.``) via "
 "``pip``:"
-msgstr ""
+msgstr "現在，透過 ``pip`` 建置並安裝\\ *目前目錄中的專案*\\ （\\ ``.``\\ ）："
 
 #: ../../extending/first-extension-module.rst:172
 msgid "python -m pip -v install ."
@@ -282,7 +311,7 @@ msgstr "python -m pip -v install ."
 msgid ""
 "The ``-v`` (``--verbose``) option causes ``pip`` to show the output from the"
 " compiler, which is often useful during development."
-msgstr ""
+msgstr "``-v``\\ （\\ ``--verbose``\\ ）選項會讓 ``pip`` 顯示編譯器的輸出，這在開發時通常很有用。"
 
 #: ../../extending/first-extension-module.rst:181
 msgid ""
@@ -290,18 +319,20 @@ msgid ""
 " in a :ref:`virtual environment <venv-def>`. (Or, if you prefer another tool"
 " that can build and install ``pyproject.toml``-based projects, use that.)"
 msgstr ""
+"如果你尚未安裝 ``pip``\\ ，請執行 ``python -m ensurepip``\\ ，最好是在\\ :ref:`虛擬環境 <venv-"
+"def>`\\ 中執行。（或者，如果你偏好其他能建置並安裝基於 ``pyproject.toml`` 之專案的工具，就使用該工具。）"
 
 #: ../../extending/first-extension-module.rst:189
 msgid ""
 "Note that you will need to run this command again every time you change your"
 " extension. Unlike Python, C has an explicit compilation step."
-msgstr ""
+msgstr "請注意，每次修改擴充後，你都需要再次執行此指令。與 Python 不同，C 有明確的編譯步驟。"
 
 #: ../../extending/first-extension-module.rst:193
 msgid ""
 "When your extension is compiled and installed, start Python and try to "
 "import it. This should fail with the following exception:"
-msgstr ""
+msgstr "擴充編譯並安裝完成後，啟動 Python 並嘗試引入它。這應該會失敗並出現以下例外："
 
 #: ../../extending/first-extension-module.rst:197
 msgid ""
@@ -317,7 +348,7 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:206
 msgid "Module export hook"
-msgstr ""
+msgstr "模組匯出鉤子"
 
 #: ../../extending/first-extension-module.rst:208
 msgid ""
@@ -325,10 +356,12 @@ msgid ""
 "Python is looking for a \"module export function\", also known as a "
 ":ref:`module export hook <extension-export-hook>`. Let's define one."
 msgstr ""
+"你嘗試引入模組時得到的例外告訴你，Python 正在尋找一個「模組匯出函式 (module export function)」，也稱為\\ "
+":ref:`模組匯出鉤子 <extension-export-hook>`\\ 。讓我們來定義一個。"
 
 #: ../../extending/first-extension-module.rst:213
 msgid "First, add a prototype below the ``#include`` lines:"
-msgstr ""
+msgstr "首先，在 ``#include`` 那幾行下方加入一個原型 (prototype)："
 
 #: ../../extending/first-extension-module.rst:215
 msgid ""
@@ -345,7 +378,7 @@ msgid ""
 "The prototype is not strictly necessary, but some modern compilers emit "
 "warnings without it. It's generally better to add the prototype than to "
 "disable the warning."
-msgstr ""
+msgstr "原型並非絕對必要，但某些現代編譯器在缺少原型時會發出警告。一般來說，加上原型會比停用該警告更好。"
 
 #: ../../extending/first-extension-module.rst:224
 msgid ""
@@ -353,12 +386,14 @@ msgid ""
 "and adds any special linkage declarations needed to make the function "
 "visible and usable when CPython loads it."
 msgstr ""
+":c:macro:`PyMODEXPORT_FUNC` 巨集宣告了函式的回傳型別，並加上所有必要的特殊連結宣告，讓 CPython "
+"載入該函式時它是可見且可用的。"
 
 #: ../../extending/first-extension-module.rst:228
 msgid ""
 "After the prototype, add the function itself. For now, make it return "
 "``NULL``:"
-msgstr ""
+msgstr "在原型之後加入函式本體。目前先讓它回傳 ``NULL``\\ ："
 
 #: ../../extending/first-extension-module.rst:231
 msgid ""
@@ -378,7 +413,7 @@ msgstr ""
 msgid ""
 "Compile and load the module again. You should get a different error this "
 "time."
-msgstr ""
+msgstr "再次編譯並載入模組。這次你應該會得到不同的錯誤。"
 
 #: ../../extending/first-extension-module.rst:242
 msgid ""
@@ -398,23 +433,25 @@ msgid ""
 "CPython complains about it. That's good -- it means that CPython found the "
 "function! Let's now make it do something useful."
 msgstr ""
+"單純回傳 ``NULL`` 對匯出鉤子來說\\ *並不是*\\ 正確的行為，CPython 會對此提出抱怨。這是好事——這代表 CPython "
+"找到了這個函式！現在讓我們讓它做點有用的事。"
 
 #: ../../extending/first-extension-module.rst:256
 msgid "The slot table"
-msgstr ""
+msgstr "slot 表"
 
 #: ../../extending/first-extension-module.rst:258
 msgid ""
 "Rather than ``NULL``, the export hook should return the information needed "
 "to create a module. Let's start with the basics: the name and docstring."
-msgstr ""
+msgstr "匯出鉤子應該回傳建立模組所需的資訊，而不是 ``NULL``\\ 。讓我們從基本的開始：名稱與說明字串。"
 
 #: ../../extending/first-extension-module.rst:262
 msgid ""
 "The information should be defined in an array of :c:type:`PySlot` entries, "
 "which are essentially key-value pairs. Define this array just before your "
 "export hook:"
-msgstr ""
+msgstr "這些資訊應定義在一個由 :c:type:`PySlot` 項目組成的陣列中，這些項目本質上就是鍵值對。請在匯出鉤子的正前方定義這個陣列："
 
 #: ../../extending/first-extension-module.rst:266
 msgid ""
@@ -442,6 +479,8 @@ msgid ""
 "``&abi_info``, ``\"spam\"``, and the docstring) is a pointer to constant, "
 "statically allocated data."
 msgstr ""
+"當 slot 的值（此處為 ``&abi_info``\\ 、\\ ``\"spam\"`` 和說明字串）是指向靜態配置之常數資料的指標時，就使用 "
+":c:macro:`PySlot_STATIC_DATA` 巨集。"
 
 #: ../../extending/first-extension-module.rst:281
 msgid ""
@@ -449,18 +488,22 @@ msgid ""
 " a bit of boilerplate that helps prevent extensions compiled for a different"
 " version of Python from crashing the interpreter."
 msgstr ""
+"``PyABIInfo_VAR(abi_info);`` 巨集和 :c:data:`Py_mod_abi` slot 是一些樣板程式碼，可以防止為不同 "
+"Python 版本所編譯的擴充造成直譯器崩潰。"
 
 #: ../../extending/first-extension-module.rst:285
 msgid ""
 "For both :c:data:`Py_mod_name` and :c:data:`Py_mod_doc`, the values are C "
 "strings -- that is, NUL-terminated, UTF-8 encoded byte arrays."
 msgstr ""
+":c:data:`Py_mod_name` 和 :c:data:`Py_mod_doc` 的值都是 C 字串——也就是以 NUL 結尾、UTF-8 "
+"編碼的位元組陣列。"
 
 #: ../../extending/first-extension-module.rst:288
 msgid ""
 "Note ``PySlot_END`` sentinel entry at the end. This marks the end of the "
 "array. If you forget it, you'll trigger undefined behavior."
-msgstr ""
+msgstr "請注意結尾的 ``PySlot_END`` 哨兵 (sentinel) 項目，它標示陣列的結束。如果你忘了加上它，將會觸發未定義行為。"
 
 #: ../../extending/first-extension-module.rst:292
 msgid ""
@@ -469,10 +512,12 @@ msgid ""
 "export hook; all global variables and all other functions should generally "
 "be ``static``, so that they don't clash with other extensions."
 msgstr ""
+"這個陣列被定義為 ``static``\\ ——也就是在這個 ``.c`` 檔案之外不可見。這會是一個常見的主題。CPython "
+"只需要存取匯出鉤子；所有全域變數和其他所有函式通常都應該是 ``static``\\ ，這樣它們就不會與其他擴充發生衝突。"
 
 #: ../../extending/first-extension-module.rst:298
 msgid "Return this array from your export hook instead of ``NULL``:"
-msgstr ""
+msgstr "讓匯出鉤子回傳這個陣列，而不是 ``NULL``\\ ："
 
 #: ../../extending/first-extension-module.rst:300
 msgid ""
@@ -490,7 +535,7 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:309
 msgid "Now, recompile and try it out:"
-msgstr ""
+msgstr "現在，重新編譯並試試看："
 
 #: ../../extending/first-extension-module.rst:311
 msgid ""
@@ -504,15 +549,15 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:317
 msgid "You have an extension module! Try ``help(spam)`` to see the docstring."
-msgstr ""
+msgstr "你有了一個擴充模組！試試 ``help(spam)`` 來查看說明字串。"
 
 #: ../../extending/first-extension-module.rst:320
 msgid "The next step will be adding a function."
-msgstr ""
+msgstr "下一步是新增一個函式。"
 
 #: ../../extending/first-extension-module.rst:326
 msgid "Exposing a function"
-msgstr ""
+msgstr "公開一個函式"
 
 #: ../../extending/first-extension-module.rst:328
 msgid ""
@@ -520,6 +565,8 @@ msgid ""
 "write a layer of glue code to convert arguments from Python objects to C "
 "values, and the C return value back to Python."
 msgstr ""
+"為了將 C 函式 :c:func:`system` 直接公開給 Python，我們需要撰寫一層膠水程式碼 (glue code)，將引數從 Python "
+"物件轉換為 C 值，並將 C 的回傳值轉換回 Python。"
 
 #: ../../extending/first-extension-module.rst:332
 msgid ""
@@ -528,10 +575,12 @@ msgid ""
 " -- regardless of the Python type -- are represented in C as pointers to the"
 " :c:type:`PyObject` structure."
 msgstr ""
+"撰寫膠水程式碼最簡單的方式之一是使用「:c:data:`METH_O`\\ 」函式，它接受兩個 Python 物件並回傳一個。所有 Python "
+"物件——無論其 Python 型別為何——在 C 中都以指向 :c:type:`PyObject` 結構的指標來表示。"
 
 #: ../../extending/first-extension-module.rst:337
 msgid "Add such a function above the slots array::"
-msgstr ""
+msgstr "在 slot 陣列上方加入這樣的函式： ::"
 
 #: ../../extending/first-extension-module.rst:339
 msgid ""
@@ -553,6 +602,8 @@ msgid ""
 "macro, which expands to a ``return`` statement that properly returns a "
 "Python :py:data:`None` object."
 msgstr ""
+"目前我們先忽略引數，並使用 :c:macro:`Py_RETURN_NONE` 巨集，它會展開成一個 ``return`` 陳述式，正確地回傳 "
+"Python 的 :py:data:`None` 物件。"
 
 #: ../../extending/first-extension-module.rst:349
 msgid ""
@@ -560,10 +611,12 @@ msgid ""
 "haven't yet added ``spam_system`` to the module, so you might get a warning "
 "that ``spam_system`` is unused."
 msgstr ""
+"重新編譯你的擴充，確認沒有語法錯誤。我們還沒有將 ``spam_system`` 加入模組，因此你可能會收到 ``spam_system`` "
+"未被使用的警告。"
 
 #: ../../extending/first-extension-module.rst:356
 msgid "Method definitions"
-msgstr ""
+msgstr "方法定義"
 
 #: ../../extending/first-extension-module.rst:358
 msgid ""
@@ -571,18 +624,20 @@ msgid ""
 "of information in a structure called :c:type:`PyMethodDef` [#why-"
 "pymethoddef]_:"
 msgstr ""
+"為了將 C 函式公開給 Python，你需要在一個名為 :c:type:`PyMethodDef` [#why-pymethoddef]_ "
+"的結構中提供幾項資訊："
 
 #: ../../extending/first-extension-module.rst:362
 msgid "``ml_name``: the name of the Python function;"
-msgstr ""
+msgstr "``ml_name``\\ ：Python 函式的名稱；"
 
 #: ../../extending/first-extension-module.rst:363
 msgid "``ml_doc``: a docstring;"
-msgstr ""
+msgstr "``ml_doc``\\ ：說明字串；"
 
 #: ../../extending/first-extension-module.rst:364
 msgid "``ml_meth``: the C function to be called; and"
-msgstr ""
+msgstr "``ml_meth``\\ ：要呼叫的 C 函式；以及"
 
 #: ../../extending/first-extension-module.rst:365
 msgid ""
@@ -590,6 +645,8 @@ msgid ""
 "are passed to the C function. We'll use :c:data:`METH_O` here -- the flag "
 "that matches our ``spam_system`` function's signature."
 msgstr ""
+"``ml_flags``\\ ：一組旗標，描述諸如 Python 引數如何傳遞給 C 函式等細節。這裡我們會使用 :c:data:`METH_O`\\ "
+"——與我們的 ``spam_system`` 函式簽名相符的旗標。"
 
 #: ../../extending/first-extension-module.rst:370
 msgid ""
@@ -597,6 +654,8 @@ msgid ""
 "to be collected in an array, with a zero-filled sentinel at the end. Add "
 "this array just below the ``spam_system`` function:"
 msgstr ""
+"由於模組通常會建立多個函式，這些定義需要收集在一個陣列中，並在結尾放一個以零填滿的哨兵項目。請將這個陣列加在 ``spam_system`` "
+"函式的正下方："
 
 #: ../../extending/first-extension-module.rst:374
 msgid ""
@@ -635,6 +694,7 @@ msgid ""
 "Next, we'll add the method to the module. Add a :c:data:`Py_mod_methods` "
 "slot to your :c:type:`PySlot` array:"
 msgstr ""
+"接著，我們要將方法加入模組。在你的 :c:type:`PySlot` 陣列中加入一個 :c:data:`Py_mod_methods` slot："
 
 #: ../../extending/first-extension-module.rst:383
 msgid ""
@@ -672,7 +732,7 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:392
 msgid "You should now be able to call the function:"
-msgstr ""
+msgstr "現在你應該可以呼叫這個函式了："
 
 #: ../../extending/first-extension-module.rst:394
 msgid ""
@@ -692,13 +752,13 @@ msgstr ""
 msgid ""
 "Note that our ``spam.system`` does not yet run the ``whoami`` command; it "
 "only returns ``None``."
-msgstr ""
+msgstr "請注意，我們的 ``spam.system`` 還沒有執行 ``whoami`` 指令；它只會回傳 ``None``\\ 。"
 
 #: ../../extending/first-extension-module.rst:405
 msgid ""
 "Check that the function accepts exactly one argument, as specified by the "
 ":c:data:`METH_O` flag:"
-msgstr ""
+msgstr "確認這個函式如 :c:data:`METH_O` 旗標所指定的，只接受恰好一個引數："
 
 #: ../../extending/first-extension-module.rst:408
 msgid ""
@@ -714,7 +774,7 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:417
 msgid "Returning an integer"
-msgstr ""
+msgstr "回傳一個整數"
 
 #: ../../extending/first-extension-module.rst:419
 msgid ""
@@ -723,6 +783,8 @@ msgid ""
 "object. Eventually this will be the exit code of a system command, but let's"
 " start with a fixed value, say, ``3``."
 msgstr ""
+"現在來看看回傳值。我們希望 ``spam.system`` 回傳一個數字，而不是 ``None``\\ ——也就是一個 Python "
+":py:type:`int` 物件。最終這會是系統指令的結束代碼，但讓我們先從一個固定值開始，例如 ``3``\\ 。"
 
 #: ../../extending/first-extension-module.rst:425
 msgid ""
@@ -730,10 +792,12 @@ msgid ""
 "object from a C ``int`` value: :c:func:`PyLong_FromLong`. [#why-"
 "pylongfromlong]_"
 msgstr ""
+"Python C API 提供了一個從 C ``int`` 值建立 Python :py:type:`int` "
+"物件的函式：:c:func:`PyLong_FromLong`\\ 。[#why-pylongfromlong]_"
 
 #: ../../extending/first-extension-module.rst:428
 msgid "To call it, replace the ``Py_RETURN_NONE`` with the following 3 lines:"
-msgstr ""
+msgstr "要呼叫它，請將 ``Py_RETURN_NONE`` 替換為以下 3 行："
 
 #: ../../extending/first-extension-module.rst:432
 msgid ""
@@ -757,7 +821,7 @@ msgstr ""
 msgid ""
 "Recompile, restart the Python interpreter again, and check that the function"
 " now returns 3:"
-msgstr ""
+msgstr "重新編譯、再次重新啟動 Python 直譯器，並確認該函式現在會回傳 3："
 
 #: ../../extending/first-extension-module.rst:447
 msgid ""
@@ -771,11 +835,11 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:455
 msgid "Accepting a string"
-msgstr ""
+msgstr "接受一個字串"
 
 #: ../../extending/first-extension-module.rst:457
 msgid "Finally, let's handle the function argument."
-msgstr ""
+msgstr "最後，讓我們來處理函式的引數。"
 
 #: ../../extending/first-extension-module.rst:459
 msgid ""
@@ -783,6 +847,8 @@ msgid ""
 "``PyObject *self``, will be set to the ``spam`` module object. This isn't "
 "useful in our case, so we'll ignore it."
 msgstr ""
+"我們的 C 函式 :c:func:`!spam_system` 接受兩個引數。第一個是 ``PyObject *self``\\ ，會被設為 "
+"``spam`` 模組物件。這在我們的例子中沒有用處，所以我們會忽略它。"
 
 #: ../../extending/first-extension-module.rst:464
 msgid ""
@@ -791,6 +857,8 @@ msgid ""
 " use the information in it, we will need to convert it to a C value -- in "
 "this case, a C string (``const char *``)."
 msgstr ""
+"另一個是 ``PyObject *arg``\\ ，會被設為使用者從 Python 傳入的物件。我們預期它應該是一個 Python "
+"字串。為了使用其中的資訊，我們需要將它轉換為 C 值——在這個例子中是 C 字串（\\ ``const char *``\\ ）。"
 
 #: ../../extending/first-extension-module.rst:470
 msgid ""
@@ -800,6 +868,9 @@ msgid ""
 "be correct for system commands, but it's what :py:meth:`str.encode` uses by "
 "default, and the C API has special support for it.)"
 msgstr ""
+"這裡有個小小的型別不匹配：Python 的 :py:class:`str` 物件儲存的是 Unicode 文字，但 C "
+"字串是位元組陣列。因此我們需要對資料進行\\ *編碼*\\ ，而我們會使用 UTF-8 編碼。（UTF-8 對系統指令而言不一定總是正確的，但它是 "
+":py:meth:`str.encode` 預設使用的編碼，而且 C API 對它有特別的支援。）"
 
 #: ../../extending/first-extension-module.rst:477
 msgid ""
@@ -807,6 +878,8 @@ msgid ""
 ":c:func:`PyUnicode_AsUTF8AndSize` [#why-pyunicodeasutf8]_. Call it like "
 "this:"
 msgstr ""
+"將 Python 字串編碼為 UTF-8 緩衝區的函式名為 :c:func:`PyUnicode_AsUTF8AndSize` [#why-"
+"pyunicodeasutf8]_\\ 。像這樣呼叫它："
 
 #: ../../extending/first-extension-module.rst:481
 msgid ""
@@ -835,6 +908,8 @@ msgid ""
 " This buffer is managed by the *arg* object, which means we don't need to "
 "free it, but we must follow some rules:"
 msgstr ""
+"如果 :c:func:`PyUnicode_AsUTF8AndSize` 執行成功，\\ *command* 將指向產生的 C "
+"字串——一個以零結尾的位元組陣列 [#embedded-nul]_\\ 。這個緩衝區由 *arg* 物件管理，這代表我們不需要釋放它，但必須遵守一些規則："
 
 #: ../../extending/first-extension-module.rst:498
 msgid ""
@@ -842,10 +917,12 @@ msgid ""
 "``spam_system`` returns, *arg* and the buffer it manages might be garbage-"
 "collected."
 msgstr ""
+"我們只應在 ``spam_system`` 函式內使用該緩衝區。在 ``spam_system`` 回傳後，\\ *arg* "
+"及其管理的緩衝區可能會被垃圾回收。"
 
 #: ../../extending/first-extension-module.rst:501
 msgid "We must not modify it. This is why we use ``const``."
-msgstr ""
+msgstr "我們不得修改它。這就是我們使用 ``const`` 的原因。"
 
 #: ../../extending/first-extension-module.rst:503
 msgid ""
@@ -855,6 +932,9 @@ msgid ""
 "of this documentation. For now, be assured that we are already handling "
 "errors from :c:func:`PyLong_FromLong` correctly."
 msgstr ""
+"如果 :c:func:`PyUnicode_AsUTF8AndSize` *沒有*\\ 成功，它會回傳 ``NULL`` 指標。呼叫\\ *任何* "
+"Python C API 時，我們都必須處理這類錯誤情況。一般的處理方式留待本文件的後續章節說明。目前你可以放心，我們已經正確處理了來自 "
+":c:func:`PyLong_FromLong` 的錯誤。"
 
 #: ../../extending/first-extension-module.rst:510
 msgid ""
@@ -862,6 +942,8 @@ msgid ""
 "errors is returning ``NULL`` from ``spam_system``. Add an ``if`` block for "
 "this:"
 msgstr ""
+"對於 :c:func:`PyUnicode_AsUTF8AndSize` 呼叫，正確的錯誤處理方式是從 ``spam_system`` 回傳 "
+"``NULL``\\ 。為此加入一個 ``if`` 區塊："
 
 #: ../../extending/first-extension-module.rst:515
 msgid ""
@@ -895,6 +977,8 @@ msgid ""
 "``import spam`` picks up the new version of your module, and try passing a "
 "non-string value to your function:"
 msgstr ""
+"為了測試錯誤處理是否正常運作，請再次編譯、重新啟動 Python 讓 ``import spam`` "
+"載入你模組的新版本，然後試著將非字串的值傳給你的函式："
 
 #: ../../extending/first-extension-module.rst:534
 msgid ""
@@ -914,7 +998,7 @@ msgstr ""
 msgid ""
 "Now, all that is left is calling the C library function :c:func:`system` "
 "with the ``char *`` buffer, and using its result instead of the ``3``:"
-msgstr ""
+msgstr "現在，剩下的就是以 ``char *`` 緩衝區呼叫 C 函式庫函式 :c:func:`system`\\ ，並使用其結果取代 ``3``\\ ："
 
 #: ../../extending/first-extension-module.rst:545
 msgid ""
@@ -946,7 +1030,7 @@ msgstr ""
 msgid ""
 "Compile your module, restart Python, and test. This time, you should see "
 "your username -- the output of the ``whoami`` system command:"
-msgstr ""
+msgstr "編譯你的模組、重新啟動 Python 並進行測試。這次你應該會看到你的使用者名稱——也就是 ``whoami`` 系統指令的輸出："
 
 #: ../../extending/first-extension-module.rst:564
 msgid ""
@@ -966,7 +1050,7 @@ msgstr ""
 msgid ""
 "You can also test with other commands, like ``ls``, ``dir``, or one that "
 "doesn't exist:"
-msgstr ""
+msgstr "你也可以用其他指令來測試，例如 ``ls``\\ 、\\ ``dir``\\ ，或是一個不存在的指令："
 
 #: ../../extending/first-extension-module.rst:575
 msgid ""
@@ -984,17 +1068,17 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:585
 msgid "The result"
-msgstr ""
+msgstr "成果"
 
 #: ../../extending/first-extension-module.rst:588
 msgid ""
 "Congratulations! You have written a complete Python C API extension module, "
 "and completed this tutorial!"
-msgstr ""
+msgstr "恭喜！你已經寫出一個完整的 Python C API 擴充模組，並完成了本教學！"
 
 #: ../../extending/first-extension-module.rst:592
 msgid "Here is the entire source file, for your convenience:"
-msgstr ""
+msgstr "為了方便起見，以下是完整的原始檔："
 
 #: ../../extending/first-extension-module.rst:596
 msgid ""
@@ -1110,13 +1194,13 @@ msgstr ""
 
 #: ../../extending/first-extension-module.rst:603
 msgid "Appendix: Other build tools"
-msgstr ""
+msgstr "附錄：其他建置工具"
 
 #: ../../extending/first-extension-module.rst:605
 msgid ""
 "You should be able to follow this tutorial -- except the *Running your build"
 " tool* section itself -- with a build tool other than ``meson-python``."
-msgstr ""
+msgstr "除了\\ *執行你的建置工具*\\ 這一節本身之外，你應該能使用 ``meson-python`` 以外的建置工具來跟著本教學操作。"
 
 #: ../../extending/first-extension-module.rst:609
 msgid ""
@@ -1124,16 +1208,19 @@ msgid ""
 "<https://packaging.python.org/en/latest/guides/tool-recommendations/#build-"
 "backends-for-extension-modules>`_; be sure to choose one for the C language."
 msgstr ""
+"Python 封裝使用者指南 (Python Packaging User Guide) 中有一份\\ `推薦工具清單 "
+"<https://packaging.python.org/en/latest/guides/tool-recommendations/#build-"
+"backends-for-extension-modules>`_\\ ；請務必選擇一個支援 C 語言的工具。"
 
 #: ../../extending/first-extension-module.rst:614
 msgid "Workaround for missing PyInit function"
-msgstr ""
+msgstr "缺少 PyInit 函式的替代做法"
 
 #: ../../extending/first-extension-module.rst:616
 msgid ""
 "If your build tool output complains about missing ``PyInit_spam``, add the "
 "following function to your module for now:"
-msgstr ""
+msgstr "如果你的建置工具輸出抱怨缺少 ``PyInit_spam``\\ ，請暫時將以下函式加入你的模組："
 
 #: ../../extending/first-extension-module.rst:619
 msgid ""
@@ -1150,6 +1237,8 @@ msgid ""
 "below. Current CPython does not need it, but some build tools may still "
 "assume that all extension modules need to define it."
 msgstr ""
+"這是舊式\\ :ref:`初始化函式 <extension-export-hook>`\\ 的替代墊片 (shim)，在 CPython 3.14 "
+"及更早版本中，擴充模組都必須提供它。目前的 CPython 不再需要它，但有些建置工具可能仍會假設所有擴充模組都需要定義它。"
 
 #: ../../extending/first-extension-module.rst:629
 msgid ""
@@ -1157,17 +1246,20 @@ msgid ""
 "initialization of spam failed without raising an exception`` instead of "
 "``ImportError: dynamic module does not define module export function``."
 msgstr ""
+"如果你使用這個替代做法，你得到的例外將會是 ``SystemError: initialization of spam failed without "
+"raising an exception``\\ ，而不是 ``ImportError: dynamic module does not define "
+"module export function``\\ 。"
 
 #: ../../extending/first-extension-module.rst:636
 msgid "Compiling directly"
-msgstr ""
+msgstr "直接編譯"
 
 #: ../../extending/first-extension-module.rst:638
 msgid ""
 "Using a third-party build tool is heavily recommended, as it will take care "
 "of various details of your platform and Python installation, of naming the "
 "resulting extension, and, later, of distributing your work."
-msgstr ""
+msgstr "強烈建議使用第三方建置工具，因為它會幫你處理平台與 Python 安裝的各種細節、產生的擴充的命名，以及之後的發布工作。"
 
 #: ../../extending/first-extension-module.rst:643
 msgid ""
@@ -1175,7 +1267,7 @@ msgid ""
 "only, you might instead want to run your compiler directly. The way to do "
 "this is system-specific; be prepared for issues you will need to solve "
 "yourself."
-msgstr ""
+msgstr "如果你是為\\ *特定*\\ 系統建置擴充，或只是給自己使用，你可能會想直接執行編譯器。具體做法因系統而異；請做好準備，你得自行解決可能遇到的問題。"
 
 #: ../../extending/first-extension-module.rst:649
 msgid "Linux"
@@ -1188,6 +1280,8 @@ msgid ""
 "that it corresponds to the CPython interpreter you'll use to load the "
 "module. Then, start with the following command:"
 msgstr ""
+"在 Linux 上，Python 開發套件可能包含一個 ``python3-config`` "
+"指令，會印出所需的編譯器旗標。如果你使用它，請確認它對應到你將用來載入模組的 CPython 直譯器。接著，從以下指令開始："
 
 #: ../../extending/first-extension-module.rst:657
 msgid ""
@@ -1199,15 +1293,15 @@ msgstr ""
 msgid ""
 "This should generate a ``spam.so`` file that you need to put in a directory "
 "on :py:attr:`sys.path`."
-msgstr ""
+msgstr "這應該會產生一個 ``spam.so`` 檔案，你需要將它放在 :py:attr:`sys.path` 中的某個目錄裡。"
 
 #: ../../extending/first-extension-module.rst:666
 msgid "Footnotes"
-msgstr ""
+msgstr "註腳"
 
 #: ../../extending/first-extension-module.rst:667
 msgid "``spam`` is the favorite food of Monty Python fans..."
-msgstr ""
+msgstr "``spam`` 是 Monty Python 粉絲最愛的食物……"
 
 #: ../../extending/first-extension-module.rst:668
 msgid ""
@@ -1217,6 +1311,9 @@ msgid ""
 "named ``spam``, projects where Python isn't the primary language might use "
 "``py_spam.c``, and so on."
 msgstr ""
+"原始檔的名稱完全由你決定，不過有些工具可能會對 ``.c`` 副檔名很挑剔。本教學使用傳統的 ``*module.c`` 後綴。有些人會直接用 "
+":file:`spam.c` 來實作名為 ``spam`` 的模組，而 Python 並非主要語言的專案則可能會使用 ``py_spam.c``\\ "
+"，諸如此類。"
 
 #: ../../extending/first-extension-module.rst:675
 msgid ""
@@ -1225,12 +1322,15 @@ msgid ""
 "system-includes>` for its own use or for backwards compatibility. However, "
 "it is good practice to explicitly include what you need."
 msgstr ""
+"技術上來說，引入 :file:`stdlib.h` 並非必要，因為 :file:`Python.h` 為了自身使用或回溯相容性，已經引入了它以及\\ "
+":ref:`其他幾個標準標頭檔 <capi-system-includes>`\\ 。不過，明確引入你所需要的東西是良好的做法。"
 
 #: ../../extending/first-extension-module.rst:680
 msgid ""
 "The :c:type:`!PyMethodDef` structure is also used to create methods of "
 "classes, so there's no separate \":c:type:`!PyFunctionDef`\"."
 msgstr ""
+":c:type:`!PyMethodDef` 結構也用於建立類別的方法，因此並沒有獨立的「:c:type:`!PyFunctionDef`\\ 」。"
 
 #: ../../extending/first-extension-module.rst:683
 msgid ""
@@ -1238,19 +1338,22 @@ msgid ""
 " to a the Python :py:class:`int`, which was originally called ``long``; the "
 "``FromLong`` refers to the C ``long`` (or ``long int``) type."
 msgstr ""
+":c:func:`PyLong_FromLong` 這個名稱可能看起來不太直觀。\\ ``PyLong`` 指的是 Python 的 "
+":py:class:`int`\\ ，它原本被稱為 ``long``\\ ；而 ``FromLong`` 指的是 C 的 ``long``\\ （或 "
+"``long int``\\ ）型別。"
 
 #: ../../extending/first-extension-module.rst:688
 msgid ""
 "Here, ``PyUnicode`` refers to the original name of the Python "
 ":py:class:`str` class: ``unicode``."
-msgstr ""
+msgstr "這裡的 ``PyUnicode`` 指的是 Python :py:class:`str` 類別的原始名稱：\\ ``unicode``\\ 。"
 
 #: ../../extending/first-extension-module.rst:691
 msgid ""
 "The ``AndSize`` part of the name refers to the fact that this function can "
 "also retrieve the size of the buffer, using an output argument. We don't "
 "need this, so we set the second argument to NULL."
-msgstr ""
+msgstr "名稱中的 ``AndSize`` 部分是指這個函式也能透過一個輸出引數取得緩衝區的大小。我們不需要這個資訊，所以將第二個引數設為 NULL。"
 
 #: ../../extending/first-extension-module.rst:694
 msgid ""
@@ -1260,3 +1363,6 @@ msgid ""
 " can lead to security issues, so the real ``os.system`` function size checks"
 " for this case and raises an error."
 msgstr ""
+"我們在這裡忽略了一個事實：Python 字串也可能包含 NUL 位元組，而 NUL 位元組會終止 C 字串。換句話說，我們的函式會將 "
+"``spam.system(\"foo\\0bar\")`` 當作 ``spam.system(\"foo\")`` "
+"處理。這種可能性會導致安全問題，因此真正的 ``os.system`` 函式會檢查這種情況並引發錯誤。"

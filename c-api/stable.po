@@ -114,7 +114,7 @@ msgstr "穩定的應用程式二進位介面"
 msgid ""
 "Python's :dfn:`Stable ABI` allows extensions to be compatible with multiple "
 "versions of Python, without recompilation."
-msgstr ""
+msgstr "Python 的\\ :dfn:`穩定 ABI` 讓擴充可以與多個 Python 版本相容，而無需重新編譯。"
 
 #: ../../c-api/stable.rst:65
 msgid ""
@@ -129,13 +129,15 @@ msgstr ""
 
 #: ../../c-api/stable.rst:70
 msgid "There are two Stable ABIs:"
-msgstr ""
+msgstr "穩定 ABI 有兩種："
 
 #: ../../c-api/stable.rst:72
 msgid ""
 "``abi3``, introduced in Python 3.2, is compatible with **non**-:term:`free-"
 "threaded <free-threaded build>` builds of CPython."
 msgstr ""
+"``abi3`` 於 Python 3.2 引入，與 CPython 的\\ **非**\\ :term:`自由執行緒 <free-threaded "
+"build>`\\ 建置相容。"
 
 #: ../../c-api/stable.rst:75
 msgid ""
@@ -143,10 +145,12 @@ msgid ""
 "threaded <free-threaded build>` builds of CPython. It has stricter API "
 "limitations than ``abi3``."
 msgstr ""
+"``abi3t`` 於 Python 3.15 引入，與 CPython 的\\ :term:`自由執行緒 <free-threaded "
+"build>`\\ 建置相容。它的 API 限制比 ``abi3`` 更嚴格。"
 
 #: ../../c-api/stable.rst:81
 msgid "``abi3t`` was added in :pep:`803`"
-msgstr ""
+msgstr "``abi3t`` 是在 :pep:`803` 中新增的"
 
 #: ../../c-api/stable.rst:83
 msgid ""
@@ -155,6 +159,8 @@ msgid ""
 "threaded and non-free-threaded builds of Python. Currently, this has no "
 "downsides compared to compiling for ``abi3t`` only."
 msgstr ""
+"擴充可以\\ *同時*\\ 針對 ``abi3`` 和 ``abi3t`` 編譯；其結果將同時與 Python "
+"的自由執行緒建置和非自由執行緒建置相容。目前，相較於只針對 ``abi3t`` 編譯，這麼做並沒有任何缺點。"
 
 #: ../../c-api/stable.rst:88
 msgid ""
@@ -163,6 +169,8 @@ msgid ""
 "extension compiled for Stable ABI 3.x is ABI-compatible with Python 3.x and "
 "above."
 msgstr ""
+"每個穩定 ABI 都以 Python 版本的前兩個數字作為版本號。例如，穩定 ABI 3.14 對應到 Python 3.14。針對穩定 ABI 3.x "
+"編譯的擴充與 Python 3.x 及更新版本 ABI 相容。"
 
 #: ../../c-api/stable.rst:93
 msgid ""
@@ -170,6 +178,8 @@ msgid ""
 "API. This subset is known as the :dfn:`Limited API`; its contents are "
 ":ref:`listed below <limited-api-list>`."
 msgstr ""
+"以穩定 ABI 為目標的擴充只能使用 C API 的一個受限子集。這個子集稱為\\ :dfn:`受限 API`\\ ；其內容\\ :ref:`列於下方 "
+"<limited-api-list>`\\ 。"
 
 #: ../../c-api/stable.rst:97
 msgid ""
@@ -189,6 +199,10 @@ msgid ""
 "back to ``abi3t``. Thus, extensions compatible with both ABIs should use the"
 " ``abi3t`` tag."
 msgstr ""
+"在某些平台上，Python 會尋找並載入以 ``abi3`` 或 ``abi3t`` 標籤命名的共享函式庫檔案（例如 "
+"``mymodule.abi3.so``\\ ）。\\ :term:`自由執行緒 <free-threaded build>`\\ 直譯器只認得 "
+"``abi3t`` 標籤，而非自由執行緒的直譯器會優先使用 ``abi3``\\ ，但也會退而使用 ``abi3t``\\ 。因此，與兩種 ABI "
+"都相容的擴充應使用 ``abi3t`` 標籤。"
 
 #: ../../c-api/stable.rst:109
 msgid ""
@@ -199,6 +213,9 @@ msgid ""
 "that, for example, extensions built for Stable ABI 3.10 are not installed "
 "for lower versions of Python."
 msgstr ""
+"Python 不一定會檢查它所載入的擴充是否具有相容的 ABI。我們鼓勵擴充作者使用 :c:macro:`Py_mod_abi` 插槽或 "
+":c:func:`PyABIInfo_Check` 函式加入檢查，但最終仍由使用者（或其打包工具）負責確保例如為穩定 ABI 3.10 "
+"建置的擴充不會被安裝到較低版本的 Python 上。"
 
 #: ../../c-api/stable.rst:117
 msgid ""
@@ -211,7 +228,7 @@ msgstr ""
 
 #: ../../c-api/stable.rst:126
 msgid "Compiling for Stable ABI"
-msgstr ""
+msgstr "針對穩定 ABI 編譯"
 
 #: ../../c-api/stable.rst:130
 msgid ""
@@ -220,16 +237,18 @@ msgid ""
 " with extension filenames and other metadata. Prefer using such a mechanism,"
 " if it exists, over defining the macros manually."
 msgstr ""
+"建置工具（例如 meson-python、scikit-build-core 或 "
+"Setuptools）通常有設定巨集的機制，並會將其與擴充的檔名和其他詮釋資料同步。如果有這樣的機制，請優先使用它，而不是手動定義巨集。"
 
 #: ../../c-api/stable.rst:136
 msgid ""
 "The rest of this section is mainly relevant for tool authors, and for people"
 " who compile extensions manually."
-msgstr ""
+msgstr "本節其餘部分主要與工具作者以及手動編譯擴充的人有關。"
 
 #: ../../c-api/stable.rst:139
 msgid "`list of recommended tools`_ in the Python Packaging User Guide"
-msgstr ""
+msgstr "Python 打包使用者指南中的 `list of recommended tools`_"
 
 #: ../../c-api/stable.rst:143
 msgid ""
@@ -239,6 +258,8 @@ msgid ""
 "value rather than the version of the Python headers you are compiling "
 "against."
 msgstr ""
+"要針對穩定 ABI 編譯，請以 :c:macro:`Py_PACK_VERSION` 格式，將下列巨集之一或兩者定義為你的擴充應支援的最低 Python "
+"版本。一般來說，你應該選擇一個特定的值，而不是你用來編譯的 Python 標頭檔版本。"
 
 #: ../../c-api/stable.rst:149
 msgid ""
@@ -247,6 +268,8 @@ msgid ""
 "use the numeric value directly. For reference, the values for a few recent "
 "Python versions are:"
 msgstr ""
+"這些巨集必須在引入 ``Python.h`` 之前定義。由於此時還無法使用 :c:macro:`Py_PACK_VERSION`\\ "
+"，你需要直接使用數值。以下列出幾個近期 Python 版本的值供參考："
 
 #: ../../c-api/stable.rst:1
 msgid ""
@@ -257,6 +280,12 @@ msgid ""
 "0x30e0000  /* Py_PACK_VERSION(3,14) */\n"
 "0x30f0000  /* Py_PACK_VERSION(3,15) */"
 msgstr ""
+"0x30a0000  /* Py_PACK_VERSION(3,10) */\n"
+"0x30b0000  /* Py_PACK_VERSION(3,11) */\n"
+"0x30c0000  /* Py_PACK_VERSION(3,12) */\n"
+"0x30d0000  /* Py_PACK_VERSION(3,13) */\n"
+"0x30e0000  /* Py_PACK_VERSION(3,14) */\n"
+"0x30f0000  /* Py_PACK_VERSION(3,15) */"
 
 #: ../../c-api/stable.rst:156
 msgid ""
@@ -266,6 +295,9 @@ msgid ""
 "compiler but should not be used directly. When both are defined, "
 "``Python.h`` will only expose API compatible with both Stable ABIs."
 msgstr ""
+"當定義了其中一個巨集時，``Python.h`` 只會公開與指定穩定 ABI 相容的 API——也就是\\ :ref:`受限 API <limited-"
+"api-list>`\\ ，再加上一些需要讓編譯器看見但不應直接使用的定義。當兩者都有定義時，``Python.h`` 只會公開與兩種穩定 ABI "
+"都相容的 API。"
 
 #: ../../c-api/stable.rst:165
 msgid ""
@@ -273,6 +305,8 @@ msgid ""
 "build>` of CPython. See :ref:`above <abi3-compiling>` for common "
 "information."
 msgstr ""
+"以 ``abi3`` 為目標，也就是 CPython 的非\\ :term:`自由執行緒建置 <free-threaded build>`\\ "
+"。通用資訊請參閱\\ :ref:`上方 <abi3-compiling>`\\ 。"
 
 #: ../../c-api/stable.rst:171
 msgid ""
@@ -280,16 +314,18 @@ msgid ""
 "build>` of CPython. See :ref:`above <abi3-compiling>` for common "
 "information."
 msgstr ""
+"以 ``abi3t`` 為目標，也就是 CPython 的\\ :term:`自由執行緒建置 <free-threaded build>`\\ "
+"。通用資訊請參閱\\ :ref:`上方 <abi3-compiling>`\\ 。"
 
 #: ../../c-api/stable.rst:177
 msgid ""
 "Both macros specify a target ABI; the different naming style is due to "
 "backwards compatibility."
-msgstr ""
+msgstr "兩個巨集都用來指定目標 ABI；命名風格不同是出於向後相容的緣故。"
 
 #: ../../c-api/stable.rst:180
 msgid "Historical note"
-msgstr ""
+msgstr "歷史備註"
 
 #: ../../c-api/stable.rst:182
 msgid ""
@@ -304,6 +340,8 @@ msgid ""
 "When both are defined, ``Python.h`` may, or may not, redefine "
 ":c:macro:`!Py_LIMITED_API` to match :c:macro:`!Py_TARGET_ABI3T`."
 msgstr ""
+"當兩者都有定義時，``Python.h`` 可能會、也可能不會重新定義 :c:macro:`!Py_LIMITED_API` 以符合 "
+":c:macro:`!Py_TARGET_ABI3T`\\ 。"
 
 #: ../../c-api/stable.rst:188
 msgid ""
@@ -312,23 +350,26 @@ msgid ""
 ":c:macro:`!Py_LIMITED_API`. This means that there are two ways to build for "
 "both ``abi3`` and ``abi3t``:"
 msgstr ""
+"在\\ :term:`自由執行緒建置 <free-threaded build>`\\ 上——也就是定義了 "
+":c:macro:`Py_GIL_DISABLED` 時——:c:macro:`!Py_TARGET_ABI3T` 預設為 "
+":c:macro:`!Py_LIMITED_API` 的值。這表示有兩種方式可以同時為 ``abi3`` 和 ``abi3t`` 建置："
 
 #: ../../c-api/stable.rst:193
 msgid ""
 "define both :c:macro:`!Py_LIMITED_API` and :c:macro:`!Py_TARGET_ABI3T`, or"
-msgstr ""
+msgstr "同時定義 :c:macro:`!Py_LIMITED_API` 和 :c:macro:`!Py_TARGET_ABI3T`\\ ，或"
 
 #: ../../c-api/stable.rst:194
 msgid "define only :c:macro:`!Py_LIMITED_API` and:"
-msgstr ""
+msgstr "只定義 :c:macro:`!Py_LIMITED_API`\\ ，並且："
 
 #: ../../c-api/stable.rst:196
 msgid "on Windows, define :c:macro:`!Py_GIL_DISABLED`;"
-msgstr ""
+msgstr "在 Windows 上定義 :c:macro:`!Py_GIL_DISABLED`\\ ；"
 
 #: ../../c-api/stable.rst:197
 msgid "on other systems, use the headers of free-threaded build of Python."
-msgstr ""
+msgstr "在其他系統上，使用自由執行緒建置之 Python 的標頭檔。"
 
 #: ../../c-api/stable.rst:203
 msgid "Stable ABI Scope and Performance"
@@ -372,6 +413,9 @@ msgid ""
 "then be distributed alongside a version compiled for Stable ABI -- a slower "
 "but more compatible fallback."
 msgstr ""
+"只要省略 :c:macro:`!Py_LIMITED_API` 或 :c:macro:`!Py_TARGET_ABI3T` 的定義，就可以將與穩定 ABI"
+" 相容的原始碼編譯為特定版本的 ABI。如此一來，可能更快的特定版本擴充就能與針對穩定 ABI "
+"編譯的版本一起發布——後者較慢但相容性更高，可作為備用方案。"
 
 #: ../../c-api/stable.rst:231
 msgid "Stable ABI Caveats"
@@ -459,11 +503,11 @@ msgstr ""
 
 #: ../../c-api/stable.rst:282
 msgid "ABI Checking"
-msgstr ""
+msgstr "ABI 檢查"
 
 #: ../../c-api/stable.rst:286
 msgid "Python includes a rudimentary check for ABI compatibility."
-msgstr ""
+msgstr "Python 包含一個基本的 ABI 相容性檢查。"
 
 #: ../../c-api/stable.rst:288
 msgid ""
@@ -472,19 +516,22 @@ msgid ""
 " not take :ref:`platform incompatibilities <stable-abi-platform>` into "
 "account. It can only be done after an extension is successfully loaded."
 msgstr ""
+"此檢查並不全面。它只能防範不相容的模組被安裝到錯誤直譯器的常見情況。它也不會考慮\\ :ref:`平台不相容性 <stable-abi-"
+"platform>`\\ 。此檢查只能在擴充成功載入後進行。"
 
 #: ../../c-api/stable.rst:295
 msgid ""
 "Despite these limitations, it is recommended that extension modules use this"
 " mechanism, so that detectable incompatibilities raise exceptions rather "
 "than crash."
-msgstr ""
+msgstr "儘管有這些限制，仍建議擴充模組使用此機制，讓可偵測到的不相容情況引發例外，而不是導致崩潰。"
 
 #: ../../c-api/stable.rst:299
 msgid ""
 "Most modules can use this check via the :c:data:`Py_mod_abi` slot and the "
 ":c:macro:`PyABIInfo_VAR` macro, for example like this:"
 msgstr ""
+"大多數模組可以透過 :c:data:`Py_mod_abi` 插槽和 :c:macro:`PyABIInfo_VAR` 巨集使用此檢查，例如像這樣："
 
 #: ../../c-api/stable.rst:302
 msgid ""
@@ -504,29 +551,29 @@ msgstr ""
 
 #: ../../c-api/stable.rst:312
 msgid "The full API is described below for advanced use cases."
-msgstr ""
+msgstr "完整的 API 說明如下，供進階使用情境參考。"
 
 #: ../../c-api/stable.rst:316
 msgid ""
 "Verify that the given *info* is compatible with the currently running "
 "interpreter."
-msgstr ""
+msgstr "驗證給定的 *info* 是否與目前執行中的直譯器相容。"
 
 #: ../../c-api/stable.rst:319
 msgid "Return 0 on success. On failure, raise an exception and return -1."
-msgstr ""
+msgstr "成功時回傳 0。失敗時引發例外並回傳 -1。"
 
 #: ../../c-api/stable.rst:321
 msgid ""
 "If the ABI is incompatible, the raised exception will be "
 ":py:exc:`ImportError`."
-msgstr ""
+msgstr "如果 ABI 不相容，引發的例外會是 :py:exc:`ImportError`\\ 。"
 
 #: ../../c-api/stable.rst:323
 msgid ""
 "The *module_name* argument can be ``NULL``, or point to a NUL-terminated "
 "UTF-8-encoded string used for error messages."
-msgstr ""
+msgstr "*module_name* 引數可以是 ``NULL``\\ ，或指向一個以 NUL 結尾、UTF-8 編碼的字串，用於錯誤訊息中。"
 
 #: ../../c-api/stable.rst:326
 msgid ""
@@ -535,12 +582,14 @@ msgid ""
 " lead to crashes. In particular, it is not safe to examine the raised "
 "exception."
 msgstr ""
+"請注意，如果 *info* 描述的是目前程式碼所使用的 ABI（例如由 :c:macro:`PyABIInfo_VAR` 定義的），使用任何其他 "
+"Python C API 都可能導致崩潰。特別是，檢查所引發的例外並不安全。"
 
 #: ../../c-api/stable.rst:335
 msgid ""
 "Define a static :c:struct:`PyABIInfo` variable with the given *NAME* that "
 "describes the ABI that the current code will use. This macro expands to:"
-msgstr ""
+msgstr "以給定的 *NAME* 定義一個靜態的 :c:struct:`PyABIInfo` 變數，描述目前程式碼將使用的 ABI。此巨集會展開為："
 
 #: ../../c-api/stable.rst:339
 msgid ""
@@ -560,15 +609,15 @@ msgstr ""
 
 #: ../../c-api/stable.rst:354
 msgid "The major version of :c:struct:`PyABIInfo`. Can be set to:"
-msgstr ""
+msgstr ":c:struct:`PyABIInfo` 的主要版本。可以設為："
 
 #: ../../c-api/stable.rst:356
 msgid "``0`` to skip all checking, or"
-msgstr ""
+msgstr "``0`` 以略過所有檢查，或"
 
 #: ../../c-api/stable.rst:357
 msgid "``1`` to specify this version of :c:struct:`!PyABIInfo`."
-msgstr ""
+msgstr "``1`` 以指定此版本的 :c:struct:`!PyABIInfo`\\ 。"
 
 #: ../../c-api/stable.rst:361
 msgid ""
@@ -576,39 +625,42 @@ msgid ""
 "values are reserved for backwards-compatible future versions of "
 ":c:struct:`!PyABIInfo`."
 msgstr ""
+":c:struct:`PyABIInfo` 的次要版本。必須設為 ``0``\\ ；更大的值保留給未來向後相容的 "
+":c:struct:`!PyABIInfo` 版本使用。"
 
 #: ../../c-api/stable.rst:369
 msgid "This field is usually set to the following macro:"
-msgstr ""
+msgstr "此欄位通常設為以下巨集："
 
 #: ../../c-api/stable.rst:373
 msgid ""
 "Default flags, based on current values of macros such as "
 ":c:macro:`Py_LIMITED_API` and :c:macro:`Py_GIL_DISABLED`."
 msgstr ""
+"預設旗標，依據 :c:macro:`Py_LIMITED_API` 和 :c:macro:`Py_GIL_DISABLED` 等巨集的目前值決定。"
 
 #: ../../c-api/stable.rst:376
 msgid ""
 "Alternately, the field can be set to the following flags, combined by "
 "bitwise OR. Unused bits must be set to zero."
-msgstr ""
+msgstr "或者，此欄位也可以設為下列旗標，並以位元 OR 組合。未使用的位元必須設為零。"
 
 #: ../../c-api/stable.rst:380
 msgid "ABI variant -- one of:"
-msgstr ""
+msgstr "ABI 變體——下列其中之一："
 
 #: ../../c-api/stable.rst:384
 msgid "Specifies that Stable ABI is used."
-msgstr ""
+msgstr "指定使用穩定 ABI。"
 
 #: ../../c-api/stable.rst:388
 msgid ""
 "Specifies ABI specific to a particular build of CPython. Internal use only."
-msgstr ""
+msgstr "指定特定於某個 CPython 建置的 ABI。僅供內部使用。"
 
 #: ../../c-api/stable.rst:391
 msgid "Free-threading compatibility -- one of:"
-msgstr ""
+msgstr "自由執行緒相容性——下列其中之一："
 
 #: ../../c-api/stable.rst:395
 msgid ""
@@ -616,35 +668,37 @@ msgid ""
 "build>` of CPython. (That is, ones compiled with :option:`--disable-gil`; "
 "with ``t`` in :py:data:`sys.abiflags`)"
 msgstr ""
+"指定與 CPython 的\\ :term:`自由執行緒建置 <free-threaded build>`\\ 相容的 ABI。（也就是以 "
+":option:`--disable-gil` 編譯的建置；其 :py:data:`sys.abiflags` 中含有 ``t``\\ 。）"
 
 #: ../../c-api/stable.rst:402
 msgid ""
 "Specifies ABI compatible with non-free-threaded builds of CPython (ones "
 "compiled *without* :option:`--disable-gil`)."
-msgstr ""
+msgstr "指定與 CPython 的非自由執行緒建置（即\\ *未*\\ 以 :option:`--disable-gil` 編譯的建置）相容的 ABI。"
 
 #: ../../c-api/stable.rst:407
 msgid ""
 "Specifies ABI compatible with both free-threaded and non-free-threaded "
 "builds of CPython, that is, both ``abi3`` and ``abi3t``."
-msgstr ""
+msgstr "指定同時與 CPython 的自由執行緒和非自由執行緒建置相容的 ABI，也就是同時相容於 ``abi3`` 和 ``abi3t``\\ 。"
 
 #: ../../c-api/stable.rst:413
 msgid ""
 "The version of the Python headers used to build the code, in the format used"
 " by :c:macro:`PY_VERSION_HEX`."
-msgstr ""
+msgstr "用於建置程式碼的 Python 標頭檔版本，格式與 :c:macro:`PY_VERSION_HEX` 所使用的相同。"
 
 #: ../../c-api/stable.rst:416
 msgid ""
 "This can be set to ``0`` to skip any checks related to this field. This "
 "option is meant mainly for projects that do not use the CPython headers "
 "directly, and do not emulate a specific version of them."
-msgstr ""
+msgstr "可以設為 ``0`` 以略過與此欄位相關的所有檢查。此選項主要適用於不直接使用 CPython 標頭檔、也不模擬特定版本標頭檔的專案。"
 
 #: ../../c-api/stable.rst:422
 msgid "The ABI version."
-msgstr ""
+msgstr "ABI 版本。"
 
 #: ../../c-api/stable.rst:424
 msgid ""
@@ -653,14 +707,17 @@ msgid ""
 "(If :c:macro:`Py_LIMITED_API` is ``3``; use :c:expr:`Py_PACK_VERSION(3, 2)` "
 "instead of ``3``.)"
 msgstr ""
+"對於穩定 ABI，此欄位應為 :c:macro:`Py_LIMITED_API` 或 :c:macro:`Py_TARGET_ABI3T` "
+"的值。如果兩者都有定義，請使用較小的值。（如果 :c:macro:`Py_LIMITED_API` 為 ``3``\\ ，請使用 "
+":c:expr:`Py_PACK_VERSION(3, 2)` 而不是 ``3``\\ 。）"
 
 #: ../../c-api/stable.rst:430
 msgid "Otherwise, it should be set to :c:macro:`PY_VERSION_HEX`."
-msgstr ""
+msgstr "否則，應將其設為 :c:macro:`PY_VERSION_HEX`\\ 。"
 
 #: ../../c-api/stable.rst:432
 msgid "It can also be set to ``0`` to skip any checks related to this field."
-msgstr ""
+msgstr "也可以將其設為 ``0`` 以略過與此欄位相關的所有檢查。"
 
 #: ../../c-api/stable.rst:438
 msgid ""
@@ -668,6 +725,8 @@ msgid ""
 "macros such as :c:macro:`Py_LIMITED_API`, :c:macro:`PY_VERSION_HEX` and "
 ":c:macro:`Py_GIL_DISABLED`."
 msgstr ""
+"此欄位應使用的值，依據 :c:macro:`Py_LIMITED_API`\\ 、:c:macro:`PY_VERSION_HEX` 和 "
+":c:macro:`Py_GIL_DISABLED` 等巨集的目前值決定。"
 
 #: ../../c-api/stable.rst:449
 msgid "Contents of Limited API"

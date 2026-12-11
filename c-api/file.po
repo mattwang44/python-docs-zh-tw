@@ -108,6 +108,9 @@ msgid ""
 "``\\r`` or ``\\r\\n`` read from the stream is stored in *buf* as a single "
 "``\\n``."
 msgstr ""
+"從 C 串流 *stream* 讀取一行到緩衝區 *buf* ，類似於 C 標準函式庫函式 :c:func:`!fgets`\\ ，但會將 "
+"``\\n``\\ 、``\\r`` 和 ``\\r\\n`` 都視為行尾（請參閱 :term:`universal newlines`\\ "
+"）。從串流讀取的任何 ``\\r`` 或 ``\\r\\n`` 都會以單一 ``\\n`` 儲存在 *buf* 中。"
 
 #: ../../c-api/file.rst:71
 msgid ""
@@ -116,6 +119,8 @@ msgid ""
 "is always null-terminated. *stream* should be opened in binary mode, so that "
 "the C library does not perform its own newline translation."
 msgstr ""
+"*buf* 中最多儲存 ``n - 1`` 個字元；在儲存了換行字元之後或到達檔案結尾時便會停止讀取。結果一律以 null 結尾。*stream* "
+"應以二進位模式開啟，這樣 C 函式庫才不會自行進行換行字元轉換。"
 
 #: ../../c-api/file.rst:77
 msgid ""
@@ -124,10 +129,12 @@ msgid ""
 "than 2. Like :c:func:`!fgets`, this function does not distinguish between "
 "end of file and a read error, and it does not set an exception."
 msgstr ""
+"成功時回傳 *buf* 。如果無法讀取任何字元（因為 *stream* 已到檔案結尾、發生讀取錯誤或 *n* 小於 2），則回傳 ``NULL``\\ "
+"。與 :c:func:`!fgets` 一樣，此函式不會區分檔案結尾和讀取錯誤，也不會設定例外。"
 
 #: ../../c-api/file.rst:83
 msgid "*fobj* exists only for backward compatibility and must be ``NULL``."
-msgstr ""
+msgstr "*fobj* 僅為了向後相容而存在，且必須為 ``NULL``\\ 。"
 
 #: ../../c-api/file.rst:88
 msgid ""
@@ -280,7 +287,7 @@ msgstr ""
 msgid ""
 "The string literal ``\"b\"``, used to open files in binary mode. Exposed for "
 "backwards compatibility only."
-msgstr ""
+msgstr "字串字面值 ``\"b\"``\\ ，用於以二進位模式開啟檔案。僅為了向後相容而公開。"
 
 #: ../../c-api/file.rst:8
 msgid "object"

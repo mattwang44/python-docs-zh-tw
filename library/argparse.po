@@ -254,7 +254,7 @@ msgstr "新增 *suggest_on_error* 和 *color* 參數。"
 
 #: ../../library/argparse.rst:134
 msgid "*suggest_on_error* default changed to ``True``."
-msgstr ""
+msgstr "*suggest_on_error* 的預設值改為 ``True``\\ 。"
 
 #: ../../library/argparse.rst:137 ../../library/argparse.rst:699
 msgid "The following sections describe how each of these are used."
@@ -1167,7 +1167,7 @@ msgstr "可以透過將 ``suggest_on_error`` 設為 ``False`` 來停用建議。
 #: ../../library/argparse.rst:613
 msgid ""
 "Changed default value of ``suggest_on_error`` from ``False`` to ``True``."
-msgstr ""
+msgstr "``suggest_on_error`` 的預設值從 ``False`` 改為 ``True``\\ 。"
 
 #: ../../library/argparse.rst:617
 msgid "``color``"
@@ -1216,7 +1216,7 @@ msgstr ""
 msgid ""
 "To highlight inline code in your description, epilog, or argument ``help`` "
 "text, you can use single or double backticks::"
-msgstr ""
+msgstr "若要在描述、結語 (epilog) 或引數的 ``help`` 文字中標示行內程式碼，你可以使用單或雙反引號： ::"
 
 #: ../../library/argparse.rst:642
 msgid ""
@@ -1229,21 +1229,13 @@ msgid ""
 "... ''')\n"
 ">>> parser.add_argument('--foo', help='set the `foo` value')"
 msgstr ""
-">>> parser = argparse.ArgumentParser(\n"
-"...     formatter_class=argparse.RawDescriptionHelpFormatter,\n"
-"...     description='Run ``python -m myapp`` to start.',\n"
-"...     epilog='''Examples:\n"
-"...   `python -m myapp --verbose`\n"
-"...   ``python -m myapp --config settings.json``\n"
-"... ''')\n"
-">>> parser.add_argument('--foo', help='set the `foo` value')"
 
 #: ../../library/argparse.rst:651
 msgid ""
 "When colors are enabled, the text inside backticks will be displayed in a "
 "distinct color to help examples stand out. When colors are disabled, "
 "backticks are preserved as-is, which is readable in plain text."
-msgstr ""
+msgstr "啟用色彩時，反引號內的文字會以不同的顏色顯示，讓範例更加醒目。停用色彩時，反引號會原樣保留，在純文字中也易於閱讀。"
 
 #: ../../library/argparse.rst:659
 msgid "The add_argument() method"
@@ -1496,7 +1488,7 @@ msgstr ""
 msgid ""
 "These defaults apply when the options are absent. They can be overridden by "
 "default_ or argument_default_."
-msgstr ""
+msgstr "這些預設值會在選項不存在時套用。它們可以被 default_ 或 argument_default_ 覆寫。"
 
 #: ../../library/argparse.rst:795
 msgid ""
@@ -1864,6 +1856,8 @@ msgid ""
 "positional argument after a command name; options for the outer parser must "
 "precede that command::"
 msgstr ""
+"``argparse.REMAINDER``\\ 。剩餘的命令列引數會被收集到一個 list "
+"中，包括看起來像選項的字串。這在將引數轉發給另一個命令時很有用。常見的模式是在命令名稱之後放一個最終的位置引數；外層剖析器的選項必須放在該命令之前： ::"
 
 #: ../../library/argparse.rst:983
 msgid ""
@@ -1893,6 +1887,8 @@ msgid ""
 " parent parser and does not start the remainder. Any ``--`` consumed by the "
 "remainder is retained::"
 msgstr ""
+"當剩餘引數 (remainder) 是第一個位置引數時，開頭的選項仍會被正常剖析。它會從第一個位置值或 ``--`` "
+"開始。在子剖析器中，子命令名稱已經被父剖析器消耗，不會成為剩餘引數的開頭。被剩餘引數所消耗的任何 ``--`` 都會被保留： ::"
 
 #: ../../library/argparse.rst:998
 msgid ""
@@ -1931,13 +1927,14 @@ msgstr ""
 msgid ""
 "An attached value such as ``--forward=value`` supplies only that value; "
 "subsequent arguments are parsed normally."
-msgstr ""
+msgstr "附加的值（例如 ``--forward=value``\\ ）只會提供該值；後續的引數會被正常剖析。"
 
 #: ../../library/argparse.rst:1015
 msgid ""
 "Optional arguments with ``nargs=argparse.REMAINDER`` consume ``--`` and "
 "subsequent arguments instead of stopping at ``--``."
 msgstr ""
+"使用 ``nargs=argparse.REMAINDER`` 的可選引數會消耗 ``--`` 及後續的引數，而不是在 ``--`` 處停止。"
 
 #: ../../library/argparse.rst:1019
 msgid ""
@@ -1945,6 +1942,8 @@ msgid ""
 "default_ and produces ``[]``. The choices_ restriction is not applied to the"
 " remainder."
 msgstr ""
+"使用預設的 ``'store'`` 動作時，空的位置剩餘引數會忽略 default_ 並產生 ``[]``\\ 。choices_ "
+"限制不會套用到剩餘引數上。"
 
 #: ../../library/argparse.rst:1023
 msgid ""
@@ -2047,6 +2046,9 @@ msgid ""
 "otherwise a non-``None`` argument_default_. If neither is set, the action's "
 "own default is used."
 msgstr ""
+"如果省略了 ``default``\\ ，:meth:`~ArgumentParser.add_argument` 會使用先前透過 "
+":meth:`~ArgumentParser.set_defaults` 為 dest_ 設定的值，否則使用非 ``None`` 的 "
+"argument_default_\\ 。如果兩者都沒有設定，則使用該動作本身的預設值。"
 
 #: ../../library/argparse.rst:1080
 msgid ""
@@ -2731,7 +2733,7 @@ msgstr ""
 
 #: ../../library/argparse.rst:1435
 msgid "Single-dash long option now takes precedence over short options."
-msgstr ""
+msgstr "單破折號長選項現在優先於短選項。"
 
 #: ../../library/argparse.rst:1442
 msgid "``deprecated``"
@@ -2896,14 +2898,16 @@ msgid ""
 "``-nofoo`` is automatically added for positive option ``-foo``. But no "
 "additional options are added for short options such as ``-f``."
 msgstr ""
+"單破折號長選項也受到支援。例如，對於正向選項 ``-foo``\\ ，會自動加入負向選項 ``-nofoo``\\ 。但對於像 ``-f`` "
+"這樣的短選項，則不會加入額外的選項。"
 
 #: ../../library/argparse.rst:1538
 msgid "Added support for single-dash options."
-msgstr ""
+msgstr "新增對單破折號選項的支援。"
 
 #: ../../library/argparse.rst:1541
 msgid "Added support for alternate prefix_chars_."
-msgstr ""
+msgstr "新增對替代 prefix_chars_ 的支援。"
 
 #: ../../library/argparse.rst:1545
 msgid "The parse_args() method"
@@ -3732,17 +3736,17 @@ msgstr "為子命令 *name* 建立並回傳一個新的 :class:`ArgumentParser` 
 
 #: ../../library/argparse.rst:1977
 msgid "The *name* argument is the name of the sub-command."
-msgstr ""
+msgstr "*name* 引數是子命令的名稱。"
 
 #: ../../library/argparse.rst:1979
 msgid "The *help* argument provides a short description for this sub-command."
-msgstr ""
+msgstr "*help* 引數提供此子命令的簡短描述。"
 
 #: ../../library/argparse.rst:1981
 msgid ""
 "The *aliases* argument allows providing alternative names for this sub-"
 "command. For example::"
-msgstr ""
+msgstr "*aliases* 引數允許為此子命令提供替代名稱。例如： ::"
 
 #: ../../library/argparse.rst:1984
 msgid ""
@@ -3764,7 +3768,7 @@ msgstr ""
 msgid ""
 "The *deprecated* argument, if ``True``, marks the sub-command as deprecated "
 "and will issue a warning when used. For example::"
-msgstr ""
+msgstr "*deprecated* 引數若為 ``True``\\ ，會將該子命令標記為已棄用，並在使用時發出警告。例如： ::"
 
 #: ../../library/argparse.rst:1994
 msgid ""
@@ -3786,7 +3790,7 @@ msgstr ""
 msgid ""
 "All other keyword arguments are passed directly to the "
 ":class:`!ArgumentParser` constructor."
-msgstr ""
+msgstr "所有其他關鍵字引數都會直接傳遞給 :class:`!ArgumentParser` 建構函式。"
 
 #: ../../library/argparse.rst:2004
 msgid "Added the *deprecated* parameter."

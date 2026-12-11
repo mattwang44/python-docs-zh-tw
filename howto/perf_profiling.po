@@ -373,7 +373,7 @@ msgstr ""
 
 #: ../../howto/perf_profiling.rst:151
 msgid "Using the samply profiler"
-msgstr ""
+msgstr "使用 samply 分析器"
 
 #: ../../howto/perf_profiling.rst:153
 msgid ""
@@ -382,12 +382,15 @@ msgid ""
 "with Python's profiling support. samply is particularly useful on macOS "
 "where perf is not available."
 msgstr ""
+"samply 是一個現代的分析器，可以用來替代 perf。它使用與 Python 產生的相同的 perf map 檔案，因此與 Python "
+"的效能分析支援相容。samply 在無法使用 perf 的 macOS 上特別有用。"
 
 #: ../../howto/perf_profiling.rst:158
 msgid ""
 "To use samply with Python, first install it following the instructions at "
 "https://github.com/mstange/samply, then run::"
 msgstr ""
+"若要在 Python 中使用 samply，請先依照 https://github.com/mstange/samply 上的說明安裝它，然後執行： ::"
 
 #: ../../howto/perf_profiling.rst:161
 msgid "$ samply record PYTHONPERFSUPPORT=1 python my_script.py"
@@ -400,6 +403,8 @@ msgid ""
 "based interface for analyzing profiling data and works on both Linux and "
 "macOS."
 msgstr ""
+"這會開啟一個網頁介面，讓你可以互動式地分析效能分析資料。samply 的優點是它提供了一個現代的網頁介面來分析效能分析資料，並且可以在 Linux 和 "
+"macOS 上運作。"
 
 #: ../../howto/perf_profiling.rst:168
 msgid ""
@@ -410,6 +415,10 @@ msgid ""
 "order to attach to running processes on macOS, run ``samply setup`` once "
 "(and every time samply is updated) to self-sign the samply binary."
 msgstr ""
+"在 macOS 上，samply 支援需要 Python 3.15 或更新版本。此外，在 macOS 上，由於 macOS 的限制，samply "
+"無法分析已簽署的 Python 執行檔。你可以分析自己編譯的 Python 二進位檔，或是未簽署或本機簽署的 Python 二進位檔（例如透過 "
+"Homebrew 安裝的任何東西）。若要在 macOS 上附加到正在執行的行程，請執行一次 ``samply setup``\\ （每次更新 samply"
+" 後也要再執行），以對 samply 二進位檔進行自我簽署。"
 
 #: ../../howto/perf_profiling.rst:176
 msgid "How to enable ``perf`` profiling support"
@@ -612,6 +621,10 @@ msgid ""
 "directory which are ELF images for all the JIT trampolines that were created "
 "by Python."
 msgstr ""
+"``perf inject --jit`` 指令會讀取 ``perf.data``\\ ，自動擷取 Python 所建立的 perf 傾印檔（位於 "
+"``/tmp/jit-$PID.dump``\\ ），然後建立 ``perf.jit.data``\\ ，將所有 JIT "
+"資訊合併在一起。它也應該會在目前目錄中建立許多 ``jitted-XXXX-N.so`` 檔案，這些是 Python 所建立之所有 JIT 跳板 "
+"(trampoline) 的 ELF 映像檔。"
 
 #: ../../howto/perf_profiling.rst:282
 msgid ""

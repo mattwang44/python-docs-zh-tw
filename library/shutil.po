@@ -408,6 +408,9 @@ msgid ""
 "fails to remove *path* itself.  :class:`pathlib.Path` strips trailing "
 "separators, so ``rmtree(Path('link/'))`` refuses the link as usual."
 msgstr ""
+"如果 *path* 是指向目錄的符號連結，且後面接著路徑分隔符號（例如 ``'link/'``\\ ），作業系統會解析該連結，因此 "
+":func:`!rmtree` 會刪除其指向的目錄內容，接著無法移除 *path* 本身。:class:`pathlib.Path` "
+"會去除結尾的分隔符號，因此 ``rmtree(Path('link/'))`` 會如常拒絕該連結。"
 
 #: ../../library/shutil.rst:322
 msgid ""
@@ -702,6 +705,8 @@ msgid ""
 "operation. For :func:`copytree`, the exception argument is a list of 3-"
 "tuples (*srcname*, *dstname*, *exception*)."
 msgstr ""
+":exc:`OSError` 的子類別，收集在多檔案操作期間所引發的例外。對於 :func:`copytree`\\ ，例外引數是一個由 3 元組 "
+"(*srcname*, *dstname*, *exception*) 組成的串列。"
 
 #: ../../library/shutil.rst:532
 msgid "Platform-dependent efficient copy operations"
@@ -737,6 +742,10 @@ msgid ""
 "copy2` uses the native ``CopyFile2`` call on Windows, which is the most "
 "efficient method, supports copy-on-write, and preserves metadata."
 msgstr ""
+"在 Windows 上，:func:`shutil.copyfile` 使用較大的預設緩衝區大小（1 MiB 而非 64 KiB），並使用基於 "
+":func:`memoryview` 的 :func:`shutil.copyfileobj` "
+"變體，它仍以迴圈方式讀寫。:func:`shutil.copy2` 在 Windows 上使用原生的 ``CopyFile2`` "
+"呼叫，這是最有效率的方法，支援寫入時複製 (copy-on-write)，並會保留詮釋資料。"
 
 #: ../../library/shutil.rst:554
 msgid ""
@@ -851,6 +860,8 @@ msgid ""
 "*base_name* is a string or :term:`path-like object` specifying the name of "
 "the file to create, including the path, minus any format-specific extension."
 msgstr ""
+"*base_name* 是一個字串或\\ :term:`類路徑物件 <path-like object>`\\ "
+"，指定要建立的檔案名稱，包括路徑，但不含任何格式特定的副檔名。"
 
 #: ../../library/shutil.rst:634
 msgid ""
@@ -868,6 +879,8 @@ msgid ""
 "will be relative to it; for example, we typically chdir into *root_dir* "
 "before creating the archive."
 msgstr ""
+"*root_dir* 是一個字串或\\ :term:`類路徑物件 <path-like object>`\\ "
+"，指定將作為封存檔根目錄的目錄，封存檔中的所有路徑都會相對於它；例如，我們通常會在建立封存檔之前先 chdir 進入 *root_dir* 。"
 
 #: ../../library/shutil.rst:645
 msgid ""
@@ -877,6 +890,10 @@ msgid ""
 "to *root_dir*.  See :ref:`shutil-archiving-example-with-basedir` for how to "
 "use *base_dir* and *root_dir* together."
 msgstr ""
+"*base_dir* 是一個字串或\\ :term:`類路徑物件 <path-like object>`\\ "
+"，指定我們開始封存的目錄；也就是說，*base_dir* 會是封存檔中所有檔案與目錄的共同前綴。*base_dir* 必須以相對於 *root_dir* "
+"的方式給定。關於如何同時使用 *base_dir* 與 *root_dir* ，請參閱 :ref:`shutil-archiving-example-"
+"with-basedir`\\ 。"
 
 #: ../../library/shutil.rst:651
 msgid "*root_dir* and *base_dir* both default to the current directory."
@@ -939,6 +956,8 @@ msgid ""
 "Accepts a :term:`path-like object` for *base_name*, *root_dir* and "
 "*base_dir*."
 msgstr ""
+"*base_name* 、*root_dir* 和 *base_dir* 接受\\ :term:`類路徑物件 <path-like object>`\\ "
+"。"
 
 #: ../../library/shutil.rst:688
 msgid ""

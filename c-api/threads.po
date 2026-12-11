@@ -96,6 +96,8 @@ msgid ""
 "to use :c:func:`PyThreadState_Ensure` or :c:func:"
 "`PyThreadState_EnsureFromView`, which will manage the thread state for you."
 msgstr ""
+"如果你確實需要建立執行緒狀態，建議使用 :c:func:`PyThreadState_Ensure` 或 "
+":c:func:`PyThreadState_EnsureFromView`\\ ，它們會為你管理執行緒狀態。"
 
 #: ../../c-api/threads.rst:72
 msgid "Detaching the thread state from extension code"
@@ -238,7 +240,7 @@ msgstr ""
 
 #: ../../c-api/threads.rst:186
 msgid "Using the C API from foreign threads"
-msgstr ""
+msgstr "從外部執行緒使用 C API"
 
 #: ../../c-api/threads.rst:188
 msgid ""
@@ -262,6 +264,8 @@ msgid ""
 "The easiest way to do this is through :c:func:`PyThreadState_Ensure` or :c:"
 "func:`PyThreadState_EnsureFromView`."
 msgstr ""
+"最簡單的方式是透過 :c:func:`PyThreadState_Ensure` 或 "
+":c:func:`PyThreadState_EnsureFromView`\\ 。"
 
 #: ../../c-api/threads.rst:203
 msgid ""
@@ -275,6 +279,11 @@ msgid ""
 "interpreter, but note that this will make the code incompatible with "
 "subinterpreters."
 msgstr ""
+"這些函式需要一個指向目標直譯器的引數；這樣的指標可以在建立執行緒的函式中，透過呼叫 "
+":c:func:`PyInterpreterGuard_FromCurrent`\\ （用於 ``PyThreadState_Ensure``\\ ）或 "
+":c:func:`PyInterpreterView_FromCurrent`\\ （用於 "
+"``PyThreadState_EnsureFromView``\\ ）取得。如果沒有可用的指標（例如所使用的原生執行緒函式庫不提供資料引數時），可以使用"
+" :c:func:`PyInterpreterView_FromMain` 取得主直譯器的檢視，但請注意這會使程式碼與子直譯器不相容。"
 
 #: ../../c-api/threads.rst:214
 msgid "For example::"
@@ -330,6 +339,8 @@ msgid ""
 "may re-attach a thread state that was previously attached for the current "
 "thread."
 msgstr ""
+"請記住，呼叫 ``PyThreadState_Ensure`` 不一定會建立新的執行緒狀態，而呼叫 ``PyThreadState_Release`` "
+"也不一定會將其分離。這些函式可能會重複使用既有的已附加執行緒狀態，或重新附加先前曾附加到目前執行緒的執行緒狀態。"
 
 #: ../../c-api/threads.rst:243
 msgid ":pep:`788`"
@@ -337,7 +348,7 @@ msgstr ":pep:`788`"
 
 #: ../../c-api/threads.rst:248
 msgid "Reusing a thread state across repeated calls"
-msgstr ""
+msgstr "在多次呼叫之間重複使用執行緒狀態"
 
 #: ../../c-api/threads.rst:250
 msgid ""
@@ -349,6 +360,10 @@ msgid ""
 "thread starts (or lazily on its first call into Python), attach and detach "
 "it around each call, and tear it down once when the thread exits."
 msgstr ""
+"建立和銷毀 :c:type:`PyThreadState` 是有成本的，在\\ :term:`自由執行緒建置 <free-threaded "
+"build>`\\ "
+"上成本更高。會多次呼叫進入直譯器的外部執行緒——例如原生執行緒池中的工作執行緒——應避免在每次進入時建立新的執行緒狀態、並在每次離開時銷毀它。應該在執行緒啟動時（或在第一次呼叫進入"
+" Python 時延遲地）設定一個執行緒狀態，在每次呼叫前後附加和分離它，並在執行緒結束時銷毀一次。"
 
 #: ../../c-api/threads.rst:258
 msgid ""
@@ -357,6 +372,8 @@ msgid ""
 "`PyEval_SaveThread`.  This happens in three distinct phases, at different "
 "points in the thread's life."
 msgstr ""
+"使用 :c:func:`PyThreadState_New` 明確管理執行緒狀態，並以 :c:func:`PyEval_RestoreThread` 和 "
+":c:func:`PyEval_SaveThread` 附加和分離它。這會在執行緒生命週期中不同的時間點，分成三個不同的階段進行。"
 
 #: ../../c-api/threads.rst:263
 msgid ""
@@ -365,6 +382,8 @@ msgid ""
 "held an attached thread state (for example via :c:func:"
 "`PyInterpreterState_Get`)::"
 msgstr ""
+"執行緒啟動時，為其建立一個執行緒狀態。``interp`` 是目標直譯器，由建立此執行緒的程式碼在持有已附加執行緒狀態時取得（例如透過 "
+":c:func:`PyInterpreterState_Get`\\ ）： ::"
 
 #: ../../c-api/threads.rst:267
 msgid "PyThreadState *tstate = PyThreadState_New(interp);"
@@ -377,6 +396,8 @@ msgid ""
 "require it, and detach again so the thread does not hold the GIL while off "
 "doing non-Python work::"
 msgstr ""
+"接著，在每次呼叫進入 Python 時（這在執行緒的生命週期中可能發生很多次），附加執行緒狀態、進行需要它的 Python C API "
+"呼叫，然後再次分離，讓執行緒在處理非 Python 工作時不會持有 GIL： ::"
 
 #: ../../c-api/threads.rst:274
 msgid ""
@@ -392,7 +413,7 @@ msgstr ""
 msgid ""
 "When the thread is finished calling into Python, destroy the thread state "
 "once::"
-msgstr ""
+msgstr "當執行緒不再需要呼叫進入 Python 時，銷毀執行緒狀態一次： ::"
 
 #: ../../c-api/threads.rst:280
 msgid ""
@@ -414,6 +435,10 @@ msgid ""
 "`PyThreadState_New`, as shown here, whenever you specifically want to reuse "
 "one thread state across calls."
 msgstr ""
+"從外部執行緒呼叫進入的通用進入點——:c:func:`PyThreadState_Ensure` 和較舊的 "
+":c:func:`PyGILState_Ensure`\\ ——\\ *不*\\ "
+"保證執行緒狀態會持續存在：它們的執行緒狀態生命週期刻意定為由實作決定，因此一組對應的取得／釋放呼叫可能每次都會建立並銷毀一個執行緒狀態。每當你特別想在多次呼叫之間重複使用同一個執行緒狀態時，請如此處所示使用"
+" :c:func:`PyThreadState_New`\\ 。"
 
 #: ../../c-api/threads.rst:292
 msgid ""
@@ -425,16 +450,20 @@ msgid ""
 "running the shutdown sequence, the thread state is leaked for the remainder "
 "of the process."
 msgstr ""
+"建立外部執行緒的程式碼必須安排在執行緒結束之前、以及呼叫 :c:func:`Py_FinalizeEx` "
+"之前執行關閉程序。如果直譯器最終化先開始，關閉程序中的 :c:func:`PyEval_RestoreThread` 呼叫會讓執行緒停住而不會回傳（請參閱"
+" :ref:`cautions-regarding-runtime-finalization`\\ "
+"）。如果執行緒在沒有執行關閉程序的情況下結束，該執行緒狀態會在行程剩餘的生命週期中洩漏。"
 
 #: ../../c-api/threads.rst:303
 msgid "Attaching/detaching thread states"
-msgstr ""
+msgstr "附加／分離執行緒狀態"
 
 #: ../../c-api/threads.rst:307
 msgid ""
 "Ensure that the thread has an attached thread state for the interpreter "
 "protected by *guard*, and thus can safely invoke that interpreter."
-msgstr ""
+msgstr "確保執行緒擁有由 *guard* 保護之直譯器的已附加執行緒狀態，因此可以安全地叫用該直譯器。"
 
 #: ../../c-api/threads.rst:311
 msgid ""
@@ -443,24 +472,28 @@ msgid ""
 "`PyThreadState_Release` that matches this one (meaning that \"nested\" calls "
 "to this function are permitted)."
 msgstr ""
+"如果執行緒已經擁有已附加的執行緒狀態，仍然可以呼叫此函式，只要後續有一個與之對應的 :c:func:`PyThreadState_Release` "
+"呼叫即可（也就是說，允許對此函式進行「巢狀」呼叫）。"
 
 #: ../../c-api/threads.rst:316
 msgid ""
 "The function's effect (if any) will be reversed by the matching call to :c:"
 "func:`PyThreadState_Release`."
-msgstr ""
+msgstr "此函式的效果（如果有的話）會由對應的 :c:func:`PyThreadState_Release` 呼叫還原。"
 
 #: ../../c-api/threads.rst:319
 msgid ""
 "On error, this function returns ``NULL`` *without* an exception set. Do not "
 "call :c:func:`!PyThreadState_Release` in this case."
 msgstr ""
+"發生錯誤時，此函式會回傳 ``NULL`` 且\\ *不*\\ 設定例外。在這種情況下不要呼叫 "
+":c:func:`!PyThreadState_Release`\\ 。"
 
 #: ../../c-api/threads.rst:322
 msgid ""
 "On success, this function returns a pointer value that must be passed to the "
 "matching call to :c:func:`!PyThreadState_Release`."
-msgstr ""
+msgstr "成功時，此函式會回傳一個指標值，必須將其傳給對應的 :c:func:`!PyThreadState_Release` 呼叫。"
 
 #: ../../c-api/threads.rst:325
 msgid ""
@@ -473,12 +506,16 @@ msgid ""
 "compatible manner. In particular, the saving of thread-local variables and "
 "similar state will be retained across Python versions."
 msgstr ""
+"此函式在什麼條件下會建立新的\\ :term:`執行緒狀態 <thread state>`\\ "
+"，被視為不穩定且取決於實作。如果你需要控制執行緒狀態確切的生命週期，請考慮使用 :c:func:`PyThreadState_New`\\ "
+"。不過，不要僅僅因為執行緒狀態的生命週期可能在不同版本間不一致就避免使用此函式；對此函式的變更會謹慎地以向後相容的方式進行。特別是，執行緒區域變數與類似狀態的保存方式會在各"
+" Python 版本間維持不變。"
 
 #: ../../c-api/threads.rst:336
 msgid ""
 "The exact behavior of whether this function creates a new thread state is "
 "described below, but be aware that this may change in the future."
-msgstr ""
+msgstr "以下說明此函式是否建立新執行緒狀態的確切行為，但請注意這在未來可能會改變。"
 
 #: ../../c-api/threads.rst:339
 msgid ""
@@ -488,6 +525,8 @@ msgid ""
 "function simply marks the thread state as being used by a "
 "``PyThreadState_Ensure`` call and returns."
 msgstr ""
+"首先，此函式會檢查是否存在已附加的執行緒狀態。如果有，此函式接著會檢查該執行緒狀態的直譯器是否與 *guard* "
+"所保護的直譯器相符。如果相符，此函式只會將該執行緒狀態標記為正被 ``PyThreadState_Ensure`` 呼叫使用，然後回傳。"
 
 #: ../../c-api/threads.rst:345
 msgid ""
@@ -497,6 +536,9 @@ msgid ""
 "checks if that thread state's interpreter matches *guard*. If it does, it is "
 "re-attached and marked as used."
 msgstr ""
+"如果沒有已附加的執行緒狀態，此函式會檢查目前的作業系統執行緒是否曾使用過任何執行緒狀態。（這由 "
+":c:func:`PyGILState_GetThisThreadState` 回傳。）如果有，此函式會檢查該執行緒狀態的直譯器是否與 *guard* "
+"相符。如果相符，就會重新附加它並將其標記為已使用。"
 
 #: ../../c-api/threads.rst:351
 msgid ""
@@ -504,10 +546,12 @@ msgid ""
 "for *guard*. It is then attached and marked as owned by "
 "``PyThreadState_Ensure``."
 msgstr ""
+"否則，如果上述兩種情況都不成立，就會為 *guard* 建立一個新的執行緒狀態。接著將其附加，並標記為由 ``PyThreadState_Ensure``"
+" 擁有。"
 
 #: ../../c-api/threads.rst:359
 msgid "Get an attached thread state for the interpreter referenced by *view*."
-msgstr ""
+msgstr "取得 *view* 所參照之直譯器的已附加執行緒狀態。"
 
 #: ../../c-api/threads.rst:361
 msgid ""
@@ -516,30 +560,35 @@ msgid ""
 "interpreter referenced by *view* will be implicitly guarded. The guard will "
 "be released upon the corresponding :c:func:`PyThreadState_Release` call."
 msgstr ""
+"行為和回傳值與 :c:func:`PyThreadState_Ensure` 相同；此外，如果函式成功，*view* "
+"所參照的直譯器會被隱式地保護。該保護會在對應的 :c:func:`PyThreadState_Release` 呼叫時釋放。"
 
 #: ../../c-api/threads.rst:371
 msgid ""
 "Undo a :c:func:`PyThreadState_Ensure` or :c:func:"
 "`PyThreadState_EnsureFromView` call."
 msgstr ""
+"復原一次 :c:func:`PyThreadState_Ensure` 或 :c:func:`PyThreadState_EnsureFromView` "
+"呼叫。"
 
 #: ../../c-api/threads.rst:374
 msgid ""
 "This must be called exactly once for each successful *Ensure* call, with "
 "*token* set to that call's return value."
-msgstr ""
+msgstr "對於每次成功的 *Ensure* 呼叫，都必須恰好呼叫此函式一次，並將 *token* 設為該呼叫的回傳值。"
 
 #: ../../c-api/threads.rst:377
 msgid ""
 "The state that was attached before the corresponding *Ensure* call (if any) "
 "will be attached when :c:func:`PyThreadState_Release` returns."
 msgstr ""
+"當 :c:func:`PyThreadState_Release` 回傳時，在對應的 *Ensure* 呼叫之前已附加的狀態（如果有的話）會被重新附加。"
 
 #: ../../c-api/threads.rst:380
 msgid ""
 "The exact behavior of whether this function deletes a thread state is "
 "considered unstable and implementation-dependent."
-msgstr ""
+msgstr "此函式是否刪除執行緒狀態的確切行為被視為不穩定且取決於實作。"
 
 #: ../../c-api/threads.rst:385
 msgid ""
@@ -547,6 +596,8 @@ msgid ""
 "thread state. If this counter ever reaches below zero, this function emits a "
 "fatal error (via :c:func:`Py_FatalError`)."
 msgstr ""
+"目前，此函式會遞減已附加執行緒狀態上的一個內部計數器。如果此計數器降到零以下，此函式會發出致命錯誤（透過 "
+":c:func:`Py_FatalError`\\ ）。"
 
 #: ../../c-api/threads.rst:389
 msgid ""
@@ -555,12 +606,16 @@ msgid ""
 "counter reaching zero. Otherwise, nothing happens when the counter reaches "
 "zero."
 msgstr ""
+"如果已附加的執行緒狀態由 ``PyThreadState_Ensure`` "
+"擁有，則當內部計數器歸零時，該已附加的執行緒狀態會被釋放並刪除。否則，計數器歸零時不會發生任何事。"
 
 #: ../../c-api/threads.rst:397
 msgid ""
 "An opaque token retrieved from a :c:func:`PyThreadState_Ensure` call and "
 "passed to a corresponding :c:func:`PyThreadState_Release` call."
 msgstr ""
+"一個不透明的 token，從 :c:func:`PyThreadState_Ensure` 呼叫取得，並傳給對應的 "
+":c:func:`PyThreadState_Release` 呼叫。"
 
 #: ../../c-api/threads.rst:405
 msgid "GIL-state APIs"
@@ -574,6 +629,9 @@ msgid ""
 "deprecated` in Python 3.15 in favor of the :ref:`new APIs <c-api-foreign-"
 "threads>`."
 msgstr ""
+"以下 API 通常與子直譯器不相容，並會在直譯器最終化期間使行程停住（請參閱 :ref:`cautions-regarding-runtime-"
+"finalization`\\ ）。因此，這些 API 已在 Python 3.15 中被\\ :term:`軟性棄用 <soft "
+"deprecated>`\\ ，改用\\ :ref:`新的 API <c-api-foreign-threads>`\\ 。"
 
 #: ../../c-api/threads.rst:416
 msgid ""
@@ -616,7 +674,7 @@ msgstr ""
 msgid ""
 "When the function returns, there will be an :term:`attached thread state` "
 "and the thread will be able to call arbitrary Python code."
-msgstr ""
+msgstr "當函式回傳時，將會有一個 :term:`attached thread state`\\ ，且該執行緒將能夠呼叫任意的 Python 程式碼。"
 
 #: ../../c-api/threads.rst:450
 msgid ""
@@ -625,6 +683,8 @@ msgid ""
 "`Py_FatalError`), or the thread will be permanently blocked (such as during "
 "interpreter finalization)."
 msgstr ""
+"此函式無法回傳錯誤。因此，錯誤要嘛是致命的（也就是會發送 ``SIGABRT`` 並使行程崩潰；請參閱 :c:func:`Py_FatalError`\\"
+" ），要嘛執行緒會被永久阻塞（例如在直譯器最終化期間）。"
 
 #: ../../c-api/threads.rst:456
 msgid ""
@@ -632,6 +692,8 @@ msgid ""
 "hang the thread, which may cause deadlocks. :ref:`cautions-regarding-runtime-"
 "finalization` for more details."
 msgstr ""
+"在直譯器正在最終化時呼叫此函式，會使執行緒無限期停住，這可能導致死鎖。更多細節請參閱 :ref:`cautions-regarding-runtime-"
+"finalization`\\ 。"
 
 #: ../../c-api/threads.rst:460
 msgid ""
@@ -639,7 +701,7 @@ msgid ""
 "used from foreign threads, because this function has no way of knowing which "
 "interpreter created the thread (and as such, will implicitly pick the main "
 "interpreter)."
-msgstr ""
+msgstr "此外，從外部執行緒使用此函式時，它通常無法與子直譯器搭配運作，因為此函式無從得知是哪個直譯器建立了該執行緒（因此會隱式地選擇主直譯器）。"
 
 #: ../../c-api/threads.rst:465 ../../c-api/threads.rst:625
 #: ../../c-api/threads.rst:819
@@ -653,6 +715,8 @@ msgid ""
 "Use :c:func:`PyThreadState_Ensure` or :c:func:`PyThreadState_EnsureFromView` "
 "instead."
 msgstr ""
+"請改用 :c:func:`PyThreadState_Ensure` 或 :c:func:`PyThreadState_EnsureFromView`\\"
+" 。"
 
 #: ../../c-api/threads.rst:476
 msgid ""
@@ -661,6 +725,8 @@ msgid ""
 "`PyGILState_Ensure` call (but generally this state will be unknown to the "
 "caller, hence the use of the GIL-state API)."
 msgstr ""
+"釋放先前取得的所有資源。在此呼叫之後，Python 的狀態會與對應的 :c:func:`PyGILState_Ensure` "
+"呼叫之前相同（但呼叫者通常無從得知這個狀態，因此才使用 GIL 狀態 API）。"
 
 #: ../../c-api/threads.rst:481
 msgid ""
@@ -678,6 +744,8 @@ msgid ""
 "<attached thread state>` for this thread. (If the most recent thread state "
 "has been deleted, this returns ``NULL``.)"
 msgstr ""
+"取得此執行緒最近一次\\ :term:`附加 <attached thread state>`\\ 的\\ :term:`執行緒狀態 <thread "
+"state>`\\ 。（如果最近的執行緒狀態已被刪除，則回傳 ``NULL``\\ 。）"
 
 #: ../../c-api/threads.rst:494
 msgid "If the caller has an attached thread state, it is returned."
@@ -689,6 +757,8 @@ msgid ""
 "c:func:`PyGILState_Ensure`. If this returns ``NULL``, then "
 "``PyGILState_Ensure`` will create a new thread state."
 msgstr ""
+"換句話說，此函式回傳的是 :c:func:`PyGILState_Ensure` 將會使用的執行緒狀態。如果此函式回傳 ``NULL``\\ ，則 "
+"``PyGILState_Ensure`` 會建立一個新的執行緒狀態。"
 
 #: ../../c-api/threads.rst:500
 msgid "This function cannot fail."
@@ -708,16 +778,19 @@ msgid ""
 "`PyGILState_GetThisThreadState`. If the caller has no attached thread state "
 "or it otherwise doesn't match, then this returns ``0``."
 msgstr ""
+"如果目前執行緒擁有的 :term:`attached thread state` 與 "
+":c:func:`PyGILState_GetThisThreadState` 回傳的執行緒狀態相符，則回傳 ``1``\\ "
+"。如果呼叫者沒有已附加的執行緒狀態，或兩者不相符，則回傳 ``0``\\ 。"
 
 #: ../../c-api/threads.rst:514
 msgid ""
 "If the current Python process has ever created a subinterpreter, this "
 "function will *always* return ``1``."
-msgstr ""
+msgstr "如果目前的 Python 行程曾經建立過子直譯器，此函式將\\ *一律*\\ 回傳 ``1``\\ 。"
 
 #: ../../c-api/threads.rst:517
 msgid "This is mainly a helper/diagnostic function."
-msgstr ""
+msgstr "這主要是一個輔助／診斷用的函式。"
 
 #: ../../c-api/threads.rst:521
 msgid "Use ``PyThreadState_GetUnchecked() != NULL`` instead."
@@ -1133,6 +1206,9 @@ msgid ""
 "calling Python code from arbitrary C threads.  Instead, use :c:func:"
 "`PyThreadState_EnsureFromView`."
 msgstr ""
+"這是一個低階函式，只在非常特殊的情況下有用。不保證 *func* 會盡快被呼叫。如果主執行緒正忙於執行系統呼叫，則在系統呼叫回傳之前不會呼叫 *func*"
+" 。此函式通常\\ **不**\\ 適合用來從任意 C 執行緒呼叫 Python 程式碼。請改用 "
+":c:func:`PyThreadState_EnsureFromView`\\ 。"
 
 #: ../../c-api/threads.rst:880
 msgid ""
@@ -1174,7 +1250,7 @@ msgstr ""
 msgid ""
 "Schedule an exception to be raised asynchronously in a thread. If the thread "
 "has a previously scheduled exception, it is overwritten."
-msgstr ""
+msgstr "排程在某個執行緒中非同步地引發例外。如果該執行緒已有先前排程的例外，則會被覆寫。"
 
 #: ../../c-api/threads.rst:914
 msgid ""
@@ -1182,6 +1258,8 @@ msgid ""
 "func:`PyThread_get_thread_ident`. *exc* is the class of the exception to be "
 "raised, or ``NULL`` to clear the pending exception (if any)."
 msgstr ""
+"*id* 引數是目標執行緒的執行緒 id，即 :c:func:`PyThread_get_thread_ident` 所回傳的值。*exc* "
+"是要引發的例外類別，或為 ``NULL`` 以清除待處理的例外（如果有的話）。"
 
 #: ../../c-api/threads.rst:919
 msgid ""
@@ -1190,6 +1268,8 @@ msgid ""
 "or *exc* is ``NULL`` but no exception is pending). If the thread id isn't "
 "found, return ``0``.  This raises no exceptions."
 msgstr ""
+"回傳受影響的執行緒狀態數量。如果找到 *id* ，通常為 ``1``\\ ，即使沒有做出任何變更（給定的 *exc* 已在等待處理，或 *exc* 為 "
+"``NULL`` 但沒有待處理的例外）也是如此。如果找不到該執行緒 id，則回傳 ``0``\\ 。此函式不會引發例外。"
 
 #: ../../c-api/threads.rst:925
 msgid ""
@@ -1198,6 +1278,9 @@ msgid ""
 "function does not :term:`steal` any references to *exc*. This function does "
 "not necessarily interrupt system calls such as :py:func:`~time.sleep`."
 msgstr ""
+"為了防止天真的誤用，你必須自行撰寫 C 擴充來呼叫此函式。呼叫此函式時必須擁有 :term:`attached thread state`\\ "
+"。此函式不會\\ :term:`竊取 <steal>` 任何對 *exc* 的參照。此函式不一定會中斷系統呼叫，例如 "
+":py:func:`~time.sleep`\\ 。"
 
 #: ../../c-api/threads.rst:931
 msgid ""
@@ -1253,6 +1336,8 @@ msgid ""
 ":py:func:`threading.get_ident` and :py:attr:`threading.Thread.ident` expose "
 "this identifier to Python."
 msgstr ""
+":py:func:`threading.get_ident` 和 :py:attr:`threading.Thread.ident` 會將此識別碼公開給 "
+"Python。"
 
 #: ../../c-api/threads.rst:973
 msgid ""

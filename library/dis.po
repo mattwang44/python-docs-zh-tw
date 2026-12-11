@@ -476,7 +476,7 @@ msgstr ""
 
 #: ../../library/dis.rst:378
 msgid "The *adaptive* parameter works as it does in :func:`~dis.dis`."
-msgstr ""
+msgstr "*adaptive* 參數的作用與在 :func:`~dis.dis` 中相同。"
 
 #: ../../library/dis.rst:385
 msgid ""
@@ -504,6 +504,9 @@ msgid ""
 "the :attr:`~codeobject.co_firstlineno` and :attr:`!codeobject.co_lnotab` "
 "attributes of the :ref:`code object <code-objects>`."
 msgstr ""
+"使用 :pep:`626` 的 :meth:`~codeobject.co_lines` 方法，取代\\ :ref:`程式碼物件 <code-"
+"objects>`\\ 的 :attr:`~codeobject.co_firstlineno` 和 "
+":attr:`!codeobject.co_lnotab` 屬性。"
 
 #: ../../library/dis.rst:406
 msgid ""
@@ -698,11 +701,11 @@ msgstr ""
 msgid ""
 "Removes the iterator and the value pushed with it by :opcode:`GET_ITER` from "
 "the top of the stack."
-msgstr ""
+msgstr "從堆疊頂端移除疊代器以及由 :opcode:`GET_ITER` 隨之推入的值。"
 
 #: ../../library/dis.rst:604
 msgid "Two values are now removed."
-msgstr ""
+msgstr "現在會移除兩個值。"
 
 #: ../../library/dis.rst:610
 msgid "Removes the top-of-stack item::"
@@ -721,13 +724,13 @@ msgstr ""
 #: ../../library/dis.rst:626
 msgid ""
 "Implements ``del STACK[-3:-1]``. Used to clean up when a generator exits."
-msgstr ""
+msgstr "實作 ``del STACK[-3:-1]``\\ 。用於在產生器結束時進行清理。"
 
 #: ../../library/dis.rst:631
 msgid ""
 "The receiver and the value pushed with it by :opcode:`GET_ITER` are removed, "
 "instead of only the receiver."
-msgstr ""
+msgstr "會移除接收者以及由 :opcode:`GET_ITER` 隨之推入的值，而不再只移除接收者。"
 
 #: ../../library/dis.rst:638
 msgid ""
@@ -805,6 +808,8 @@ msgid ""
 "Replaces ``STACK[-1]`` with an iterator for it and pushes a second value, "
 "which is used by :opcode:`FOR_ITER`, :opcode:`SEND` and :opcode:`POP_ITER`."
 msgstr ""
+"將 ``STACK[-1]`` 替換為其疊代器，並推入第二個值，該值會被 :opcode:`FOR_ITER`\\ 、:opcode:`SEND` 和 "
+":opcode:`POP_ITER` 使用。"
 
 #: ../../library/dis.rst:703
 msgid ""
@@ -813,6 +818,9 @@ msgid ""
 "index to start iterating from is pushed.  Otherwise, implements ``STACK[-1] "
 "= iter(STACK[-1])`` and pushes ``NULL``."
 msgstr ""
+"對於某些內建序列型別，例如 :class:`list` 和 :class:`tuple`\\ "
+"，物件本身會作為「虛擬疊代器」留在堆疊上，並推入開始疊代的索引。否則，實作 ``STACK[-1] = iter(STACK[-1])`` 並推入 "
+"``NULL``\\ 。"
 
 #: ../../library/dis.rst:708
 msgid ""
@@ -820,12 +828,14 @@ msgid ""
 "a :term:`coroutine` object is left as is, unless the current code is a "
 "regular generator, in which case :exc:`TypeError` is raised."
 msgstr ""
+"如果 *yield_from* 不為零，則此指令用於 ``yield from``\\ ：\\ :term:`協程 <coroutine>`\\ "
+"物件會保持原樣，除非目前的程式碼是一般的產生器，此時會引發 :exc:`TypeError`\\ 。"
 
 #: ../../library/dis.rst:712
 msgid ""
 "A second value is now pushed after the iterator.  The *yield_from* argument "
 "was added, replacing the ``GET_YIELD_FROM_ITER`` instruction."
-msgstr ""
+msgstr "現在會在疊代器之後推入第二個值。新增 *yield_from* 引數，取代 ``GET_YIELD_FROM_ITER`` 指令。"
 
 #: ../../library/dis.rst:719
 msgid "Implements ``STACK[-1] = bool(STACK[-1])``."
@@ -1518,7 +1528,7 @@ msgstr ""
 msgid ""
 "With respect to its argument, it works similarly to :opcode:`LOAD_ATTR`, "
 "except that ``namei`` is shifted right by 2 bits instead of 1."
-msgstr ""
+msgstr "就其引數而言，它的運作方式與 :opcode:`LOAD_ATTR` 類似，差別在於 ``namei`` 是右移 2 位元而非 1 位元。"
 
 #: ../../library/dis.rst:1315
 msgid ""
@@ -1562,12 +1572,15 @@ msgid ""
 "a :class:`lazy import proxy <types.LazyImportType>`. The instruction pushes "
 "the result onto the stack."
 msgstr ""
+"引入模組 ``co_names[namei >> 2]``\\ 。``STACK[-1]`` 和 ``STACK[-2]`` 提供 import 的 "
+"*fromlist* 和 *level* 引數。此指令會從堆疊中移除這兩個值。結果為一個模組物件或一個\\ :class:`惰性引入代理 "
+"<types.LazyImportType>`\\ 。此指令會將結果推入堆疊。"
 
 #: ../../library/dis.rst:1359
 msgid ""
 "The instruction does not change the current namespace. For ``import spam``, "
 "a subsequent store instruction binds the result."
-msgstr ""
+msgstr "此指令不會改變目前的命名空間。對於 ``import spam``\\ ，會由後續的儲存指令來繫結結果。"
 
 #: ../../library/dis.rst:1362
 msgid ""
@@ -1575,10 +1588,12 @@ msgid ""
 "Bit ``0`` marks an explicit lazy import. Bit ``1`` forces an eager import. "
 "If both bits are zero, the runtime lazy import controls apply."
 msgstr ""
+"*namei* 的最低兩個位元控制\\ :ref:`惰性引入 <lazy-imports>`\\ 。位元 ``0`` 標示明確的惰性引入。位元 ``1``"
+" 強制即時引入。如果兩個位元皆為零，則套用 runtime 的惰性引入控制。"
 
 #: ../../library/dis.rst:1366
 msgid "The two lowest bits encode lazy import flags."
-msgstr ""
+msgstr "最低兩個位元編碼了惰性引入旗標。"
 
 #: ../../library/dis.rst:1372
 msgid ""
@@ -1591,11 +1606,11 @@ msgstr ""
 msgid ""
 "For a :class:`lazy import proxy <types.LazyImportType>`, the result can be "
 "another proxy that represents the requested attribute."
-msgstr ""
+msgstr "對於\\ :class:`惰性引入代理 <types.LazyImportType>`\\ ，結果可以是另一個代表所請求屬性的代理。"
 
 #: ../../library/dis.rst:1379
 msgid "Added support for lazy import proxies."
-msgstr ""
+msgstr "新增對惰性引入代理的支援。"
 
 #: ../../library/dis.rst:1385
 msgid "Increments bytecode counter by *delta*."
@@ -1655,6 +1670,10 @@ msgid ""
 "iterator indicates it is :term:`exhausted` then the byte code counter is "
 "incremented by *delta*."
 msgstr ""
+"``STACK[-2]`` 是一個\\ :term:`疊代器 <iterator>`\\ （或虛擬疊代器，請參閱 :opcode:`GET_ITER`\\"
+" ），而 ``STACK[-1]`` 是由 :opcode:`GET_ITER` 隨之推入的值。取得下一個項目，必要時會呼叫疊代器的 "
+":meth:`~iterator.__next__` 方法。如果產生了新的值，則將其推入堆疊（疊代器保留在其下方）。如果疊代器表示它已\\ "
+":term:`耗盡 <exhausted>`\\ ，則位元組碼計數器會增加 *delta* 。"
 
 #: ../../library/dis.rst:1465
 msgid "Up until 3.11 the iterator was popped when it was exhausted."
@@ -1664,7 +1683,7 @@ msgstr ""
 msgid ""
 "The iterator is now followed on the stack by the value pushed with it "
 "by :opcode:`GET_ITER`."
-msgstr ""
+msgstr "現在在堆疊上，疊代器之後會跟著由 :opcode:`GET_ITER` 隨之推入的值。"
 
 #: ../../library/dis.rst:1474
 msgid ""
@@ -1672,15 +1691,17 @@ msgid ""
 "of ``namei`` is set, a ``NULL`` is pushed onto the stack after the global "
 "variable."
 msgstr ""
+"將名為 ``co_names[namei>>1]`` 的全域變數載入堆疊。如果 ``namei`` 的最低位元有被設定，則會在全域變數之後將一個 "
+"``NULL`` 推入堆疊。"
 
 #: ../../library/dis.rst:1478
 msgid "The low bit of ``namei`` indicates whether a ``NULL`` is pushed."
-msgstr ""
+msgstr "``namei`` 的最低位元表示是否推入 ``NULL``\\ 。"
 
 #: ../../library/dis.rst:1481
 msgid ""
 "The ``NULL`` is pushed after the global variable, rather than before it."
-msgstr ""
+msgstr "``NULL`` 會在全域變數之後推入，而不是之前。"
 
 #: ../../library/dis.rst:1486
 msgid ""
@@ -1897,6 +1918,7 @@ msgid ""
 "Pushes a ``NULL`` to the stack. Used in the call sequence to match the "
 "``NULL`` pushed by :opcode:`LOAD_ATTR` for non-method calls."
 msgstr ""
+"將一個 ``NULL`` 推入堆疊。用於呼叫序列中，以對應 :opcode:`LOAD_ATTR` 為非方法呼叫所推入的 ``NULL``\\ 。"
 
 #: ../../library/dis.rst:1695
 msgid ""
@@ -2122,6 +2144,9 @@ msgid ""
 "receiver by :opcode:`GET_ITER`; if the receiver is a virtual iterator, it is "
 "advanced as by :opcode:`FOR_ITER`."
 msgstr ""
+"等同於 ``STACK[-1] = STACK[-3].send(STACK[-1])``\\ 。用於 ``yield from`` 和 "
+"``await`` 陳述式。``STACK[-2]`` 是由 :opcode:`GET_ITER` 與接收者一起推入的值；如果接收者是虛擬疊代器，則會像 "
+":opcode:`FOR_ITER` 一樣將其推進。"
 
 #: ../../library/dis.rst:1854
 msgid ""
@@ -2134,7 +2159,7 @@ msgstr ""
 msgid ""
 "The receiver is now at ``STACK[-3]``, followed by the value pushed with it "
 "by :opcode:`GET_ITER`."
-msgstr ""
+msgstr "接收者現在位於 ``STACK[-3]``\\ ，其後跟著由 :opcode:`GET_ITER` 隨之推入的值。"
 
 #: ../../library/dis.rst:1867
 msgid ""

@@ -73,6 +73,8 @@ msgid ""
 "loads` for serializing and deserializing. This can be changed by supplying "
 "*serializer* and *deserializer*, respectively."
 msgstr ""
+"預設情況下，:mod:`!shelve` 使用 :func:`pickle.dumps` 和 :func:`pickle.loads` "
+"進行序列化與反序列化。這可以透過分別提供 *serializer* 和 *deserializer* 來變更。"
 
 #: ../../library/shelve.rst:49
 msgid ""
@@ -81,18 +83,21 @@ msgid ""
 "term:`bytes-like object`; the *protocol* value may be ignored by the "
 "serializer."
 msgstr ""
+"*serializer* 引數必須是一個可呼叫物件，它接受物件 ``obj`` 與 *protocol* 作為輸入，並以\\ :term:`類位元組物件 "
+"<bytes-like object>`\\ 回傳 ``obj`` 的表示；序列化器可以忽略 *protocol* 的值。"
 
 #: ../../library/shelve.rst:54
 msgid ""
 "The *deserializer* argument must be a callable which takes a serialized "
 "object given as a :class:`bytes` object and returns the corresponding object."
-msgstr ""
+msgstr "*deserializer* 引數必須是一個可呼叫物件，它接受以 :class:`bytes` 物件形式給定的序列化物件，並回傳對應的物件。"
 
 #: ../../library/shelve.rst:57
 msgid ""
 "A :exc:`ShelveError` is raised if *serializer* is given but *deserializer* "
 "is not, or vice-versa."
 msgstr ""
+"如果給定了 *serializer* 但沒有給定 *deserializer* ，或反之亦然，則會引發 :exc:`ShelveError`\\ 。"
 
 #: ../../library/shelve.rst:60 ../../library/shelve.rst:184
 msgid ""
@@ -108,6 +113,8 @@ msgid ""
 "Accepts custom *serializer* and *deserializer* functions in place of :func:"
 "`pickle.dumps` and :func:`pickle.loads`."
 msgstr ""
+"接受自訂的 *serializer* 和 *deserializer* 函式來取代 :func:`pickle.dumps` 和 "
+":func:`pickle.loads`\\ 。"
 
 #: ../../library/shelve.rst:73
 msgid ""
@@ -150,12 +157,15 @@ msgid ""
 "dictionary on disk, if feasible.  This is called automatically when :meth:"
 "`reorganize` is called or the shelf is closed with :meth:`close`."
 msgstr ""
+"如果 shelf 開啟時將 *writeback* 設為 :const:`True`\\ "
+"，則將快取中的所有項目寫回。如果可行，也會清空快取並同步磁碟上的持久性字典。當呼叫 :meth:`reorganize` 或以 :meth:`close`"
+" 關閉 shelf 時，會自動呼叫此方法。"
 
 #: ../../library/shelve.rst:103
 msgid ""
 "Calls :meth:`sync` and attempts to shrink space used on disk by removing "
 "empty space resulting from deletions."
-msgstr ""
+msgstr "呼叫 :meth:`sync`\\ ，並嘗試透過移除因刪除而產生的空白空間來縮減磁碟上使用的空間。"
 
 #: ../../library/shelve.rst:110
 msgid ""
@@ -208,6 +218,8 @@ msgid ""
 "Additionally, it will never run automatically and instead needs to be called "
 "explicitly."
 msgstr ""
+":meth:`Shelf.reorganize` "
+"可能並非所有資料庫套件都可使用，且呼叫時可能會暫時增加資源用量（尤其是磁碟空間）。此外，它永遠不會自動執行，而是需要明確地呼叫。"
 
 #: ../../library/shelve.rst:155
 msgid ""
@@ -241,7 +253,7 @@ msgstr ""
 msgid ""
 "The *serializer* and *deserializer* parameters have the same interpretation "
 "as in :func:`~shelve.open`."
-msgstr ""
+msgstr "*serializer* 和 *deserializer* 參數的意義與 :func:`~shelve.open` 中的相同。"
 
 #: ../../library/shelve.rst:174
 msgid ""
@@ -262,7 +274,7 @@ msgstr "新增情境管理器的支援。"
 #: ../../library/shelve.rst:188 ../../library/shelve.rst:207
 #: ../../library/shelve.rst:223
 msgid "Added the *serializer* and *deserializer* parameters."
-msgstr ""
+msgstr "新增 *serializer* 和 *deserializer* 參數。"
 
 #: ../../library/shelve.rst:196
 msgid ""
@@ -276,6 +288,13 @@ msgid ""
 "*writeback*, *keyencoding*, *serializer* and *deserializer* parameters have "
 "the same interpretation as in :func:`~shelve.open`."
 msgstr ""
+":class:`Shelf` 的子類別，公開了 :meth:`!first`\\ 、:meth:`!next`\\ "
+"、:meth:`!previous`\\ 、:meth:`!last` 和 :meth:`!set_location` 方法。這些方法在來自 "
+"`pybsddb <https://www.jcea.es/programacion/pybsddb.htm>`_ 的第三方 :mod:`!bsddb` "
+"模組中可用，但在其他資料庫模組中則無法使用。傳給建構函式的 *dict* 物件必須支援這些方法。這通常是透過呼叫 "
+":func:`!bsddb.hashopen`\\ 、:func:`!bsddb.btopen` 或 :func:`!bsddb.rnopen` "
+"其中之一來達成。可選的 *protocol* 、*writeback* 、*keyencoding* 、*serializer* 和 "
+"*deserializer* 參數的意義與 :func:`~shelve.open` 中的相同。"
 
 #: ../../library/shelve.rst:215
 msgid ""
@@ -287,6 +306,9 @@ msgid ""
 "*deserializer* parameters have the same interpretation as in :func:`~shelve."
 "open`."
 msgstr ""
+":class:`Shelf` 的子類別，接受 *filename* 而非類字典物件。底層檔案會使用 :func:`dbm.open` "
+"開啟。預設情況下，檔案會被建立並以讀寫模式開啟。可選的 *flag* 參數的意義與 :func:`.open` 函式的相同。可選的 *protocol* "
+"、*writeback* 、*serializer* 和 *deserializer* 參數的意義與 :func:`~shelve.open` 中的相同。"
 
 #: ../../library/shelve.rst:230
 msgid "Example"
@@ -333,7 +355,7 @@ msgstr ""
 
 #: ../../library/shelve.rst:267
 msgid "Exceptions"
-msgstr ""
+msgstr "例外"
 
 #: ../../library/shelve.rst:271
 msgid ""
@@ -341,10 +363,12 @@ msgid ""
 "is missing in the :func:`~shelve.open`, :class:`Shelf`, :class:`BsdDbShelf` "
 "and :class:`DbfilenameShelf`."
 msgstr ""
+"當 :func:`~shelve.open`\\ 、:class:`Shelf`\\ 、:class:`BsdDbShelf` 和 "
+":class:`DbfilenameShelf` 缺少 *deserializer* 與 *serializer* 其中一個引數時所引發的例外。"
 
 #: ../../library/shelve.rst:275
 msgid "The *deserializer* and *serializer* arguments must be given together."
-msgstr ""
+msgstr "*deserializer* 和 *serializer* 引數必須一起給定。"
 
 #: ../../library/shelve.rst:282
 msgid "Module :mod:`dbm`"

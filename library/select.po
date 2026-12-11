@@ -103,6 +103,8 @@ msgid ""
 "used on older systems where :manpage:`epoll_create1(2)` is not available; "
 "otherwise it has no effect (though its value is still checked)."
 msgstr ""
+"*sizehint* 告知 epoll 預期要註冊的事件數量。它必須是正數，或為 ``-1`` 以使用預設值。它只在無法使用 "
+":manpage:`epoll_create1(2)` 的較舊系統上使用；否則不會有任何作用（但仍會檢查其值）。"
 
 #: ../../library/select.rst:70
 msgid ""
@@ -144,7 +146,7 @@ msgstr ""
 msgid ""
 "When CPython is built, this function may be disabled using :option:`--"
 "disable-epoll`."
-msgstr ""
+msgstr "建置 CPython 時，可以使用 :option:`--disable-epoll` 停用此函式。"
 
 #: ../../library/select.rst:104
 msgid ""
@@ -196,6 +198,9 @@ msgid ""
 "omitted or ``None``, the function blocks until at least one file descriptor "
 "is ready.  A time-out value of zero specifies a poll and never blocks."
 msgstr ""
+"允許空的可疊代物件，但是否接受三個空的可疊代物件則取決於平台。（已知在 Unix 上可行，但在 Windows 上不行。）可選的 *timeout* "
+"引數以秒為單位指定逾時時間；它可以是非整數，用以指定秒的小數部分。當省略 *timeout* 引數或其為 ``None`` "
+"時，此函式會阻塞直到至少有一個檔案描述器就緒。逾時值為零表示進行輪詢且永不阻塞。"
 
 #: ../../library/select.rst:153
 msgid ""
@@ -234,7 +239,7 @@ msgstr ""
 #: ../../library/select.rst:183 ../../library/select.rst:292
 #: ../../library/select.rst:403 ../../library/select.rst:540
 msgid "Accepts any real number as *timeout*, not only integer or float."
-msgstr ""
+msgstr "接受任何實數作為 *timeout* ，而不僅限於整數或浮點數。"
 
 #: ../../library/select.rst:189
 msgid ""
@@ -533,7 +538,7 @@ msgid ""
 "Wait for events. If *timeout* is given, it specifies the length of time in "
 "seconds (may be non-integer) which the system will wait for events before "
 "returning."
-msgstr ""
+msgstr "等待事件。如果有給定 *timeout* ，它指定系統在回傳前等待事件的時間長度（以秒為單位，可以是非整數）。"
 
 #: ../../library/select.rst:410
 msgid "Polling objects"
@@ -657,6 +662,8 @@ msgid ""
 "``ppoll()`` function is available, *timeout* has a resolution of ``1`` ns "
 "(``1e-6`` ms) instead of ``1`` ms."
 msgstr ""
+"接受任何實數作為 *timeout* ，而不僅限於整數或浮點數。如果 ``ppoll()`` 函式可用，*timeout* 的解析度為 ``1`` ns "
+"(``1e-6`` ms)，而非 ``1`` ms。"
 
 #: ../../library/select.rst:503
 msgid "Kqueue objects"
@@ -690,7 +697,7 @@ msgstr ""
 msgid ""
 "timeout in seconds (non-integers are possible); the default is ``None``, to "
 "wait forever"
-msgstr ""
+msgstr "以秒為單位的逾時時間（可以是非整數）；預設為 ``None``\\ ，表示永久等待"
 
 #: ../../library/select.rst:547
 msgid "Kevent objects"
@@ -745,7 +752,7 @@ msgstr ":const:`KQ_FILTER_VNODE`"
 #: ../../library/select.rst:573
 msgid ""
 "Returns when one or more of the requested events watched in *fflags* occurs."
-msgstr ""
+msgstr "當 *fflags* 中所監看的一個或多個請求事件發生時回傳。"
 
 #: ../../library/select.rst:576
 msgid ":const:`KQ_FILTER_PROC`"

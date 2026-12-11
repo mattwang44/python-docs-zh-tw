@@ -467,6 +467,11 @@ msgid ""
 ":func:`annotationlib.get_annotations` (or :func:`inspect.get_annotations`) "
 "rather than accessing :attr:`~type.__dict__` directly."
 msgstr ""
+"在 Python 3.14 及更新版本中，註釋會被延遲求值（參見 :pep:`649` 和 :pep:`749`\\ ），而註釋 dict 在類別的 "
+":attr:`~type.__dict__` 中如何儲存則是私有的實作細節。因此，即使類別有註釋，讀取 "
+"``cls.__dict__.get('__annotations__', None)`` 仍可能回傳 ``None``\\ 。在這些版本中，請一律使用 "
+":func:`annotationlib.get_annotations`\\ （或 :func:`inspect.get_annotations`\\ "
+"），而不是直接存取 :attr:`~type.__dict__`\\ 。"
 
 #: ../../howto/annotations.rst:259
 msgid ""
@@ -475,6 +480,8 @@ msgid ""
 ":attr:`~type.__dict__` (for example, ``cls.__dict__.get('__annotations__', "
 "None)``)."
 msgstr ""
+"只有在 Python 3.9 及更早的版本中，由於這兩個函式都無法使用，你才能藉由從類別的 :attr:`~type.__dict__` 讀取註釋（例如 "
+"``cls.__dict__.get('__annotations__', None)``\\ ）來避免這些錯誤。"
 
 #: ../../howto/annotations.rst:263
 msgid ""

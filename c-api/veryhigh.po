@@ -184,7 +184,7 @@ msgstr ""
 
 #: ../../c-api/veryhigh.rst:154 ../../c-api/veryhigh.rst:172
 msgid "The function is called without an :term:`attached thread state`."
-msgstr ""
+msgstr "呼叫此函式時沒有 :term:`attached thread state`\\ 。"
 
 #: ../../c-api/veryhigh.rst:156 ../../c-api/veryhigh.rst:191
 msgid ""
@@ -202,12 +202,17 @@ msgid ""
 "the resulting string.  For example, the :mod:`readline` module sets this "
 "hook to provide line-editing and tab-completion features."
 msgstr ""
+"可以設為指向一個原型為 ``char *func(FILE *stdin, FILE *stdout, const char *prompt)`` "
+"的函式，以覆寫在直譯器提示字元下讀取單行輸入時所使用的預設函式。此函式應在 *prompt* 不為 ``NULL`` 時輸出字串 *prompt* "
+"，接著從提供的標準輸入檔案讀取一行輸入，並回傳所得的字串。例如，:mod:`readline` 模組會設定此掛鉤以提供行編輯和 tab 補全功能。"
 
 #: ../../c-api/veryhigh.rst:174
 msgid ""
 "If this pointer is ``NULL``, :c:func:`PyOS_Readline` sets it to the default "
 "implementation, :c:func:`PyOS_Readline`, before reading input."
 msgstr ""
+"如果此指標為 ``NULL``\\ ，:c:func:`PyOS_Readline` 會在讀取輸入之前將其設為預設實作 "
+":c:func:`PyOS_Readline`\\ 。"
 
 #: ../../c-api/veryhigh.rst:178
 msgid ""
@@ -216,12 +221,16 @@ msgid ""
 "reached before any characters are read. Return ``NULL`` on failure or "
 "interruption; a Python exception may be set."
 msgstr ""
+"回傳的字串必須以空字元結尾，並包含結尾的換行字元（如果有讀到的話）。如果在讀取任何字元之前就到達檔案結尾，則回傳空字串。失敗或被中斷時回傳 "
+"``NULL``\\ ；此時可能會設定 Python 例外。"
 
 #: ../../c-api/veryhigh.rst:183
 msgid ""
 "A non-``NULL`` result must be a string allocated by :c:func:"
 "`PyMem_RawMalloc` or :c:func:`PyMem_RawRealloc`."
 msgstr ""
+"非 ``NULL`` 的結果必須是由 :c:func:`PyMem_RawMalloc` 或 :c:func:`PyMem_RawRealloc` "
+"配置的字串。"
 
 #: ../../c-api/veryhigh.rst:186
 msgid ""
@@ -239,6 +248,10 @@ msgid ""
 "which flushes *sys_stdout* and writes *prompt* to the C standard error "
 "stream."
 msgstr ""
+"如果 *prompt* 不為 ``NULL`` 則顯示它，並從 *sys_stdin* 讀取一行。如果兩個串流都是終端機，且呼叫是從\\ "
+":ref:`主直譯器 <sub-interpreter-support>`\\ 發出的，則使用 "
+":c:var:`PyOS_ReadlineFunctionPointer`\\ 。否則使用預設實作，它會清空 *sys_stdout* 並將 "
+"*prompt* 寫入 C 標準錯誤串流。"
 
 #: ../../c-api/veryhigh.rst:205
 msgid ""
@@ -247,6 +260,8 @@ msgid ""
 "`PyMem_Free`. Return ``NULL`` on failure or interruption; a Python exception "
 "may be set."
 msgstr ""
+"回傳的字串遵循 :c:var:`PyOS_ReadlineFunctionPointer` 的約定，但呼叫者必須以 "
+":c:func:`PyMem_Free` 釋放它。失敗或被中斷時回傳 ``NULL``\\ ；此時可能會設定 Python 例外。"
 
 #: ../../c-api/veryhigh.rst:214
 msgid ""

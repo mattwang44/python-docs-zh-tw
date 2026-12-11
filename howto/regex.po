@@ -120,7 +120,7 @@ msgstr ""
 msgid ""
 "Here's a complete list of the metacharacters; their meanings will be "
 "discussed in the rest of this guide."
-msgstr ""
+msgstr "以下是元字元的完整列表；它們的意義會在本指南的其餘部分中討論。"
 
 #: ../../howto/regex.rst:77
 msgid ". ^ $ * + ? { } [ ] \\ | ( )"
@@ -677,7 +677,7 @@ msgstr "``prefixmatch()``"
 msgid ""
 "Determine if the RE matches at the beginning of the string. Previously named"
 " :ref:`match() <prefixmatch-vs-match>`."
-msgstr ""
+msgstr "判斷 RE 是否在字串的開頭匹配。先前的名稱為 :ref:`match() <prefixmatch-vs-match>`\\ 。"
 
 #: ../../howto/regex.rst:370
 msgid "``findall()``"
@@ -704,6 +704,9 @@ msgid ""
 "object <match-objects>` instance is returned, containing information about "
 "the match: where it starts and ends, the substring it matched, and more."
 msgstr ""
+":meth:`~re.Pattern.search` 和 :meth:`~re.Pattern.prefixmatch` 在找不到匹配時會回傳 "
+"``None``\\ 。如果成功，則會回傳一個\\ :ref:`匹配物件 <match-objects>`\\ "
+"實例，其中包含有關此匹配的資訊：它的起始和結束位置、它所匹配的子字串等等。"
 
 #: ../../howto/regex.rst:382
 msgid ""
@@ -715,7 +718,7 @@ msgstr ""
 msgid ""
 "This guide uses the standard Python interpreter for its examples. First, run"
 " the Python interpreter, import the :mod:`re` module, and compile a RE::"
-msgstr ""
+msgstr "本指南使用標準 Python 直譯器作為範例。首先，執行 Python 直譯器，引入 :mod:`re` 模組，並編譯一個 RE： ::"
 
 #: ../../howto/regex.rst:388
 msgid ""
@@ -737,6 +740,9 @@ msgid ""
 "case, which will cause the interpreter to print no output.  You can "
 "explicitly print the result of :meth:`!search` to make this clear. ::"
 msgstr ""
+"現在，你可以嘗試將各種字串與 RE ``[a-z]+`` 進行匹配。空字串應該完全不會匹配，因為 ``+`` 表示「一次或多次重複」。在這種情況下 "
+":meth:`~re.Pattern.search` 應該回傳 ``None``\\ ，這會導致直譯器不印出任何輸出。你可以明確地印出 "
+":meth:`!search` 的結果來清楚呈現這點。 ::"
 
 #: ../../howto/regex.rst:399
 msgid ""
@@ -755,6 +761,8 @@ msgid ""
 "<match-objects>`, so you should store the result in a variable for later "
 "use. ::"
 msgstr ""
+"現在，讓我們用一個應該要匹配的字串來試試看，例如 ``tempo``\\ 。在這種情況下，:meth:`~re.Pattern.search` "
+"會回傳一個\\ :ref:`匹配物件 <match-objects>`\\ ，所以你應該將結果儲存在一個變數中以供之後使用。 ::"
 
 #: ../../howto/regex.rst:407
 msgid ""
@@ -836,6 +844,11 @@ msgid ""
 "matches at the start of a string, so :meth:`!start` will always be zero in "
 "that case. ::"
 msgstr ""
+":meth:`~re.Match.group` 回傳被 RE 匹配的子字串。:meth:`~re.Match.start` 和 "
+":meth:`~re.Match.end` 回傳匹配的起始和結束索引。:meth:`~re.Match.span` 則在單一 tuple "
+"中同時回傳起始和結束索引。模式的 :meth:`~re.Pattern.search` "
+"方法會掃描整個字串，因此匹配不一定從零開始。然而，:meth:`~re.Pattern.prefixmatch` 方法只會檢查 RE "
+"是否在字串的開頭匹配，所以在這種情況下 :meth:`!start` 一定會是零。 ::"
 
 #: ../../howto/regex.rst:446
 msgid ""
@@ -949,6 +962,10 @@ msgid ""
 "argument, and still return either ``None`` or a :ref:`match object <match-"
 "objects>` instance. ::"
 msgstr ""
+"你不一定要建立模式物件並呼叫其方法；:mod:`re` 模組也提供了名為 :func:`~re.search`\\ 、\\ "
+":func:`~re.prefixmatch`\\ 、\\ :func:`~re.findall`\\ 、\\ :func:`~re.sub` "
+"等的頂層函式。這些函式接受的引數與對應的模式方法相同，只是多了一個 RE 字串作為第一個引數，且同樣回傳 ``None`` 或一個\\ "
+":ref:`匹配物件 <match-objects>`\\ 實例。 ::"
 
 #: ../../howto/regex.rst:504
 msgid ""
@@ -2268,7 +2285,7 @@ msgstr ""
 
 #: ../../howto/regex.rst:1280
 msgid "prefixmatch() (aka match) versus search()"
-msgstr ""
+msgstr "prefixmatch()（又稱 match）與 search() 的比較"
 
 #: ../../howto/regex.rst:1282
 msgid ""
@@ -2277,6 +2294,9 @@ msgid ""
 "known as :func:`!match` and the distinction with :func:`~re.search` was "
 "often misunderstood."
 msgstr ""
+":func:`~re.prefixmatch` 是在 Python 3.15 中新增的，作為 :func:`~re.match` 的\\ "
+":ref:`首選名稱 <prefixmatch-vs-match>`\\ 。在此之前，它只以 :func:`!match` 為名，而它與 "
+":func:`~re.search` 的差異經常被誤解。"
 
 #: ../../howto/regex.rst:1287
 msgid ""
@@ -2284,6 +2304,8 @@ msgid ""
 " beginning of the string while :func:`!search` scans forward through the "
 "string for a match. ::"
 msgstr ""
+":func:`!prefixmatch`\\ （又稱 :func:`!match`\\ ）只會檢查 RE 是否在字串的開頭匹配，而 "
+":func:`!search` 則會在字串中往前掃描以尋找匹配。 ::"
 
 #: ../../howto/regex.rst:1291
 msgid ""
@@ -2301,7 +2323,7 @@ msgstr ""
 msgid ""
 "On the other hand, :func:`~re.search` scans forward through the string, "
 "reporting the first match it finds. ::"
-msgstr ""
+msgstr "另一方面，:func:`~re.search` 會在字串中往前掃描，並回報它找到的第一個匹配。 ::"
 
 #: ../../howto/regex.rst:1299
 msgid ""
@@ -2320,7 +2342,7 @@ msgid ""
 "This distinction is important to remember when using the old "
 ":func:`~re.match` name in code requiring compatibility with older Python "
 "versions."
-msgstr ""
+msgstr "在需要與舊版 Python 相容的程式碼中使用舊的 :func:`~re.match` 名稱時，務必記住這個差異。"
 
 #: ../../howto/regex.rst:1309
 msgid "Greedy versus non-greedy"

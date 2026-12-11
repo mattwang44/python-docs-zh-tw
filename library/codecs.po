@@ -98,18 +98,22 @@ msgid ""
 "a :exc:`LookupError` is raised. Otherwise, the :class:`CodecInfo` object is "
 "stored in the cache and returned to the caller."
 msgstr ""
+"此函式會先將 *encoding* 正規化：所有 ASCII "
+"字母都轉換為小寫，空格則替換為連字號。接著在註冊表的快取中查找該編碼。如果找不到，則掃描已註冊的搜尋函式串列。如果找不到 "
+":class:`CodecInfo` 物件，則會引發 :exc:`LookupError`\\ 。否則，:class:`CodecInfo` "
+"物件會被存入快取並回傳給呼叫者。"
 
 #: ../../library/codecs.rst:74
 msgid ""
 "Any characters except ASCII letters and digits and a dot are converted to "
 "underscore."
-msgstr ""
+msgstr "除了 ASCII 字母、數字和句點之外的所有字元都會被轉換為底線。"
 
 #: ../../library/codecs.rst:77
 msgid ""
 "No characters are converted to underscore anymore. Spaces are converted to "
 "hyphens."
-msgstr ""
+msgstr "不再將任何字元轉換為底線。空格會被轉換為連字號。"
 
 #: ../../library/codecs.rst:84
 msgid ""
@@ -215,6 +219,8 @@ msgid ""
 "converted to hyphens, and return a :class:`CodecInfo` object. In case a "
 "search function cannot find a given encoding, it should return ``None``."
 msgstr ""
+"註冊一個編解碼器搜尋函式。搜尋函式應接受一個引數，即全部小寫且空格已轉換為連字號的編碼名稱，並回傳一個 :class:`CodecInfo` "
+"物件。如果搜尋函式找不到給定的編碼，則應回傳 ``None``\\ 。"
 
 #: ../../library/codecs.rst:184
 msgid ""
@@ -1379,6 +1385,10 @@ msgid ""
 "normalized by :func:`~encodings.normalize_encoding`. For example, "
 "``'utf-8'`` is a valid alias for the ``'utf_8'`` codec."
 msgstr ""
+"Python 內建了許多編解碼器，它們以 C "
+"函式實作，或是以字典作為對映表。下表依名稱列出這些編解碼器，以及一些常見的別名和可能使用該編碼的語言。別名串列和語言串列都並非詳盡無遺。請注意，僅在大小寫上不同、或使用空格或連字號取代底線的拼寫變體也都是有效的別名，因為經過"
+" :func:`~encodings.normalize_encoding` 正規化後它們是等價的。例如 ``'utf-8'`` 是 "
+"``'utf_8'`` 編解碼器的有效別名。"
 
 #: ../../library/codecs.rst:1083
 msgid ""
@@ -1391,7 +1401,7 @@ msgid ""
 "On Windows, ``cpXXX`` codecs are available for all code pages. But only "
 "codecs listed in the following table are guaranteed to exist on other "
 "platforms."
-msgstr ""
+msgstr "在 Windows 上，所有的字碼頁都有對應的 ``cpXXX`` 編解碼器可用。但只有下表列出的編解碼器保證在其他平台上也存在。"
 
 #: ../../library/codecs.rst:1092
 msgid ""
@@ -2350,7 +2360,7 @@ msgstr "utf_8_sig"
 
 #: ../../library/codecs.rst:1343
 msgid "utf8-sig"
-msgstr ""
+msgstr "utf8-sig"
 
 #: ../../library/codecs.rst:1346
 msgid ""
@@ -2777,6 +2787,8 @@ msgid ""
 "Internationalized Domain Names (IDN)). It builds upon the ``punycode`` "
 "encoding and :mod:`stringprep`."
 msgstr ""
+"此模組實作了 :rfc:`3490`\\ （應用程式中的國際化網域名稱）和 :rfc:`3491`\\ （Nameprep：國際化網域名稱 (IDN) 的"
+" Stringprep 設定檔）。它建立在 ``punycode`` 編碼和 :mod:`stringprep` 之上。"
 
 #: ../../library/codecs.rst:1640
 msgid ""

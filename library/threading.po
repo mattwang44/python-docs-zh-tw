@@ -158,6 +158,10 @@ msgid ""
 "Python bytecode at a time. Despite this, threads remain a useful tool for "
 "achieving concurrency in many scenarios."
 msgstr ""
+"不同於使用獨立行程來繞過\\ :term:`全域直譯器鎖 <global interpreter lock>`\\ (GIL) 的 "
+":mod:`multiprocessing` 模組，threading 模組在單一行程內運作，這表示所有執行緒共享相同的記憶體空間。然而，對於 "
+":term:`CPU 密集 <CPU-bound>`\\ 的任務，GIL 會限制執行緒帶來的效能提升，因為同一時間只有一個執行緒能執行 Python "
+"位元組碼。儘管如此，在許多情境中，執行緒仍是達成並行的實用工具。"
 
 #: ../../library/threading.rst:106
 msgid ""
@@ -919,6 +923,9 @@ msgid ""
 "timeout happened -- if the thread is still alive, the :meth:`~Thread.join` "
 "call timed out."
 msgstr ""
+"當 *timeout* 引數存在且不為 ``None`` 時，它應該是一個實數，用來指定操作的逾時秒數（或其分數）。由於 "
+":meth:`~Thread.join` 一律回傳 ``None``\\ ，你必須在 :meth:`~Thread.join` 之後呼叫 "
+":meth:`~Thread.is_alive` 來判斷是否發生逾時——如果執行緒仍然存活，表示 :meth:`~Thread.join` 呼叫逾時。"
 
 #: ../../library/threading.rst:618
 msgid ""
@@ -952,7 +959,7 @@ msgstr "可能引發 :exc:`PythonFinalizationError`。"
 #: ../../library/threading.rst:636 ../../library/threading.rst:790
 #: ../../library/threading.rst:900 ../../library/threading.rst:1163
 msgid "Accepts any real number as *timeout*, not only integer or float."
-msgstr ""
+msgstr "*timeout* 接受任何實數，而不僅限於整數或浮點數。"
 
 #: ../../library/threading.rst:641
 msgid ""
@@ -1493,7 +1500,7 @@ msgid ""
 "When the *timeout* argument is present and not ``None``, it should be a real"
 " number specifying a timeout for the operation in seconds (or fractions "
 "thereof)."
-msgstr ""
+msgstr "當 *timeout* 引數存在且不為 ``None`` 時，它應該是一個實數，用來指定操作的逾時秒數（或其分數）。"
 
 #: ../../library/threading.rst:1039
 msgid ""
@@ -1802,7 +1809,7 @@ msgid ""
 "When the timeout argument is present and not ``None``, it should be a real "
 "number specifying a timeout for the operation in seconds, or fractions "
 "thereof."
-msgstr ""
+msgstr "當 timeout 引數存在且不為 ``None`` 時，它應該是一個實數，用來指定操作的逾時秒數（或其分數）。"
 
 #: ../../library/threading.rst:1276
 msgid "Timer objects"
@@ -2060,7 +2067,7 @@ msgstr ""
 
 #: ../../library/threading.rst:1443
 msgid "Iterator synchronization"
-msgstr ""
+msgstr "疊代器同步"
 
 #: ../../library/threading.rst:1445
 msgid ""
@@ -2071,6 +2078,9 @@ msgid ""
 "The tools in this section allow reliable concurrency support to be added to "
 "ordinary iterators and iterator-producing callables."
 msgstr ""
+"預設情況下，Python "
+"疊代器不支援並行存取。大多數疊代器在同時被多個執行緒存取時不提供任何保證。例如，產生器疊代器在產生器正在執行時若有其疊代器方法被呼叫，就會引發 "
+":exc:`ValueError`\\ 。本節的工具可以為一般疊代器以及產生疊代器的可呼叫物件加上可靠的並行支援。"
 
 #: ../../library/threading.rst:1452
 msgid ""
@@ -2080,6 +2090,8 @@ msgid ""
 "value produced by the underlying iterator is delivered to exactly one "
 "caller."
 msgstr ""
+":class:`serialize_iterator` 包裝器讓多個執行緒能共享單一疊代器，並輪流從中取用值。當一個執行緒正在執行 "
+"``__next__()`` 時，其他執行緒會阻塞，直到該疊代器可用為止。底層疊代器產生的每個值都只會交給恰好一個呼叫者。"
 
 #: ../../library/threading.rst:1457
 msgid ""
@@ -2088,12 +2100,14 @@ msgid ""
 "iterators that all draw from the same source. Values are buffered until "
 "consumed by all of the derived iterators."
 msgstr ""
+":func:`concurrent_tee` "
+"函式讓多個執行緒各自從同一個底層疊代器接收完整的值串流。它會建立皆從同一來源取值的獨立疊代器。值會被緩衝，直到所有衍生疊代器都取用過為止。"
 
 #: ../../library/threading.rst:1464
 msgid ""
 "Return an iterator wrapper that serializes concurrent calls to "
 ":meth:`~iterator.__next__` using a lock."
-msgstr ""
+msgstr "回傳一個疊代器包裝器，它會使用鎖將對 :meth:`~iterator.__next__` 的並行呼叫序列化。"
 
 #: ../../library/threading.rst:1467
 msgid ""
@@ -2101,6 +2115,8 @@ msgid ""
 ":meth:`~generator.throw`, or :meth:`~generator.close`, those calls are "
 "serialized as well."
 msgstr ""
+"若被包裝的疊代器也定義了 :meth:`~generator.send`\\ 、:meth:`~generator.throw` 或 "
+":meth:`~generator.close`\\ ，這些呼叫也會被序列化。"
 
 #: ../../library/threading.rst:1471
 msgid ""
@@ -2109,13 +2125,14 @@ msgid ""
 "one at a time. No values are duplicated or skipped by the wrapper itself. "
 "Each item from the underlying iterator is given to exactly one caller."
 msgstr ""
+"這讓多個執行緒得以共享單一疊代器（包括產生器疊代器）。鎖會確保呼叫一次只處理一個。包裝器本身不會重複或略過任何值。底層疊代器的每個項目都只會交給恰好一個呼叫者。"
 
 #: ../../library/threading.rst:1476
 msgid ""
 "This wrapper does not copy or buffer values. Threads that call :func:`next` "
 "while another thread is already advancing the iterator will block until the "
 "active call completes."
-msgstr ""
+msgstr "此包裝器不會複製或緩衝值。當另一個執行緒正在推進疊代器時，呼叫 :func:`next` 的執行緒會阻塞，直到進行中的呼叫完成為止。"
 
 #: ../../library/threading.rst:1480 ../../library/threading.rst:1517
 #: ../../library/threading.rst:1568
@@ -2166,19 +2183,19 @@ msgstr ""
 msgid ""
 "In this example, each number is printed exactly once, but the work is shared"
 " between the two threads."
-msgstr ""
+msgstr "在此範例中，每個數字都恰好印出一次，但工作由兩個執行緒分擔。"
 
 #: ../../library/threading.rst:1511
 msgid ""
 "Wrap an iterator-producing callable so that each iterator it returns is "
 "automatically passed through :class:`serialize_iterator`."
-msgstr ""
+msgstr "包裝一個會產生疊代器的可呼叫物件，使其回傳的每個疊代器都會自動經過 :class:`serialize_iterator` 處理。"
 
 #: ../../library/threading.rst:1514
 msgid ""
 "This is especially useful as a :term:`decorator` for generator functions, "
 "allowing their generator-iterators to be consumed from multiple threads."
-msgstr ""
+msgstr "這在作為產生器函式的\\ :term:`裝飾器 <decorator>`\\ 時特別有用，可讓其產生器疊代器被多個執行緒取用。"
 
 #: ../../library/threading.rst:1519
 msgid ""
@@ -2226,13 +2243,13 @@ msgstr ""
 msgid ""
 "The returned wrapper preserves the metadata of *func*, such as its name and "
 "wrapped function reference."
-msgstr ""
+msgstr "回傳的包裝器會保留 *func* 的詮釋資料，例如其名稱和被包裝函式的參照。"
 
 #: ../../library/threading.rst:1549
 msgid ""
 "Return *n* independent iterators from a single input *iterable*, with "
 "guaranteed behavior when the derived iterators are consumed concurrently."
-msgstr ""
+msgstr "從單一輸入 *iterable* 回傳 *n* 個獨立的疊代器，並保證在衍生疊代器被並行取用時的行為。"
 
 #: ../../library/threading.rst:1552
 msgid ""
@@ -2241,12 +2258,14 @@ msgid ""
 "Each returned iterator yields every value from the underlying iterable, in "
 "the same order."
 msgstr ""
+"此函式類似 :func:`itertools.tee`\\ "
+"，但適用於來源疊代器可能供應給在不同執行緒中執行之取用者的情況。每個回傳的疊代器都會依相同順序產出底層可疊代物件的每個值。"
 
 #: ../../library/threading.rst:1557
 msgid ""
 "Internally, values are buffered until every derived iterator has consumed "
 "them."
-msgstr ""
+msgstr "在內部，值會被緩衝，直到每個衍生疊代器都取用過為止。"
 
 #: ../../library/threading.rst:1560
 msgid ""
@@ -2255,12 +2274,14 @@ msgid ""
 "time. If a single derived iterator must itself be shared by multiple "
 "threads, wrap it with :class:`serialize_iterator`."
 msgstr ""
+"回傳的疊代器共用同一個底層同步鎖。每個衍生疊代器一次只應由一個執行緒取用。若單一衍生疊代器本身必須由多個執行緒共享，請以 "
+":class:`serialize_iterator` 將其包裝。"
 
 #: ../../library/threading.rst:1565
 msgid ""
 "If *n* is ``0``, return an empty tuple. If *n* is negative, raise "
 ":exc:`ValueError`."
-msgstr ""
+msgstr "若 *n* 為 ``0``\\ ，則回傳空元組。若 *n* 為負數，則引發 :exc:`ValueError`\\ 。"
 
 #: ../../library/threading.rst:1570
 msgid ""
@@ -2308,7 +2329,7 @@ msgstr ""
 msgid ""
 "In this example, both consumer threads see the full sequence of squares from"
 " a single generator expression."
-msgstr ""
+msgstr "在此範例中，兩個取用者執行緒都會看到來自單一產生器運算式的完整平方數序列。"
 
 #: ../../library/threading.rst:226 ../../library/threading.rst:244
 msgid "trace function"

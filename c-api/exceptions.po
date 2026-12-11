@@ -440,7 +440,7 @@ msgstr ""
 
 #: ../../c-api/exceptions.rst:412
 msgid "Equivalent to :c:expr:`PyErr_WarnEx(category, message, 1)`."
-msgstr ""
+msgstr "等同於 :c:expr:`PyErr_WarnEx(category, message, 1)`\\ 。"
 
 #: ../../c-api/exceptions.rst:417
 msgid ""
@@ -800,7 +800,7 @@ msgstr ""
 
 #: ../../c-api/exceptions.rst:724
 msgid "Raise the exception set by :c:func:`PyThreadState_SetAsyncExc`."
-msgstr ""
+msgstr "引發由 :c:func:`PyThreadState_SetAsyncExc` 設定的例外。"
 
 #: ../../c-api/exceptions.rst:726
 msgid ""
@@ -827,7 +827,7 @@ msgstr ""
 
 #: ../../c-api/exceptions.rst:741
 msgid "The exception set by :c:func:`PyThreadState_SetAsyncExc` is now raised."
-msgstr ""
+msgstr "現在會引發由 :c:func:`PyThreadState_SetAsyncExc` 設定的例外。"
 
 #: ../../c-api/exceptions.rst:752
 msgid ""
@@ -930,7 +930,7 @@ msgstr "回傳例外類別 *ob* 的 :c:member:`~PyTypeObject.tp_name`。"
 
 #: ../../c-api/exceptions.rst:843
 msgid "This is a macro including the base fields for an exception object."
-msgstr ""
+msgstr "這是一個包含例外物件基本欄位的巨集。"
 
 #: ../../c-api/exceptions.rst:846
 msgid ""
@@ -939,6 +939,8 @@ msgid ""
 "`PyErr_NewException` or otherwise create a class inheriting from :c:data:"
 "`PyExc_BaseException`."
 msgstr ""
+"這是誤被納入 Python C API 的，並非設計用於擴充中。若要建立自訂例外物件，請使用 :c:func:`PyErr_NewException`\\"
+" ，或以其他方式建立一個繼承自 :c:data:`PyExc_BaseException` 的類別。"
 
 #: ../../c-api/exceptions.rst:855
 msgid "Exception Objects"
@@ -1264,6 +1266,8 @@ msgid ""
 "in the *S.ABI* column (or since 3.2 when *S.ABI* is empty). Exceptions "
 "marked N/A are *not* part of the Stable ABI."
 msgstr ""
+"這些指標自 *S.ABI* 欄所列的版本起（若 *S.ABI* 為空則自 3.2 起）成為\\ :ref:`穩定 ABI <stable>`\\ "
+"的一部分。標記為 N/A 的例外\\ *不*\\ 屬於穩定 ABI。"
 
 #: ../../c-api/exceptions.rst:1146 ../../c-api/exceptions.rst:1353
 #: ../../c-api/exceptions.rst:1390
@@ -1272,7 +1276,7 @@ msgstr "C 名稱"
 
 #: ../../c-api/exceptions.rst:1149 ../../c-api/exceptions.rst:1393
 msgid "S.ABI"
-msgstr ""
+msgstr "S.ABI"
 
 #: ../../c-api/exceptions.rst:1150 ../../c-api/exceptions.rst:1354
 #: ../../c-api/exceptions.rst:1394
@@ -1285,7 +1289,7 @@ msgstr ":exc:`BaseException`"
 
 #: ../../c-api/exceptions.rst:1155
 msgid "3.11"
-msgstr ""
+msgstr "3.11"
 
 #: ../../c-api/exceptions.rst:1156
 msgid ":exc:`BaseExceptionGroup`"
@@ -1317,7 +1321,7 @@ msgstr ":exc:`AttributeError`"
 #: ../../c-api/exceptions.rst:1266 ../../c-api/exceptions.rst:1275
 #: ../../c-api/exceptions.rst:1293 ../../c-api/exceptions.rst:1417
 msgid "3.7"
-msgstr ""
+msgstr "3.7"
 
 #: ../../c-api/exceptions.rst:1171
 msgid ":exc:`BlockingIOError`"
@@ -1373,7 +1377,7 @@ msgstr ":exc:`GeneratorExit`"
 
 #: ../../c-api/exceptions.rst:1209
 msgid "N/A"
-msgstr ""
+msgstr "N/A"
 
 #: ../../c-api/exceptions.rst:1210
 msgid ":exc:`ImportCycleError`"
@@ -1417,7 +1421,7 @@ msgstr ":exc:`MemoryError`"
 
 #: ../../c-api/exceptions.rst:1239
 msgid "3.6"
-msgstr ""
+msgstr "3.6"
 
 #: ../../c-api/exceptions.rst:1240
 msgid ":exc:`ModuleNotFoundError`"
@@ -1599,6 +1603,8 @@ msgid ""
 "These pointers are part of the :ref:`Stable ABI <stable>` since the version "
 "in the *S.ABI* column (or since 3.2 when *S.ABI* is empty)."
 msgstr ""
+"這些指標自 *S.ABI* 欄所列的版本起（若 *S.ABI* 為空則自 3.2 起）成為\\ :ref:`穩定 ABI <stable>`\\ "
+"的一部分。"
 
 #: ../../c-api/exceptions.rst:1397
 msgid ":exc:`Warning`"
@@ -1614,7 +1620,7 @@ msgstr ":exc:`DeprecationWarning`"
 
 #: ../../c-api/exceptions.rst:1405
 msgid "3.10"
-msgstr ""
+msgstr "3.10"
 
 #: ../../c-api/exceptions.rst:1406
 msgid ":exc:`EncodingWarning`"
@@ -1700,7 +1706,7 @@ msgstr ""
 msgid ""
 "Write a trace of the Python stack in *tstate* into the file *fd*.  The "
 "format looks like::"
-msgstr ""
+msgstr "將 *tstate* 中的 Python 堆疊追蹤寫入檔案 *fd* 。格式如下： ::"
 
 #: ../../c-api/exceptions.rst:1477
 msgid ""
@@ -1723,11 +1729,13 @@ msgid ""
 "with backslashreplace and truncated to 500 characters. It writes only the "
 "first 100 frames; further frames are truncated with the line ``...``."
 msgstr ""
+"此函式用於對區段錯誤 (segfault)、嚴重錯誤等情況進行除錯。它輸出的檔案和函式名稱會以 backslashreplace 編碼為 "
+"ASCII，並截斷為 500 個字元。它只會寫入前 100 個 frame；其餘的 frame 會被截斷，並以 ``...`` 這一行表示。"
 
 #: ../../c-api/exceptions.rst:1488 ../../c-api/exceptions.rst:1513
 msgid ""
 "This function will return ``NULL`` on success, or an error message on error."
-msgstr ""
+msgstr "此函式成功時回傳 ``NULL``\\ ，錯誤時回傳錯誤訊息。"
 
 #: ../../c-api/exceptions.rst:1490 ../../c-api/exceptions.rst:1521
 msgid ""
@@ -1736,23 +1744,25 @@ msgid ""
 "that it reads interpreter data structures that may be partially modified, "
 "the function might produce incomplete output or it may even crash itself."
 msgstr ""
+"此函式用於當機情境，例如 SIGSEGV "
+"的訊號處理函式中，此時直譯器可能處於不一致的狀態。由於它會讀取可能只被修改了一部分的直譯器資料結構，此函式可能會產生不完整的輸出，甚至本身也可能當掉。"
 
 #: ../../c-api/exceptions.rst:1495
 msgid ""
 "The caller does not need to hold an :term:`attached thread state`, nor does "
 "*tstate* need to be attached."
-msgstr ""
+msgstr "呼叫者不需擁有 :term:`attached thread state`\\ ，*tstate* 也不需要是已附加的。"
 
 #: ../../c-api/exceptions.rst:1502
 msgid "Write the traces of all Python threads in *interp* into the file *fd*."
-msgstr ""
+msgstr "將 *interp* 中所有 Python 執行緒的追蹤寫入檔案 *fd* 。"
 
 #: ../../c-api/exceptions.rst:1504
 msgid ""
 "If *interp* is ``NULL`` then this function will try to identify the current "
 "interpreter using thread-specific storage. If it cannot, it will return an "
 "error."
-msgstr ""
+msgstr "如果 *interp* 為 ``NULL``\\ ，此函式會嘗試使用執行緒特定儲存區來識別目前的直譯器。如果無法識別，則會回傳錯誤。"
 
 #: ../../c-api/exceptions.rst:1508
 msgid ""
@@ -1762,6 +1772,8 @@ msgid ""
 "is not an error if the function is unable to get the current Python thread "
 "state."
 msgstr ""
+"如果 *current_tstate* 不為 ``NULL``\\ ，則會用它在寫入的輸出中標示哪個是目前的執行緒。如果為 ``NULL``\\ "
+"，此函式會使用執行緒特定儲存區來識別目前的執行緒。即使函式無法取得目前的 Python 執行緒狀態，也不算錯誤。"
 
 #: ../../c-api/exceptions.rst:1515
 msgid ""
@@ -1771,12 +1783,15 @@ msgid ""
 "output is truncated with the line ``...``. If *max_threads* is 0, the "
 "function will use a default value of 100 for the argument."
 msgstr ""
+"此函式用於對區段錯誤 (segfault)、嚴重錯誤等情況進行除錯。它會對每個執行緒呼叫 "
+":c:func:`PyUnstable_DumpTraceback`\\ 。它只會寫入前 *max_threads* "
+"個執行緒的回溯，其餘的輸出會被截斷，並以 ``...`` 這一行表示。如果 *max_threads* 為 0，函式會對該引數使用預設值 100。"
 
 #: ../../c-api/exceptions.rst:1526
 msgid ""
 "The caller does not need to hold an :term:`attached thread state`, nor does "
 "*current_tstate* need to be attached."
-msgstr ""
+msgstr "呼叫者不需擁有 :term:`attached thread state`\\ ，*current_tstate* 也不需要是已附加的。"
 
 #: ../../c-api/exceptions.rst:1530
 msgid ""
@@ -1784,6 +1799,8 @@ msgid ""
 "another thread deletes its :term:`thread state` while this function is being "
 "called, the process will likely crash."
 msgstr ""
+"在\\ :term:`free-threaded build`\\ 上，此函式不是執行緒安全的。如果在呼叫此函式期間有另一個執行緒刪除了它的\\ "
+":term:`thread state`\\ ，行程很可能會當掉。"
 
 #: ../../c-api/exceptions.rst:198
 msgid "strerror (C function)"

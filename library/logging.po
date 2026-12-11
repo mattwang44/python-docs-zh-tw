@@ -1024,6 +1024,12 @@ msgid ""
 "(for the strftime format string) and ``default_msec_format`` (for appending "
 "the millisecond value)."
 msgstr ""
+"先前的預設格式是寫死的，如此範例所示：``2010-09-06 22:38:15,292``\\ ，其中逗號之前的部分由 strftime "
+"格式字串（``'%Y-%m-%d %H:%M:%S'``\\ ）處理，逗號之後的部分則是毫秒值。由於 strftime "
+"沒有毫秒的格式佔位符，毫秒值是使用另一個格式字串 ``'%s,%03d'`` "
+"附加上去的——而這兩個格式字串都寫死在此方法中。經過此變更後，這些字串改為定義成類別層級的屬性，可在需要時於實例層級覆寫。這些屬性的名稱為 "
+"``default_time_format``\\ （用於 strftime 格式字串）和 ``default_msec_format``\\ "
+"（用於附加毫秒值）。"
 
 #: ../../library/logging.rst:760
 msgid "The ``default_msec_format`` can be ``None``."
@@ -1943,6 +1949,8 @@ msgid ""
 "Python 3.4, but reinstated in 3.4.2 in order to retain backward "
 "compatibility."
 msgstr ""
+"在 Python 3.4 之前的版本中，此函式也可以傳入文字形式的層級，並回傳該層級對應的數值。這個未記載於文件的行為被認為是個錯誤，並在 Python "
+"3.4 中移除，但為了保持向後相容性，又在 3.4.2 中恢復。"
 
 #: ../../library/logging.rst:1330
 msgid ""
@@ -1971,6 +1979,10 @@ msgid ""
 "and :func:`critical` will call :func:`basicConfig` automatically if no "
 "handlers are defined for the root logger."
 msgstr ""
+"為日誌系統進行基本設定：建立一個帶有預設 :class:`Formatter` 的 :class:`StreamHandler`\\ ，或使用給定的 "
+"*formatter* 實例，並將其加入根日誌記錄器。若根日誌記錄器沒有定義任何處理器，函式 :func:`debug`\\ "
+"、:func:`info`\\ 、:func:`warning`\\ 、:func:`error` 和 :func:`critical` 會自動呼叫 "
+":func:`basicConfig`\\ 。"
 
 #: ../../library/logging.rst:1358
 msgid ""
@@ -2123,6 +2135,10 @@ msgid ""
 "the three arguments *format*, *datefmt* and *style*, a ``ValueError`` is "
 "raised to signal that these arguments would lose meaning otherwise."
 msgstr ""
+"若有指定，則為所有相關的處理器設定此 formatter 實例（參閱 :ref:`formatter-objects`\\ ）。若未指定，預設會根據引數 "
+"*format* 、*datefmt* 與 *style* 建立並使用一個 :class:`logging.Formatter` 實例。若 "
+"*formatter* 與 *format* 、*datefmt* 、*style* 三個引數中的任何一個同時指定，則會引發 "
+"``ValueError``\\ ，表示這些引數在此情況下將失去意義。"
 
 #: ../../library/logging.rst:1452
 msgid "The *style* argument was added."

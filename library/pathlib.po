@@ -590,10 +590,12 @@ msgid ""
 ":attr:`~PurePath.stem`, and :attr:`~PurePath.suffix` properties describe "
 "different parts of a path.  For example, given::"
 msgstr ""
+":attr:`~PurePath.parent`\\ 、:attr:`~PurePath.name`\\ 、:attr:`~PurePath.stem` "
+"與 :attr:`~PurePath.suffix` 特性描述路徑的不同部分。例如，給定： ::"
 
 #: ../../library/pathlib.rst:314
 msgid ">>> p = PurePosixPath('/srv/holy/grail.tar.gz')"
-msgstr ""
+msgstr ">>> p = PurePosixPath('/srv/holy/grail.tar.gz')"
 
 #: ../../library/pathlib.rst:316
 msgid ""
@@ -601,12 +603,15 @@ msgid ""
 "PurePosixPath('/srv/holy'), p.name is 'grail.tar.gz',\n"
 "p.stem is 'grail.tar', and p.suffix is '.gz'."
 msgstr ""
+"對於 p = PurePosixPath('/srv/holy/grail.tar.gz')，p.parent 為\n"
+"PurePosixPath('/srv/holy')，p.name 為 'grail.tar.gz'，\n"
+"p.stem 為 'grail.tar'，而 p.suffix 為 '.gz'。"
 
 #: ../../library/pathlib.rst:323
 msgid ""
 "The stem excludes only the final suffix: in this example, it includes "
 "``.tar``."
-msgstr ""
+msgstr "stem 只排除最後一個後綴：在此範例中，它包含 ``.tar``\\ 。"
 
 #: ../../library/pathlib.rst:325
 msgid "Pure paths provide the following methods and properties:"
@@ -1064,6 +1069,9 @@ msgid ""
 "match path \"``/a``\". Since :class:`PurePath` drops trailing slashes, this "
 "pattern also does not match \"``/a/``\"."
 msgstr ""
+"以 \"``/**``\" 結尾的模式（如上例所示）傳給 ``full_match`` 時，結果可能出乎意料。儘管 \"``**``\" 可以匹配 0 "
+"個片段，\"``.../**``\" 仍需要一個分隔符號才能匹配。因此 \"``/a/**``\" 不會匹配路徑 \"``/a``\"。由於 "
+":class:`PurePath` 會去除結尾的斜線，此模式也不會匹配 \"``/a/``\"。"
 
 #: ../../library/pathlib.rst:602
 msgid ""
@@ -2524,6 +2532,8 @@ msgid ""
 "directories are created with the default permissions (also subject to the "
 "umask)."
 msgstr ""
+"若 *parent_mode* 不是 ``None``\\ ，則在 *parents* 為 true 時，它會作為所有新建立的中間層目錄的模式。與 "
+"*mode* 一樣，它會與行程的 ``umask`` 值結合。否則，中間目錄會以預設權限建立（同樣受 umask 影響）。"
 
 #: ../../library/pathlib.rst:1566
 msgid ""
@@ -2880,6 +2890,8 @@ msgid ""
 "in :meth:`~PurePath.full_match`, \"``a/**``\" does not match \"``a``\", "
 "whereas :meth:`~Path.glob` yields \"``a``\" for that pattern."
 msgstr ""
+"匹配任意數量的檔案或目錄片段，包括零個。請注意，在 :meth:`~PurePath.full_match` 中，\"``a/**``\" 不會匹配 "
+"\"``a``\"，而 :meth:`~Path.glob` 對該模式則會產生 \"``a``\"。"
 
 #: ../../library/pathlib.rst:1828
 msgid "``*`` (entire segment)"

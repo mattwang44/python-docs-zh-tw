@@ -500,13 +500,13 @@ msgstr ""
 msgid ""
 "Context manager for temporarily redirecting :data:`sys.stdout` to another :"
 "term:`file object`."
-msgstr ""
+msgstr "用於暫時將 :data:`sys.stdout` 重新導向到另一個\\ :term:`檔案物件 <file object>`\\ 的情境管理器。"
 
 #: ../../library/contextlib.rst:332
 msgid ""
 "This tool adds flexibility to existing functions or classes whose output is "
 "hardwired to :data:`sys.stdout`."
-msgstr ""
+msgstr "此工具為那些輸出被寫死到 :data:`sys.stdout` 的現有函式或類別增加了彈性。"
 
 #: ../../library/contextlib.rst:335
 msgid ""
@@ -568,6 +568,8 @@ msgid ""
 "Similar to :func:`~contextlib.redirect_stdout` but redirecting the global :"
 "data:`sys.stderr` to another :term:`file object`."
 msgstr ""
+"類似於 :func:`~contextlib.redirect_stdout`\\ ，但會將全域的 :data:`sys.stderr` "
+"重新導向到另一個\\ :term:`檔案物件 <file object>`\\ 。"
 
 #: ../../library/contextlib.rst:379
 msgid ""
@@ -748,6 +750,9 @@ msgid ""
 "object.  Wrapped generators and asynchronous generators are explicitly "
 "closed when iteration ends, as if by :func:`closing` or :func:`aclosing`."
 msgstr ""
+"當被裝飾的可呼叫物件是產生器函式、協程函式或非同步產生器函式時，回傳的包裝器會是相同的種類，並在整個疊代或 await "
+"的生命週期內保持情境管理器開啟，而不僅限於建立產生器或協程物件的那次呼叫。被包裝的產生器和非同步產生器在疊代結束時會被明確關閉，如同透過 "
+":func:`closing` 或 :func:`aclosing`\\ 。"
 
 #: ../../library/contextlib.rst:478
 msgid ""
@@ -755,6 +760,8 @@ msgid ""
 "for``; values sent with :meth:`~agen.asend` and exceptions thrown with :meth:"
 "`~agen.athrow` are not forwarded to the wrapped generator."
 msgstr ""
+"對於非同步產生器，包裝器會以 ``async for`` 重新 yield 每個值；透過 :meth:`~agen.asend` 傳送的值以及透過 "
+":meth:`~agen.athrow` 拋出的例外都不會被轉送給被包裝的產生器。"
 
 #: ../../library/contextlib.rst:485
 msgid ""
@@ -763,6 +770,7 @@ msgid ""
 "await.  Previously the context manager exited as soon as the generator or "
 "coroutine object was created."
 msgstr ""
+"裝飾產生器函式、協程函式或非同步產生器函式時，現在會在疊代或 await 期間保持情境管理器開啟。在此之前，情境管理器會在產生器或協程物件建立後立即結束。"
 
 #: ../../library/contextlib.rst:494
 msgid ""
@@ -771,6 +779,8 @@ msgid ""
 "asynchronous generator functions with this class; the returned wrapper is of "
 "the same kind."
 msgstr ""
+"類似於 :class:`ContextDecorator`\\ ，但情境管理器是以 :keyword:`async with` "
+"進入和結束的。請以此類別裝飾協程函式和非同步產生器函式；回傳的包裝器會是相同的種類。"
 
 #: ../../library/contextlib.rst:500
 msgid ""
@@ -779,6 +789,8 @@ msgid ""
 "with ``async for``.  If that change of calling convention is not intended, "
 "use :class:`ContextDecorator` instead."
 msgstr ""
+"同步函式和產生器也被接受，但包裝器一律是非同步的，因此被裝飾的可呼叫物件之後必須被 await，或以 ``async for`` "
+"疊代。如果不希望改變呼叫慣例，請改用 :class:`ContextDecorator`\\ 。"
 
 #: ../../library/contextlib.rst:505
 msgid "Example of ``AsyncContextDecorator``::"
@@ -856,6 +868,7 @@ msgid ""
 "generator functions are also now accepted, with an asynchronous wrapper "
 "returned."
 msgstr ""
+"裝飾非同步產生器函式時，現在會在疊代期間保持情境管理器開啟。在此之前，情境管理器會在產生器物件建立後立即結束。現在也接受同步函式和同步產生器函式，並回傳一個非同步的包裝器。"
 
 #: ../../library/contextlib.rst:551
 msgid ""
@@ -941,7 +954,7 @@ msgstr ""
 msgid ""
 "Added support for arbitrary descriptors :meth:`!__enter__` and :meth:`!"
 "__exit__`."
-msgstr ""
+msgstr "新增對任意描述器 :meth:`!__enter__` 和 :meth:`!__exit__` 的支援。"
 
 #: ../../library/contextlib.rst:609
 msgid ""
@@ -977,7 +990,7 @@ msgstr ""
 
 #: ../../library/contextlib.rst:625
 msgid "Added support for arbitrary descriptors :meth:`!__exit__`."
-msgstr ""
+msgstr "新增對任意描述器 :meth:`!__exit__` 的支援。"
 
 #: ../../library/contextlib.rst:630
 msgid ""
@@ -1059,7 +1072,7 @@ msgstr ""
 msgid ""
 "Added support for arbitrary descriptors :meth:`!__aenter__` and :meth:`!"
 "__aexit__`."
-msgstr ""
+msgstr "新增對任意描述器 :meth:`!__aenter__` 和 :meth:`!__aexit__` 的支援。"
 
 #: ../../library/contextlib.rst:690
 msgid ""
@@ -1069,7 +1082,7 @@ msgstr ""
 
 #: ../../library/contextlib.rst:693
 msgid "Added support for arbitrary descriptors :meth:`!__aexit__`."
-msgstr ""
+msgstr "新增對任意描述器 :meth:`!__aexit__` 的支援。"
 
 #: ../../library/contextlib.rst:698
 msgid "Similar to :meth:`ExitStack.callback` but expects a coroutine function."

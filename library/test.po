@@ -265,6 +265,15 @@ msgid ""
 "(:program:`python -m test test_spam`) will minimize output and only print "
 "whether the test passed or failed."
 msgstr ""
+"由於有 :option:`-m` 選項，:mod:`!test` 套件可以作為腳本執行，以驅動 Python "
+"的迴歸測試套件：:program:`python -m test`\\ 。其底層使用 :mod:`!test.regrtest`\\ ；先前 Python"
+" 版本中使用的 :program:`python -m test.regrtest` 呼叫方式仍然有效。單獨執行此腳本會自動開始執行 "
+":mod:`!test` 套件中的所有迴歸測試。它會找出名稱以 ``test_`` 開頭的模組和套件，逐一引入，並使用 "
+":meth:`unittest.TestLoader.loadTestsFromModule` "
+"載入其中的測試。關於模組或套件如何自訂要載入的內容，請參閱\\ :ref:`load_tests 協定 <load_tests-protocol>`\\ "
+"。不支援定義模組層級的 ``test_main()`` "
+"函式，這樣做會導致測試失敗。要執行的測試名稱也可以傳遞給腳本。指定單一迴歸測試（:program:`python -m test test_spam`\\"
+" ）會將輸出減到最少，只印出測試是否通過或失敗。"
 
 #: ../../library/test.rst:178
 msgid ""
@@ -677,6 +686,8 @@ msgid ""
 "Return ``True`` if Python was built with :ref:`pymalloc <pymalloc>` enabled "
 "and is not a :term:`free-threaded build`."
 msgstr ""
+"若 Python 建置時啟用了 :ref:`pymalloc <pymalloc>` 且不是\\ :term:`自由執行緒建置 <free-"
+"threaded build>`\\ ，則回傳 ``True``\\ 。"
 
 #: ../../library/test.rst:514
 msgid ""
@@ -690,7 +701,7 @@ msgstr ""
 msgid ""
 "If called at the top level, sets label \"requires\\_\\ *resource*\" on the "
 "module."
-msgstr ""
+msgstr "若在頂層呼叫，則會為模組設定標籤 \"requires\\_\\ *resource*\"。"
 
 #: ../../library/test.rst:524
 msgid "Return a repr of *dict* with keys sorted."
@@ -713,13 +724,15 @@ msgstr ""
 msgid ""
 "Add a label to a test.  Use ``@mark('label')`` as a decorator of a test "
 "method or class."
-msgstr ""
+msgstr "為測試新增標籤。將 ``@mark('label')`` 作為測試方法或類別的裝飾器使用。"
 
 #: ../../library/test.rst:542
 msgid ""
 "The optional *value* (``True`` by default) is matched on the command line by"
 " ``--label label=value``, whereas ``--label label`` matches any value."
 msgstr ""
+"可選的 *value* （預設為 ``True``\\ ）會與命令列上的 ``--label label=value`` 比對，而 ``--label "
+"label`` 則會比對任何值。"
 
 #: ../../library/test.rst:545
 msgid ""
@@ -727,20 +740,22 @@ msgid ""
 ":func:`~test.support.cpython_only` or :func:`bigmemtest` add labels "
 "automatically."
 msgstr ""
+"許多 :mod:`test.support` 裝飾器，例如 :func:`requires_resource`\\ "
+"、:func:`~test.support.cpython_only` 或 :func:`bigmemtest`\\ ，會自動新增標籤。"
 
 #: ../../library/test.rst:552
 msgid "Add a label to every test of a module.  Call it at the module level::"
-msgstr ""
+msgstr "為模組中的每個測試新增標籤。請在模組層級呼叫： ::"
 
 #: ../../library/test.rst:554
 msgid "test.support.mark_module('pickletest')"
-msgstr ""
+msgstr "test.support.mark_module('pickletest')"
 
 #: ../../library/test.rst:556
 msgid ""
 "The module is the caller, unless its :func:`globals` dict is passed as the "
 "*globals* argument."
-msgstr ""
+msgstr "模組即為呼叫者，除非將其 :func:`globals` 字典作為 *globals* 引數傳入。"
 
 #: ../../library/test.rst:562
 msgid "Get size of a page in bytes."
@@ -1054,7 +1069,7 @@ msgstr ""
 msgid ""
 "Decorator for tests only applicable to CPython. Adds label "
 "\"impl_detail_cpython\"."
-msgstr ""
+msgstr "僅適用於 CPython 之測試的裝飾器。新增標籤 \"impl_detail_cpython\"。"
 
 #: ../../library/test.rst:850
 msgid ""
@@ -1063,6 +1078,9 @@ msgid ""
 "every keyword argument *name* adds a label \"impl_detail\\_\\ *name*\" if "
 "its value is true or \"impl_detail_no\\_\\ *name*\" otherwise."
 msgstr ""
+"用於在 *guards* 上叫用 :func:`check_impl_detail` 的裝飾器。若其回傳 ``False``\\ ，則使用 *msg* "
+"作為跳過測試的原因。對於每個關鍵字引數 *name* ，若其值為真則新增標籤 \"impl_detail\\_\\ *name*\"，否則新增 "
+"\"impl_detail_no\\_\\ *name*\"。"
 
 #: ../../library/test.rst:859
 msgid ""
@@ -1105,13 +1123,13 @@ msgstr ""
 
 #: ../../library/test.rst:890
 msgid "Adds label \"bigmemtest\"."
-msgstr ""
+msgstr "新增標籤 \"bigmemtest\"。"
 
 #: ../../library/test.rst:895
 msgid ""
 "Decorator for tests that fill the address space. Adds label "
 "\"bigaddrspacetest\"."
-msgstr ""
+msgstr "用於會填滿位址空間之測試的裝飾器。新增標籤 \"bigaddrspacetest\"。"
 
 #: ../../library/test.rst:901
 msgid ""
@@ -1143,6 +1161,9 @@ msgid ""
 "start subprocesses. This will help ensure that no extra children (zombies) "
 "stick around to hog resources and create problems when looking for refleaks."
 msgstr ""
+"在會啟動子行程的測試中，從 :meth:`~unittest.TestCase.setUp`\\ "
+"、:meth:`~unittest.TestCase.tearDown` 或 ``tearDownModule()`` "
+"呼叫此函式。這有助於確保沒有多餘的子行程（殭屍行程）殘留下來佔用資源，並在尋找參照洩漏 (refleak) 時造成問題。"
 
 #: ../../library/test.rst:934
 msgid ""
@@ -1384,6 +1405,8 @@ msgid ""
 "there is no available semaphore implementation, or if creating a lock raises"
 " an :exc:`OSError`."
 msgstr ""
+"若缺少 :mod:`!multiprocessing.synchronize` 模組、沒有可用的號誌實作，或建立鎖時引發 :exc:`OSError`\\"
+" ，則跳過測試。"
 
 #: ../../library/test.rst:1138
 msgid "Assert that type *tp* cannot be instantiated using *args* and *kwds*."
@@ -1569,6 +1592,8 @@ msgid ""
 "other common environment variables that might impact whether or not the "
 "interpreter can start."
 msgstr ""
+"設定 :envvar:`PYTHONHOME` 是在這種情況下讓大部分測試套件得以執行的方法之一。:envvar:`PYTHONPATH` 或 "
+":envvar:`PYTHONNOUSERSITE` 是其他可能影響直譯器能否啟動的常見環境變數。"
 
 #: ../../library/test.rst:1308
 msgid ""
@@ -1990,13 +2015,13 @@ msgstr ""
 msgid ""
 "A decorator for running tests with the :envvar:`SOURCE_DATE_EPOCH` "
 "environment variable set to *epoch*."
-msgstr ""
+msgstr "用於在 :envvar:`SOURCE_DATE_EPOCH` 環境變數設為 *epoch* 的情況下執行測試的裝飾器。"
 
 #: ../../library/test.rst:1710
 msgid ""
 "A decorator for running tests with the :envvar:`SOURCE_DATE_EPOCH` "
 "environment variable unset."
-msgstr ""
+msgstr "用於在未設定 :envvar:`SOURCE_DATE_EPOCH` 環境變數的情況下執行測試的裝飾器。"
 
 #: ../../library/test.rst:1716
 msgid ""
@@ -2005,6 +2030,8 @@ msgid ""
 "argument is true, or with :func:`without_source_date_epoch` otherwise. For "
 "example::"
 msgstr ""
+"若 *source_date_epoch* 關鍵字類別引數為真，則以 :func:`with_source_date_epoch` "
+"包裝該類別的所有測試方法，否則以 :func:`without_source_date_epoch` 包裝的元類別。例如： ::"
 
 #: ../../library/test.rst:1721
 msgid ""
@@ -2030,45 +2057,47 @@ msgstr ":mod:`!test.support.import_helper` 模組提供 import 測試的支援�
 
 #: ../../library/test.rst:1739
 msgid "Creating module objects"
-msgstr ""
+msgstr "建立模組物件"
 
 #: ../../library/test.rst:1743
 msgid "Create a new, empty :term:`module` or :term:`package` and return it."
-msgstr ""
+msgstr "建立並回傳一個新的空\\ :term:`模組 <module>`\\ 或\\ :term:`套件 <package>`\\ 。"
 
 #: ../../library/test.rst:1745
 msgid ""
 "*name*, *loader* and *ispkg* (as ``is_package``) are passed to "
 ":class:`importlib.machinery.ModuleSpec`."
 msgstr ""
+"*name* 、*loader* 和 *ispkg* （作為 ``is_package``\\ ）會傳遞給 "
+":class:`importlib.machinery.ModuleSpec`\\ 。"
 
 #: ../../library/test.rst:1751
 msgid ""
 "Create a :term:`module` from a name or spec and add it to "
 ":data:`sys.modules`."
-msgstr ""
+msgstr "從名稱或規格建立一個\\ :term:`模組 <module>`\\ 並將其加入 :data:`sys.modules`\\ 。"
 
 #: ../../library/test.rst:1753 ../../library/test.rst:1762
 msgid "If *parents* is ``True``, create any missing parent modules."
-msgstr ""
+msgstr "若 *parents* 為 ``True``\\ ，則建立任何缺少的父模組。"
 
 #: ../../library/test.rst:1755
 msgid "Return the new module."
-msgstr ""
+msgstr "回傳新的模組。"
 
 #: ../../library/test.rst:1760
 msgid ""
 "Create a :term:`package` from a name or spec and add it to "
 ":data:`sys.modules`."
-msgstr ""
+msgstr "從名稱或規格建立一個\\ :term:`套件 <package>`\\ 並將其加入 :data:`sys.modules`\\ 。"
 
 #: ../../library/test.rst:1764
 msgid "Return the new package."
-msgstr ""
+msgstr "回傳新的套件。"
 
 #: ../../library/test.rst:1768
 msgid "Manipulating sys.modules"
-msgstr ""
+msgstr "操作 sys.modules"
 
 #: ../../library/test.rst:1773
 msgid "Remove the module named *name* from :data:`sys.modules`."
@@ -2078,7 +2107,7 @@ msgstr "從 :data:`sys.modules` 中移除名稱為 *name* 的模組。"
 msgid ""
 "Remove the module named *modname* from :data:`sys.modules` and delete any "
 "byte-compiled files of the module."
-msgstr ""
+msgstr "從 :data:`sys.modules` 中移除名為 *modname* 的模組，並刪除該模組所有位元組編譯過的檔案。"
 
 #: ../../library/test.rst:1784
 msgid "Return a tuple containing a copy of :data:`sys.modules`."
@@ -2088,13 +2117,13 @@ msgstr "回傳一個包含 :data:`sys.modules` 複本的 tuple。"
 msgid ""
 "Remove modules except for *oldmodules* and ``encodings`` from "
 ":data:`sys.modules` in order to preserve the internal cache."
-msgstr ""
+msgstr "從 :data:`sys.modules` 中移除 *oldmodules* 和 ``encodings`` 以外的模組，以保留內部快取。"
 
 #: ../../library/test.rst:1795
 msgid ""
 "A context manager that makes a copy of :data:`sys.modules` on entry and "
 "restores it on exit."
-msgstr ""
+msgstr "一個情境管理器，會在進入時複製 :data:`sys.modules`\\ ，並在離開時將其還原。"
 
 #: ../../library/test.rst:1801
 msgid ""
@@ -2102,6 +2131,8 @@ msgid ""
 " useful for testing module-level behaviors, such as the emission of a "
 ":exc:`DeprecationWarning` on import."
 msgstr ""
+"強制 import 回傳新模組參照的情境管理器。這對於測試模組層級的行為很有用，例如在引入時發出 :exc:`DeprecationWarning`\\ "
+"。"
 
 #: ../../library/test.rst:1805
 msgid ""
@@ -2109,12 +2140,15 @@ msgid ""
 "from *module_names* from the original. On exit, the original module "
 "references are restored."
 msgstr ""
+"建立時，它會複製 :data:`sys.modules`\\ ，並從原本的字典中移除 *module_names* "
+"中的名稱。離開時，會還原原本的模組參照。"
 
 #: ../../library/test.rst:1809 ../../library/test.rst:1857
 msgid ""
 "If *usefrozen* is False (the default) then the frozen importer is disabled "
 "(except for essential modules like ``importlib._bootstrap``)."
 msgstr ""
+"若 *usefrozen* 為 False（預設值），則會停用凍結引入器（``importlib._bootstrap`` 等必要模組除外）。"
 
 #: ../../library/test.rst:1812
 msgid "Example usage::"
@@ -2125,10 +2159,12 @@ msgid ""
 "with CleanImport('foo'):\n"
 "      importlib.import_module('foo')  # New reference."
 msgstr ""
+"with CleanImport('foo'):\n"
+"      importlib.import_module('foo')  # New reference."
 
 #: ../../library/test.rst:1819
 msgid "Importing modules"
-msgstr ""
+msgstr "引入模組"
 
 #: ../../library/test.rst:1823
 msgid ""
@@ -2147,7 +2183,7 @@ msgstr ""
 
 #: ../../library/test.rst:1832
 msgid "If called at the top level, sets label \"requires\\_\\ *name*\" on the module."
-msgstr ""
+msgstr "若在頂層呼叫，則會為模組設定標籤 \"requires\\_\\ *name*\"。"
 
 #: ../../library/test.rst:1838
 msgid ""
@@ -2156,12 +2192,14 @@ msgid ""
 " Note that unlike :func:`reload <importlib.reload>`, the original module is "
 "not affected by this operation."
 msgstr ""
+"此函式會在執行引入之前，先從 :data:`sys.modules` 中移除指定的模組，藉此引入並回傳該 Python 模組的全新副本。請注意，與 "
+":func:`reload <importlib.reload>` 不同，原本的模組不會受到此操作影響。"
 
 #: ../../library/test.rst:1843
 msgid ""
 "*fresh* is an iterable of additional module names that are also removed from"
 " the :data:`sys.modules` cache before doing the import."
-msgstr ""
+msgstr "*fresh* 是一個由額外模組名稱組成的可疊代物件，這些模組也會在執行引入之前從 :data:`sys.modules` 快取中移除。"
 
 #: ../../library/test.rst:1846
 msgid ""
@@ -2176,6 +2214,8 @@ msgid ""
 "parameters are saved before starting the import and then reinserted into "
 ":data:`sys.modules` when the fresh import is complete."
 msgstr ""
+"指定的模組以及 *fresh* 和 *blocked* 參數中所指名的任何模組，都會在開始引入前被保存，並在全新引入完成後重新放回 "
+":data:`sys.modules`\\ 。"
 
 #: ../../library/test.rst:1854
 msgid ""
@@ -2201,24 +2241,24 @@ msgstr ""
 
 #: ../../library/test.rst:1877
 msgid "Import and return the named module."
-msgstr ""
+msgstr "引入並回傳指定的模組。"
 
 #: ../../library/test.rst:1879
 msgid ""
 "If the module is already imported, this is returned. Otherwise, import the "
 "module and return it. If the module is not found a new, empty module will be"
 " created."
-msgstr ""
+msgstr "若模組已被引入，則回傳該模組。否則，引入該模組並回傳。若找不到該模組，則會建立一個新的空模組。"
 
 #: ../../library/test.rst:1883
 msgid ""
 "If *clearnone* is ``True``, this will first remove any ``None`` values that "
 "would block the import."
-msgstr ""
+msgstr "若 *clearnone* 為 ``True``\\ ，會先移除任何會阻擋引入的 ``None`` 值。"
 
 #: ../../library/test.rst:1888
 msgid "Manipulating sys.path"
-msgstr ""
+msgstr "操作 sys.path"
 
 #: ../../library/test.rst:1892
 msgid "A context manager to temporarily add directories to :data:`sys.path`."
@@ -2245,20 +2285,22 @@ msgid ""
 " of :data:`sys.path`. The context manager yields a tuple with the name and "
 "the path to the script in the temporary directory."
 msgstr ""
+"一個情境管理器，會在暫存目錄中以 *source* 原始碼建立一個新的 Python 模組 *name* ，並將此目錄插入 "
+":data:`sys.path` 的開頭。此情境管理器會產出一個元組，包含名稱以及暫存目錄中腳本的路徑。"
 
 #: ../../library/test.rst:1910
 msgid ""
 "If the name matches an existing module, this will be cleared from "
 ":data:`sys.modules` on entry and restored on exit."
-msgstr ""
+msgstr "若名稱與既有的模組相符，則會在進入時從 :data:`sys.modules` 中清除，並在離開時還原。"
 
 #: ../../library/test.rst:1913
 msgid "If no name is given, the module will be named \"spam\"."
-msgstr ""
+msgstr "若未指定名稱，模組將被命名為 \"spam\"。"
 
 #: ../../library/test.rst:1918
 msgid "Manipulating internals"
-msgstr ""
+msgstr "操作內部機制"
 
 #: ../../library/test.rst:1922
 msgid ""
@@ -2267,57 +2309,61 @@ msgid ""
 "file system path to the source file.  It does not need to exist, however the"
 " PEP 3147/488 pyc file must exist or *allow_compile* must be set."
 msgstr ""
+"將 :pep:`3147`/:pep:`488` pyc 檔案移至其舊版 pyc 位置，並回傳該舊版 pyc 檔案的檔案系統路徑。*source* "
+"值是原始檔的檔案系統路徑。原始檔不必存在，但 PEP 3147/488 pyc 檔案必須存在，或必須設定 *allow_compile* 。"
 
 #: ../../library/test.rst:1927
 msgid ""
 "If *allow_compile* is ``True`` this will create a .pyc file if it does not "
 "exist."
-msgstr ""
+msgstr "若 *allow_compile* 為 ``True``\\ ，則在 .pyc 檔案不存在時建立它。"
 
 #: ../../library/test.rst:1932
 msgid "A context manager that forces frozen modules to be used or excluded."
-msgstr ""
+msgstr "強制使用或排除凍結模組的情境管理器。"
 
 #: ../../library/test.rst:1934
 msgid ""
 "If *enabled* is ``True`` frozen modules are used, otherwise they are "
 "excluded."
-msgstr ""
+msgstr "若 *enabled* 為 ``True`` 則使用凍結模組，否則排除凍結模組。"
 
 #: ../../library/test.rst:1936
 msgid ""
 "This only applies to modules that have not yet been imported. Some essential"
 " modules will always be imported frozen."
-msgstr ""
+msgstr "這只適用於尚未被引入的模組。某些必要模組一律會以凍結形式引入。"
 
 #: ../../library/test.rst:1942
 msgid ""
 "A context manager that forces (if *enabled* is ``True``) or prevents legacy "
 "(single-phase init) modules from being allowed in subinterpreters."
-msgstr ""
+msgstr "一個情境管理器，強制（若 *enabled* 為 ``True``\\ ）或阻止舊式（單階段初始化）模組在子直譯器中被允許使用。"
 
 #: ../../library/test.rst:1945
 msgid ""
 "This only applies to modules that haven't been imported yet. It overrides "
 "the :c:member:`PyInterpreterConfig.check_multi_interp_extensions` setting."
 msgstr ""
+"這只適用於尚未被引入的模組。它會覆寫 "
+":c:member:`PyInterpreterConfig.check_multi_interp_extensions` 設定。"
 
 #: ../../library/test.rst:1951
 msgid "Lazy imports"
-msgstr ""
+msgstr "惰性引入"
 
 #: ../../library/test.rst:1955
 msgid ""
 "Test that when *imported_module* is imported, none of the modules named in "
 "*modules_to_block* are imported as a side effect."
-msgstr ""
+msgstr "測試在引入 *imported_module* 時，*modules_to_block* 中所列的模組都不會因副作用而被引入。"
 
 #: ../../library/test.rst:1958
 msgid ""
 "*additional_code* if given should be additional Python source code to "
 "execute before checking that the blocked modules still haven't been "
 "imported."
-msgstr ""
+msgstr "若有提供 *additional_code* ，它應為在檢查被阻擋的模組仍未被引入之前，要額外執行的 Python 原始碼。"
 
 #: ../../library/test.rst:1963
 msgid ":mod:`!test.support.warnings_helper` --- Utilities for warnings tests"
@@ -2404,6 +2450,9 @@ msgid ""
 ":meth:`~WarningsRecorder.reset` method discards previously recorded "
 "warnings."
 msgstr ""
+"進入情境管理器時，會回傳一個 :class:`WarningsRecorder` 實例。記錄下來的警告可透過其 "
+":attr:`~WarningsRecorder.warnings` 屬性取得，而其 :meth:`~WarningsRecorder.reset` "
+"方法會捨棄先前記錄的警告。"
 
 #: ../../library/test.rst:2037
 msgid "The context manager is designed to be used like this::"
@@ -2467,6 +2516,8 @@ msgid ""
 "returned by :func:`warnings.catch_warnings` when recording is enabled. "
 ":func:`check_warnings` returns an instance of this class."
 msgstr ""
+"用於為單元測試記錄警告的類別。它包裝了啟用記錄時由 :func:`warnings.catch_warnings` "
+"回傳的警告串列。:func:`check_warnings` 會回傳此類別的實例。"
 
 #: ../../library/test.rst:2074
 msgid ""
@@ -2475,17 +2526,19 @@ msgid ""
 "warning has been raised since the recorder was created or last reset, these "
 "attributes return ``None``."
 msgstr ""
+"為了方便起見，代表最近一次警告之物件的屬性也可以直接透過記錄器物件存取。若自記錄器建立或上次重設以來未曾引發任何警告，這些屬性會回傳 ``None``\\"
+" 。"
 
 #: ../../library/test.rst:2081
 msgid ""
 "A list of warnings recorded since the recorder was created or last reset."
-msgstr ""
+msgstr "自記錄器建立或上次重設以來所記錄的警告串列。"
 
 #: ../../library/test.rst:2085
 msgid ""
 "Discard previously recorded warnings from the recorder's view. The "
 "underlying warnings list is not modified."
-msgstr ""
+msgstr "從記錄器的視圖中捨棄先前記錄的警告。底層的警告串列不會被修改。"
 
 #~ msgid "Return :const:`_testcapi.WITH_PYMALLOC`."
 #~ msgstr "回傳 :const:`_testcapi.WITH_PYMALLOC`。"

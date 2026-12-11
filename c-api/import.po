@@ -429,6 +429,8 @@ msgid ""
 "<extension-pyinit>`; there is currently no way to include "
 "\"``PyModExport_``\" :ref:`export hooks <extension-export-hook>`."
 msgstr ""
+"請注意，inittab 使用的是「``PyInit``\\ 」\\ :ref:`初始化函式 <extension-pyinit>`\\ "
+"；目前無法納入「``PyModExport_``\\ 」\\ :ref:`匯出鉤子 <extension-export-hook>`\\ 。"
 
 #: ../../c-api/import.rst:312
 msgid ""
@@ -491,7 +493,7 @@ msgstr ""
 
 #: ../../c-api/import.rst:353
 msgid "Gets the current lazy imports mode."
-msgstr ""
+msgstr "取得目前的惰性引入模式。"
 
 #: ../../c-api/import.rst:359
 msgid ""
@@ -502,7 +504,7 @@ msgstr ""
 
 #: ../../c-api/import.rst:366
 msgid "Sets the current lazy imports mode."
-msgstr ""
+msgstr "設定目前的惰性引入模式。"
 
 #: ../../c-api/import.rst:368
 msgid "This function always returns ``0``."
@@ -517,6 +519,10 @@ msgid ""
 "fromlist)``. See :func:`sys.set_lazy_imports_filter` for the arguments and "
 "filter behavior."
 msgstr ""
+"為目前的直譯器設定惰性引入過濾器。*filter* 必須是可呼叫物件、``NULL`` 或 :c:data:`Py_None`\\ 。使用 "
+"``NULL`` 或 :c:data:`Py_None` 可清除過濾器。該可呼叫物件會接收三個位置引數：``(importing_module_name,"
+" imported_module_name, fromlist)``\\ 。引數和過濾器的行為請參閱 "
+":func:`sys.set_lazy_imports_filter`\\ 。"
 
 #: ../../c-api/import.rst:382
 msgid "Return ``0`` on success and ``-1`` with an exception set otherwise."
@@ -524,19 +530,19 @@ msgstr "成功時回傳 ``0``，否則回傳 ``-1`` 並設定例外。"
 
 #: ../../c-api/import.rst:388
 msgid "Enumeration of possible lazy import modes."
-msgstr ""
+msgstr "可能的惰性引入模式列舉。"
 
 #: ../../c-api/import.rst:392
 msgid ""
 "Respect :keyword:`lazy` and :attr:`module.__lazy_modules__`. This is the "
 "default mode."
-msgstr ""
+msgstr "遵循 :keyword:`lazy` 和 :attr:`module.__lazy_modules__`\\ 。這是預設模式。"
 
 #: ../../c-api/import.rst:397
 msgid ""
 "Make eligible module-scope imports lazy by default. See the :ref:`lazy "
 "import restrictions <lazy-imports>`."
-msgstr ""
+msgstr "預設將符合條件的模組作用域引入設為延遲。請參閱\\ :ref:`惰性引入的限制 <lazy-imports>`\\ 。"
 
 #: ../../c-api/import.rst:404
 msgid ""
@@ -544,6 +550,8 @@ msgid ""
 ":py:meth:`~importlib.abc.Loader.create_module` step of custom static "
 "extension importers (e.g. of statically-linked extensions)."
 msgstr ""
+"此函式是一個建構元件，讓嵌入者可以實作自訂靜態擴充引入器（例如靜態連結之擴充的引入器）的 "
+":py:meth:`~importlib.abc.Loader.create_module` 步驟。"
 
 #: ../../c-api/import.rst:408
 msgid "*spec* must be a :class:`~importlib.machinery.ModuleSpec` object."
@@ -554,6 +562,8 @@ msgid ""
 "*initfunc* must be an :ref:`initialization function <extension-pyinit>`, the"
 " same as for :c:func:`PyImport_AppendInittab`."
 msgstr ""
+"*initfunc* 必須是一個\\ :ref:`初始化函式 <extension-pyinit>`\\ ，與 "
+":c:func:`PyImport_AppendInittab` 所用的相同。"
 
 #: ../../c-api/import.rst:413
 msgid ""
@@ -562,10 +572,12 @@ msgid ""
 "importers should do this in their "
 ":py:meth:`~importlib.abc.Loader.exec_module` method.)"
 msgstr ""
+"成功時，建立並回傳一個模組物件。此模組不會被初始化；請呼叫 :c:func:`PyModule_Exec` 來初始化它。（自訂引入器應在其 "
+":py:meth:`~importlib.abc.Loader.exec_module` 方法中執行此操作。）"
 
 #: ../../c-api/import.rst:419
 msgid "On error, return NULL with an exception set."
-msgstr ""
+msgstr "發生錯誤時回傳 NULL 並設定例外。"
 
 #: ../../c-api/import.rst:421
 msgid ""
@@ -574,12 +586,17 @@ msgid ""
 "rather than in extra steps that importers typically take after "
 ":py:meth:`~importlib.abc.Loader.create_module`. Specifically:"
 msgstr ""
+"對於使用\\ :ref:`傳統單階段初始化 <single-phase-initialization>`\\ "
+"的模組，大部分的引入過程都在此函式中完成，而不是在引入器通常於 "
+":py:meth:`~importlib.abc.Loader.create_module` 之後採取的額外步驟中完成。具體來說："
 
 #: ../../c-api/import.rst:427
 msgid ""
 "The module is added to :data:`sys.modules` under the *spec*'s "
 ":py:attr:`~importlib.machinery.ModuleSpec.name` as part of initialization."
 msgstr ""
+"作為初始化的一部分，模組會以 *spec* 的 :py:attr:`~importlib.machinery.ModuleSpec.name` 為名加入 "
+":data:`sys.modules`\\ 。"
 
 #: ../../c-api/import.rst:429
 msgid ""
@@ -589,6 +606,9 @@ msgid ""
 ":c:func:`PyImport_AppendInittab`), Python may reuse the previous module's "
 "contents instead of calling *initfunc* again."
 msgstr ""
+"如果某個單階段模組先前已經以相同的 :py:attr:`~importlib.machinery.ModuleSpec.name` "
+"透過此函式或作為內建模組（例如透過 :c:func:`PyImport_AppendInittab` 註冊的模組）被引入過，Python "
+"可能會重複使用先前模組的內容，而不再呼叫 *initfunc* 。"
 
 #: ../../c-api/import.rst:434
 msgid ""
@@ -597,12 +617,16 @@ msgid ""
 "recommended, in case the module later switches to :ref:`multi-phase "
 "initialization <multi-phase-initialization>`."
 msgstr ""
+"模組會由 *initfunc* 完整初始化。對它呼叫 :c:func:`PyModule_Exec` "
+"不會有任何效果，但仍建議這樣做，以防該模組日後改用\\ :ref:`多階段初始化 <multi-phase-initialization>`\\ 。"
 
 #: ../../c-api/import.rst:438
 msgid ""
 "Also, if the *spec*'s :py:attr:`!name` contains dots, this name is used for "
 "prepending a parent package to the new module's :attr:`~module.__name__`."
 msgstr ""
+"此外，如果 *spec* 的 :py:attr:`!name` 包含點，則會使用此名稱在新模組的 :attr:`~module.__name__` "
+"前面加上父套件。"
 
 #: ../../c-api/import.rst:11
 msgid "package variable"

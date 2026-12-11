@@ -158,6 +158,8 @@ msgid ""
 "should be created. See :ref:`capi-slots` for more information on slots in "
 "general."
 msgstr ""
+"使用 C API 建立的模組通常是以 :c:type:`PySlot` 結構陣列來定義的，它提供了模組應如何建立的「描述」。關於插槽的一般資訊，請參閱 "
+":ref:`capi-slots`\\ 。"
 
 #: ../../c-api/module.rst:149
 msgid ""
@@ -166,6 +168,8 @@ msgid ""
 ":ref:`pymoduledef` section or earlier versions of this documentation if you "
 "plan to support earlier Python versions."
 msgstr ""
+"先前定義模組必須使用 :c:type:`PyModuleDef` 結構。舊的模組定義方式仍然可用：如果你打算支援較早的 Python 版本，請參閱 "
+":ref:`pymoduledef` 章節或本文件的較早版本。"
 
 #: ../../c-api/module.rst:154
 msgid ""
@@ -173,12 +177,14 @@ msgid ""
 "module object (see :ref:`extension-modules` for details). It can also be "
 "used to :ref:`create extension modules dynamically <module-from-slots>`."
 msgstr ""
+"插槽陣列通常用來定義擴充模組的「主」模組物件（詳情請參閱 :ref:`extension-modules`\\ ）。它也可以用來\\ "
+":ref:`動態建立擴充模組 <module-from-slots>`\\ 。"
 
 #: ../../c-api/module.rst:159
 msgid ""
 "Unless specified otherwise, the same slot ID may not be repeated in an array"
 " of slots."
-msgstr ""
+msgstr "除非另有說明，同一個插槽 ID 不可在插槽陣列中重複出現。"
 
 #: ../../c-api/module.rst:164
 msgid "Metadata slots"
@@ -189,6 +195,8 @@ msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for the name of the new module, as a NUL-"
 "terminated UTF8-encoded ``const char *``."
 msgstr ""
+"新模組名稱的\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ ，為以 NUL 結尾、UTF8 編碼的 ``const char "
+"*``\\ 。"
 
 #: ../../c-api/module.rst:171
 msgid ""
@@ -198,26 +206,30 @@ msgid ""
 " still recommended to include this slot for introspection and debugging "
 "purposes."
 msgstr ""
+"請注意，模組通常是使用 :py:class:`~importlib.machinery.ModuleSpec` 建立的，在這種情況下會使用 spec "
+"中的名稱，而非 :c:data:`!Py_mod_name`\\ 。然而，為了內省和除錯目的，仍建議納入此插槽。"
 
 #: ../../c-api/module.rst:179
 msgid ""
 "Use :c:member:`PyModuleDef.m_name` instead to support previous versions."
-msgstr ""
+msgstr "若要支援先前的版本，請改用 :c:member:`PyModuleDef.m_name`\\ 。"
 
 #: ../../c-api/module.rst:183
 msgid ""
 ":c:type:`Slot ID <PySlot.sl_id>` for the docstring of the new module, as a "
 "NUL-terminated UTF8-encoded ``const char *``."
 msgstr ""
+"新模組說明字串的\\ :c:type:`插槽 ID <PySlot.sl_id>`\\ ，為以 NUL 結尾、UTF8 編碼的 ``const char "
+"*``\\ 。"
 
 #: ../../c-api/module.rst:186
 msgid "Usually it is set to a variable created with :c:macro:`PyDoc_STRVAR`."
-msgstr ""
+msgstr "它通常會被設為以 :c:macro:`PyDoc_STRVAR` 建立的變數。"
 
 #: ../../c-api/module.rst:190
 msgid ""
 "Use :c:member:`PyModuleDef.m_doc` instead to support previous versions."
-msgstr ""
+msgstr "若要支援先前的版本，請改用 :c:member:`PyModuleDef.m_doc`\\ 。"
 
 #: ../../c-api/module.rst:194
 msgid "Feature slots"
@@ -229,12 +241,14 @@ msgid ""
 ":c:struct:`PyABIInfo` structure describing the ABI that the extension is "
 "using."
 msgstr ""
+"一個\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ ，其值指向描述該擴充所使用 ABI 的 "
+":c:struct:`PyABIInfo` 結構。"
 
 #: ../../c-api/module.rst:202
 msgid ""
 "A suitable :c:struct:`!PyABIInfo` variable can be defined using the "
 ":c:macro:`PyABIInfo_VAR` macro, as in:"
-msgstr ""
+msgstr "可以使用 :c:macro:`PyABIInfo_VAR` 巨集來定義合適的 :c:struct:`!PyABIInfo` 變數，如下所示："
 
 #: ../../c-api/module.rst:205
 msgid ""
@@ -256,17 +270,17 @@ msgstr ""
 msgid ""
 "When creating a module, Python checks the value of this slot using "
 ":c:func:`PyABIInfo_Check`."
-msgstr ""
+msgstr "建立模組時，Python 會使用 :c:func:`PyABIInfo_Check` 檢查此插槽的值。"
 
 #: ../../c-api/module.rst:217
 msgid ""
 "This slot is required, except for modules created from "
 ":c:struct:`PyModuleDef`."
-msgstr ""
+msgstr "此插槽是必要的，但從 :c:struct:`PyModuleDef` 建立的模組除外。"
 
 #: ../../c-api/module.rst:224 ../../c-api/module.rst:263
 msgid ":c:member:`Slot ID <PySlot.sl_id>` whose value is one of:"
-msgstr ""
+msgstr "一個\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ ，其值為下列之一："
 
 #: ../../c-api/module.rst:230
 msgid "The module does not support being imported in subinterpreters."
@@ -302,6 +316,8 @@ msgid ""
 "When using :c:type:`PySlot` arrays, use :c:macro:`PySlot_DATA` for "
 ":c:macro:`!Py_mod_multiple_interpreters`:"
 msgstr ""
+"由於歷史因素，這些值被宣告為指標（``void *``\\ ）。使用 :c:type:`PySlot` 陣列時，請對 "
+":c:macro:`!Py_mod_multiple_interpreters` 使用 :c:macro:`PySlot_DATA`\\ ："
 
 #: ../../c-api/module.rst:254
 msgid ""
@@ -341,6 +357,8 @@ msgid ""
 "When using :c:type:`PySlot` arrays, use :c:macro:`PySlot_DATA` for "
 ":c:macro:`!Py_mod_gil`:"
 msgstr ""
+"由於歷史因素，這些值被宣告為指標（``void *``\\ ）。使用 :c:type:`PySlot` 陣列時，請對 "
+":c:macro:`!Py_mod_gil` 使用 :c:macro:`PySlot_DATA`\\ ："
 
 #: ../../c-api/module.rst:288
 msgid "PySlot_DATA(Py_mod_gil, Py_MOD_GIL_NOT_USED)"
@@ -348,17 +366,17 @@ msgstr "PySlot_DATA(Py_mod_gil, Py_MOD_GIL_NOT_USED)"
 
 #: ../../c-api/module.rst:296
 msgid "Creation and initialization slots"
-msgstr ""
+msgstr "建立與初始化插槽"
 
 #: ../../c-api/module.rst:300
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for a function that creates the module "
 "object itself. The function must have the signature:"
-msgstr ""
+msgstr "用於建立模組物件本身之函式的\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ 。該函式必須具有以下簽名："
 
 #: ../../c-api/module.rst:308
 msgid "The function will be called with:"
-msgstr ""
+msgstr "呼叫該函式時會傳入："
 
 #: ../../c-api/module.rst:310
 msgid ""
@@ -366,17 +384,19 @@ msgid ""
 "for :py:class:`importlib.machinery.ModuleSpec` have matching semantics. "
 "However, any of the attributes may be missing."
 msgstr ""
+"*spec* ：一個類 ``ModuleSpec`` 物件，表示為 :py:class:`importlib.machinery.ModuleSpec` "
+"定義的任何屬性都具有相符的語意。然而，其中任何屬性都可能不存在。"
 
 #: ../../c-api/module.rst:313
 msgid ""
 "*def*: ``NULL``, or the module definition if the module is created from one."
-msgstr ""
+msgstr "*def* ：``NULL``\\ ，或者如果模組是從模組定義建立的，則為該定義。"
 
 #: ../../c-api/module.rst:315
 msgid ""
 "The function should return a new module object, or set an error and return "
 "``NULL``."
-msgstr ""
+msgstr "該函式應回傳一個新的模組物件，或設定錯誤並回傳 ``NULL``\\ 。"
 
 #: ../../c-api/module.rst:318
 msgid ""
@@ -400,6 +420,8 @@ msgid ""
 ":c:type:`PyModule_Type`. However, some slots may only be used with "
 ":c:type:`!PyModule_Type` instances; in particular:"
 msgstr ""
+"回傳的物件不一定要是 :c:type:`PyModule_Type` 的實例。然而，某些插槽只能用於 :c:type:`!PyModule_Type` "
+"實例；特別是："
 
 #: ../../c-api/module.rst:333
 msgid ":c:macro:`Py_mod_exec`,"
@@ -421,12 +443,14 @@ msgid ""
 ":py:class:`~importlib.machinery.ModuleSpec` instance. Note that previous "
 "versions of CPython did not enforce this."
 msgstr ""
+"*spec* 引數可以是類 ``ModuleSpec`` 物件，而不一定是真正的 "
+":py:class:`~importlib.machinery.ModuleSpec` 實例。請注意，先前版本的 CPython 並未強制要求這一點。"
 
 #: ../../c-api/module.rst:345
 msgid ""
 "The *def* argument may now be ``NULL``, since modules are not necessarily "
 "made from definitions."
-msgstr ""
+msgstr "*def* 引數現在可以是 ``NULL``\\ ，因為模組不一定是從定義建立的。"
 
 #: ../../c-api/module.rst:350
 msgid ""
@@ -435,12 +459,14 @@ msgid ""
 "the code of a Python module: typically, it adds classes and constants to the"
 " module. The signature of the function is:"
 msgstr ""
+"用於\\ :dfn:`execute`\\ （或者說初始化）模組之函式的\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ "
+"。此函式所做的事等同於執行 Python 模組的程式碼：通常是將類別和常數加入模組中。該函式的簽名為："
 
 #: ../../c-api/module.rst:360
 msgid ""
 "See the :ref:`capi-module-support-functions` section for some useful "
 "functions to call."
-msgstr ""
+msgstr "可呼叫的一些實用函式，請參閱 :ref:`capi-module-support-functions` 章節。"
 
 #: ../../c-api/module.rst:363
 msgid ""
@@ -450,12 +476,15 @@ msgid ""
 ":c:func:`PyModule_FromSlotsAndSpec` and in return values of "
 ":samp:`PyModExport_{<name>}`), repeating the slot is not allowed."
 msgstr ""
+"為了向後相容，:c:type:`PyModuleDef.m_slots` 陣列可以包含多個 :c:macro:`!Py_mod_exec` "
+"插槽；它們會依照在陣列中出現的順序處理。在其他地方（也就是在 :c:func:`PyModule_FromSlotsAndSpec` 的引數中，以及 "
+":samp:`PyModExport_{<name>}` 的回傳值中），不允許重複此插槽。"
 
 #: ../../c-api/module.rst:374
 msgid ""
 "Repeated ``Py_mod_exec`` slots are disallowed, except in "
 ":c:type:`PyModuleDef.m_slots`."
-msgstr ""
+msgstr "不允許重複的 ``Py_mod_exec`` 插槽，但 :c:type:`PyModuleDef.m_slots` 中除外。"
 
 #: ../../c-api/module.rst:379
 msgid ""
@@ -463,6 +492,8 @@ msgid ""
 " an array of :c:type:`PyMethodDef` values suitable as the *functions* "
 "argument to :c:func:`PyModule_AddFunctions`."
 msgstr ""
+"模組層級函式表的\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ ，為一個 :c:type:`PyMethodDef` "
+"值的陣列，適合作為 :c:func:`PyModule_AddFunctions` 的 *functions* 引數。"
 
 #: ../../c-api/module.rst:383
 msgid ""
@@ -471,17 +502,20 @@ msgid ""
 ":c:type:`PyMethodDef` arrays, call :c:func:`PyModule_AddFunctions` in the "
 ":c:macro:`Py_mod_exec` function."
 msgstr ""
+"與其他插槽 ID 一樣，插槽陣列只能包含一個 :c:macro:`!Py_mod_methods` 項目。若要從多個 "
+":c:type:`PyMethodDef` 陣列加入函式，請在 :c:macro:`Py_mod_exec` 函式中呼叫 "
+":c:func:`PyModule_AddFunctions`\\ 。"
 
 #: ../../c-api/module.rst:388
 msgid ""
 "The table must be statically allocated (or otherwise guaranteed to outlive "
 "the module object)."
-msgstr ""
+msgstr "該表必須是靜態配置的（或以其他方式保證其存活時間比模組物件更長）。"
 
 #: ../../c-api/module.rst:393
 msgid ""
 "Use :c:member:`PyModuleDef.m_methods` instead to support previous versions."
-msgstr ""
+msgstr "若要支援先前的版本，請改用 :c:member:`PyModuleDef.m_methods`\\ 。"
 
 #: ../../c-api/module.rst:398
 msgid "Module state"
@@ -494,18 +528,20 @@ msgid ""
 "deallocated. The module state is specified using :ref:`dedicated slots <ext-"
 "module-state-slots>`."
 msgstr ""
+"擴充模組可以擁有\\ *模組狀態* ——一塊在建立模組時配置、在模組物件被釋放時釋放的記憶體。模組狀態是使用\\ :ref:`專用插槽 <ext-"
+"module-state-slots>`\\ 來指定的。"
 
 #: ../../c-api/module.rst:405
 msgid ""
 "A typical use of module state is storing an exception type -- or indeed "
 "*any* type object defined by the module --"
-msgstr ""
+msgstr "模組狀態的一個典型用途是儲存例外型別——或者其實是模組所定義的\\ *任何*\\ 型別物件——"
 
 #: ../../c-api/module.rst:408
 msgid ""
 "Unlike the module's Python attributes, Python code cannot replace or delete "
 "data stored in module state."
-msgstr ""
+msgstr "與模組的 Python 屬性不同，Python 程式碼無法替換或刪除儲存在模組狀態中的資料。"
 
 #: ../../c-api/module.rst:411
 msgid ""
@@ -514,6 +550,8 @@ msgid ""
 "multiple sub-interpreters. It also helps Python do an orderly clean-up when "
 "it shuts down."
 msgstr ""
+"將每個模組的資訊保存在屬性和模組狀態中，而不是靜態全域變數中，可以使模組物件\\ *相互隔離* ，在多個子直譯器中使用時也更安全。這也有助於 Python"
+" 在關閉時進行有序的清理。"
 
 #: ../../c-api/module.rst:416
 msgid ""
@@ -521,11 +559,13 @@ msgid ""
 "must implement :c:macro:`Py_mod_state_traverse` and "
 ":c:macro:`Py_mod_state_clear` functions to avoid reference leaks."
 msgstr ""
+"將 Python 物件的參照保存為模組狀態一部分的擴充，必須實作 :c:macro:`Py_mod_state_traverse` 和 "
+":c:macro:`Py_mod_state_clear` 函式以避免參照洩漏。"
 
 #: ../../c-api/module.rst:420
 msgid ""
 "To retrieve the state from a given module, use the following functions:"
-msgstr ""
+msgstr "若要從給定的模組取得其狀態，請使用以下函式："
 
 #: ../../c-api/module.rst:424
 msgid ""
@@ -533,12 +573,14 @@ msgid ""
 "memory allocated at module creation time, or ``NULL``.  See "
 ":c:macro:`Py_mod_state_size`."
 msgstr ""
+"回傳模組的「狀態」，也就是指向建立模組時所配置之記憶體區塊的指標，或 ``NULL``\\ 。請參閱 "
+":c:macro:`Py_mod_state_size`\\ 。"
 
 #: ../../c-api/module.rst:428
 msgid ""
 "On error, return ``NULL`` with an exception set. Use "
 ":c:func:`PyErr_Occurred` to tell this case apart from missing module state."
-msgstr ""
+msgstr "發生錯誤時回傳 ``NULL`` 並設定例外。請使用 :c:func:`PyErr_Occurred` 來區分此情況與沒有模組狀態的情況。"
 
 #: ../../c-api/module.rst:435
 msgid ""
@@ -546,33 +588,35 @@ msgid ""
 ":c:macro:`Py_mod_state_size` (or :c:member:`PyModuleDef.m_size`), and return"
 " 0."
 msgstr ""
+"將 *\\*result* 設為 *module* 狀態的大小（即以 :c:macro:`Py_mod_state_size` 或 "
+":c:member:`PyModuleDef.m_size` 指定的大小），並回傳 0。"
 
 #: ../../c-api/module.rst:439
 msgid "On error, set *\\*result* to -1, and return -1 with an exception set."
-msgstr ""
+msgstr "發生錯誤時，將 *\\*result* 設為 -1，並回傳 -1 且設定例外。"
 
 #: ../../c-api/module.rst:448
 msgid "Slots for defining module state"
-msgstr ""
+msgstr "用於定義模組狀態的插槽"
 
 #: ../../c-api/module.rst:450
 msgid ""
 "The following :c:member:`slot IDs <PySlot.sl_id>`  are available for "
 "defining the module state."
-msgstr ""
+msgstr "以下\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ 可用於定義模組狀態。"
 
 #: ../../c-api/module.rst:455
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for the size of the module state, in "
 "bytes."
-msgstr ""
+msgstr "模組狀態大小（以位元組為單位）的\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ 。"
 
 #: ../../c-api/module.rst:458
 msgid ""
 "Setting the value to a non-negative value means that the module can be re-"
 "initialized and specifies the additional amount of memory it requires for "
 "its state."
-msgstr ""
+msgstr "將值設為非負數表示模組可以被重新初始化，並指定其狀態所需的額外記憶體量。"
 
 #: ../../c-api/module.rst:462
 msgid "See :PEP:`3121` for more details."
@@ -581,24 +625,24 @@ msgstr "更多詳情請見 :pep:`3121`。"
 #: ../../c-api/module.rst:464
 msgid ""
 "Use :c:func:`PyModule_GetStateSize` to retrieve the size of a given module."
-msgstr ""
+msgstr "使用 :c:func:`PyModule_GetStateSize` 取得給定模組的大小。"
 
 #: ../../c-api/module.rst:468
 msgid ""
 "Use :c:member:`PyModuleDef.m_size` instead to support previous versions."
-msgstr ""
+msgstr "若要支援先前的版本，請改用 :c:member:`PyModuleDef.m_size`\\ 。"
 
 #: ../../c-api/module.rst:472
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for a traversal function to call during "
 "GC traversal of the module object."
-msgstr ""
+msgstr "在模組物件的 GC 遍歷期間要呼叫之遍歷函式的\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ 。"
 
 #: ../../c-api/module.rst:475
 msgid ""
 "The signature of the function, and meanings of the arguments, is similar as "
 "for :c:member:`PyTypeObject.tp_traverse`:"
-msgstr ""
+msgstr "該函式的簽名及其引數的意義與 :c:member:`PyTypeObject.tp_traverse` 相似："
 
 #: ../../c-api/module.rst:482 ../../c-api/module.rst:504
 #: ../../c-api/module.rst:532
@@ -610,21 +654,24 @@ msgid ""
 "(:c:data:`Py_mod_state_size`) is greater than 0 and the module state (as "
 "returned by :c:func:`PyModule_GetState`) is ``NULL``."
 msgstr ""
+"如果已請求模組狀態但尚未配置，則不會呼叫此函式。在模組建立之後、模組執行（:c:data:`Py_mod_exec` "
+"函式）之前便是這種情況。更精確地說，如果狀態大小（:c:data:`Py_mod_state_size`\\ ）大於 0，且模組狀態（由 "
+":c:func:`PyModule_GetState` 回傳）為 ``NULL``\\ ，則不會呼叫此函式。"
 
 #: ../../c-api/module.rst:491
 msgid ""
 "Use :c:member:`PyModuleDef.m_traverse` instead to support previous versions."
-msgstr ""
+msgstr "若要支援先前的版本，請改用 :c:member:`PyModuleDef.m_traverse`\\ 。"
 
 #: ../../c-api/module.rst:495
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for a clear function to call during GC "
 "clearing of the module object."
-msgstr ""
+msgstr "在模組物件的 GC 清除期間要呼叫之清除函式的\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ 。"
 
 #: ../../c-api/module.rst:498 ../../c-api/module.rst:526
 msgid "The signature of the function is:"
-msgstr ""
+msgstr "該函式的簽名為："
 
 #: ../../c-api/module.rst:511
 msgid ""
@@ -634,22 +681,25 @@ msgid ""
 "collector is not involved and the :c:macro:`Py_mod_state_free` function is "
 "called directly."
 msgstr ""
+"與 :c:member:`PyTypeObject.tp_clear` 一樣，此函式並非\\ *總是*\\ "
+"在模組被釋放之前被呼叫。例如，當參照計數足以判斷物件不再被使用時，循環垃圾回收器不會參與，而是直接呼叫 "
+":c:macro:`Py_mod_state_free` 函式。"
 
 #: ../../c-api/module.rst:519
 msgid ""
 "Use :c:member:`PyModuleDef.m_clear` instead to support previous versions."
-msgstr ""
+msgstr "若要支援先前的版本，請改用 :c:member:`PyModuleDef.m_clear`\\ 。"
 
 #: ../../c-api/module.rst:523
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for a function to call during "
 "deallocation of the module object."
-msgstr ""
+msgstr "在模組物件釋放期間要呼叫之函式的\\ :c:member:`插槽 ID <PySlot.sl_id>`\\ 。"
 
 #: ../../c-api/module.rst:541
 msgid ""
 "Use :c:member:`PyModuleDef.m_free` instead to support previous versions."
-msgstr ""
+msgstr "若要支援先前的版本，請改用 :c:member:`PyModuleDef.m_free`\\ 。"
 
 #: ../../c-api/module.rst:547
 msgid "Module token"
@@ -662,6 +712,8 @@ msgid ""
 " a module object, but you are not sure if it “belongs” to your extension, "
 "you can check using code like this:"
 msgstr ""
+"每個模組都可以有一個關聯的\\ *權杖 (token)* "
+"：一個指標大小的值，用來識別模組狀態的記憶體配置。這表示如果你有一個模組物件，但不確定它是否「屬於」你的擴充，可以使用如下的程式碼來檢查："
 
 #: ../../c-api/module.rst:554
 msgid ""
@@ -697,19 +749,19 @@ msgstr ""
 msgid ""
 "A module's token -- and the *your_token* value to use in the above code -- "
 "is:"
-msgstr ""
+msgstr "模組的權杖——以及在上述程式碼中要使用的 *your_token* 值——為："
 
 #: ../../c-api/module.rst:572
 msgid ""
 "For modules created with :c:type:`PyModuleDef`: the address of that "
 ":c:type:`PyModuleDef`;"
-msgstr ""
+msgstr "對於以 :c:type:`PyModuleDef` 建立的模組：該 :c:type:`PyModuleDef` 的位址；"
 
 #: ../../c-api/module.rst:574
 msgid ""
 "For modules defined with the :c:macro:`Py_mod_token` slot: the value of that"
 " slot;"
-msgstr ""
+msgstr "對於以 :c:macro:`Py_mod_token` 插槽定義的模組：該插槽的值；"
 
 #: ../../c-api/module.rst:576
 msgid ""
@@ -717,28 +769,30 @@ msgid ""
 "export-hook>`: the slots array that the export hook returned (unless "
 "overridden with :c:macro:`Py_mod_token`)."
 msgstr ""
+"對於從 ``PyModExport_*`` :ref:`匯出鉤子 <extension-export-hook>`\\ "
+"建立的模組：匯出鉤子所回傳的插槽陣列（除非被 :c:macro:`Py_mod_token` 覆寫）。"
 
 #: ../../c-api/module.rst:582
 msgid ":c:member:`Slot ID <PySlot.sl_id>` for the module token."
-msgstr ""
+msgstr "用於模組 token 的 :c:member:`插槽 ID <PySlot.sl_id>`\\ 。"
 
 #: ../../c-api/module.rst:584
 msgid ""
 "If you use this slot to set the module token (rather than rely on the "
 "default), you must ensure that:"
-msgstr ""
+msgstr "如果你使用此插槽設定模組 token（而非依賴預設值），你必須確保："
 
 #: ../../c-api/module.rst:587
 msgid ""
 "The pointer outlives the class, so it's not reused for something else while "
 "the class exists."
-msgstr ""
+msgstr "該指標的存活時間比類別長，因此在類別存在期間不會被重新用於其他東西。"
 
 #: ../../c-api/module.rst:589
 msgid ""
 "It \"belongs\" to the extension module where the class lives, so it will not"
 " clash with other extensions."
-msgstr ""
+msgstr "它「屬於」該類別所在的擴充模組，因此不會與其他擴充發生衝突。"
 
 #: ../../c-api/module.rst:591
 msgid ""
@@ -746,6 +800,8 @@ msgid ""
 "behave as if it was created from that :c:type:`PyModuleDef`. In particular, "
 "the module state must have matching layout and semantics."
 msgstr ""
+"如果 token 指向一個 :c:type:`PyModuleDef` 結構，則該模組的行為應該如同是從該 :c:type:`PyModuleDef` "
+"建立的一樣。特別是，模組狀態必須具有相符的佈局和語意。"
 
 #: ../../c-api/module.rst:595
 msgid ""
@@ -753,18 +809,20 @@ msgid ""
 ":c:type:`PyModuleDef` as the token. This means that :c:macro:`!Py_mod_token`"
 " cannot be used in :c:member:`PyModuleDef.m_slots`."
 msgstr ""
+"從 :c:type:`PyModuleDef` 建立的模組一律使用 :c:type:`PyModuleDef` 的位址作為 token。這表示 "
+":c:macro:`!Py_mod_token` 不能用於 :c:member:`PyModuleDef.m_slots`\\ 。"
 
 #: ../../c-api/module.rst:604
 msgid "Set *\\*result* to the module token for *module* and return 0."
-msgstr ""
+msgstr "將 *\\*result* 設為 *module* 的模組 token 並回傳 0。"
 
 #: ../../c-api/module.rst:606
 msgid "On error, set *\\*result* to NULL, and return -1 with an exception set."
-msgstr ""
+msgstr "發生錯誤時，將 *\\*result* 設為 NULL，並回傳 -1 且設定例外。"
 
 #: ../../c-api/module.rst:610
 msgid "See also :c:func:`PyType_GetModuleByToken`."
-msgstr ""
+msgstr "另請參閱 :c:func:`PyType_GetModuleByToken`\\ 。"
 
 #: ../../c-api/module.rst:616
 msgid "Creating extension modules dynamically"
@@ -775,7 +833,7 @@ msgid ""
 "The following functions may be used to create an extension module "
 "dynamically, rather than from an extension's :ref:`export hook <extension-"
 "export-hook>`."
-msgstr ""
+msgstr "以下函式可用於動態建立擴充模組，而非透過擴充的\\ :ref:`匯出掛鉤 <extension-export-hook>`\\ 建立。"
 
 #: ../../c-api/module.rst:623
 msgid ""
@@ -783,6 +841,8 @@ msgid ""
 "<pymoduledef_slot>` and the :py:class:`~importlib.machinery.ModuleSpec` "
 "*spec*."
 msgstr ""
+"根據\\ :ref:`插槽 <pymoduledef_slot>`\\ 陣列與 "
+":py:class:`~importlib.machinery.ModuleSpec` *spec* 建立新的模組物件。"
 
 #: ../../c-api/module.rst:626
 msgid ""
@@ -790,6 +850,8 @@ msgid ""
 "terminated by an entry with slot ID of 0 (typically written as "
 ":c:macro:`PySlot_END`). The array must include a :c:data:`Py_mod_abi` entry."
 msgstr ""
+"*slots* 引數必須指向一個 :c:type:`PySlot` 結構的陣列，並以插槽 ID 為 0 的項目作結尾（通常寫作 "
+":c:macro:`PySlot_END`\\ ）。該陣列必須包含一個 :c:data:`Py_mod_abi` 項目。"
 
 #: ../../c-api/module.rst:631
 msgid ""
@@ -797,6 +859,8 @@ msgid ""
 ":c:macro:`Py_mod_create` documentation. Currently, the *spec* must have a "
 "``name`` attribute."
 msgstr ""
+"*spec* 引數可以是任何類似 ``ModuleSpec`` 的物件，如 :c:macro:`Py_mod_create` 文件中所述。目前 "
+"*spec* 必須具有 ``name`` 屬性。"
 
 #: ../../c-api/module.rst:635
 msgid ""
@@ -811,10 +875,13 @@ msgid ""
 ":c:func:`PyModule_Exec` must be called to fully initialize a module. (See "
 "also :ref:`multi-phase-initialization`.)"
 msgstr ""
+"請注意，這不會處理模組的執行插槽 (:c:data:`Py_mod_exec`)。必須同時呼叫 "
+":c:func:`!PyModule_FromSlotsAndSpec` 和 :c:func:`PyModule_Exec` "
+"才能完整初始化模組。（另請參閱 :ref:`multi-phase-initialization`\\ 。）"
 
 #: ../../c-api/module.rst:648
 msgid "Execute the :c:data:`Py_mod_exec` slot(s) of *module*."
-msgstr ""
+msgstr "執行 *module* 的 :c:data:`Py_mod_exec` 插槽。"
 
 #: ../../c-api/module.rst:650
 msgid "On success, return 0. On error, return -1 with an exception set."
@@ -826,6 +893,8 @@ msgid ""
 "single-phase initialization <single-phase-initialization>`, this function "
 "does nothing and returns 0."
 msgstr ""
+"說明清楚一點：如果 *module* 沒有插槽，例如它使用\\ :ref:`舊式單階段初始化 <single-phase-"
+"initialization>`\\ ，則此函式不做任何事並回傳 0。"
 
 #: ../../c-api/module.rst:664
 msgid "Module definition struct"
@@ -839,25 +908,27 @@ msgid ""
 "dedicated members for most common functionality, and allows additional slots"
 " as an extension mechanism."
 msgstr ""
+"傳統上，擴充模組是使用\\ *模組定義 (module definition)* 來「描述」應如何建立模組。定義並不直接使用\\ :ref:`插槽 "
+"<pymoduledef_slot>`\\ 陣列，而是為最常見的功能提供專用成員，並允許以額外的插槽作為擴充機制。"
 
 #: ../../c-api/module.rst:672
 msgid ""
 "This way of defining modules is still available and there are no plans to "
 "remove it."
-msgstr ""
+msgstr "這種定義模組的方式仍然可用，且沒有移除的計畫。"
 
 #: ../../c-api/module.rst:677
 msgid ""
 "The module definition struct, which holds information needed to create a "
 "module object."
-msgstr ""
+msgstr "模組定義結構，保存建立模組物件所需的資訊。"
 
 #: ../../c-api/module.rst:680
 msgid ""
 "This structure must be statically allocated (or be otherwise guaranteed to "
 "be valid while any modules created from it exist). Usually, there is only "
 "one variable of this type for each extension module defined this way."
-msgstr ""
+msgstr "此結構必須是靜態配置的（或以其他方式保證在任何由它建立的模組存在期間都保持有效）。通常，每個以這種方式定義的擴充模組只會有一個此型別的變數。"
 
 #: ../../c-api/module.rst:685
 msgid ""
@@ -866,14 +937,17 @@ msgid ""
 "threaded builds (``abi3t``), this struct is opaque, and unusable in "
 "practice; see :ref:`pymoduledef_slot` for a replacement."
 msgstr ""
+"此結構（包含所有成員）是非自由執行緒建置 (``abi3``) 之\\ :ref:`穩定 ABI <stable-abi>` "
+"的一部分。在自由執行緒建置的穩定 ABI (``abi3t``) 中，此結構是不透明的，實際上無法使用；替代方案請參閱 "
+":ref:`pymoduledef_slot`\\ 。"
 
 #: ../../c-api/module.rst:693
 msgid "Always initialize this member to :c:macro:`PyModuleDef_HEAD_INIT`:"
-msgstr ""
+msgstr "請一律將此成員初始化為 :c:macro:`PyModuleDef_HEAD_INIT`\\ ："
 
 #: ../../c-api/module.rst:699
 msgid "The type of :c:member:`!PyModuleDef.m_base`."
-msgstr ""
+msgstr ":c:member:`!PyModuleDef.m_base` 的型別。"
 
 #: ../../c-api/module.rst:701
 msgid ""
@@ -881,26 +955,28 @@ msgid ""
 "threaded builds (``abi3``). In the Stable ABI for Free-Threaded Builds "
 "(``abi3t``), this struct is opaque, and unusable in practice."
 msgstr ""
+"此結構是非自由執行緒建置 (``abi3``) 之\\ :ref:`穩定 ABI <stable-abi>` 的一部分。在自由執行緒建置的穩定 ABI "
+"(``abi3t``) 中，此結構是不透明的，實際上無法使用。"
 
 #: ../../c-api/module.rst:708
 msgid "The required initial value for :c:member:`!PyModuleDef.m_base`."
-msgstr ""
+msgstr ":c:member:`!PyModuleDef.m_base` 必要的初始值。"
 
 #: ../../c-api/module.rst:712
 msgid "Corresponds to the :c:macro:`Py_mod_name` slot."
-msgstr ""
+msgstr "對應到 :c:macro:`Py_mod_name` 插槽。"
 
 #: ../../c-api/module.rst:716
 msgid ""
 "These members correspond to the :c:macro:`Py_mod_doc` slot. Setting this to "
 "NULL is equivalent to omitting the slot."
-msgstr ""
+msgstr "這些成員對應到 :c:macro:`Py_mod_doc` 插槽。將其設為 NULL 等同於省略該插槽。"
 
 #: ../../c-api/module.rst:721
 msgid ""
 "Corresponds to the :c:macro:`Py_mod_state_size` slot. Setting this to zero "
 "is equivalent to omitting the slot."
-msgstr ""
+msgstr "對應到 :c:macro:`Py_mod_state_size` 插槽。將其設為零等同於省略該插槽。"
 
 #: ../../c-api/module.rst:724
 msgid ""
@@ -910,12 +986,15 @@ msgid ""
 " may be set to -1. This indicates that the module does not support sub-"
 "interpreters, because it has global state."
 msgstr ""
+"當使用\\ :ref:`舊式單階段初始化 <single-phase-initialization>`\\ ，或使用 "
+":c:func:`PyModule_Create` 或 :c:func:`PyModule_Create2` "
+"動態建立模組時，:c:member:`!m_size` 可以設為 -1。這表示該模組具有全域狀態，因此不支援子直譯器。"
 
 #: ../../c-api/module.rst:732
 msgid ""
 "Corresponds to the :c:macro:`Py_mod_methods` slot. Setting this to NULL is "
 "equivalent to omitting the slot."
-msgstr ""
+msgstr "對應到 :c:macro:`Py_mod_methods` 插槽。將其設為 NULL 等同於省略該插槽。"
 
 #: ../../c-api/module.rst:737
 msgid ""
@@ -923,6 +1002,8 @@ msgid ""
 " the entries use the older :c:type:`PyModuleDef_Slot` structure, rather than"
 " :c:type:`PySlot`."
 msgstr ""
+"額外插槽的陣列，以 ``{0, NULL}`` 項目作結尾。請注意，這些項目使用的是較舊的 :c:type:`PyModuleDef_Slot` "
+"結構，而非 :c:type:`PySlot`\\ 。"
 
 #: ../../c-api/module.rst:741
 msgid ""
@@ -931,6 +1012,9 @@ msgid ""
 ":c:member:`!m_slots`, :c:member:`PyModuleDef.m_name` must be set to the same"
 " pointer (not just an equal string)."
 msgstr ""
+"如果陣列中包含對應到 :c:type:`PyModuleDef` 成員的插槽，其值必須一致。例如，如果你在 :c:member:`!m_slots` "
+"中使用 :c:macro:`Py_mod_name`\\ ，則 :c:member:`PyModuleDef.m_name` "
+"必須設為同一個指標（而不僅是相等的字串）。"
 
 #: ../../c-api/module.rst:749
 msgid ""
@@ -940,7 +1024,7 @@ msgstr "在 3.5 版本之前，這個成員總是被設為 ``NULL``，並被定�
 
 #: ../../c-api/module.rst:758
 msgid "Older structure defining additional slots of a module."
-msgstr ""
+msgstr "定義模組額外插槽的較舊結構。"
 
 #: ../../c-api/module.rst:760
 msgid ""
@@ -948,12 +1032,16 @@ msgid ""
 ":c:type:`!PySlot` array using :c:macro:`Py_mod_slots`, and vice versa using "
 ":c:macro:`Py_slot_subslots`."
 msgstr ""
+"請注意，可以使用 :c:macro:`Py_mod_slots` 將 :c:type:`!PyModuleDef_Slot` 陣列包含在 "
+":c:type:`!PySlot` 陣列中，反之亦可使用 :c:macro:`Py_slot_subslots`\\ 。"
 
 #: ../../c-api/module.rst:764
 msgid ""
 "Each :c:type:`!PyModuleDef_Slot` structure ``modslot`` is interpreted as the"
 " following :c:type:`PySlot` structure::"
 msgstr ""
+"每個 :c:type:`!PyModuleDef_Slot` 結構 ``modslot`` 會被解讀為以下的 :c:type:`PySlot` 結構： "
+"::"
 
 #: ../../c-api/module.rst:767
 msgid ""
@@ -975,14 +1063,16 @@ msgid ""
 "(such as for :c:macro:`Py_mod_methods`), or if this flag is present on the "
 "\"parent\" :c:macro:`!Py_mod_slots` slot (if any)."
 msgstr ""
+"其中，如果該插槽需要此旗標（例如 :c:macro:`Py_mod_methods`\\ ），或此旗標存在於「上層」的 "
+":c:macro:`!Py_mod_slots` 插槽上（如果有的話），則 ``sub_static`` 為 ``PySlot_STATIC``\\ 。"
 
 #: ../../c-api/module.rst:779
 msgid "Corresponds to :c:member:`PySlot.sl_id`."
-msgstr ""
+msgstr "對應到 :c:member:`PySlot.sl_id`\\ 。"
 
 #: ../../c-api/module.rst:783
 msgid "Corresponds to :c:member:`PySlot.sl_ptr`."
-msgstr ""
+msgstr "對應到 :c:member:`PySlot.sl_ptr`\\ 。"
 
 #: ../../c-api/module.rst:791
 msgid ""
@@ -990,18 +1080,22 @@ msgid ""
 ":c:macro:`Py_mod_state_clear`, and :c:macro:`Py_mod_state_free` slots, "
 "respectively."
 msgstr ""
+"這些成員分別對應到 :c:macro:`Py_mod_state_traverse`\\ 、:c:macro:`Py_mod_state_clear` 和"
+" :c:macro:`Py_mod_state_free` 插槽。"
 
 #: ../../c-api/module.rst:795
 msgid ""
 "Setting these members to NULL is equivalent to omitting the corresponding "
 "slots."
-msgstr ""
+msgstr "將這些成員設為 NULL 等同於省略對應的插槽。"
 
 #: ../../c-api/module.rst:800
 msgid ""
 ":c:member:`m_traverse`, :c:member:`m_clear` and :c:member:`m_free` functions"
 " are no longer called before the module state is allocated."
 msgstr ""
+":c:member:`m_traverse`\\ 、:c:member:`m_clear` 和 :c:member:`m_free` "
+"函式不會再於模組狀態配置之前被呼叫。"
 
 #: ../../c-api/module.rst:806
 msgid "The type of ``PyModuleDef`` objects."
@@ -1013,12 +1107,14 @@ msgid ""
 ":c:macro:`Py_slot_subslots`, except it specifies an array of "
 ":c:type:`PyModuleDef_Slot` structures."
 msgstr ""
+"一個 :c:member:`插槽 ID <PySlot.sl_id>`\\ ，其運作方式與 :c:macro:`Py_slot_subslots` "
+"相同，差別在於它指定的是 :c:type:`PyModuleDef_Slot` 結構的陣列。"
 
 #: ../../c-api/module.rst:819
 msgid ""
 "The following API can be used to create modules from a "
 ":c:type:`!PyModuleDef` struct:"
-msgstr ""
+msgstr "以下 API 可用於從 :c:type:`!PyModuleDef` 結構建立模組："
 
 #: ../../c-api/module.rst:824
 msgid ""
@@ -1057,7 +1153,7 @@ msgstr ""
 
 #: ../../c-api/module.rst:858 ../../c-api/module.rst:882
 msgid "Prefer :c:func:`PyModule_FromSlotsAndSpec` in new code."
-msgstr ""
+msgstr "在新程式碼中請優先使用 :c:func:`PyModule_FromSlotsAndSpec`\\ 。"
 
 #: ../../c-api/module.rst:862
 msgid ""
@@ -1090,12 +1186,14 @@ msgid ""
 " works on modules that were not created from a :c:type:`PyModuleDef` "
 "structure."
 msgstr ""
+"若要執行模組本身的執行插槽，請優先使用 :c:func:`PyModule_Exec`\\ ，它也適用於並非從 :c:type:`PyModuleDef`"
+" 結構建立的模組。"
 
 #: ../../c-api/module.rst:899
 msgid ""
 "The C API version, as an integer (``1013``) and string (``\"1013\"``), "
 "respectively. Defined for backwards compatibility."
-msgstr ""
+msgstr "C API 版本，分別以整數 (``1013``) 和字串 (``\"1013\"``) 表示。為了向後相容而定義。"
 
 #: ../../c-api/module.rst:902 ../../c-api/module.rst:910
 msgid ""
@@ -1105,7 +1203,7 @@ msgstr ""
 
 #: ../../c-api/module.rst:908
 msgid "Defined as ``3`` and ``\"3\"``, respectively, for backwards compatibility."
-msgstr ""
+msgstr "為了向後相容，分別定義為 ``3`` 和 ``\"3\"``\\ 。"
 
 #: ../../c-api/module.rst:917
 msgid "Support functions"
@@ -1118,6 +1216,8 @@ msgid ""
 " initialization function for legacy :ref:`single-phase initialization "
 "<single-phase-initialization>`, or code that creates modules dynamically."
 msgstr ""
+"以下函式用來協助初始化模組物件。它們適用於模組的執行插槽 (:c:data:`Py_mod_exec`)、舊式\\ :ref:`單階段初始化 "
+"<single-phase-initialization>`\\ 的初始化函式，或動態建立模組的程式碼。"
 
 #: ../../c-api/module.rst:926
 msgid ""

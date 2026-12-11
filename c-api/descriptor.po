@@ -112,6 +112,7 @@ msgid ""
 "The type object for wrapper descriptor objects created by :c:func:"
 "`PyDescr_NewWrapper` and :c:func:`PyWrapper_New`."
 msgstr ""
+"由 :c:func:`PyDescr_NewWrapper` 和 :c:func:`PyWrapper_New` 建立的包裝器描述器物件的型別物件。"
 
 #: ../../c-api/descriptor.rst:80
 msgid ""
@@ -119,10 +120,12 @@ msgid ""
 "``__repr__`` or ``__add__``, which are implemented by type slots. The type "
 "is exposed in Python as  :class:`types.WrapperDescriptorType`."
 msgstr ""
+"包裝器描述器在內部用於公開由型別插槽實作的特殊方法，例如 ``__repr__`` 或 ``__add__``\\ 。此型別在 Python 中公開為 "
+":class:`types.WrapperDescriptorType`\\ 。"
 
 #: ../../c-api/descriptor.rst:96
 msgid "Create a new wrapper descriptor of type :c:var:`PyWrapperDescr_Type`."
-msgstr ""
+msgstr "建立一個型別為 :c:var:`PyWrapperDescr_Type` 的新包裝器描述器。"
 
 #: ../../c-api/descriptor.rst:98
 msgid ""
@@ -130,10 +133,12 @@ msgid ""
 "wrapperbase`` and the ``PyWrapperFlag_KEYWORDS`` flag) are exposed publicly "
 "for backwards compatibility reasons."
 msgstr ""
+"此函式僅供內部使用；它及相關 API（``struct wrapperbase`` 和 ``PyWrapperFlag_KEYWORDS`` "
+"旗標）是基於向後相容的理由而公開。"
 
 #: ../../c-api/descriptor.rst:102
 msgid "See :c:func:`PyCMethod_New` for wrapping a C function."
-msgstr ""
+msgstr "包裝 C 函式請參閱 :c:func:`PyCMethod_New`\\ 。"
 
 #: ../../c-api/descriptor.rst:106
 msgid ""
@@ -183,6 +188,8 @@ msgid ""
 "Return a :term:`borrowed reference` to the type that the descriptor *descr* "
 "belongs to. This is accessible as :attr:`~object.__objclass__` in Python."
 msgstr ""
+"回傳描述器 *descr* 所屬型別的\\ :term:`borrowed reference`\\ 。在 Python 中可透過 "
+":attr:`~object.__objclass__` 存取。"
 
 #: ../../c-api/descriptor.rst:143
 msgid ""
@@ -193,6 +200,10 @@ msgid ""
 "descriptor is not an instance of one of these types, the behavior is "
 "undefined."
 msgstr ""
+"*descr* 必須是由某個 ``PyDescr_New*`` 函式建立的描述器物件（即 :c:var:`PyMethodDescr_Type`\\ "
+"、:c:var:`PyClassMethodDescr_Type`\\ 、:c:var:`PyMemberDescr_Type`\\ "
+"、:c:var:`PyGetSetDescr_Type` 或 :c:var:`PyWrapperDescr_Type` "
+"的實例）。如果傳入的描述器不是這些型別之一的實例，則行為未定義。"
 
 #: ../../c-api/descriptor.rst:153
 msgid ""
@@ -200,16 +211,18 @@ msgid ""
 "a :class:`str` object. This is available as :attr:`~definition.__name__` in "
 "Python."
 msgstr ""
+"以 :class:`str` 物件的\\ :term:`borrowed reference`\\ 回傳描述器 *descr* 的名稱。在 Python "
+"中可透過 :attr:`~definition.__name__` 取得。"
 
 #: ../../c-api/descriptor.rst:157
 msgid ""
 "*descr* must be a descriptor object created by one of the ``PyDescr_New*`` "
 "functions. If not, the behavior is undefined."
-msgstr ""
+msgstr "*descr* 必須是由某個 ``PyDescr_New*`` 函式建立的描述器物件，否則行為未定義。"
 
 #: ../../c-api/descriptor.rst:163
 msgid "This is a macro including the common fields for a descriptor object."
-msgstr ""
+msgstr "這是一個包含描述器物件共通欄位的巨集。"
 
 #: ../../c-api/descriptor.rst:166
 msgid ""
@@ -218,6 +231,9 @@ msgid ""
 "descriptor protocol (:c:member:`~PyTypeObject.tp_descr_get` and :c:member:"
 "`~PyTypeObject.tp_descr_set`)."
 msgstr ""
+"這是誤被納入 Python C API "
+"的，請勿在擴充中使用。若要建立自訂描述器物件，請建立一個實作描述器協定（:c:member:`~PyTypeObject.tp_descr_get` 和 "
+":c:member:`~PyTypeObject.tp_descr_set`\\ ）的類別。"
 
 #: ../../c-api/descriptor.rst:175
 msgid "Built-in descriptors"
@@ -227,7 +243,7 @@ msgstr "內建描述器"
 msgid ""
 "The type object for property objects. This is the same object as :class:"
 "`property` in the Python layer."
-msgstr ""
+msgstr "property 物件的型別物件。這與 Python 層中的 :class:`property` 是同一個物件。"
 
 #: ../../c-api/descriptor.rst:185
 msgid ""

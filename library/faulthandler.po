@@ -68,7 +68,7 @@ msgstr ""
 msgid ""
 "It is limited to 100 frames per thread, and 100 threads (configurable via "
 "*max_threads*)."
-msgstr ""
+msgstr "每個執行緒最多 100 個框架，最多 100 個執行緒（可透過 *max_threads* 設定）。"
 
 #: ../../library/faulthandler.rst:36
 msgid "The order is reversed: the most recent call is shown first."
@@ -121,6 +121,8 @@ msgid ""
 "``False``, dump only the current thread. *max_threads* caps the number of "
 "threads dumped."
 msgstr ""
+"將所有執行緒的回溯傾印到 *file* 中。如果 *all_threads* 為 ``False``\\ "
+"，則只傾印目前的執行緒。*max_threads* 限制傾印的執行緒數量上限。"
 
 #: ../../library/faulthandler.rst:65
 msgid ""
@@ -135,7 +137,7 @@ msgstr "新增傳遞檔案描述器給此函式的支援。"
 #: ../../library/faulthandler.rst:70 ../../library/faulthandler.rst:143
 #: ../../library/faulthandler.rst:181 ../../library/faulthandler.rst:207
 msgid "Added the *max_threads* keyword argument."
-msgstr ""
+msgstr "新增 *max_threads* 關鍵字引數。"
 
 #: ../../library/faulthandler.rst:75
 msgid "Dumping the C stack"
@@ -206,7 +208,7 @@ msgstr ""
 #: ../../library/faulthandler.rst:124
 msgid ""
 "*max_threads* caps the number of threads dumped when a fatal signal fires."
-msgstr ""
+msgstr "*max_threads* 限制在觸發嚴重訊號時傾印的執行緒數量上限。"
 
 #: ../../library/faulthandler.rst:129
 msgid "On Windows, a handler for Windows exception is also installed."
@@ -252,6 +254,11 @@ msgid ""
 "new call replaces previous parameters and resets the timeout. The timer has "
 "a sub-second resolution. *max_threads* caps the number of threads dumped."
 msgstr ""
+"在 *timeout* 秒的逾時之後傾印所有執行緒的回溯，若 *repeat* 為 ``True`` 則每隔 *timeout* 秒傾印一次。如果 "
+"*exit* 為 ``True``\\ ，則在傾印回溯之後以 status=1 呼叫 :c:func:`!_exit`\\ 。（請注意 "
+":c:func:`!_exit` "
+"會立即結束行程，這表示它不會進行任何清理工作，例如清空檔案緩衝區。）如果此函式被呼叫兩次，新的呼叫會取代先前的參數並重設逾時。計時器的解析度小於一秒。*max_threads*"
+" 限制傾印的執行緒數量上限。"
 
 #: ../../library/faulthandler.rst:169
 msgid ""
@@ -283,6 +290,9 @@ msgid ""
 "``False``, into *file*. Call the previous handler if chain is ``True``. "
 "*max_threads* caps the number of threads dumped."
 msgstr ""
+"註冊一個使用者訊號：為 *signum* 訊號安裝一個處理函式，將所有執行緒的回溯（若 *all_threads* 為 ``False`` "
+"則為目前執行緒的回溯）傾印到 *file* 中。如果 chain 為 ``True``\\ ，則呼叫先前的處理函式。*max_threads* "
+"限制傾印的執行緒數量上限。"
 
 #: ../../library/faulthandler.rst:199
 msgid ""

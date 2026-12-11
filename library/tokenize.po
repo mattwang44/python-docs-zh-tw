@@ -40,6 +40,9 @@ msgid ""
 "generic :data:`~token.OP` token type. The :attr:`TokenInfo.exact_type` "
 "property gives the exact token type."
 msgstr ""
+"為了簡化 token 串流的處理，所有\\ :ref:`運算子 <operators>`\\ 和\\ :ref:`分隔符號 <delimiters>` "
+"token 以及 :data:`Ellipsis` 都會以通用的 :data:`~token.OP` token "
+"型別回傳。:attr:`TokenInfo.exact_type` 屬性會提供確切的 token 型別。"
 
 #: ../../library/tokenize.rst:24
 msgid ""
@@ -52,7 +55,7 @@ msgstr ""
 
 #: ../../library/tokenize.rst:31
 msgid "Tokenizing input"
-msgstr ""
+msgstr "將輸入 token 化"
 
 #: ../../library/tokenize.rst:33
 msgid "The primary entry point is a :term:`generator`:"
@@ -68,11 +71,11 @@ msgstr ""
 
 #: ../../library/tokenize.rst:42
 msgid "The generator produces :class:`TokenInfo` objects."
-msgstr ""
+msgstr "此產生器會產生 :class:`TokenInfo` 物件。"
 
 #: ../../library/tokenize.rst:44
 msgid "Changed to yield :class:`TokenInfo` objects instead of plain tuples."
-msgstr ""
+msgstr "改為產出 :class:`TokenInfo` 物件，而非一般元組。"
 
 #: ../../library/tokenize.rst:47
 msgid ""
@@ -96,12 +99,16 @@ msgid ""
 "The result is an iterator yielding :class:`TokenInfo` objects, exactly like :"
 "func:`.tokenize`. It does not yield an :data:`~token.ENCODING` token."
 msgstr ""
+"結果是一個產出 :class:`TokenInfo` 物件的疊代器，與 :func:`.tokenize` 完全相同。它不會產出 "
+":data:`~token.ENCODING` token。"
 
 #: ../../library/tokenize.rst:63
 msgid ""
 "A :term:`named tuple` describing a token. It has five fields and an "
 "additional :attr:`exact_type` property."
 msgstr ""
+"描述一個 token 的\\ :term:`附名元組 <named tuple>`\\ 。它有五個欄位，以及一個額外的 "
+":attr:`exact_type` 屬性。"
 
 #: ../../library/tokenize.rst:70
 msgid ""
@@ -110,6 +117,9 @@ msgid ""
 "and delimiters have type :data:`~token.OP`; use :attr:`exact_type` for their "
 "specific token type."
 msgstr ""
+"識別 token 型別的整數，定義於 :mod:`token` 中的常數，例如 :data:`~token.NAME` 和 "
+":data:`~token.STRING`\\ 。運算子和分隔符號的型別為 :data:`~token.OP`\\ ；請使用 "
+":attr:`exact_type` 取得其具體的 token 型別。"
 
 #: ../../library/tokenize.rst:77
 msgid ""
@@ -117,6 +127,8 @@ msgid ""
 "includes the quotes, any prefix, and escape sequences, without evaluating "
 "them."
 msgstr ""
+"以 :class:`str` 表示的 token 文字。對於 :data:`~token.STRING` "
+"token，這包括引號、任何前綴和跳脫序列，且不會對其求值。"
 
 #: ../../library/tokenize.rst:81
 msgid ""
@@ -125,6 +137,9 @@ msgid ""
 "data:`~token.FSTRING_MIDDLE` and :data:`~token.TSTRING_MIDDLE` tokens, "
 "doubled braces are replaced by single braces."
 msgstr ""
+"對於 :data:`~token.ENCODING` token，這是編碼名稱。沒有對應原始文字而插入的 token 可能為空字串。在 "
+":data:`~token.FSTRING_MIDDLE` 和 :data:`~token.TSTRING_MIDDLE` token "
+"中，雙重大括號會被替換為單一大括號。"
 
 #: ../../library/tokenize.rst:89
 msgid ""
@@ -133,10 +148,12 @@ msgid ""
 "Columns count Unicode code points; a tab counts as one column, without "
 "expanding it to a tab stop."
 msgstr ""
+"由整數組成的二元組 ``(srow, scol)``\\ ，指定 token 在原始碼中的起始位置（包含）。列從 1 開始編號，欄從 0 開始。欄以 "
+"Unicode 碼位計算；一個 tab 算作一欄，不會展開至 tab 停駐點。"
 
 #: ../../library/tokenize.rst:94
 msgid "For an :data:`~token.ENCODING` token, this is ``(0, 0)``."
-msgstr ""
+msgstr "對於 :data:`~token.ENCODING` token，此值為 ``(0, 0)``\\ 。"
 
 #: ../../library/tokenize.rst:98
 msgid ""
@@ -144,12 +161,16 @@ msgid ""
 "the token. Rows are numbered from 1 and columns from 0. For a token spanning "
 "multiple lines, *erow* is the final row and *ecol* is the column on that row."
 msgstr ""
+"由整數組成的二元組 ``(erow, ecol)``\\ ，指定 token 的結束位置（不包含）。列從 1 開始編號，欄從 0 開始。對於跨越多列的 "
+"token，*erow* 為最後一列，*ecol* 為該列上的欄。"
 
 #: ../../library/tokenize.rst:103
 msgid ""
 "For example, the name ``spam`` at the beginning of the first line has :attr:"
 "`start` equal to ``(1, 0)`` and :attr:`end` equal to ``(1, 4)``."
 msgstr ""
+"例如，位於第一列開頭的名稱 ``spam``\\ ，其 :attr:`start` 等於 ``(1, 0)``\\ ，:attr:`end` 等於 "
+"``(1, 4)``\\ 。"
 
 #: ../../library/tokenize.rst:106
 msgid ""
@@ -157,6 +178,8 @@ msgid ""
 "NEWLINE` or :data:`~token.NL` token inserted at the end of input without a "
 "final newline can have an end column one beyond the source text."
 msgstr ""
+"對於 :data:`~token.ENCODING` token，此值為 ``(0, 0)``\\ 。在輸入結尾處（沒有最後的換行字元）所插入的 "
+":data:`~token.NEWLINE` 或 :data:`~token.NL` token，其結束欄可能比原始文字超出一欄。"
 
 #: ../../library/tokenize.rst:113
 msgid ""
@@ -165,6 +188,9 @@ msgid ""
 "spanning multiple lines, this can contain several source lines. It is empty "
 "for :data:`~token.ENCODING` and :data:`~token.ENDMARKER` tokens."
 msgstr ""
+"一個 :class:`str`\\ ，包含找到該 token 的完整原始碼列，含周圍文字以及列終止符（若有的話）。對於跨越多列的 "
+"token，這可能包含好幾列原始碼。對於 :data:`~token.ENCODING` 和 :data:`~token.ENDMARKER` "
+"token，此值為空。"
 
 #: ../../library/tokenize.rst:121
 msgid ""
@@ -174,6 +200,9 @@ msgid ""
 "equal to :data:`~token.OP` and :attr:`exact_type` equal to :data:`~token."
 "PLUS`."
 msgstr ""
+"識別 :data:`~token.OP` token 具體運算子型別的整數，定義於 :mod:`token` 中的常數。對於其他所有 token "
+"型別，此值等於 :attr:`type`\\ 。例如，``+`` token 的 :attr:`type` 等於 :data:`~token.OP`\\ "
+"，而 :attr:`exact_type` 等於 :data:`~token.PLUS`\\ 。"
 
 #: ../../library/tokenize.rst:130
 msgid ""
@@ -319,7 +348,7 @@ msgstr ""
 msgid ""
 "Output is in color by default and can be :ref:`controlled using environment "
 "variables <using-on-controlling-color>`."
-msgstr ""
+msgstr "輸出預設為彩色，並且可以\\ :ref:`透過環境變數控制 <using-on-controlling-color>`\\ 。"
 
 #: ../../library/tokenize.rst:234
 msgid "Examples"
@@ -397,6 +426,8 @@ msgid ""
 "column is the name of the token, and the final column is the value of the "
 "token (if any):"
 msgstr ""
+"會被 token 化為以下輸出，其中第一欄是找到該 token 的列/欄座標範圍，第二欄是 token 的名稱，最後一欄則是 token "
+"的值（若有的話）："
 
 #: ../../library/tokenize.rst:289
 msgid ""

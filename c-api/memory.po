@@ -1048,6 +1048,12 @@ msgid ""
 "`PyMem_RawMalloc` and :c:func:`PyMem_RawRealloc` for allocations larger than "
 "512 bytes."
 msgstr ""
+"Python 有一個 *pymalloc* 配置器，針對生命週期短的小型物件（小於或等於 512 "
+"位元組）進行了最佳化。它使用稱為「arena」的記憶體對映，其大小固定，在 32 位元平台上為 256 KiB，在 64 位元平台上為 1 MiB。當 "
+"Python 以 :option:`--with-pymalloc-hugepages` 設定時，64 位元平台上的 arena 大小會增加到 2 MiB"
+" 以符合大型分頁 (huge page) 的大小，且 arena 配置會嘗試使用大型分頁（Linux 上為 ``MAP_HUGETLB``\\ "
+"，Windows 上為 ``MEM_LARGE_PAGES``\\ ），若無法使用則自動退回一般分頁。對於大於 512 位元組的配置，它會退而使用 "
+":c:func:`PyMem_RawMalloc` 和 :c:func:`PyMem_RawRealloc`\\ 。"
 
 #: ../../c-api/memory.rst:694
 msgid ""

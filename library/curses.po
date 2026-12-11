@@ -385,6 +385,10 @@ msgid ""
 "number between ``1`` and ``255``. Use :func:`nocbreak` to leave half-delay "
 "mode."
 msgstr ""
+"用於半延遲模式，它與 cbreak 模式類似，使用者輸入的字元會立即提供給程式。不過，在阻塞 *tenths* "
+"個十分之一秒之後，如果沒有任何輸入，:meth:`~window.getch` 會回傳 ``-1``\\ ，而 "
+":meth:`~window.getkey` 和 :meth:`~window.get_wch` 則會引發 :exc:`curses.error`\\ "
+"。*tenths* 的值必須是介於 ``1`` 和 ``255`` 之間的數字。使用 :func:`nocbreak` 來離開半延遲模式。"
 
 #: ../../library/curses.rst:314
 msgid ""
@@ -744,6 +748,8 @@ msgid ""
 "variable if none was given. Some curses libraries truncate it to 14 "
 "characters."
 msgstr ""
+"以 bytes 物件回傳目前使用的終端機名稱。這是傳給 :func:`setupterm` 的名稱，若未給定則為 :envvar:`TERM` "
+"環境變數的值。某些 curses 函式庫會將其截斷為 14 個字元。"
 
 #: ../../library/curses.rst:652
 msgid ""
@@ -1328,6 +1334,9 @@ msgid ""
 "line being lost. The cursor position does not change (after moving to *y*, "
 "*x*, if specified)."
 msgstr ""
+"在游標下的字元之前插入具有屬性 *attr* 的字元 *ch* ，若有指定 ``(y, x)`` "
+"則插入於該位置。游標右側的所有字元都會向右移動一個位置，該行最右邊的字元會遺失。游標位置不會改變（若有指定 *y* 、*x* "
+"，則為移動到該處之後的位置）。"
 
 #: ../../library/curses.rst:1161
 msgid ""
@@ -1353,6 +1362,9 @@ msgid ""
 "lost. The cursor position does not change (after moving to *y*, *x*, if "
 "specified)."
 msgstr ""
+"在游標下的字元之前插入一個字串（以該行能容納的字元數為限），最多 *n* 個字元。如果 *n* "
+"為負數，則插入整個字串。游標右側的所有字元都會向右移動，該行最右邊的字元會遺失。游標位置不會改變（若有指定 *y* 、*x* "
+"，則為移動到該處之後的位置）。"
 
 #: ../../library/curses.rst:1187
 msgid ""
@@ -1540,6 +1552,8 @@ msgid ""
 "error` unless scrolling has been enabled for the window with :meth:"
 "`scrollok`."
 msgstr ""
+"捲動螢幕或捲動區域。如果 *lines* 為正數，則向上捲動 *lines* 行；如果為負數，則向下捲動。除非已透過 :meth:`scrollok` "
+"為該視窗啟用捲動，否則會引發 :exc:`curses.error`\\ 。"
 
 #: ../../library/curses.rst:1360
 msgid ""

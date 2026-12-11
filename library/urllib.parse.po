@@ -88,6 +88,11 @@ msgid ""
 "part of the result, except for a leading slash in the *path* component, "
 "which is retained if present."
 msgstr ""
+"將 URL 剖析為五個元件，回傳一個包含 5 個項目的\\ :term:`附名元組 <named tuple>` :class:`SplitResult`"
+" 或 :class:`SplitResultBytes`\\ 。這對應於 URL "
+"的一般結構：``scheme://netloc/path?query#fragment``\\ 。每個元組項目都是一個字串（可能為空），或在 "
+"*missing_as_none* 為 true 時為 ``None``\\ 。未定義的元件以空字串（預設）表示，或在 *missing_as_none*"
+" 為 true 時以 ``None`` 表示。上面所示的分隔符號不屬於結果的一部分，但 *path* 元件開頭的斜線除外，若存在則會保留。"
 
 #: ../../library/urllib.parse.rst:66
 msgid ""
@@ -207,6 +212,8 @@ msgid ""
 "as *urlstring* or ``None``, except that the ``''`` is always allowed, and is "
 "automatically converted to ``b''`` if appropriate."
 msgstr ""
+"*scheme* 引數提供預設的定址方案，僅在 URL 未指定方案時使用。它應與 *urlstring* 型別相同（文字或位元組）或為 "
+"``None``\\ ，但 ``''`` 永遠是允許的，並會在適當時自動轉換為 ``b''``\\ 。"
 
 #: ../../library/urllib.parse.rst:131
 msgid ""
@@ -215,6 +222,9 @@ msgid ""
 "component, and :attr:`fragment` is set to ``None`` or the empty string "
 "(depending on the value of *missing_as_none*) in the return value."
 msgstr ""
+"若 *allow_fragments* 引數為 false，則不會辨識片段識別符 (fragment "
+"identifier)，而是將其剖析為路徑或查詢元件的一部分，且回傳值中的 :attr:`fragment` 會被設為 ``None`` 或空字串（取決於"
+" *missing_as_none* 的值）。"
 
 #: ../../library/urllib.parse.rst:136
 msgid ""
@@ -252,7 +262,7 @@ msgstr ""
 
 #: ../../library/urllib.parse.rst:142
 msgid "*scheme* parameter or empty string [1]_"
-msgstr ""
+msgstr "*scheme* 參數或空字串 [1]_"
 
 #: ../../library/urllib.parse.rst:145
 msgid ":attr:`netloc`"
@@ -269,7 +279,7 @@ msgstr ""
 #: ../../library/urllib.parse.rst:145 ../../library/urllib.parse.rst:149
 #: ../../library/urllib.parse.rst:151
 msgid "``None`` or empty string [1]_"
-msgstr ""
+msgstr "``None`` 或空字串 [1]_"
 
 #: ../../library/urllib.parse.rst:147
 msgid ":attr:`path`"
@@ -350,7 +360,7 @@ msgstr ""
 
 #: ../../library/urllib.parse.rst:163 ../../library/urllib.parse.rst:444
 msgid "Depending on the value of the *missing_as_none* argument."
-msgstr ""
+msgstr "取決於 *missing_as_none* 引數的值。"
 
 #: ../../library/urllib.parse.rst:165
 msgid ""
@@ -433,7 +443,7 @@ msgstr ""
 msgid ""
 "Out-of-range port numbers now raise :exc:`ValueError`, instead of returning "
 "``None``."
-msgstr ""
+msgstr "超出範圍的埠號現在會引發 :exc:`ValueError`\\ ，而不是回傳 ``None``\\ 。"
 
 #: ../../library/urllib.parse.rst:215
 msgid ""
@@ -543,7 +553,7 @@ msgstr ""
 msgid ""
 "Construct a URL from a tuple as returned by :func:`urlsplit`. The *parts* "
 "argument can be any five-item iterable."
-msgstr ""
+msgstr "從 :func:`urlsplit` 所回傳的元組建構 URL。*parts* 引數可以是任何包含五個項目的可疊代物件。"
 
 #: ../../library/urllib.parse.rst:330 ../../library/urllib.parse.rst:368
 msgid ""
@@ -551,6 +561,7 @@ msgid ""
 "was parsed originally had unnecessary delimiters (for example, a ``?`` with "
 "an empty query; the RFC states that these are equivalent)."
 msgstr ""
+"若原本剖析的 URL 帶有不必要的分隔符號（例如帶有空查詢的 ``?``\\ ；RFC 規定兩者是等價的），則結果可能是稍有不同但等價的 URL。"
 
 #: ../../library/urllib.parse.rst:334
 msgid ""
@@ -560,6 +571,9 @@ msgid ""
 "``missing_as_none=True``. By default, *keep_empty* is true if *parts* is the "
 "result of the :func:`urlsplit` call with ``missing_as_none=True``."
 msgstr ""
+"若 *keep_empty* 為 true，則結果中會保留空字串（例如空查詢的 ``?``\\ ），只省略 ``None`` 元件。這使得以 "
+"``missing_as_none=True`` 選項剖析的 URL 能夠被重建。預設情況下，若 *parts* 是以 "
+"``missing_as_none=True`` 呼叫 :func:`urlsplit` 的結果，則 *keep_empty* 為 true。"
 
 #: ../../library/urllib.parse.rst:341 ../../library/urllib.parse.rst:379
 msgid "Added the *keep_empty* parameter."
@@ -588,7 +602,7 @@ msgstr ""
 msgid ""
 "Combine the elements of a tuple as returned by :func:`urlparse` into a "
 "complete URL as a string. The *parts* argument can be any six-item iterable."
-msgstr ""
+msgstr "將 :func:`urlparse` 所回傳的元組元素組合成完整的 URL 字串。*parts* 引數可以是任何包含六個項目的可疊代物件。"
 
 #: ../../library/urllib.parse.rst:372
 msgid ""
@@ -598,6 +612,9 @@ msgid ""
 "``missing_as_none=True``. By default, *keep_empty* is true if *parts* is the "
 "result of the :func:`urlparse` call with ``missing_as_none=True``."
 msgstr ""
+"若 *keep_empty* 為 true，則結果中會保留空字串（例如空查詢的 ``?``\\ ），只省略 ``None`` 元件。這使得以 "
+"``missing_as_none=True`` 選項剖析的 URL 能夠被重建。預設情況下，若 *parts* 是以 "
+"``missing_as_none=True`` 呼叫 :func:`urlparse` 的結果，則 *keep_empty* 為 true。"
 
 #: ../../library/urllib.parse.rst:385
 msgid ""
@@ -657,6 +674,8 @@ msgid ""
 "unmodified and an empty string (by default) or ``None`` if *missing_as_none* "
 "is true."
 msgstr ""
+"若 *url* 包含片段識別符，則回傳不含片段識別符的 *url* 修改版本，以及作為獨立字串的片段識別符。若 *url* "
+"中沒有片段識別符，則回傳未修改的 *url* 以及空字串（預設）或 ``None``\\ （若 *missing_as_none* 為 true）。"
 
 #: ../../library/urllib.parse.rst:433
 msgid ""
@@ -674,7 +693,7 @@ msgstr ""
 
 #: ../../library/urllib.parse.rst:441
 msgid "``None`` or empty string [3]_"
-msgstr ""
+msgstr "``None`` 或空字串 [3]_"
 
 #: ../../library/urllib.parse.rst:446
 msgid ""
@@ -714,6 +733,8 @@ msgid ""
 "the *missing_as_none* argument). Or components may contain more than perhaps "
 "they should."
 msgstr ""
+"遇到不尋常的輸入時，它們可能不會引發例外，而是將某些元件部分回傳為空字串或 ``None``\\ （取決於 *missing_as_none* "
+"引數的值）。元件也可能包含比應有的更多的內容。"
 
 #: ../../library/urllib.parse.rst:478
 msgid ""
@@ -817,6 +838,8 @@ msgid ""
 "queries, and fragment identifiers will be removed unless the URL was parsed "
 "with ``missing_as_none=True``."
 msgstr ""
+"以字串形式回傳原始 URL 重新組合後的版本。這可能與原始 URL 不同，因為 scheme 可能會被正規化為小寫，且空的元件可能會被捨棄。具體來說，除非"
+" URL 是以 ``missing_as_none=True`` 剖析的，否則空的參數、查詢和片段識別符都會被移除。"
 
 #: ../../library/urllib.parse.rst:555
 msgid ""

@@ -18,11 +18,11 @@ msgstr ""
 
 #: ../../library/profiling.tracing.rst:5
 msgid ":mod:`!profiling.tracing` --- Deterministic profiler"
-msgstr ""
+msgstr ":mod:`!profiling.tracing` --- 確定性分析器"
 
 #: ../../library/profiling.tracing.rst:16
 msgid "**Source code:** :source:`Lib/profiling/tracing/`"
-msgstr ""
+msgstr "**原始碼：**\\ :source:`Lib/profiling/tracing/`"
 
 #: ../../library/profiling.tracing.rst:20
 msgid ""
@@ -32,6 +32,8 @@ msgid ""
 "exact call counts and complete visibility into program execution, making it "
 "ideal for development and testing scenarios."
 msgstr ""
+":mod:`!profiling.tracing` 模組為 Python "
+"程式提供確定性效能分析。它會監控每一個函式呼叫、函式回傳及例外事件，並為每個事件記錄精確的時間。這種方式能提供精確的呼叫次數，並完整掌握程式的執行情況，非常適合開發與測試情境。"
 
 #: ../../library/profiling.tracing.rst:28
 msgid ""
@@ -39,6 +41,8 @@ msgid ""
 "The ``cProfile`` name will continue to work in all future Python versions. "
 "Use whichever import style suits your codebase::"
 msgstr ""
+"為了向後相容，此模組也能以 ``cProfile`` 的名稱使用。``cProfile`` 這個名稱在未來所有 Python "
+"版本中都將持續可用。請選擇適合你程式碼庫的引入方式： ::"
 
 #: ../../library/profiling.tracing.rst:32
 msgid ""
@@ -60,7 +64,7 @@ msgstr ""
 
 #: ../../library/profiling.tracing.rst:42
 msgid "What is deterministic profiling?"
-msgstr ""
+msgstr "什麼是確定性效能分析？"
 
 #: ../../library/profiling.tracing.rst:44
 msgid ""
@@ -69,6 +73,8 @@ msgid ""
 "the precise time intervals between these events, providing exact statistics "
 "about how the program behaves."
 msgstr ""
+":dfn:`確定性效能分析 (deterministic profiling)` "
+"會擷取程式執行期間的每一個函式呼叫、函式回傳及例外事件。分析器會量測這些事件之間精確的時間間隔，提供程式行為的確切統計資料。"
 
 #: ../../library/profiling.tracing.rst:49
 msgid ""
@@ -79,6 +85,8 @@ msgid ""
 "instrumenting every event introduces overhead that can slow down program "
 "execution."
 msgstr ""
+"相對於定期對呼叫堆疊取樣以估計時間花在哪裡的\\ :ref:`統計式效能分析 <profiling-sampling>`\\ "
+"，確定性效能分析會記錄每一個事件。這表示你會得到精確的呼叫次數，而非統計上的近似值。代價是對每個事件進行檢測會帶來額外負擔，可能拖慢程式的執行。"
 
 #: ../../library/profiling.tracing.rst:55
 msgid ""
@@ -89,26 +97,28 @@ msgid ""
 "interpretation, making deterministic profiling suitable for most development "
 "workflows."
 msgstr ""
+"Python "
+"的直譯特性使確定性效能分析變得可行。直譯器本來就會為函式呼叫與回傳發送事件，因此分析器可以掛接到此機制上，而不需要修改程式碼。相較於直譯本身固有的成本，其額外負擔通常不大，使確定性效能分析適用於大多數的開發流程。"
 
 #: ../../library/profiling.tracing.rst:61
 msgid "Deterministic profiling helps answer questions like:"
-msgstr ""
+msgstr "確定性效能分析有助於回答以下問題："
 
 #: ../../library/profiling.tracing.rst:63
 msgid "How many times was this function called?"
-msgstr ""
+msgstr "這個函式被呼叫了幾次？"
 
 #: ../../library/profiling.tracing.rst:64
 msgid "What is the complete call graph of my program?"
-msgstr ""
+msgstr "我的程式完整的呼叫圖是什麼？"
 
 #: ../../library/profiling.tracing.rst:65
 msgid "Which functions are called by a particular function?"
-msgstr ""
+msgstr "某個特定函式呼叫了哪些函式？"
 
 #: ../../library/profiling.tracing.rst:66
 msgid "Are there unexpected function calls happening?"
-msgstr ""
+msgstr "是否有意料之外的函式呼叫？"
 
 #: ../../library/profiling.tracing.rst:68
 msgid ""
@@ -119,6 +129,7 @@ msgid ""
 "this profiler allows direct comparison of recursive and iterative "
 "implementations."
 msgstr ""
+"呼叫次數統計可以找出程式錯誤（出乎意料的次數）以及行內展開的機會（呼叫次數很高）。內部時間統計可以揭示值得最佳化的「熱迴圈」。累計時間統計有助於找出演算法上的低效率。此分析器處理累計時間的方式，讓你可以直接比較遞迴與疊代的實作。"
 
 #: ../../library/profiling.tracing.rst:78
 msgid "Command-line interface"
@@ -128,7 +139,7 @@ msgstr "命令列介面"
 msgid ""
 "The :mod:`!profiling.tracing` module can be invoked as a script to profile "
 "another script or module:"
-msgstr ""
+msgstr ":mod:`!profiling.tracing` 模組可以作為腳本呼叫，用來對另一個腳本或模組進行效能分析："
 
 #: ../../library/profiling.tracing.rst:85
 msgid ""
@@ -142,13 +153,13 @@ msgstr ""
 msgid ""
 "This runs the specified script or module under the profiler and prints the "
 "results to standard output (or saves them to a file)."
-msgstr ""
+msgstr "這會在分析器下執行指定的腳本或模組，並將結果印至標準輸出（或儲存至檔案）。"
 
 #: ../../library/profiling.tracing.rst:94
 msgid ""
 "Write the profile results to a file instead of standard output. The output "
 "file can be read by the :mod:`pstats` module for later analysis."
-msgstr ""
+msgstr "將效能分析結果寫入檔案，而非標準輸出。輸出檔案可由 :mod:`pstats` 模組讀取以供後續分析。"
 
 #: ../../library/profiling.tracing.rst:99
 msgid ""
@@ -157,38 +168,41 @@ msgid ""
 "``time``, ``calls``, or ``name``. This option only applies when :option:`-o "
 "<profiling.tracing -o>` is not specified."
 msgstr ""
+"依指定的鍵排序輸出。可接受 :meth:`pstats.Stats.sort_stats` 所認得的任何排序鍵，例如 ``cumulative``\\ "
+"、``time``\\ 、``calls`` 或 ``name``\\ 。此選項僅在未指定 :option:`-o <profiling.tracing "
+"-o>` 時適用。"
 
 #: ../../library/profiling.tracing.rst:106
 msgid ""
 "Profile a module instead of a script. The module is located using the "
 "standard import mechanism."
-msgstr ""
+msgstr "對模組而非腳本進行效能分析。模組會使用標準的引入機制來定位。"
 
 #: ../../library/profiling.tracing.rst:109
 msgid "The ``-m`` option for ``cProfile``."
-msgstr ""
+msgstr "``cProfile`` 的 ``-m`` 選項。"
 
 #: ../../library/profiling.tracing.rst:112
 msgid "The ``-m`` option for :mod:`profile`."
-msgstr ""
+msgstr ":mod:`profile` 的 ``-m`` 選項。"
 
 #: ../../library/profiling.tracing.rst:117
 msgid "Programmatic usage examples"
-msgstr ""
+msgstr "以程式方式使用的範例"
 
 #: ../../library/profiling.tracing.rst:119
 msgid ""
 "For more control over profiling, use the module's functions and classes "
 "directly."
-msgstr ""
+msgstr "若要更精細地控制效能分析，可直接使用此模組的函式與類別。"
 
 #: ../../library/profiling.tracing.rst:124
 msgid "Basic profiling"
-msgstr ""
+msgstr "基本效能分析"
 
 #: ../../library/profiling.tracing.rst:126
 msgid "The simplest approach uses the :func:`!run` function::"
-msgstr ""
+msgstr "最簡單的方式是使用 :func:`!run` 函式： ::"
 
 #: ../../library/profiling.tracing.rst:128
 msgid ""
@@ -202,7 +216,7 @@ msgstr ""
 msgid ""
 "This profiles the given code string and prints a summary to standard output. "
 "To save results for later analysis::"
-msgstr ""
+msgstr "這會對給定的程式碼字串進行效能分析，並將摘要印至標準輸出。若要儲存結果供後續分析： ::"
 
 #: ../../library/profiling.tracing.rst:134
 msgid "profiling.tracing.run('my_function()', 'output.prof')"
@@ -210,11 +224,11 @@ msgstr "profiling.tracing.run('my_function()', 'output.prof')"
 
 #: ../../library/profiling.tracing.rst:138
 msgid "Using the :class:`!Profile` class"
-msgstr ""
+msgstr "使用 :class:`!Profile` 類別"
 
 #: ../../library/profiling.tracing.rst:140
 msgid "The :class:`!Profile` class provides fine-grained control::"
-msgstr ""
+msgstr ":class:`!Profile` 類別提供細緻的控制： ::"
 
 #: ../../library/profiling.tracing.rst:142
 msgid ""
@@ -250,7 +264,7 @@ msgstr ""
 
 #: ../../library/profiling.tracing.rst:157
 msgid "The :class:`!Profile` class also works as a context manager::"
-msgstr ""
+msgstr ":class:`!Profile` 類別也可以作為情境管理器使用： ::"
 
 #: ../../library/profiling.tracing.rst:159
 msgid ""
@@ -270,17 +284,17 @@ msgstr ""
 
 #: ../../library/profiling.tracing.rst:168
 msgid "Module reference"
-msgstr ""
+msgstr "模組參考"
 
 #: ../../library/profiling.tracing.rst:174
 msgid "Profile execution of a command and print or save the results."
-msgstr ""
+msgstr "對命令的執行進行效能分析，並印出或儲存結果。"
 
 #: ../../library/profiling.tracing.rst:176
 msgid ""
 "This function executes the *command* string using :func:`exec` in the "
 "``__main__`` module's namespace::"
-msgstr ""
+msgstr "此函式會在 ``__main__`` 模組的命名空間中使用 :func:`exec` 執行 *command* 字串： ::"
 
 #: ../../library/profiling.tracing.rst:179
 msgid "exec(command, __main__.__dict__, __main__.__dict__)"
@@ -293,22 +307,26 @@ msgid ""
 "the raw profile data is saved to that file for later analysis with :mod:"
 "`pstats`."
 msgstr ""
+"如果未提供 *filename* ，此函式會建立一個 :class:`pstats.Stats` 實例並將摘要印至標準輸出。如果提供了 "
+"*filename* ，原始效能分析資料會儲存至該檔案，供之後以 :mod:`pstats` 分析。"
 
 #: ../../library/profiling.tracing.rst:186
 msgid ""
 "The *sort* argument specifies the sort order for printed output, accepting "
 "any value recognized by :meth:`pstats.Stats.sort_stats`."
-msgstr ""
+msgstr "*sort* 引數指定印出輸出時的排序方式，可接受 :meth:`pstats.Stats.sort_stats` 所認得的任何值。"
 
 #: ../../library/profiling.tracing.rst:192
 msgid "Profile execution of a command with explicit namespaces."
-msgstr ""
+msgstr "以明確指定的命名空間對命令的執行進行效能分析。"
 
 #: ../../library/profiling.tracing.rst:194
 msgid ""
 "Like :func:`run`, but executes the command with the specified *globals* and "
 "*locals* mappings instead of using the ``__main__`` module's namespace::"
 msgstr ""
+"與 :func:`run` 類似，但會以指定的 *globals* 和 *locals* 對映來執行命令，而非使用 ``__main__`` "
+"模組的命名空間： ::"
 
 #: ../../library/profiling.tracing.rst:197
 msgid "exec(command, globals, locals)"
@@ -316,7 +334,7 @@ msgstr "exec(command, globals, locals)"
 
 #: ../../library/profiling.tracing.rst:202
 msgid "A profiler object that collects execution statistics."
-msgstr ""
+msgstr "收集執行統計資料的分析器物件。"
 
 #: ../../library/profiling.tracing.rst:204
 msgid ""
@@ -326,13 +344,16 @@ msgid ""
 "current time. If the timer returns integers, use *timeunit* to specify the "
 "duration of one time unit (for example, ``0.001`` for milliseconds)."
 msgstr ""
+"可選的 *timer* "
+"引數用於指定自訂的計時函式。若未提供，分析器會使用適合該平台的預設計時器。提供自訂計時器時，它必須回傳一個表示目前時間的數值。如果計時器回傳整數，請使用 "
+"*timeunit* 指定一個時間單位的長度（例如 ``0.001`` 表示毫秒）。"
 
 #: ../../library/profiling.tracing.rst:210
 msgid ""
 "The *subcalls* argument controls whether the profiler tracks call "
 "relationships between functions. The *builtins* argument controls whether "
 "built-in functions are profiled."
-msgstr ""
+msgstr "*subcalls* 引數控制分析器是否追蹤函式之間的呼叫關係。*builtins* 引數控制是否對內建函式進行效能分析。"
 
 #: ../../library/profiling.tracing.rst:214
 msgid "Added context manager support."
@@ -340,23 +361,23 @@ msgstr "新增情境管理器的支援。"
 
 #: ../../library/profiling.tracing.rst:219
 msgid "Start collecting profiling data."
-msgstr ""
+msgstr "開始收集效能分析資料。"
 
 #: ../../library/profiling.tracing.rst:223
 msgid "Stop collecting profiling data."
-msgstr ""
+msgstr "停止收集效能分析資料。"
 
 #: ../../library/profiling.tracing.rst:227
 msgid ""
 "Stop collecting data and record the results internally as the current "
 "profile."
-msgstr ""
+msgstr "停止收集資料，並在內部將結果記錄為目前的效能分析結果。"
 
 #: ../../library/profiling.tracing.rst:232
 msgid ""
 "Create a :class:`pstats.Stats` object from the current profile and print the "
 "results to standard output."
-msgstr ""
+msgstr "從目前的效能分析結果建立 :class:`pstats.Stats` 物件，並將結果印至標準輸出。"
 
 #: ../../library/profiling.tracing.rst:235
 msgid ""
@@ -364,29 +385,30 @@ msgid ""
 "a tuple of keys for multi-level sorting, using the same values as :meth:"
 "`pstats.Stats.sort_stats`."
 msgstr ""
+"*sort* 引數指定排序方式。它接受單一鍵，或用於多層排序的鍵元組，可用的值與 :meth:`pstats.Stats.sort_stats` 相同。"
 
 #: ../../library/profiling.tracing.rst:239
 msgid "Support for a tuple of sort keys."
-msgstr ""
+msgstr "支援排序鍵的元組。"
 
 #: ../../library/profiling.tracing.rst:244
 msgid ""
 "Write the current profile data to *filename*. The file can be read by :class:"
 "`pstats.Stats` for later analysis."
-msgstr ""
+msgstr "將目前的效能分析資料寫入 *filename* 。該檔案可由 :class:`pstats.Stats` 讀取以供後續分析。"
 
 #: ../../library/profiling.tracing.rst:249
 msgid "Profile the command string via :func:`exec`."
-msgstr ""
+msgstr "透過 :func:`exec` 對命令字串進行效能分析。"
 
 #: ../../library/profiling.tracing.rst:253
 msgid ""
 "Profile the command string via :func:`exec` with the specified namespaces."
-msgstr ""
+msgstr "透過 :func:`exec` 並使用指定的命名空間對命令字串進行效能分析。"
 
 #: ../../library/profiling.tracing.rst:258
 msgid "Profile a function call. Returns whatever *func* returns::"
-msgstr ""
+msgstr "對函式呼叫進行效能分析。回傳 *func* 所回傳的任何值： ::"
 
 #: ../../library/profiling.tracing.rst:260
 msgid "result = pr.runcall(my_function, arg1, arg2, keyword=value)"
@@ -397,11 +419,11 @@ msgid ""
 "Profiling requires that the profiled code returns normally. If the "
 "interpreter terminates (for example, via :func:`sys.exit`) during profiling, "
 "no results will be available."
-msgstr ""
+msgstr "效能分析要求被分析的程式碼正常回傳。如果直譯器在效能分析期間終止（例如透過 :func:`sys.exit`\\ ），將無法取得任何結果。"
 
 #: ../../library/profiling.tracing.rst:270
 msgid "Using a custom timer"
-msgstr ""
+msgstr "使用自訂計時器"
 
 #: ../../library/profiling.tracing.rst:272
 msgid ""
@@ -409,6 +431,7 @@ msgid ""
 "measure different aspects of execution such as wall-clock time or CPU time. "
 "Pass the timing function to the constructor::"
 msgstr ""
+":class:`Profile` 類別接受自訂的計時函式，讓你可以量測執行的不同面向，例如掛鐘時間或 CPU 時間。請將計時函式傳給建構函式： ::"
 
 #: ../../library/profiling.tracing.rst:276
 msgid "pr = profiling.tracing.Profile(my_timer_function)"
@@ -419,7 +442,7 @@ msgid ""
 "The timer function must return a single number representing the current "
 "time. If it returns integers, also specify *timeunit* to indicate the "
 "duration of one unit::"
-msgstr ""
+msgstr "計時函式必須回傳一個表示目前時間的數值。如果它回傳整數，也請指定 *timeunit* 來表示一個單位的長度： ::"
 
 #: ../../library/profiling.tracing.rst:282
 msgid ""
@@ -434,25 +457,25 @@ msgid ""
 "For best performance, the timer function should be as fast as possible. The "
 "profiler calls it frequently, so timer overhead directly affects profiling "
 "overhead."
-msgstr ""
+msgstr "為了達到最佳效能，計時函式應該盡可能快速。分析器會頻繁呼叫它，因此計時器的額外負擔會直接影響效能分析的額外負擔。"
 
 #: ../../library/profiling.tracing.rst:289
 msgid ""
 "The :mod:`time` module provides several functions suitable for use as custom "
 "timers:"
-msgstr ""
+msgstr ":mod:`time` 模組提供數個適合作為自訂計時器的函式："
 
 #: ../../library/profiling.tracing.rst:292
 msgid ":func:`time.perf_counter` for high-resolution wall-clock time"
-msgstr ""
+msgstr ":func:`time.perf_counter`\\ ：高解析度的掛鐘時間"
 
 #: ../../library/profiling.tracing.rst:293
 msgid ":func:`time.process_time` for CPU time (excluding sleep)"
-msgstr ""
+msgstr ":func:`time.process_time`\\ ：CPU 時間（不含睡眠）"
 
 #: ../../library/profiling.tracing.rst:294
 msgid ":func:`time.monotonic` for monotonic clock time"
-msgstr ""
+msgstr ":func:`time.monotonic`\\ ：單調時鐘時間"
 
 #: ../../library/profiling.tracing.rst:298
 msgid "Limitations"
@@ -461,7 +484,7 @@ msgstr "限制"
 #: ../../library/profiling.tracing.rst:300
 msgid ""
 "Deterministic profiling has inherent limitations related to timing accuracy."
-msgstr ""
+msgstr "確定性效能分析在計時準確度上有其固有的限制。"
 
 #: ../../library/profiling.tracing.rst:302
 msgid ""
@@ -469,7 +492,7 @@ msgid ""
 "Measurements cannot be more accurate than this resolution. With enough "
 "measurements, timing errors tend to average out, but individual measurements "
 "may be imprecise."
-msgstr ""
+msgstr "底層計時器的解析度通常約為一毫秒。量測結果不可能比這個解析度更準確。只要量測次數夠多，計時誤差往往會互相抵銷，但個別量測可能並不精確。"
 
 #: ../../library/profiling.tracing.rst:307
 msgid ""
@@ -480,6 +503,7 @@ msgid ""
 "error is typically less than one clock tick per call but can become "
 "significant for functions called many times."
 msgstr ""
+"事件發生與分析器擷取時間戳記之間也存在延遲。同樣地，讀取時間戳記後到使用者程式碼恢復執行之間也有延遲。經常被呼叫的函式會累積這些延遲，使它們看起來比實際更慢。這種誤差通常每次呼叫不到一個時脈週期，但對於被呼叫很多次的函式可能會變得顯著。"
 
 #: ../../library/profiling.tracing.rst:314
 msgid ""
@@ -487,6 +511,8 @@ msgid ""
 "implemented as a C extension with low overhead, so these timing issues are "
 "less pronounced than with the deprecated pure Python :mod:`profile` module."
 msgstr ""
+":mod:`!profiling.tracing` 模組（及其別名 ``cProfile``\\ ）是以低額外負擔的 C "
+"擴充實作，因此這些計時問題不像已棄用的純 Python :mod:`profile` 模組那麼明顯。"
 
 #: ../../library/profiling.tracing.rst:321
 msgid ":mod:`profiling`"
@@ -494,7 +520,7 @@ msgstr ":mod:`profiling`"
 
 #: ../../library/profiling.tracing.rst:322
 msgid "Overview of Python profiling tools and guidance on choosing a profiler."
-msgstr ""
+msgstr "Python 效能分析工具概覽，以及如何選擇分析器的指引。"
 
 #: ../../library/profiling.tracing.rst:324
 msgid ":mod:`profiling.sampling`"
@@ -502,7 +528,7 @@ msgstr ":mod:`profiling.sampling`"
 
 #: ../../library/profiling.tracing.rst:325
 msgid "Statistical sampling profiler for production use."
-msgstr ""
+msgstr "適用於正式環境的統計式取樣分析器。"
 
 #: ../../library/profiling.tracing.rst:327
 msgid ":mod:`pstats`"
@@ -510,7 +536,7 @@ msgstr ":mod:`pstats`"
 
 #: ../../library/profiling.tracing.rst:328
 msgid "Statistics analysis and formatting for profile data."
-msgstr ""
+msgstr "效能分析資料的統計分析與格式化。"
 
 #: ../../library/profiling.tracing.rst:330
 msgid ":mod:`profile`"
@@ -518,4 +544,4 @@ msgstr ":mod:`profile`"
 
 #: ../../library/profiling.tracing.rst:331
 msgid "Deprecated pure Python profiler (includes calibration documentation)."
-msgstr ""
+msgstr "已棄用的純 Python 分析器（包含校正相關文件）。"

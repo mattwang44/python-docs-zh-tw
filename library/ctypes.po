@@ -331,6 +331,10 @@ msgid ""
 "checked. Calling a function with an incorrect calling convention or with "
 "incorrect arguments can corrupt memory or crash Python."
 msgstr ""
+":mod:`!ctypes` 無法判斷函式的呼叫慣例或簽名。請查閱該函式的 C 標頭檔或文件以選擇正確的呼叫慣例，並設定 "
+":attr:`~_CFuncPtr.argtypes` 屬性，如 :ref:`ctypes-specifying-required-argument-"
+"types` 中所述。若沒有 :attr:`~_CFuncPtr.argtypes`\\ "
+"，則不會檢查引數的數量。以不正確的呼叫慣例或不正確的引數呼叫函式可能會破壞記憶體或使 Python 崩潰。"
 
 #: ../../library/ctypes.rst:189
 msgid ""
@@ -845,6 +849,8 @@ msgid ""
 "The :py:attr:`~_SimpleCData._type_` types ``F``, ``D`` and ``G`` have been "
 "replaced with ``Zf``, ``Zd`` and ``Zg``."
 msgstr ""
+":py:attr:`~_SimpleCData._type_` 型別 ``F``\\ 、``D`` 和 ``G`` 已被替換為 ``Zf``\\ "
+"、``Zd`` 和 ``Zg``\\ 。"
 
 #: ../../library/ctypes.rst:384
 msgid ""
@@ -1190,6 +1196,8 @@ msgid ""
 "Setting :attr:`~_CFuncPtr.argtypes` also causes :mod:`!ctypes` to raise "
 ":exc:`TypeError` if too few arguments are passed::"
 msgstr ""
+"設定 :attr:`~_CFuncPtr.argtypes` 也會使 :mod:`!ctypes` 在傳入的引數太少時引發 "
+":exc:`TypeError`\\ ： ::"
 
 #: ../../library/ctypes.rst:582
 msgid ""
@@ -1211,6 +1219,8 @@ msgid ""
 "variadic functions. The declaration must match the function's actual "
 "signature; ctypes cannot verify this."
 msgstr ""
+"使用 ``stdcall`` 呼叫慣例的函式所需的引數數量必須與 :attr:`~_CFuncPtr.argtypes` 中的項目數量完全相同。使用 "
+"``cdecl`` 呼叫慣例的函式則接受額外的引數，以支援可變參數函式。宣告必須與函式的實際簽名相符；ctypes 無法驗證這一點。"
 
 #: ../../library/ctypes.rst:593
 msgid ""
@@ -1600,7 +1610,7 @@ msgid ""
 "The :attr:`~Structure._align_` class attribute specifies the minimum "
 "alignment for the structure itself. See the attribute documentation for "
 "details."
-msgstr ""
+msgstr ":attr:`~Structure._align_` 類別屬性指定結構本身的最小對齊。詳情請參閱該屬性的文件。"
 
 #: ../../library/ctypes.rst:816
 msgid ""
@@ -2517,10 +2527,13 @@ msgid ""
 "similar to the :c:data:`PyImport_FrozenModules` table, which third-party "
 "code can use to provide additional frozen modules."
 msgstr ""
+"一個也示範了指標用法的延伸範例，會存取 Python 匯出的 ``_PyImport_FrozenBootstrap`` 指標。它指向一個由 "
+":c:struct:`_frozen` 記錄組成的陣列，這些記錄描述了啟動期間使用的凍結模組，並以一個所有成員皆為 ``NULL`` "
+"或零的記錄作為結尾。這類似於 :c:data:`PyImport_FrozenModules` 表，第三方程式碼可以用它來提供額外的凍結模組。"
 
 #: ../../library/ctypes.rst:1310
 msgid "We can read this table with :mod:`!ctypes`::"
-msgstr ""
+msgstr "我們可以用 :mod:`!ctypes` 讀取這個表： ::"
 
 #: ../../library/ctypes.rst:1312
 msgid ""
@@ -2600,6 +2613,8 @@ msgid ""
 "``__hello__`` and ``__phello__``, in a separate table, "
 "``_PyImport_FrozenTest``."
 msgstr ""
+"凍結套件以非零的 ``is_package`` 成員表示。Python 也包含了用於測試的凍結模組和套件，例如 ``__hello__`` 和 "
+"``__phello__``\\ ，它們位於另一個表 ``_PyImport_FrozenTest`` 中。"
 
 #: ../../library/ctypes.rst:1354
 msgid "Surprises"
@@ -2850,6 +2865,8 @@ msgid ""
 "`LoadLibraryExW`_ function is used to load the library into the process, and"
 " to get a handle to it."
 msgstr ""
+"如果 *handle* 為 ``None``\\ ，則會使用底層平台的 :manpage:`dlopen(3)` 或 `LoadLibraryExW`_ "
+"函式將函式庫載入行程中，並取得它的控制代碼。"
 
 #: ../../library/ctypes.rst:1498
 msgid ""
@@ -2865,6 +2882,9 @@ msgid ""
 "must be present in *name*; they are not added automatically. See "
 ":ref:`ctypes-finding-shared-libraries` for more information."
 msgstr ""
+"在 Windows 上，``.DLL`` 後綴可以省略。（詳情請參閱 `LoadLibraryExW`_ 的文件。）其他平台特定的前綴和後綴（例如 "
+"``lib``\\ 、``.so``\\ 、``.dylib`` 或版本號）必須出現在 *name* 中；它們不會被自動加上。更多資訊請參閱 "
+":ref:`ctypes-finding-shared-libraries`\\ 。"
 
 #: ../../library/ctypes.rst:1509
 msgid ""
@@ -2873,6 +2893,9 @@ msgid ""
 " \"library\". (Some systems do the same if *name* is empty; "
 "``None``/``NULL`` is more portable.)"
 msgstr ""
+"在非 Windows 系統上，*name* 可以是 ``None``\\ 。在這種情況下，會以 ``NULL`` 呼叫 "
+":c:func:`!dlopen`\\ ，這會將主程式作為「函式庫」開啟。（某些系統在 *name* 為空時也會這麼做；``None``/``NULL``"
+" 的可攜性較佳。）"
 
 #: ../../library/ctypes.rst:1515
 msgid "CPython implementation detail"
@@ -2946,6 +2969,9 @@ msgid ""
 "such as DLL hijacking. Passing the full path to the DLL is the safest way to"
 " ensure the correct library and dependencies are loaded."
 msgstr ""
+"*winmode* 參數用於在 Windows 上指定函式庫的載入方式（因為 *mode* 會被忽略）。它接受任何對 Win32 API "
+"`LoadLibraryExW`_ 的 flags 參數有效的值。省略時，預設使用能進行最安全 DLL 載入的旗標，以避免 DLL 劫持等問題。傳入 "
+"DLL 的完整路徑是確保載入正確函式庫及其相依項的最安全方式。"
 
 #: ../../library/ctypes.rst:1561
 msgid ""
@@ -3174,6 +3200,8 @@ msgid ""
 "loader then interact in system-specific ways to find the filename of the "
 "library to load."
 msgstr ""
+"以編譯式語言撰寫程式時，共享函式庫會在編譯／連結程式時以及執行程式時被存取。程式設計師指定一個簡短名稱；接著 C 編譯器、連結器和 runtime "
+"動態函式庫載入器會以因系統而異的方式互動，以找到要載入之函式庫的檔名。"
 
 #: ../../library/ctypes.rst:1752
 msgid ""
@@ -3183,6 +3211,9 @@ msgid ""
 "compatibility concerns make it difficult to adjust its behavior for new "
 "platforms and configurations, the function is :term:`soft deprecated`."
 msgstr ""
+"雖然各平台並未一致地公開從簡短名稱到檔名的對映，但 :mod:`!ctypes.util` 模組提供了一個嘗試進行此對映的函式 "
+":func:`!find_library`\\ 。然而，由於向後相容性的考量使得難以針對新平台和設定調整其行為，此函式已被\\ :term:`軟性棄用 "
+"<soft deprecated>`\\ 。"
 
 #: ../../library/ctypes.rst:1759
 msgid ""
@@ -3193,10 +3224,13 @@ msgid ""
 " to let users select a library to use, and then perhaps use "
 ":func:`!find_library` as a default or fallback."
 msgstr ""
+"如果要用 :mod:`!ctypes` 包裝一個共享函式庫，請考慮在開發階段就決定共享函式庫的名稱，並將其寫死在包裝模組中，而不是在 runtime 使用"
+" :func:`!find_library` 來尋找函式庫。也請考慮加入一個設定選項或環境變數，讓使用者可以選擇要使用的函式庫，然後或許再將 "
+":func:`!find_library` 作為預設或備援方案。"
 
 #: ../../library/ctypes.rst:1770
 msgid "Try to find a library and return a pathname."
-msgstr ""
+msgstr "嘗試尋找函式庫並回傳路徑名稱。"
 
 #: ../../library/ctypes.rst:1772
 msgid ""
@@ -3205,10 +3239,12 @@ msgid ""
 "posix linker option :option:`!-l`.) The result is in a format suitable for "
 "passing to :py:class:`~ctypes.CDLL`."
 msgstr ""
+"*name* 是不含任何前綴（如 ``lib``\\ ）、後綴（如 ``.so``\\ 、``.dylib``\\ ）或版本號的「簡短」函式庫名稱。（這是"
+" posix 連結器選項 :option:`!-l` 所使用的形式。）結果的格式適合傳給 :py:class:`~ctypes.CDLL`\\ 。"
 
 #: ../../library/ctypes.rst:1777
 msgid "If no library can be found, return ``None``."
-msgstr ""
+msgstr "如果找不到函式庫，則回傳 ``None``\\ 。"
 
 #: ../../library/ctypes.rst:1779
 msgid ""
@@ -3217,12 +3253,14 @@ msgid ""
 "Python. It is recommended to only use this function as a default or "
 "fallback,"
 msgstr ""
+"確切的功能取決於系統，且\\ *不保證*\\ 與 Python 所使用（或用於建置 "
+"Python）的編譯器、連結器和載入器的行為一致。建議僅將此函式作為預設或備援方案使用，"
 
 #: ../../library/ctypes.rst:1786
 msgid ""
 "This function is kept for use in cases where it works, but not expected to "
 "be updated for additional platforms and configurations."
-msgstr ""
+msgstr "此函式會保留下來，供其仍能正常運作的情況使用，但預計不會為更多平台和設定進行更新。"
 
 #: ../../library/ctypes.rst:1789
 msgid ""
@@ -3231,6 +3269,9 @@ msgid ""
 "file. If the output of these programs does not correspond to the dynamic "
 "linker used by Python, the result of this function may be misleading."
 msgstr ""
+"在 Linux 上，:func:`!find_library` 會嘗試執行外部程式（``/sbin/ldconfig``\\ 、``gcc``\\ "
+"、``objdump`` 和 ``ld``\\ ）來尋找函式庫檔案。如果這些程式的輸出與 Python "
+"所使用的動態連結器不一致，此函式的結果可能會產生誤導。"
 
 #: ../../library/ctypes.rst:1795
 msgid ""
@@ -3269,6 +3310,8 @@ msgid ""
 "naming schemes and paths to locate the library, and returns a full pathname "
 "if successful::"
 msgstr ""
+"在 macOS 和 Android 上，:func:`!find_library` 會使用系統的標準命名規則和路徑來尋找函式庫，成功時回傳完整的路徑名稱："
+" ::"
 
 #: ../../library/ctypes.rst:1814
 msgid ""
@@ -3300,12 +3343,14 @@ msgid ""
 " returns the full pathname, but since there is no predefined naming scheme a"
 " call like ``find_library(\"c\")`` will fail and return ``None``."
 msgstr ""
+"在 Windows 上，:func:`!find_library` 會沿著系統搜尋路徑進行搜尋，並回傳完整的路徑名稱，但由於沒有預先定義的命名規則，像 "
+"``find_library(\"c\")`` 這樣的呼叫會失敗並回傳 ``None``\\ 。"
 
 #: ../../library/ctypes.rst:1832
 msgid ""
 "Returns the filename of the VC runtime library used by Python, and by the "
 "extension modules."
-msgstr ""
+msgstr "回傳 Python 及其擴充模組所使用的 VC runtime 函式庫的檔名。"
 
 #: ../../library/ctypes.rst:1835
 msgid ""
@@ -3313,6 +3358,7 @@ msgid ""
 "Notably, this will happen for recent versions of the VC runtime library, "
 "which are not directly loadable."
 msgstr ""
+"如果無法判斷函式庫的名稱，則回傳 ``None``\\ 。特別是對於較新版本的 VC runtime 函式庫，由於它們無法直接載入，因此會發生這種情況。"
 
 #: ../../library/ctypes.rst:1839
 msgid ""
@@ -3434,6 +3480,9 @@ msgid ""
 "more arguments; functions using the ``cdecl`` calling convention accept "
 "additional, unspecified arguments as well."
 msgstr ""
+"指派一個由 ctypes 型別組成的 tuple，以指定函式接受的引數型別。如果呼叫函式時傳入的引數少於此 tuple 的長度，則會引發 "
+":exc:`TypeError`\\ 。使用 ``stdcall`` 呼叫慣例的函式在傳入較多引數時也會引發 :exc:`TypeError`\\ ；使用"
+" ``cdecl`` 呼叫慣例的函式則也接受額外的、未指定的引數。"
 
 #: ../../library/ctypes.rst:1921
 msgid ""
@@ -3444,6 +3493,9 @@ msgid ""
 ":attr:`argtypes` tuple will adapt a bytes object passed as an argument to a "
 "C pointer to its contents. It does not accept a :class:`str` object."
 msgstr ""
+"呼叫外部函式時，每個實際引數都會被傳給 :attr:`argtypes` tuple 中各項目的 :meth:`~_CData.from_param` "
+"類別方法，此方法可以將實際引數轉換為外部函式所接受的物件。例如，:attr:`argtypes` tuple 中的 :class:`c_char_p` "
+"項目會將作為引數傳入的 bytes 物件轉換為指向其內容的 C 指標。它不接受 :class:`str` 物件。"
 
 #: ../../library/ctypes.rst:1928
 msgid ""
@@ -3477,6 +3529,8 @@ msgid ""
 "call, including any output parameters that :mod:`!ctypes` created for the "
 "call; this allows specializing the behavior on the arguments used."
 msgstr ""
+"*arguments* 是一個 tuple，包含傳給函式呼叫的參數，包括 :mod:`!ctypes` "
+"為該呼叫建立的任何輸出參數；這讓你可以根據所使用的引數來特化行為。"
 
 #: ../../library/ctypes.rst:1954
 msgid ""
@@ -3487,13 +3541,16 @@ msgid ""
 "call instead. The callable can also check the result value and raise an "
 "exception if the foreign function call failed."
 msgstr ""
+"如果可呼叫物件原封不動地回傳它所收到的 *arguments* tuple，:mod:`!ctypes` "
+"會繼續對結果進行正常處理，包括回傳輸出參數（請參閱 :ref:`ctypes-function-prototypes`\\ "
+"）。可呼叫物件所回傳的任何其他物件則會改為外部函式呼叫的回傳值。可呼叫物件也可以檢查結果值，並在外部函式呼叫失敗時引發例外。"
 
 #: ../../library/ctypes.rst:1962
 msgid ""
 "For example, this callable raises an exception when the foreign function "
 "signals failure with a negative return value, and otherwise leaves the "
 "result to :mod:`!ctypes`::"
-msgstr ""
+msgstr "例如，以下可呼叫物件會在外部函式以負數回傳值表示失敗時引發例外，否則將結果交給 :mod:`!ctypes` 處理： ::"
 
 #: ../../library/ctypes.rst:1966
 msgid ""
@@ -3511,13 +3568,15 @@ msgstr ""
 msgid ""
 "This one instead replaces the result, converting a C ``int`` used as a "
 "boolean into a :class:`bool`::"
-msgstr ""
+msgstr "而這個則改為替換結果，將用作布林值的 C ``int`` 轉換為 :class:`bool`\\ ： ::"
 
 #: ../../library/ctypes.rst:1974
 msgid ""
 "def errcheck(result, func, arguments):\n"
 "    return result != 0"
 msgstr ""
+"def errcheck(result, func, arguments):\n"
+"    return result != 0"
 
 #: ../../library/ctypes.rst:1978 ../../library/ctypes.rst:1980
 msgid ""
@@ -3575,6 +3634,9 @@ msgid ""
 "the function may safely use the Python C API. Note that this does not "
 "prevent the GIL from being released *during* the call."
 msgstr ""
+"回傳的函式原型會建立使用 Python 呼叫慣例的函式。與 :func:`CFUNCTYPE` 和 :func:`WINFUNCTYPE` "
+"不同，ctypes 在呼叫外部函式之前\\ *不會*\\ 釋放 GIL，因此該函式可以安全地使用 Python C API。請注意，這並不會阻止 GIL "
+"在呼叫\\ *期間*\\ 被釋放。"
 
 #: ../../library/ctypes.rst:2035
 msgid ""
@@ -4379,7 +4441,7 @@ msgstr ""
 msgid ""
 "Class attribute that contains an internal type code, as a string. See "
 ":ref:`ctypes-fundamental-data-types` for a summary."
-msgstr ""
+msgstr "包含內部型別代碼（以字串表示）的類別屬性。摘要請參閱 :ref:`ctypes-fundamental-data-types`\\ 。"
 
 #: ../../library/ctypes.rst:2624
 msgid ""
@@ -4391,6 +4453,11 @@ msgid ""
 "single class, :class:`c_long`, whose :attr:`_type_` code is ``'l'``. The "
 "``'q'`` code will be unused."
 msgstr ""
+"摘要中標記為 \\* 的型別可能是（或一律是）另一個 :class:`_SimpleCData` "
+"子類別的別名，且不一定會使用所列出的型別代碼。例如，如果平台上的 :c:expr:`long`\\ 、:c:expr:`long long` 和 "
+":c:expr:`time_t` C 型別相同，則 :class:`c_long`\\ 、:class:`c_longlong` 和 "
+":class:`c_time_t` 都會指向同一個類別 :class:`c_long`\\ ，其 :attr:`_type_` 代碼為 ``'l'``\\"
+" 。``'q'`` 代碼將不會被使用。"
 
 #: ../../library/ctypes.rst:2635
 msgid ""
@@ -4399,6 +4466,9 @@ msgid ""
 "<https://numpy.org/doc/stable/reference/arrays.interface.html#object.__array_interface__>`__,"
 " use similar -- but slightly different -- type codes."
 msgstr ""
+":mod:`array` 和 :ref:`struct <type-codes>` 模組，以及像 `numpy "
+"<https://numpy.org/doc/stable/reference/arrays.interface.html#object.__array_interface__>`__"
+" 這樣的第三方模組，都使用類似但略有不同的型別代碼。"
 
 #: ../../library/ctypes.rst:2640
 msgid ""
@@ -4409,6 +4479,9 @@ msgid ""
 "will receive a Python bytes object or ``None`` for a ``NULL`` pointer, *not*"
 " a :class:`c_char_p` instance."
 msgstr ""
+"基本資料型別在作為外部函式呼叫的結果回傳時，或例如在取得結構欄位成員或陣列項目時，會被透明地轉換為原生 Python 型別。換句話說，如果外部函式的 "
+":attr:`~_CFuncPtr.restype` 為 :class:`c_char_p`\\ ，你將收到一個 Python bytes 物件，或者對於"
+" ``NULL`` 指標會收到 ``None``\\ ，而\\ *不是*\\ :class:`c_char_p` 實例。"
 
 #: ../../library/ctypes.rst:2646
 msgid ""
@@ -4603,6 +4676,8 @@ msgid ""
 "platforms where ``sizeof(long long) == sizeof(long)`` it is an alias to "
 ":class:`c_ulong`."
 msgstr ""
+"代表 C 的 :c:expr:`unsigned long long` 資料型別。建構函式接受一個可選的整數初始值；不會進行溢位檢查。在 "
+"``sizeof(long long) == sizeof(long)`` 的平台上，它是 :class:`c_ulong` 的別名。"
 
 #: ../../library/ctypes.rst:2846
 msgid ""
@@ -4655,7 +4730,7 @@ msgstr ""
 
 #: ../../library/ctypes.rst:2896
 msgid "Windows data types"
-msgstr ""
+msgstr "Windows 資料型別"
 
 #: ../../library/ctypes.rst:2901
 msgid "**Source code:** :source:`Lib/ctypes/wintypes.py`"
@@ -4670,6 +4745,10 @@ msgid ""
 "corresponding C definitions. On non-Windows platforms, the sizes and layouts"
 " of these types may differ from their Windows counterparts."
 msgstr ""
+":mod:`!ctypes.wintypes` 模組提供了用於 Windows API 的型別。其中大多數是 :mod:`ctypes` "
+"中所定義型別的別名。對應的 C 定義請參閱 Microsoft 的 `Windows 資料型別 "
+"<https://learn.microsoft.com/en-us/windows/win32/winprog/windows-data-"
+"types>`_\\ 文件。在非 Windows 平台上，這些型別的大小和配置可能與其在 Windows 上的對應型別不同。"
 
 #: ../../library/ctypes.rst:2911
 msgid ""
@@ -4677,6 +4756,9 @@ msgid ""
 ":class:`HDDEDATA`, :class:`HDROP`, :class:`HFILE`, :class:`HRESULT`, and "
 ":class:`HSZ`."
 msgstr ""
+"新增 :class:`HCONV`\\ 、:class:`HCONVLIST`\\ 、:class:`HCURSOR`\\ "
+"、:class:`HDDEDATA`\\ 、:class:`HDROP`\\ 、:class:`HFILE`\\ 、:class:`HRESULT` 和 "
+":class:`HSZ`\\ 。"
 
 #: ../../library/ctypes.rst:2918
 msgid ""
@@ -4690,6 +4772,15 @@ msgid ""
 ">>> LPRECT is POINTER(RECT)\n"
 "True"
 msgstr ""
+">>> from ctypes import POINTER\n"
+">>> from ctypes.wintypes import LPRECT, RECT, SHORT\n"
+">>> SHORT(-1).value\n"
+"-1\n"
+">>> rect = RECT(0, 0, 100, 50)\n"
+">>> rect.right, rect.bottom\n"
+"(100, 50)\n"
+">>> LPRECT is POINTER(RECT)\n"
+"True"
 
 #: ../../library/ctypes.rst:2930
 msgid "Simple types"
@@ -4697,11 +4788,11 @@ msgstr "Simple types"
 
 #: ../../library/ctypes.rst:2932
 msgid "The following names are aliases for fundamental :mod:`ctypes` types:"
-msgstr ""
+msgstr "以下名稱是基本 :mod:`ctypes` 型別的別名："
 
 #: ../../library/ctypes.rst:2937
 msgid "Windows types"
-msgstr ""
+msgstr "Windows 型別"
 
 #: ../../library/ctypes.rst:2938
 msgid ":mod:`ctypes` type"
@@ -4777,15 +4868,17 @@ msgid ""
 ":attr:`!value` attribute, with no ``LowPart``, ``HighPart``, or ``QuadPart``"
 " fields."
 msgstr ""
+":class:`LARGE_INTEGER` 和 :class:`ULARGE_INTEGER` 公開了一個整數 :attr:`!value` 屬性，沒有"
+" ``LowPart``\\ 、``HighPart`` 或 ``QuadPart`` 欄位。"
 
 #: ../../library/ctypes.rst:3012
 msgid ""
 "An unsigned integer type with the same size as :class:`~ctypes.c_void_p`."
-msgstr ""
+msgstr "大小與 :class:`~ctypes.c_void_p` 相同的無號整數型別。"
 
 #: ../../library/ctypes.rst:3016
 msgid "A signed integer type with the same size as :class:`~ctypes.c_void_p`."
-msgstr ""
+msgstr "大小與 :class:`~ctypes.c_void_p` 相同的有號整數型別。"
 
 #: ../../library/ctypes.rst:3020
 msgid ""
@@ -4793,15 +4886,17 @@ msgid ""
 ":class:`bool`.  Assigning to :attr:`!value` stores ``-1`` for a true value "
 "and ``0`` for a false value."
 msgstr ""
+"一個 16 位元的 Boolean 型別，其 :attr:`!value` 屬性為 Python 的 :class:`bool`\\ 。對 "
+":attr:`!value` 賦值時，真值會儲存為 ``-1``\\ ，假值則儲存為 ``0``\\ 。"
 
 #: ../../library/ctypes.rst:3026
 msgid "Handle types"
-msgstr ""
+msgstr "控制代碼型別"
 
 #: ../../library/ctypes.rst:3030
 msgid ""
 "An alias for :class:`~ctypes.c_void_p`, used to represent Windows handles."
-msgstr ""
+msgstr ":class:`~ctypes.c_void_p` 的別名，用於表示 Windows 控制代碼。"
 
 #: ../../library/ctypes.rst:3070
 msgid ""
@@ -4809,56 +4904,64 @@ msgid ""
 ":class:`HFILE` is an alias for :class:`INT` and is listed among the simple "
 "types above."
 msgstr ""
+"用於特定 Windows API 的 :class:`HANDLE` 別名。:class:`HFILE` 是 :class:`INT` "
+"的別名，已列於上方的簡單型別中。"
 
 #: ../../library/ctypes.rst:3076
 msgid "Structures"
-msgstr ""
+msgstr "結構"
 
 #: ../../library/ctypes.rst:3078
 msgid "The following types are subclasses of :class:`ctypes.Structure`."
-msgstr ""
+msgstr "以下型別是 :class:`ctypes.Structure` 的子類別。"
 
 #: ../../library/ctypes.rst:3084
 msgid ""
 "A rectangle with ``left``, ``top``, ``right``, and ``bottom`` fields, all of"
 " type :class:`LONG`."
 msgstr ""
+"具有 ``left``\\ 、``top``\\ 、``right`` 和 ``bottom`` 欄位的矩形，所有欄位的型別皆為 "
+":class:`LONG`\\ 。"
 
 #: ../../library/ctypes.rst:3089
 msgid ""
 "A rectangle with ``Left``, ``Top``, ``Right``, and ``Bottom`` fields, all of"
 " type :class:`SHORT`."
 msgstr ""
+"具有 ``Left``\\ 、``Top``\\ 、``Right`` 和 ``Bottom`` 欄位的矩形，所有欄位的型別皆為 "
+":class:`SHORT`\\ 。"
 
 #: ../../library/ctypes.rst:3096
 msgid "A point with ``x`` and ``y`` fields, both of type :class:`LONG`."
-msgstr ""
+msgstr "具有 ``x`` 和 ``y`` 欄位的點，兩個欄位的型別皆為 :class:`LONG`\\ 。"
 
 #: ../../library/ctypes.rst:3102
 msgid "Dimensions with ``cx`` and ``cy`` fields, both of type :class:`LONG`."
-msgstr ""
+msgstr "具有 ``cx`` 和 ``cy`` 欄位的尺寸，兩個欄位的型別皆為 :class:`LONG`\\ 。"
 
 #: ../../library/ctypes.rst:3106
 msgid ""
 "A file time with ``dwLowDateTime`` and ``dwHighDateTime`` fields, both of "
 "type :class:`DWORD`."
 msgstr ""
+"具有 ``dwLowDateTime`` 和 ``dwHighDateTime`` 欄位的檔案時間，兩個欄位的型別皆為 :class:`DWORD`\\ "
+"。"
 
 #: ../../library/ctypes.rst:3112
 msgid "A Windows message with the following fields:"
-msgstr ""
+msgstr "具有以下欄位的 Windows 訊息："
 
 #: ../../library/ctypes.rst:3117
 msgid "Field"
-msgstr ""
+msgstr "欄位"
 
 #: ../../library/ctypes.rst:3118 ../../library/ctypes.rst:3143
 msgid "Type"
-msgstr ""
+msgstr "型別"
 
 #: ../../library/ctypes.rst:3119
 msgid "``hWnd``"
-msgstr ""
+msgstr "``hWnd``"
 
 #: ../../library/ctypes.rst:3120
 msgid ":class:`HWND`"
@@ -4866,7 +4969,7 @@ msgstr ":class:`HWND`"
 
 #: ../../library/ctypes.rst:3121
 msgid "``message``"
-msgstr ""
+msgstr "``message``"
 
 #: ../../library/ctypes.rst:3122 ../../library/ctypes.rst:3260
 msgid ":class:`UINT`"
@@ -4874,7 +4977,7 @@ msgstr ":class:`UINT`"
 
 #: ../../library/ctypes.rst:3123
 msgid "``wParam``"
-msgstr ""
+msgstr "``wParam``"
 
 #: ../../library/ctypes.rst:3124
 msgid ":class:`WPARAM`"
@@ -4882,7 +4985,7 @@ msgstr ":class:`WPARAM`"
 
 #: ../../library/ctypes.rst:3125
 msgid "``lParam``"
-msgstr ""
+msgstr "``lParam``"
 
 #: ../../library/ctypes.rst:3126
 msgid ":class:`LPARAM`"
@@ -4890,7 +4993,7 @@ msgstr ":class:`LPARAM`"
 
 #: ../../library/ctypes.rst:3127
 msgid "``time``"
-msgstr ""
+msgstr "``time``"
 
 #: ../../library/ctypes.rst:3128 ../../library/ctypes.rst:3145
 #: ../../library/ctypes.rst:3149 ../../library/ctypes.rst:3151
@@ -4900,7 +5003,7 @@ msgstr ":class:`DWORD`"
 
 #: ../../library/ctypes.rst:3129
 msgid "``pt``"
-msgstr ""
+msgstr "``pt``"
 
 #: ../../library/ctypes.rst:3130 ../../library/ctypes.rst:3228
 msgid ":class:`POINT`"
@@ -4912,46 +5015,48 @@ msgid ""
 "  :class:`WIN32_FIND_DATAA` uses :class:`CHAR` for its file names, and "
 ":class:`WIN32_FIND_DATAW` uses :class:`WCHAR`."
 msgstr ""
+"Windows 檔案搜尋函式所使用的結構，具有以下欄位。:class:`WIN32_FIND_DATAA` 的檔名使用 :class:`CHAR`\\ "
+"，而 :class:`WIN32_FIND_DATAW` 則使用 :class:`WCHAR`\\ 。"
 
 #: ../../library/ctypes.rst:3142
 msgid "Fields"
-msgstr ""
+msgstr "欄位"
 
 #: ../../library/ctypes.rst:3144
 msgid "``dwFileAttributes``"
-msgstr ""
+msgstr "``dwFileAttributes``"
 
 #: ../../library/ctypes.rst:3146
 msgid "``ftCreationTime``, ``ftLastAccessTime``, ``ftLastWriteTime``"
-msgstr ""
+msgstr "``ftCreationTime``, ``ftLastAccessTime``, ``ftLastWriteTime``"
 
 #: ../../library/ctypes.rst:3147 ../../library/ctypes.rst:3193
 msgid ":class:`FILETIME`"
-msgstr ""
+msgstr ":class:`FILETIME`"
 
 #: ../../library/ctypes.rst:3148
 msgid "``nFileSizeHigh``, ``nFileSizeLow``"
-msgstr ""
+msgstr "``nFileSizeHigh``, ``nFileSizeLow``"
 
 #: ../../library/ctypes.rst:3150
 msgid "``dwReserved0``, ``dwReserved1``"
-msgstr ""
+msgstr "``dwReserved0``, ``dwReserved1``"
 
 #: ../../library/ctypes.rst:3152
 msgid "``cFileName``"
-msgstr ""
+msgstr "``cFileName``"
 
 #: ../../library/ctypes.rst:3153
 msgid "An array of :data:`MAX_PATH` characters"
-msgstr ""
+msgstr "由 :data:`MAX_PATH` 個字元組成的陣列"
 
 #: ../../library/ctypes.rst:3154
 msgid "``cAlternateFileName``"
-msgstr ""
+msgstr "``cAlternateFileName``"
 
 #: ../../library/ctypes.rst:3155
 msgid "An array of 14 characters"
-msgstr ""
+msgstr "由 14 個字元組成的陣列"
 
 #: ../../library/ctypes.rst:3159 ../../library/ctypes.rst:3167
 msgid "Pointer types"
@@ -4961,11 +5066,11 @@ msgstr "指標型別"
 msgid ""
 "The following names are aliases for ``ctypes.POINTER(T)``, where *T* is the "
 "type in the second column:"
-msgstr ""
+msgstr "以下名稱是 ``ctypes.POINTER(T)`` 的別名，其中 *T* 是第二欄中的型別："
 
 #: ../../library/ctypes.rst:3168
 msgid "Referenced type"
-msgstr ""
+msgstr "被參照的型別"
 
 #: ../../library/ctypes.rst:3172
 msgid ":class:`BOOL`"
@@ -4985,7 +5090,7 @@ msgstr ":class:`CHAR`"
 
 #: ../../library/ctypes.rst:3185
 msgid ":class:`COLORREF`"
-msgstr ""
+msgstr ":class:`COLORREF`"
 
 #: ../../library/ctypes.rst:3196
 msgid ":class:`FLOAT`"
@@ -5009,7 +5114,7 @@ msgstr ":class:`INT`"
 
 #: ../../library/ctypes.rst:3213
 msgid ":class:`LARGE_INTEGER`"
-msgstr ""
+msgstr ":class:`LARGE_INTEGER`"
 
 #: ../../library/ctypes.rst:3216
 msgid ":class:`LCID`"
@@ -5057,7 +5162,7 @@ msgstr ":class:`SMALL_RECT`"
 
 #: ../../library/ctypes.rst:3263
 msgid ":class:`ULARGE_INTEGER`"
-msgstr ""
+msgstr ":class:`ULARGE_INTEGER`"
 
 #: ../../library/ctypes.rst:3266
 msgid ":class:`ULONG`"
@@ -5073,11 +5178,11 @@ msgstr ":class:`WCHAR`"
 
 #: ../../library/ctypes.rst:3276
 msgid ":class:`WIN32_FIND_DATAA`"
-msgstr ""
+msgstr ":class:`WIN32_FIND_DATAA`"
 
 #: ../../library/ctypes.rst:3280
 msgid ":class:`WIN32_FIND_DATAW`"
-msgstr ""
+msgstr ":class:`WIN32_FIND_DATAW`"
 
 #: ../../library/ctypes.rst:3284
 msgid ":class:`WORD`"
@@ -5092,6 +5197,8 @@ msgid ""
 "The value ``260``, used as the size of the file-name arrays in "
 ":class:`WIN32_FIND_DATAA` and :class:`WIN32_FIND_DATAW`."
 msgstr ""
+"值 ``260``\\ ，用作 :class:`WIN32_FIND_DATAA` 和 :class:`WIN32_FIND_DATAW` "
+"中檔名陣列的大小。"
 
 #: ../../library/ctypes.rst:3297
 msgid ""
@@ -5099,6 +5206,8 @@ msgid ""
 "and *blue* arguments are integers from ``0`` to ``255``, specifying the "
 "intensity of each color component::"
 msgstr ""
+"以 Python 整數回傳一個 :class:`COLORREF` 值。*red* 、*green* 和 *blue* 引數為 ``0`` 到 "
+"``255`` 的整數，分別指定各顏色分量的強度： ::"
 
 #: ../../library/ctypes.rst:3301
 msgid ""
@@ -5106,6 +5215,9 @@ msgid ""
 ">>> hex(RGB(255, 128, 0))\n"
 "'0x80ff'"
 msgstr ""
+">>> from ctypes.wintypes import RGB\n"
+">>> hex(RGB(255, 128, 0))\n"
+"'0x80ff'"
 
 #: ../../library/ctypes.rst:3312
 msgid "Structured data types"
@@ -5154,6 +5266,8 @@ msgid ""
 ":mod:`!ctypes` will create :term:`descriptor`\\s which allow reading and "
 "writing the fields by direct attribute accesses."
 msgstr ""
+"具體的結構和聯合型別必須透過繼承這些型別之一來建立，並且至少要定義一個 :attr:`_fields_` 類別變數。:mod:`!ctypes` "
+"會建立\\ :term:`描述器 <descriptor>`\\ ，讓你可以透過直接存取屬性來讀寫欄位。"
 
 #: ../../library/ctypes.rst:3359
 msgid ""
@@ -5211,6 +5325,9 @@ msgid ""
 "use, the structure or union will have no own fields, as if :attr:`!_fields_`"
 " was empty."
 msgstr ""
+"此外，:attr:`!_fields_` 類別變數必須在第一次使用該結構或聯合型別之前定義，例如在建立實例或子類別時。之後再對 "
+":attr:`!_fields_` 賦值會引發 :exc:`AttributeError`\\ 。如果在此類使用之前尚未設定 "
+":attr:`!_fields_`\\ ，則該結構或聯合將不會有自己的欄位，如同 :attr:`!_fields_` 為空一樣。"
 
 #: ../../library/ctypes.rst:3391
 msgid ""
@@ -5538,6 +5655,8 @@ msgid ""
 "right <shifting>` by :attr:`!bit_offset` and take the :attr:`!bit_size` "
 "least significant bits."
 msgstr ""
+"要取得欄位的值，請將儲存單元讀取為整數，\\ :ref:`右移 <shifting>` :attr:`!bit_offset` 位，然後取出最低的 "
+":attr:`!bit_size` 個位元。"
 
 #: ../../library/ctypes.rst:3604
 msgid ""

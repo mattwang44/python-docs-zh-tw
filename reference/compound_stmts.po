@@ -1913,7 +1913,7 @@ msgstr ""
 msgid ""
 "There may be one or more base classes; see :ref:`multiple-inheritance` below"
 " for more information."
-msgstr ""
+msgstr "可以有一個或多個基底類別；更多資訊請參閱下方的\\ :ref:`multiple-inheritance`\\ 。"
 
 #: ../../reference/compound_stmts.rst:1438
 msgid ""
@@ -2029,6 +2029,8 @@ msgid ""
 "definition by listing them in parentheses after the class name, separated by"
 " commas. For example, the following class definition:"
 msgstr ""
+"Python 類別可以有多個基底類別，這種技術稱為\\ *多重繼承* (multiple "
+"inheritance)。基底類別在類別定義中指定，方法是在類別名稱後的括號中列出它們，並以逗號分隔。例如，下列類別定義："
 
 #: ../../reference/compound_stmts.rst:1517
 msgid ""
@@ -2042,7 +2044,7 @@ msgstr ""
 
 #: ../../reference/compound_stmts.rst:1523
 msgid "defines a class ``C`` that inherits from classes ``A`` and ``B``."
-msgstr ""
+msgstr "定義了一個繼承自類別 ``A`` 和 ``B`` 的類別 ``C``\\ 。"
 
 #: ../../reference/compound_stmts.rst:1525
 msgid ""
@@ -2051,6 +2053,8 @@ msgid ""
 ":ref:`python_2.3_mro` for a description of how Python determines the MRO for"
 " a class."
 msgstr ""
+":term:`方法解析順序 <method resolution order>` (MRO) 是在類別上查找屬性時搜尋基底類別的順序。關於 Python "
+"如何決定類別的 MRO，請參閱\\ :ref:`python_2.3_mro`\\ 。"
 
 #: ../../reference/compound_stmts.rst:1529
 msgid ""
@@ -2060,12 +2064,14 @@ msgid ""
 "metaclass can be determined, or if there is an instance layout conflict. "
 "We'll discuss each of these in turn."
 msgstr ""
+"多重繼承並非總是被允許。如果某個基底不允許被子類別化、無法建立一致的 "
+"MRO、無法決定有效的元類別，或是存在實例佈局衝突，那麼嘗試定義具有多重繼承的類別將會引發錯誤。我們將依序討論這些情況。"
 
 #: ../../reference/compound_stmts.rst:1534
 msgid ""
 "First, all base classes must allow subclassing. While most classes allow "
 "subclassing, some built-in classes do not, such as :class:`bool`:"
-msgstr ""
+msgstr "首先，所有基底類別都必須允許子類別化。雖然大多數類別都允許子類別化，但某些內建類別不允許，例如 :class:`bool`\\ ："
 
 #: ../../reference/compound_stmts.rst:1537
 msgid ""
@@ -2089,6 +2095,8 @@ msgid ""
 "is impossible to resolve a consistent MRO that satisfies these rules from "
 "the list of bases provided:"
 msgstr ""
+"在類別解析後的 MRO 中，類別的基底會依照它們在類別基底串列中指定的順序出現。此外，MRO "
+"總是會將子類別列在其所有基底之前。如果無法從所提供的基底串列解析出滿足這些規則的一致 MRO，類別定義將會失敗："
 
 #: ../../reference/compound_stmts.rst:1550
 msgid ""
@@ -2113,6 +2121,9 @@ msgid ""
 "because it is a parent of ``Child``. This is a contradiction, so the class "
 "cannot be defined."
 msgstr ""
+"在 ``Grandchild`` 的 MRO 中，``Base`` 必須出現在 ``Child`` "
+"之前，因為它在基底類別串列中排在第一個；但它也必須出現在 ``Child`` 之後，因為它是 ``Child`` "
+"的父類別。這是矛盾的，因此無法定義該類別。"
 
 #: ../../reference/compound_stmts.rst:1563
 msgid ""
@@ -2123,6 +2134,9 @@ msgid ""
 "exists among the candidates, the class cannot be created, as explained in "
 ":ref:`metaclass-determination`."
 msgstr ""
+"如果某些基底具有自訂的\\ :term:`元類別 <metaclass>`\\ "
+"，則產生的類別之元類別，會從各基底的元類別以及子類別明確指定的元類別中選出。它必須是所有其他候選元類別的子類別。若候選者中不存在這樣的元類別，則無法建立該類別，如\\"
+" :ref:`metaclass-determination`\\ 中所述。"
 
 #: ../../reference/compound_stmts.rst:1569
 msgid ""
@@ -2130,6 +2144,8 @@ msgid ""
 "that it must be possible to compute a *solid base* for the class. Exactly "
 "which classes are solid bases depends on the Python implementation."
 msgstr ""
+"最後，各基底的實例佈局必須相容。這表示必須能夠為該類別計算出一個\\ *固實基底* (solid base)。哪些類別確切屬於固實基底，取決於 "
+"Python 的實作。"
 
 #: ../../reference/compound_stmts.rst:1575
 msgid ""
@@ -2140,6 +2156,9 @@ msgid ""
 "classes. Generally, a C class is a solid base if its underlying struct is "
 "different in size from its base class."
 msgstr ""
+"在 CPython 中，如果一個類別有非空的 :attr:`~object.__slots__` 定義，它就是固實基底。許多（但非全部）以 C "
+"定義的類別也是固實基底，包括大多數內建類別（例如 :class:`int` 或 :class:`BaseException`\\ ），但不包括大多數具體的"
+" :class:`Exception` 類別。一般而言，若 C 類別的底層結構與其基底類別的大小不同，它就是固實基底。"
 
 #: ../../reference/compound_stmts.rst:1582
 msgid ""
@@ -2151,10 +2170,12 @@ msgid ""
 "that is a subclass of all others, then that class is the solid base. "
 "Otherwise, class creation fails."
 msgstr ""
+"每個類別都有一個固實基底。基底類別 :class:`object` "
+"的固實基底就是它自己。如果只有單一基底，當該基底是固實基底時，子類別的固實基底就是該類別，否則就是該基底類別的固實基底。如果有多個基底，我們會先找出每個基底類別的固實基底，產生候選固實基底的串列。若其中有唯一一個固實基底是所有其他候選者的子類別，則該類別就是固實基底。否則，類別建立會失敗。"
 
 #: ../../reference/compound_stmts.rst:1589
 msgid "Example:"
-msgstr ""
+msgstr "範例："
 
 #: ../../reference/compound_stmts.rst:1591
 msgid ""

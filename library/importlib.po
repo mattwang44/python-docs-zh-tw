@@ -252,6 +252,8 @@ msgid ""
 "raise :exc:`ImportError` or an appropriate subclass "
 "like :exc:`ModuleNotFoundError`."
 msgstr ""
+"若無法引入模組，:func:`import_module` 會引發 :exc:`ImportError` 或適當的子類別，例如 "
+":exc:`ModuleNotFoundError`\\ 。"
 
 #: ../../library/importlib.rst:128
 msgid "Parent packages are automatically imported."
@@ -460,20 +462,22 @@ msgid ""
 "module spec. If *parent* is *None*, :meth:`MetaPathFinder.discover` will "
 "search for top-level modules."
 msgstr ""
+"一個可選方法，以給定的 *parent* 模組規格搜尋可能的規格。若 *parent* 為 *None* "
+"，:meth:`MetaPathFinder.discover` 會搜尋頂層模組。"
 
 #: ../../library/importlib.rst:281 ../../library/importlib.rst:335
 msgid "Returns an iterable of possible specs."
-msgstr ""
+msgstr "回傳可能規格所組成的可疊代物件。"
 
 #: ../../library/importlib.rst:283 ../../library/importlib.rst:337
 msgid "Raises :exc:`ValueError` if *parent* is not a package module."
-msgstr ""
+msgstr "若 *parent* 不是套件模組，則引發 :exc:`ValueError`\\ 。"
 
 #: ../../library/importlib.rst:286 ../../library/importlib.rst:340
 msgid ""
 "This method can potentially yield a very large number of objects, and it may "
 "carry out IO operations when computing these values."
-msgstr ""
+msgstr "此方法可能會產生 (yield) 非常大量的物件，且在計算這些值時可能會執行 IO 操作。"
 
 #: ../../library/importlib.rst:289 ../../library/importlib.rst:343
 msgid ""
@@ -483,6 +487,9 @@ msgid ""
 "a :class:`list` or other :class:`collection <collections.abc.Collection>` "
 "type."
 msgstr ""
+"因此，一般會希望在需要時才即時計算結果值。也因如此，回傳的物件只保證是一個\\ :class:`可疊代物件 "
+"<collections.abc.Iterable>`\\ ，而非 :class:`list` 或其他\\ :class:`集合 "
+"<collections.abc.Collection>`\\ 型別。"
 
 #: ../../library/importlib.rst:300
 msgid ""
@@ -517,6 +524,8 @@ msgid ""
 "module spec. If *parent* is *None*, :meth:`PathEntryFinder.discover` will "
 "search for top-level modules."
 msgstr ""
+"一個可選方法，以給定的 *parent* 模組規格搜尋可能的規格。若 *parent* 為 *None* "
+"，:meth:`PathEntryFinder.discover` 會搜尋頂層模組。"
 
 #: ../../library/importlib.rst:354
 msgid ""
@@ -539,7 +548,7 @@ msgstr ""
 #: ../../library/importlib.rst:571 ../../library/importlib.rst:886
 #: ../../library/importlib.rst:922
 msgid "Removed the ``load_module()`` method."
-msgstr ""
+msgstr "移除 ``load_module()`` 方法。"
 
 #: ../../library/importlib.rst:369
 msgid ""
@@ -663,7 +672,7 @@ msgstr ""
 msgid ""
 "The optional argument *fullname* specifies the module name. It is needed to "
 "unambiguous :ref:`filter <warning-filter>` syntax warnings by module name."
-msgstr ""
+msgstr "可選引數 *fullname* 指定模組名稱。這是為了能依模組名稱明確地\\ :ref:`過濾 <warning-filter>`\\ 語法警告。"
 
 #: ../../library/importlib.rst:483
 msgid "Made the method static."
@@ -671,7 +680,7 @@ msgstr ""
 
 #: ../../library/importlib.rst:486
 msgid "Added the *fullname* parameter."
-msgstr ""
+msgstr "新增 *fullname* 參數。"
 
 #: ../../library/importlib.rst:492
 msgid "Implementation of :meth:`Loader.exec_module`."
@@ -1052,21 +1061,21 @@ msgstr ""
 #: ../../library/importlib.rst:850
 msgid ""
 "Represents a :term:`namespace package`'s path (:attr:`module.__path__`)."
-msgstr ""
+msgstr "代表一個\\ :term:`命名空間套件 <namespace package>`\\ 的路徑（:attr:`module.__path__`\\ ）。"
 
 #: ../../library/importlib.rst:852
 msgid ""
 "When its ``__path__`` value is accessed it will be recomputed if necessary. "
 "This keeps it in-sync with the global state (:attr:`sys.modules`)."
-msgstr ""
+msgstr "存取其 ``__path__`` 值時，會在必要時重新計算，以與全域狀態（:attr:`sys.modules`\\ ）保持同步。"
 
 #: ../../library/importlib.rst:855
 msgid "The *name* argument is the name of the namespace module."
-msgstr ""
+msgstr "*name* 引數是命名空間模組的名稱。"
 
 #: ../../library/importlib.rst:857
 msgid "The *path* argument is the initial path value."
-msgstr ""
+msgstr "*path* 引數是初始路徑值。"
 
 #: ../../library/importlib.rst:859
 msgid ""
@@ -1074,28 +1083,32 @@ msgid ""
 "The callable has the same signature "
 "as :meth:`importlib.abc.MetaPathFinder.find_spec`."
 msgstr ""
+"*path_finder* 引數是用於重新計算路徑值的可呼叫物件。該可呼叫物件的簽名與 "
+":meth:`importlib.abc.MetaPathFinder.find_spec` 相同。"
 
 #: ../../library/importlib.rst:862
 msgid ""
 "When the parent's :attr:`module.__path__` attribute is updated, the path "
 "value is recomputed."
-msgstr ""
+msgstr "當父模組的 :attr:`module.__path__` 屬性更新時，路徑值會被重新計算。"
 
 #: ../../library/importlib.rst:865
 msgid ""
 "If the parent module is missing from :data:`sys.modules`, "
 "then :exc:`ModuleNotFoundError` will be raised."
-msgstr ""
+msgstr "若父模組不在 :data:`sys.modules` 中，則會引發 :exc:`ModuleNotFoundError`\\ 。"
 
 #: ../../library/importlib.rst:868
 msgid "For top-level modules, the parent module's path is :data:`sys.path`."
-msgstr ""
+msgstr "對於頂層模組，父模組的路徑為 :data:`sys.path`\\ 。"
 
 #: ../../library/importlib.rst:872
 msgid ""
 ":meth:`PathFinder.invalidate_caches` invalidates :class:`NamespacePath`, "
 "forcing the path value to be recomputed next time it is accessed."
 msgstr ""
+":meth:`PathFinder.invalidate_caches` 會使 :class:`NamespacePath` "
+"失效，強制在下次存取時重新計算路徑值。"
 
 #: ../../library/importlib.rst:880
 msgid ""
@@ -1302,6 +1315,8 @@ msgid ""
 "should always set this attribute but it may be ``None`` for modules that do "
 "not need compiled code stored."
 msgstr ""
+"模組程式碼編譯後版本的檔案名稱。\\ :term:`尋檢器 <finder>`\\ 應總是設定此屬性，但對於不需要儲存編譯後程式碼的模組，其值可能為 "
+"``None``\\ 。"
 
 #: ../../library/importlib.rst:1083
 msgid ""
@@ -1446,7 +1461,7 @@ msgstr "接受一個 :term:`path-like object`。"
 
 #: ../../library/importlib.rst:1207
 msgid "The *debug_override* parameter was removed."
-msgstr ""
+msgstr "已移除 *debug_override* 參數。"
 
 #: ../../library/importlib.rst:1213
 msgid ""
@@ -1766,6 +1781,8 @@ msgid ""
 "imports>`. Python delays the module search and execution until the first use "
 "of the imported name."
 msgstr ""
+"使用 :keyword:`lazy` 關鍵字來進行明確的\\ :ref:`惰性引入 <lazy-imports>`\\ 。Python "
+"會將模組的搜尋與執行延遲到首次使用被引入的名稱時。"
 
 #: ../../library/importlib.rst:1474
 msgid ""
@@ -1773,6 +1790,8 @@ msgid ""
 "immediately and delays only module execution. It creates a module object "
 "in :data:`sys.modules` before execution::"
 msgstr ""
+"下方的 :class:`importlib.util.LazyLoader` 範例會立即搜尋模組，只延遲模組的執行。它會在執行前於 "
+":data:`sys.modules` 中建立模組物件： ::"
 
 #: ../../library/importlib.rst:1478
 msgid ""

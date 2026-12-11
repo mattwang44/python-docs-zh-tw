@@ -1134,7 +1134,7 @@ msgstr "和 ``\\z`` 相同。為了與舊版的 Python 相容而保留。"
 
 #: ../../library/re.rst:853
 msgid "Standard escapes"
-msgstr ""
+msgstr "標準跳脫序列"
 
 #: ../../library/re.rst:855
 msgid ""
@@ -1530,6 +1530,7 @@ msgid ""
 ":func:`~re.match`.  Use that name when you need to retain compatibility with"
 " older Python versions."
 msgstr ""
+"此函式現在有兩個名稱，而長久以來它一直以 :func:`~re.match` 為人所知。當你需要保持與較舊 Python 版本的相容性時，請使用該名稱。"
 
 #: ../../library/re.rst:1129
 msgid ""
@@ -1540,6 +1541,10 @@ msgid ""
 "to the behavior of what Python has always called :func:`~re.search`. See "
 ":ref:`prefixmatch-vs-match`."
 msgstr ""
+":func:`~re.match` 已被\\ :term:`軟性棄用 <soft deprecated>`\\ ，改用此 API 的另一個名稱 "
+":func:`~re.prefixmatch`\\ ，因為後者的描述更為明確。請使用它來更清楚地表達意圖。在其他語言與正規表示式實作中，慣例上會用 "
+"*match* 一詞來指稱 Python 一直稱為 :func:`~re.search` 的行為。請參閱 :ref:`prefixmatch-vs-"
+"match`\\ 。"
 
 #: ../../library/re.rst:1141
 msgid ""
@@ -2041,6 +2046,8 @@ msgid ""
 ":meth:`~Pattern.match`.  Use that name when you need to retain compatibility"
 " with older Python versions."
 msgstr ""
+"此方法現在有兩個名稱，而長久以來它一直以 :meth:`~Pattern.match` 為人所知。當你需要保持與較舊 Python "
+"版本的相容性時，請使用該名稱。"
 
 #: ../../library/re.rst:1491
 msgid ""
@@ -2051,6 +2058,10 @@ msgid ""
 "to refer to the behavior of what Python has always called "
 ":meth:`~Pattern.search`. See :ref:`prefixmatch-vs-match`."
 msgstr ""
+":meth:`~Pattern.match` 已被\\ :term:`軟性棄用 <soft deprecated>`\\ ，改用此 API 的另一個名稱 "
+":meth:`~Pattern.prefixmatch`\\ "
+"，因為後者的描述更為明確。請使用它來更清楚地表達意圖。在其他語言與正規表示式實作中，慣例上會用 *match* 一詞來指稱 Python 一直稱為 "
+":meth:`~Pattern.search` 的行為。請參閱 :ref:`prefixmatch-vs-match`\\ 。"
 
 #: ../../library/re.rst:1503
 msgid ""
@@ -2139,7 +2150,7 @@ msgstr ""
 
 #: ../../library/re.rst:1580
 msgid "Match objects"
-msgstr ""
+msgstr "Match 物件"
 
 #: ../../library/re.rst:1582
 msgid ""
@@ -2475,7 +2486,7 @@ msgstr "正規表示式範例"
 
 #: ../../library/re.rst:1806
 msgid "Checking for a pair"
-msgstr ""
+msgstr "檢查對子"
 
 #: ../../library/re.rst:1808
 msgid ""
@@ -2675,7 +2686,7 @@ msgstr "``[-+]?(0[xX])?[\\dA-Fa-f]+``"
 
 #: ../../library/re.rst:1891
 msgid "To extract the filename and numbers from a string like:"
-msgstr ""
+msgstr "要從像這樣的字串中擷取檔名與數字："
 
 #: ../../library/re.rst:1893
 msgid "/usr/sbin/sendmail - 0 errors, 4 warnings"
@@ -2683,7 +2694,7 @@ msgstr "/usr/sbin/sendmail - 0 errors, 4 warnings"
 
 #: ../../library/re.rst:1897
 msgid "you would use a :c:func:`!scanf` format like:"
-msgstr ""
+msgstr "你會使用像這樣的 :c:func:`!scanf` 格式："
 
 #: ../../library/re.rst:1899
 msgid "%s - %d errors, %d warnings"
@@ -2784,7 +2795,7 @@ msgstr "prefixmatch() vs. match()"
 msgid ""
 "Why is the :func:`~re.match` function and method discouraged in favor of the"
 " longer :func:`~re.prefixmatch` spelling?"
-msgstr ""
+msgstr "為什麼不建議使用 :func:`~re.match` 函式和方法，而建議使用較長的 :func:`~re.prefixmatch` 寫法？"
 
 #: ../../library/re.rst:1955
 msgid ""
@@ -2796,6 +2807,9 @@ msgid ""
 "not familiar with the Python API's divergence from what otherwise become the"
 " industry norm."
 msgstr ""
+"自從正規表示式被加入 Python 之後，許多其他語言也陸續有了支援正規表示式的函式庫。然而在其中最流行的那些語言裡，API 中的 *match* "
+"一詞指的是 Python 中由 :func:`~re.search` 提供的不錨定行為。因此，對於習慣其他語言、且不熟悉 Python API "
+"與現今業界慣例有所不同的人而言，在閱讀或撰寫程式碼時，單純的 *match* 一詞可能會造成混淆。"
 
 #: ../../library/re.rst:1963
 msgid ""
@@ -2805,6 +2819,9 @@ msgid ""
 " a seed of doubt about the intended behavior to anyone not already familiar "
 "with this old Python gotcha."
 msgstr ""
+"引用 Python 之禪 (``python3 -m this``) 中的一句話：*\"Explicit is better than "
+"implicit\"* （明確優於隱晦）。任何人看到 :func:`!prefixmatch` 這個名稱，大概都能理解其預期的語意。而對於尚未熟悉這個 "
+"Python 老陷阱的人來說，看到 :func:`!match` 時仍會對其預期行為存有一絲疑慮。"
 
 #: ../../library/re.rst:1969
 msgid ""
@@ -2813,6 +2830,9 @@ msgid ""
 "supporting older versions of Python should continue to use :func:`!match`, "
 "while new code should prefer :func:`!prefixmatch`."
 msgstr ""
+"我們\\ **不**\\ 打算移除較舊的 :func:`!match` 名稱，因為它已在程式碼中使用超過 30 年。它已被\\ :term:`軟性棄用 "
+"<soft deprecated>`\\ ：需要支援較舊 Python 版本的程式碼應繼續使用 :func:`!match`\\ "
+"，而新的程式碼則應優先使用 :func:`!prefixmatch`\\ 。"
 
 #: ../../library/re.rst:1975
 msgid ":func:`!prefixmatch`"
@@ -2824,7 +2844,7 @@ msgstr ":func:`!match`"
 
 #: ../../library/re.rst:1982
 msgid "Making a phonebook"
-msgstr ""
+msgstr "製作電話簿"
 
 #: ../../library/re.rst:1984
 msgid ""
@@ -2924,7 +2944,7 @@ msgstr ""
 
 #: ../../library/re.rst:2043
 msgid "Text munging"
-msgstr ""
+msgstr "文字處理"
 
 #: ../../library/re.rst:2045
 msgid ""
@@ -2960,7 +2980,7 @@ msgstr ""
 
 #: ../../library/re.rst:2063
 msgid "Finding all adverbs"
-msgstr ""
+msgstr "尋找所有副詞"
 
 #: ../../library/re.rst:2065
 msgid ""
@@ -2982,7 +3002,7 @@ msgstr ""
 
 #: ../../library/re.rst:2076
 msgid "Finding all adverbs and their positions"
-msgstr ""
+msgstr "尋找所有副詞及其位置"
 
 #: ../../library/re.rst:2078
 msgid ""
@@ -3009,7 +3029,7 @@ msgstr ""
 
 #: ../../library/re.rst:2092
 msgid "Raw string notation"
-msgstr ""
+msgstr "原始字串表示法"
 
 #: ../../library/re.rst:2094
 msgid ""
@@ -3053,7 +3073,7 @@ msgstr ""
 
 #: ../../library/re.rst:2116
 msgid "Writing a tokenizer"
-msgstr ""
+msgstr "撰寫一個 tokenizer（分詞器）"
 
 #: ../../library/re.rst:2118
 msgid ""

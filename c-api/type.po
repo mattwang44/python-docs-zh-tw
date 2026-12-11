@@ -129,7 +129,7 @@ msgstr ""
 
 #: ../../c-api/type.rst:113
 msgid "The callback is also invoked when a watched heap type is deallocated."
-msgstr ""
+msgstr "當被監看的堆積型別被釋放時，也會叫用回呼。"
 
 #: ../../c-api/type.rst:115
 msgid ""
@@ -140,7 +140,7 @@ msgstr ""
 #: ../../c-api/type.rst:120
 msgid ""
 "The callback is now also invoked when a watched heap type is deallocated."
-msgstr ""
+msgstr "現在當被監看的堆積型別被釋放時，也會叫用回呼。"
 
 #: ../../c-api/type.rst:126
 msgid ""
@@ -179,11 +179,13 @@ msgid ""
 "new strong references to the type, as this would resurrect the object and "
 "prevent its deallocation."
 msgstr ""
+"回呼可能會在型別釋放期間被呼叫。在這種情況下，型別物件會暫時復活（其參照計數至少為 "
+"1），且其所有屬性仍然有效。然而，回呼不應儲存對該型別的新強參照，因為這會使物件復活並阻止其被釋放。"
 
 #: ../../c-api/type.rst:154
 msgid ""
 "The callback may now be called during deallocation of a watched heap type."
-msgstr ""
+msgstr "現在回呼可能會在被監看的堆積型別釋放期間被呼叫。"
 
 #: ../../c-api/type.rst:160
 msgid ""
@@ -349,6 +351,10 @@ msgid ""
 "defines the method. See :c:func:`PyType_GetModuleByToken` for cases when "
 ":c:type:`!PyCMethod` cannot be used."
 msgstr ""
+"此函式通常用於取得定義某個方法的模組。請注意，在這樣的方法中，``PyType_GetModule(Py_TYPE(self))`` "
+"可能不會回傳預期的結果。``Py_TYPE(self)`` 可能是預期類別的\\ *子類別* "
+"，而子類別不一定與其父類別定義在同一個模組中。要取得定義該方法的類別，請參閱 :c:type:`PyCMethod`\\ 。對於無法使用 "
+":c:type:`!PyCMethod` 的情況，請參閱 :c:func:`PyType_GetModuleByToken`\\ 。"
 
 #: ../../c-api/type.rst:312
 msgid ""
@@ -367,7 +373,7 @@ msgstr ""
 msgid ""
 "Find the first superclass whose module has the given :ref:`module token "
 "<ext-module-token>`, and return that module."
-msgstr ""
+msgstr "找出第一個其模組具有給定\\ :ref:`模組 token <ext-module-token>` 的父類別，並回傳該模組。"
 
 #: ../../c-api/type.rst:330
 msgid ""
@@ -389,6 +395,8 @@ msgid ""
 ":c:type:`PyModuleDef` *def*, or whose :ref:`module token <ext-module-token>`"
 " is equal to *def*, and return that module."
 msgstr ""
+"找出第一個其模組是從給定的 :c:type:`PyModuleDef` *def* 建立、或其\\ :ref:`模組 token <ext-module-"
+"token>` 等於 *def* 的父類別，並回傳該模組。"
 
 #: ../../c-api/type.rst:347
 msgid ""
@@ -396,21 +404,25 @@ msgid ""
 "token set to the :c:type:`PyModuleDef`'s address. In other words, this "
 "function is equivalent to :c:func:`PyType_GetModuleByToken`, except that it:"
 msgstr ""
+"請注意，從 :c:type:`PyModuleDef` 建立的模組，其 token 一律設為該 :c:type:`PyModuleDef` "
+"的位址。換句話說，此函式等同於 :c:func:`PyType_GetModuleByToken`\\ ，差別只在於它："
 
 #: ../../c-api/type.rst:352
 msgid "returns a borrowed reference, and"
-msgstr ""
+msgstr "回傳借用參照，以及"
 
 #: ../../c-api/type.rst:353
 msgid ""
 "has a non-``void*`` argument type (which is a cosmetic difference in C)."
-msgstr ""
+msgstr "具有非 ``void*`` 的引數型別（這在 C 中只是表面上的差異）。"
 
 #: ../../c-api/type.rst:364
 msgid ""
 "Find the first superclass in *type*'s :term:`method resolution order` whose "
 ":c:macro:`Py_tp_token` token is equal to *tp_token*."
 msgstr ""
+"在 *type* 的\\ :term:`方法解析順序 <method resolution order>`\\ 中，找出第一個其 "
+":c:macro:`Py_tp_token` token 等於 *tp_token* 的父類別。"
 
 #: ../../c-api/type.rst:367
 msgid ""
@@ -469,7 +481,7 @@ msgstr ""
 #: ../../c-api/type.rst:406
 msgid ""
 "The following function is used to create :ref:`heap types <heap-types>`:"
-msgstr ""
+msgstr "以下函式用於建立\\ :ref:`堆積型別 <heap-types>`\\ ："
 
 #: ../../c-api/type.rst:410
 msgid ""
@@ -477,6 +489,8 @@ msgid ""
 "array. See :ref:`capi-slots` for general information on slots, and "
 ":ref:`pyslot_type_slot_ids` for slots specific to type creation."
 msgstr ""
+"從 :c:type:`!PySlot` 陣列建立並回傳一個\\ :ref:`堆積型別 <heap-types>`\\ 。關於插槽的一般資訊請參閱 "
+":ref:`capi-slots`\\ ，關於建立型別專用的插槽請參閱 :ref:`pyslot_type_slot_ids`\\ 。"
 
 #: ../../c-api/type.rst:415 ../../c-api/type.rst:819
 msgid "This function calls :c:func:`PyType_Ready` on the new type."
@@ -519,6 +533,9 @@ msgid ""
 ":c:macro:`Py_slot_subslots` to refer to an array of static slots. For "
 "example::"
 msgstr ""
+"插槽通常定義為全域的靜態常數陣列。然而，有時插槽的值在編譯期並非靜態已知。例如，像 :c:data:`Py_tp_bases`\\ "
+"、:c:data:`Py_tp_metaclass` 和 :c:data:`Py_tp_module` 這類插槽需要存活的 Python "
+"物件。在這種情況下，建議將這類插槽放在堆疊上，並使用 :c:macro:`Py_slot_subslots` 參照一個靜態插槽陣列。例如： ::"
 
 #: ../../c-api/type.rst:438
 msgid ""
@@ -562,6 +579,8 @@ msgid ""
 " initialize a type, but you may wish to prevent users from changing the type"
 " after the initialization is done:"
 msgstr ""
+"沒有 :c:macro:`Py_TPFLAGS_IMMUTABLETYPE` 旗標而建立的堆積型別是可以被修改的，例如在其上設定屬性，就像在 Python"
+" 程式碼中定義的類別一樣。有時這類修改是完整初始化型別所必需的，但你可能希望在初始化完成後防止使用者變更該型別："
 
 #: ../../c-api/type.rst:463
 msgid ""
@@ -585,7 +604,7 @@ msgstr ""
 
 #: ../../c-api/type.rst:479
 msgid "Type slot IDs"
-msgstr ""
+msgstr "型別插槽 ID"
 
 #: ../../c-api/type.rst:481
 msgid ""
@@ -594,6 +613,9 @@ msgid ""
 ":c:type:`PySequenceMethods`, :c:type:`PyMappingMethods` and "
 ":c:type:`PyAsyncMethods` with an added ``Py_`` prefix. For example, use:"
 msgstr ""
+"大多數型別插槽 ID 的命名方式與 :c:type:`PyTypeObject`\\ 、:c:type:`PyNumberMethods`\\ "
+"、:c:type:`PySequenceMethods`\\ 、:c:type:`PyMappingMethods` 和 "
+":c:type:`PyAsyncMethods` 結構的欄位名稱相同，只是加上了 ``Py_`` 前綴。例如，使用："
 
 #: ../../c-api/type.rst:487
 msgid ":c:data:`Py_tp_dealloc` to set :c:member:`PyTypeObject.tp_dealloc`"
@@ -610,7 +632,7 @@ msgstr ":c:data:`Py_sq_length` 以設定 :c:member:`PySequenceMethods.sq_length`
 #: ../../c-api/type.rst:491
 msgid ""
 "The following slots need additional considerations when specified as slots:"
-msgstr ""
+msgstr "以下插槽在以插槽形式指定時需要額外注意："
 
 #: ../../c-api/type.rst:493
 msgid ":c:data:`Py_tp_name`"
@@ -618,7 +640,7 @@ msgstr ":c:data:`Py_tp_name`"
 
 #: ../../c-api/type.rst:494
 msgid ":c:data:`Py_tp_basicsize` and :c:data:`Py_tp_extra_basicsize`"
-msgstr ""
+msgstr ":c:data:`Py_tp_basicsize` 和 :c:data:`Py_tp_extra_basicsize`"
 
 #: ../../c-api/type.rst:495
 msgid ":c:data:`Py_tp_itemsize`"
@@ -632,7 +654,7 @@ msgstr ":c:data:`Py_tp_flags`"
 msgid ""
 "Additional slots do not directly correspond to a :c:type:`!PyTypeObject` "
 "struct field:"
-msgstr ""
+msgstr "額外的插槽，並不直接對應到 :c:type:`!PyTypeObject` 結構的欄位："
 
 #: ../../c-api/type.rst:501
 msgid ":c:data:`Py_tp_token`"
@@ -702,10 +724,12 @@ msgid ""
 "may be set either to a type or a tuple of types. If both are specified, the "
 "value of :c:data:`Py_tp_bases` is used."
 msgstr ""
+":c:data:`Py_tp_base` 插槽等同於 :c:data:`Py_tp_bases`\\ ；兩者都可以設為一個型別或一個型別的 "
+"tuple。如果兩者都有指定，則使用 :c:data:`Py_tp_bases` 的值。"
 
 #: ../../c-api/type.rst:534
 msgid "Slot values may not be ``NULL``, except for the following:"
-msgstr ""
+msgstr "插槽的值不得為 ``NULL``\\ ，但以下情況除外："
 
 #: ../../c-api/type.rst:536
 msgid ":c:data:`Py_tp_doc`"
@@ -740,29 +764,34 @@ msgid ""
 " equivalent to the :c:data:`Py_tp_base` slot. Previously, a tuple of types "
 "was required."
 msgstr ""
+":c:data:`Py_tp_bases` 插槽可以設為單一型別物件，使其等同於 :c:data:`Py_tp_base` 插槽。以前需要的是型別的 "
+"tuple。"
 
 #: ../../c-api/type.rst:558
 msgid ""
 "The following slots correspond to fields in the underlying type structure, "
 "but need extra remarks for use as slots:"
-msgstr ""
+msgstr "以下插槽對應到底層型別結構中的欄位，但作為插槽使用時需要額外說明："
 
 #: ../../c-api/type.rst:563
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for the name of the type, used to set "
 ":c:member:`PyTypeObject.tp_name`."
 msgstr ""
+"型別名稱的 :c:member:`插槽 ID <PySlot.sl_id>`\\ ，用於設定 "
+":c:member:`PyTypeObject.tp_name`\\ 。"
 
 #: ../../c-api/type.rst:566
 msgid ""
 "This slot (or :c:member:`PyType_Spec.name`) is required to create a type."
-msgstr ""
+msgstr "建立型別時必須提供此插槽（或 :c:member:`PyType_Spec.name`\\ ）。"
 
 #: ../../c-api/type.rst:568
 msgid ""
 "This may not be used in :c:member:`PyType_Spec.slots`. Use "
 ":c:member:`PyType_Spec.name` instead."
 msgstr ""
+"不得在 :c:member:`PyType_Spec.slots` 中使用此插槽。請改用 :c:member:`PyType_Spec.name`\\ 。"
 
 #: ../../c-api/type.rst:573
 msgid ""
@@ -770,22 +799,27 @@ msgid ""
 " the beginning of the slots array, so that if processing of a later slots "
 "fails, error messages can include the name."
 msgstr ""
+"CPython 會依序處理插槽。建議將 ``Py_tp_name`` 放在插槽陣列的開頭，這樣如果後面的插槽處理失敗，錯誤訊息就能包含該名稱。"
 
 #: ../../c-api/type.rst:582
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for the size of the instance in bytes. It"
 " is used to set :c:member:`PyTypeObject.tp_basicsize`."
 msgstr ""
+"實例大小（以位元組為單位）的 :c:member:`插槽 ID <PySlot.sl_id>`\\ 。用於設定 "
+":c:member:`PyTypeObject.tp_basicsize`\\ 。"
 
 #: ../../c-api/type.rst:585 ../../c-api/type.rst:632
 msgid "The value must be positive."
-msgstr ""
+msgstr "其值必須為正數。"
 
 #: ../../c-api/type.rst:587
 msgid ""
 "This may not be used in :c:member:`PyType_Spec.slots`. Use "
 ":c:member:`PyType_Spec.basicsize` instead."
 msgstr ""
+"不得在 :c:member:`PyType_Spec.slots` 中使用此插槽。請改用 "
+":c:member:`PyType_Spec.basicsize`\\ 。"
 
 #: ../../c-api/type.rst:590
 msgid ""
@@ -793,6 +827,8 @@ msgid ""
 ":c:member:`PyTypeObject.tp_basicsize` instead if needed, but be aware that a"
 " type's size is often considered an implementation detail."
 msgstr ""
+"此插槽不得與 :c:func:`PyType_GetSlot` 一起使用。如有需要，請改用 "
+":c:member:`PyTypeObject.tp_basicsize`\\ ，但請注意，型別的大小通常被視為實作細節。"
 
 #: ../../c-api/type.rst:598
 msgid ""
@@ -800,6 +836,8 @@ msgid ""
 " much space instances of the class need *in addition* to space needed for "
 "superclasses."
 msgstr ""
+"型別資料大小（以位元組為單位）的 :c:member:`插槽 ID <PySlot.sl_id>`\\ ，也就是該類別的實例在父類別所需空間\\ "
+"*之外*\\ 還需要多少空間。"
 
 #: ../../c-api/type.rst:602
 msgid ""
@@ -807,12 +845,14 @@ msgid ""
 ":c:member:`PyTypeObject.tp_basicsize`. Python will insert padding as needed "
 "to meet :c:member:`!tp_basicsize`'s alignment requirements."
 msgstr ""
+"此值會與父類別的大小一起用來設定 :c:member:`PyTypeObject.tp_basicsize`\\ 。Python "
+"會視需要插入填充位元組，以符合 :c:member:`!tp_basicsize` 的對齊要求。"
 
 #: ../../c-api/type.rst:607
 msgid ""
 "Use :c:func:`PyObject_GetTypeData` to get a pointer to subclass-specific "
 "memory reserved this way."
-msgstr ""
+msgstr "使用 :c:func:`PyObject_GetTypeData` 取得指向以此方式保留之子類別專屬記憶體的指標。"
 
 #: ../../c-api/type.rst:610
 msgid ""
@@ -820,22 +860,27 @@ msgid ""
 "size (that is, size should be inherited), omit the "
 ":c:macro:`!Py_tp_extra_basicsize` slot rather than set it to zero."
 msgstr ""
+"其值必須為正數。若要指定實例不需要額外的大小（也就是大小應被繼承），請省略 :c:macro:`!Py_tp_extra_basicsize` "
+"插槽，而不是將其設為零。"
 
 #: ../../c-api/type.rst:615
 msgid ""
 "Specifying both :c:macro:`Py_tp_basicsize` and "
 ":c:macro:`!Py_tp_extra_basicsize` is an error."
 msgstr ""
+"同時指定 :c:macro:`Py_tp_basicsize` 和 :c:macro:`!Py_tp_extra_basicsize` 是錯誤的。"
 
 #: ../../c-api/type.rst:618 ../../c-api/type.rst:665
 msgid ""
 "This may not be used in :c:member:`PyType_Spec.slots`. Use negative "
 ":c:member:`PyType_Spec.basicsize` instead."
 msgstr ""
+"不得在 :c:member:`PyType_Spec.slots` 中使用此插槽。請改用負的 "
+":c:member:`PyType_Spec.basicsize`\\ 。"
 
 #: ../../c-api/type.rst:621 ../../c-api/type.rst:653
 msgid "This slot may not be used with :c:func:`PyType_GetSlot`."
-msgstr ""
+msgstr "此插槽不得與 :c:func:`PyType_GetSlot` 一起使用。"
 
 #: ../../c-api/type.rst:627
 msgid ""
@@ -844,6 +889,8 @@ msgid ""
 ":c:member:`PyTypeObject.tp_itemsize`. See :c:member:`!tp_itemsize` "
 "documentation for caveats."
 msgstr ""
+"可變大小型別中一個元素大小（以位元組為單位）的 :c:member:`插槽 ID <PySlot.sl_id>`\\ 。用於設定 "
+":c:member:`PyTypeObject.tp_itemsize`\\ 。注意事項請參閱 :c:member:`!tp_itemsize` 的文件。"
 
 #: ../../c-api/type.rst:634
 msgid ""
@@ -853,6 +900,9 @@ msgid ""
 "sized memory used by a subclass. To help prevent mistakes, inheriting "
 "``itemsize`` is only possible in the following situations:"
 msgstr ""
+"如果缺少此插槽，則會繼承 :c:member:`~PyTypeObject.tp_itemsize`\\ "
+"。擴充任意的可變大小類別是危險的，因為有些型別對可變大小的記憶體使用固定的偏移量，而這可能會與子類別所使用的固定大小記憶體重疊。為了幫助避免錯誤，只有在以下情況下才能繼承"
+" ``itemsize``\\ ："
 
 #: ../../c-api/type.rst:641
 msgid ""
@@ -881,6 +931,8 @@ msgid ""
 "This may not be used in :c:member:`PyType_Spec.slots`. Use "
 ":c:member:`PyType_Spec.itemsize` instead."
 msgstr ""
+"不得在 :c:member:`PyType_Spec.slots` 中使用此插槽。請改用 "
+":c:member:`PyType_Spec.itemsize`\\ 。"
 
 #: ../../c-api/type.rst:659
 msgid ""
@@ -901,7 +953,7 @@ msgstr ""
 msgid ""
 "This slot may not be used with :c:func:`PyType_GetSlot`. Use "
 ":c:func:`PyType_GetFlags` instead."
-msgstr ""
+msgstr "此插槽不得與 :c:func:`PyType_GetSlot` 一起使用。請改用 :c:func:`PyType_GetFlags`\\ 。"
 
 #: ../../c-api/type.rst:675
 msgid ""
@@ -917,38 +969,42 @@ msgid ""
 "should inherit from, like the \"positional arguments\" of a Python "
 ":ref:`class definition <class>`."
 msgstr ""
+"此插槽可以設為一個型別物件的 tuple，新建立的型別會繼承這些型別，就像 Python :ref:`類別定義 <class>`\\ "
+"中的「位置引數」一樣。"
 
 #: ../../c-api/type.rst:682
 msgid ""
 "Alternately, the slot can be set to a single type object to specify a single"
 " base. The effect is the same as specifying a one-element tuple."
-msgstr ""
+msgstr "或者，此插槽也可以設為單一型別物件以指定單一基底。其效果與指定只含一個元素的 tuple 相同。"
 
 #: ../../c-api/type.rst:688
 msgid "Previously, :c:macro:`!Py_tp_bases` required a tuple of types."
-msgstr ""
+msgstr "以前 :c:macro:`!Py_tp_bases` 需要的是型別的 tuple。"
 
 #: ../../c-api/type.rst:692
 msgid ""
 "Equivalent to :c:macro:`Py_tp_bases` (with ``s`` at the end). If both are "
 "specified, :c:macro:`!Py_tp_bases` takes priority and this slot is ignored."
 msgstr ""
+"等同於 :c:macro:`Py_tp_bases`\\ （結尾有 ``s``\\ ）。如果兩者都有指定，則以 "
+":c:macro:`!Py_tp_bases` 為優先，並忽略此插槽。"
 
 #: ../../c-api/type.rst:698
 msgid ""
 "Previously, :c:macro:`!Py_tp_base` required a single type, not a tuple."
-msgstr ""
+msgstr "以前 :c:macro:`!Py_tp_base` 需要的是單一型別，而非 tuple。"
 
 #: ../../c-api/type.rst:702
 msgid ""
 "When not targeting older Python versions, prefer :c:macro:`!Py_tp_bases`."
-msgstr ""
+msgstr "若不需支援較舊的 Python 版本，請優先使用 :c:macro:`!Py_tp_bases`\\ 。"
 
 #: ../../c-api/type.rst:704
 msgid ""
 "The following slots do not correspond to public fields in the underlying "
 "structures:"
-msgstr ""
+msgstr "以下插槽不對應到底層結構中的公開欄位："
 
 #: ../../c-api/type.rst:709
 msgid ""
@@ -957,6 +1013,9 @@ msgid ""
 "(:c:macro:`Py_tp_bases` or the *bases* argument of "
 ":c:func:`PyType_FromMetaclass`)."
 msgstr ""
+"用於建構結果型別物件之元類別的 :c:member:`插槽 ID <PySlot.sl_id>`\\ "
+"。若省略，元類別會從基底推導而來（:c:macro:`Py_tp_bases` 或 :c:func:`PyType_FromMetaclass` 的 "
+"*bases* 引數）。"
 
 #: ../../c-api/type.rst:715
 msgid ""
@@ -970,18 +1029,20 @@ msgid ""
 ":c:func:`PyType_FromMetaclass` to specify a metaclass with "
 ":c:type:`!PyType_Spec`."
 msgstr ""
+"不得在 :c:member:`PyType_Spec.slots` 中使用此插槽。請使用 :c:func:`PyType_FromMetaclass` 為"
+" :c:type:`!PyType_Spec` 指定元類別。"
 
 #: ../../c-api/type.rst:722
 msgid ""
 "This slot may not be used with :c:func:`PyType_GetSlot`. Use "
 ":c:func:`Py_TYPE` on the type object instead."
-msgstr ""
+msgstr "此插槽不得與 :c:func:`PyType_GetSlot` 一起使用。請改為對型別物件使用 :c:func:`Py_TYPE`\\ 。"
 
 #: ../../c-api/type.rst:729
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for recording the module in which the new"
 " class is defined."
-msgstr ""
+msgstr "用於記錄新類別定義所在模組的 :c:member:`插槽 ID <PySlot.sl_id>`\\ 。"
 
 #: ../../c-api/type.rst:732
 msgid ""
@@ -990,6 +1051,8 @@ msgid ""
 "associated module is not inherited by subclasses; it must be specified for "
 "each class individually."
 msgstr ""
+"其值必須是模組物件。該模組會與新型別相關聯，之後可以用 :c:func:`PyType_GetModule` "
+"取回。相關聯的模組不會被子類別繼承；必須為每個類別個別指定。"
 
 #: ../../c-api/type.rst:738
 msgid ""
@@ -997,18 +1060,20 @@ msgid ""
 ":c:func:`PyType_FromMetaclass` to specify a module with "
 ":c:type:`!PyType_Spec`."
 msgstr ""
+"不得在 :c:member:`PyType_Spec.slots` 中使用此插槽。請使用 :c:func:`PyType_FromMetaclass` 為"
+" :c:type:`!PyType_Spec` 指定模組。"
 
 #: ../../c-api/type.rst:742
 msgid ""
 "This slot may not be used with :c:func:`PyType_GetSlot`. Use "
 ":c:func:`PyType_GetModule` instead."
-msgstr ""
+msgstr "此插槽不得與 :c:func:`PyType_GetSlot` 一起使用。請改用 :c:func:`PyType_GetModule`\\ 。"
 
 #: ../../c-api/type.rst:749
 msgid ""
 ":c:member:`Slot ID <PySlot.sl_id>` for recording a static memory layout ID "
 "for a class."
-msgstr ""
+msgstr "用於記錄類別之靜態記憶體佈局 ID 的 :c:member:`插槽 ID <PySlot.sl_id>`\\ 。"
 
 #: ../../c-api/type.rst:752
 msgid ""
@@ -1016,6 +1081,8 @@ msgid ""
 "statically allocated, the token can be set to the spec using the special "
 "value :c:data:`Py_TP_USE_SPEC`:"
 msgstr ""
+"如果類別是使用 :c:type:`PyType_Spec` 定義的，且該 spec 是靜態配置的，則可以使用特殊值 "
+":c:data:`Py_TP_USE_SPEC` 將 token 設為該 spec："
 
 #: ../../c-api/type.rst:756
 msgid ""
@@ -1059,10 +1126,12 @@ msgid ""
 ":c:type:`PyType_Spec`. May only be used for classes defined using "
 ":c:type:`!PyType_Spec`."
 msgstr ""
+"作為 :c:data:`Py_tp_token` 的值使用，以將 token 設為該類別的 :c:type:`PyType_Spec`\\ 。只能用於使用"
+" :c:type:`!PyType_Spec` 定義的類別。"
 
 #: ../../c-api/type.rst:784
 msgid "Expands to ``NULL``."
-msgstr ""
+msgstr "展開為 ``NULL``\\ 。"
 
 #: ../../c-api/type.rst:790
 msgid ""
@@ -1070,6 +1139,8 @@ msgid ""
 ":c:macro:`Py_slot_subslots`, except it specifies an array of "
 ":c:type:`PyType_Slot` structures."
 msgstr ""
+"一個 :c:member:`插槽 ID <PySlot.sl_id>`\\ ，其運作方式與 :c:macro:`Py_slot_subslots` "
+"相同，差別在於它指定的是 :c:type:`PyType_Slot` 結構的陣列。"
 
 #: ../../c-api/type.rst:798
 msgid "Soft-deprecated API"
@@ -1082,6 +1153,8 @@ msgid ""
 ":c:func:`PyType_FromSlots`, not as arguments to new ``PyType_From*`` "
 "functions."
 msgstr ""
+"以下函式已被\\ :term:`軟性棄用 <soft deprecated>`\\ 。它們會繼續運作，但新功能將以 "
+":c:func:`PyType_FromSlots` 的插槽形式加入，而不是作為新 ``PyType_From*`` 函式的引數。"
 
 #: ../../c-api/type.rst:806
 msgid ""
@@ -1093,7 +1166,7 @@ msgstr ""
 msgid ""
 "A non-``NULL`` *metaclass* argument corresponds to the "
 ":c:macro:`Py_tp_metaclass` slot."
-msgstr ""
+msgstr "非 ``NULL`` 的 *metaclass* 引數對應到 :c:macro:`Py_tp_metaclass` 插槽。"
 
 #: ../../c-api/type.rst:812
 msgid ""
@@ -1101,12 +1174,14 @@ msgid ""
 "slot, and takes precedence over :c:data:`Py_tp_base` and "
 ":c:data:`Py_tp_bases` slots."
 msgstr ""
+"非 ``NULL`` 的 *bases* 引數對應到 :c:data:`Py_tp_bases` 插槽，並優先於 :c:data:`Py_tp_base`"
+" 和 :c:data:`Py_tp_bases` 插槽。"
 
 #: ../../c-api/type.rst:816
 msgid ""
 "A non-``NULL`` *module* argument corresponds to the :c:macro:`Py_tp_module` "
 "slot."
-msgstr ""
+msgstr "非 ``NULL`` 的 *module* 引數對應到 :c:macro:`Py_tp_module` 插槽。"
 
 #: ../../c-api/type.rst:821
 msgid ""
@@ -1114,11 +1189,13 @@ msgid ""
 ":py:class:`type() <type>` or using the :keyword:`class` statement. See the "
 "note in :c:func:`PyType_FromSlots` documentation for details."
 msgstr ""
+"請注意，此函式的行為\\ *並不*\\ 完全等同於呼叫 :py:class:`type() <type>` 或使用 :keyword:`class` "
+"陳述式。詳情請參閱 :c:func:`PyType_FromSlots` 文件中的備註。"
 
 #: ../../c-api/type.rst:829 ../../c-api/type.rst:860 ../../c-api/type.rst:886
 #: ../../c-api/type.rst:911
 msgid "Prefer :c:func:`PyType_FromSlots` in new code."
-msgstr ""
+msgstr "在新程式碼中請優先使用 :c:func:`PyType_FromSlots`\\ 。"
 
 #: ../../c-api/type.rst:834
 msgid "Equivalent to ``PyType_FromMetaclass(NULL, module, spec, bases)``."
@@ -1168,7 +1245,7 @@ msgstr ""
 msgid ""
 "Structure defining a type's behavior, used for soft-deprecated functions "
 "like :c:func:`PyType_FromMetaclass`."
-msgstr ""
+msgstr "定義型別行為的結構，用於 :c:func:`PyType_FromMetaclass` 等已軟性棄用的函式。"
 
 #: ../../c-api/type.rst:927
 msgid ""
@@ -1176,20 +1253,22 @@ msgid ""
 ":ref:`slots <pyslot_type_slot_ids>` for :c:func:`PyType_FromSlots`, and an "
 "array of slot entries with a simpler structure."
 msgstr ""
+"此結構包含數個成員，這些成員也可以改為以 :c:func:`PyType_FromSlots` 的\\ :ref:`插槽 "
+"<pyslot_type_slot_ids>`\\ 指定，另外還有一個結構較簡單的插槽項目陣列。"
 
 #: ../../c-api/type.rst:933
 msgid "Corresponds to :c:macro:`Py_tp_name`."
-msgstr ""
+msgstr "對應到 :c:macro:`Py_tp_name`\\ 。"
 
 #: ../../c-api/type.rst:937
 msgid "If positive, corresponds to :c:macro:`Py_tp_basicsize`."
-msgstr ""
+msgstr "若為正數，則對應到 :c:macro:`Py_tp_basicsize`\\ 。"
 
 #: ../../c-api/type.rst:939
 msgid ""
 "If negative, corresponds to :c:macro:`Py_tp_extra_basicsize` set to the "
 "absolute value."
-msgstr ""
+msgstr "若為負數，則對應到設為其絕對值的 :c:macro:`Py_tp_extra_basicsize`\\ 。"
 
 #: ../../c-api/type.rst:944
 msgid "Previously, this field could not be negative."
@@ -1197,27 +1276,27 @@ msgstr "在過去此欄位不可為負值。"
 
 #: ../../c-api/type.rst:948
 msgid "Corresponds to :c:macro:`Py_tp_itemsize`."
-msgstr ""
+msgstr "對應到 :c:macro:`Py_tp_itemsize`\\ 。"
 
 #: ../../c-api/type.rst:952
 msgid "Corresponds to :c:macro:`Py_tp_flags`."
-msgstr ""
+msgstr "對應到 :c:macro:`Py_tp_flags`\\ 。"
 
 #: ../../c-api/type.rst:956
 msgid "Array of :c:type:`PyType_Slot` (not :c:type:`PySlot`) structures."
-msgstr ""
+msgstr ":c:type:`PyType_Slot`\\ （而非 :c:type:`PySlot`\\ ）結構的陣列。"
 
 #: ../../c-api/type.rst:958
 msgid ""
 "Terminated by the special slot value ``{0, NULL}``. Each slot ID should be "
 "specified at most once."
-msgstr ""
+msgstr "以特殊的插槽值 ``{0, NULL}`` 作結尾。每個插槽 ID 最多只應指定一次。"
 
 #: ../../c-api/type.rst:971
 msgid ""
 "Structure defining optional functionality of a type, used for soft-"
 "deprecated functions like :c:func:`PyType_FromMetaclass`."
-msgstr ""
+msgstr "定義型別可選功能的結構，用於 :c:func:`PyType_FromMetaclass` 等已軟性棄用的函式。"
 
 #: ../../c-api/type.rst:974
 msgid ""
@@ -1225,12 +1304,15 @@ msgid ""
 ":c:type:`!PySlot` array using :c:macro:`Py_tp_slots`, and vice versa using "
 ":c:macro:`Py_slot_subslots`."
 msgstr ""
+"請注意，可以使用 :c:macro:`Py_tp_slots` 將 :c:type:`!PyType_Slot` 陣列包含在 "
+":c:type:`!PySlot` 陣列中，反之亦可使用 :c:macro:`Py_slot_subslots`\\ 。"
 
 #: ../../c-api/type.rst:978
 msgid ""
 "Each :c:type:`!PyType_Slot` structure ``tpslot`` is interpreted as the "
 "following :c:type:`PySlot` structure::"
 msgstr ""
+"每個 :c:type:`!PyType_Slot` 結構 ``tpslot`` 會被解讀為以下的 :c:type:`PySlot` 結構： ::"
 
 #: ../../c-api/type.rst:981
 msgid ""
@@ -1252,14 +1334,16 @@ msgid ""
 "(such as for :c:macro:`Py_tp_methods`), or if this flag is present on the "
 "\"parent\" :c:macro:`!Py_tp_slots` slot (if any)."
 msgstr ""
+"其中，如果該插槽需要此旗標（例如 :c:macro:`Py_tp_methods`\\ ），或此旗標存在於「上層」的 "
+":c:macro:`!Py_tp_slots` 插槽上（如果有的話），則 ``sub_static`` 為 ``PySlot_STATIC``\\ 。"
 
 #: ../../c-api/type.rst:993
 msgid "Corresponds to :c:member:`PySlot.sl_id`."
-msgstr ""
+msgstr "對應到 :c:member:`PySlot.sl_id`\\ 。"
 
 #: ../../c-api/type.rst:997
 msgid "Corresponds to :c:member:`PySlot.sl_ptr`."
-msgstr ""
+msgstr "對應到 :c:member:`PySlot.sl_ptr`\\ 。"
 
 #: ../../c-api/type.rst:8
 msgid "object"

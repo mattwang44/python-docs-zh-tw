@@ -85,6 +85,11 @@ msgid ""
 "in the module definition. If your extension supports older versions of "
 "CPython, you should guard the slot with a :c:data:`PY_VERSION_HEX` check."
 msgstr ""
+"使用\\ :ref:`多階段初始化 <multi-phase-initialization>`\\ 的擴充（例如使用 "
+":c:func:`PyModuleDef_Init`\\ 、\\ :c:func:`PyModExport_* "
+"<PyModExport_modulename>` 匯出鉤子、:c:func:`PyModule_FromSlotsAndSpec` "
+"等函式）應在模組定義中加入 :c:data:`Py_mod_gil` slot。如果你的擴充支援較舊版本的 CPython，應使用 "
+":c:data:`PY_VERSION_HEX` 檢查來保護該 slot。"
 
 #: ../../howto/free-threading-extensions.rst:58
 msgid ""
@@ -117,6 +122,10 @@ msgid ""
 "build, so you should guard the call with ``#ifdef Py_GIL_DISABLED`` to avoid"
 " compilation errors in the regular build."
 msgstr ""
+"使用舊有\\ :ref:`單階段初始化 <single-phase-initialization>`\\ 的擴充（也就是 "
+":c:func:`PyModule_Create`\\ ）應呼叫 :c:func:`PyUnstable_Module_SetGIL` "
+"來表示它們支援在停用 GIL 的情況下執行。此函式只在自由執行緒建置中定義，因此你應該使用 ``#ifdef Py_GIL_DISABLED`` "
+"保護該呼叫，以避免在一般建置中出現編譯錯誤。"
 
 #: ../../howto/free-threading-extensions.rst:78
 msgid ""
@@ -413,6 +422,9 @@ msgid ""
 ":c:func:`PyThreadState_Ensure` before calling into the Python API to ensure "
 "that the thread has a valid Python thread state."
 msgstr ""
+"在自由執行緒建置中，即使停用了 :term:`GIL`\\ ，仍應使用這些函式來管理執行緒狀態。例如，如果你在 Python 之外建立了一個執行緒，在呼叫"
+" Python API 之前必須先呼叫 :c:func:`PyThreadState_Ensure`\\ ，以確保該執行緒擁有有效的 Python "
+"執行緒狀態。"
 
 #: ../../howto/free-threading-extensions.rst:233
 msgid ""
@@ -661,7 +673,7 @@ msgstr ""
 
 #: ../../howto/free-threading-extensions.rst:392
 msgid "Per-Object Locks (``ob_mutex``)"
-msgstr ""
+msgstr "每個物件的鎖（\\ ``ob_mutex``\\ ）"
 
 #: ../../howto/free-threading-extensions.rst:394
 msgid ""
@@ -670,6 +682,10 @@ msgid ""
 "is **reserved for use by the critical section API** "
 "(:c:macro:`Py_BEGIN_CRITICAL_SECTION` / :c:macro:`Py_END_CRITICAL_SECTION`)."
 msgstr ""
+"在自由執行緒建置中，每個 Python 物件都包含一個型別為 :c:type:`PyMutex` 的 "
+":c:member:`~PyObject.ob_mutex` 欄位。這個互斥鎖\\ **保留給臨界區段 API 使用**\\ （\\ "
+":c:macro:`Py_BEGIN_CRITICAL_SECTION` / :c:macro:`Py_END_CRITICAL_SECTION`\\ "
+"）。"
 
 #: ../../howto/free-threading-extensions.rst:401
 msgid ""
@@ -677,6 +693,8 @@ msgid ""
 " Mixing direct ``PyMutex_Lock`` calls with the critical section API on the "
 "same mutex can cause deadlocks."
 msgstr ""
+"**不要**\\ 使用 ``PyMutex_Lock(&obj->ob_mutex)`` 直接鎖定 ``ob_mutex``\\ "
+"。在同一個互斥鎖上混用直接的 ``PyMutex_Lock`` 呼叫與臨界區段 API 可能會導致死結。"
 
 #: ../../howto/free-threading-extensions.rst:405
 msgid ""
@@ -684,6 +702,7 @@ msgid ""
 "type, **CPython internals may use the critical section API on any Python "
 "object**."
 msgstr ""
+"即使你自己的程式碼從未在某個特定物件型別上使用臨界區段，\\ **CPython 內部仍可能在任何 Python 物件上使用臨界區段 API**\\ 。"
 
 #: ../../howto/free-threading-extensions.rst:408
 msgid ""
@@ -692,6 +711,8 @@ msgid ""
 ":c:type:`PyMutex` is very lightweight, so there is negligible cost to having"
 " an additional one."
 msgstr ""
+"如果你的擴充型別需要自己的鎖，請在你的物件 struct 中加入一個獨立的 :c:type:`PyMutex` "
+"欄位（或其他同步原語）。:c:type:`PyMutex` 非常輕量，因此額外多加一個的成本幾乎可以忽略不計。"
 
 #: ../../howto/free-threading-extensions.rst:415
 msgid "Building Extensions for the Free-Threaded Build"

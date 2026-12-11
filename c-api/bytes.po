@@ -75,6 +75,8 @@ msgid ""
 "Use the :c:type:`PyBytesWriter` API instead of "
 "``PyBytes_FromStringAndSize(NULL, len)``."
 msgstr ""
+"請改用 :c:type:`PyBytesWriter` API，而非 ``PyBytes_FromStringAndSize(NULL, len)``\\"
+" 。"
 
 #: ../../c-api/bytes.rst:64
 msgid ""
@@ -382,7 +384,7 @@ msgstr ""
 
 #: ../../c-api/bytes.rst:249
 msgid "Use the :c:type:`PyBytesWriter` API instead."
-msgstr ""
+msgstr "請改用 :c:type:`PyBytesWriter` API。"
 
 #: ../../c-api/bytes.rst:255
 msgid ""
@@ -437,37 +439,39 @@ msgstr ""
 
 #: ../../c-api/bytes.rst:291
 msgid "PyBytesWriter"
-msgstr ""
+msgstr "PyBytesWriter"
 
 #: ../../c-api/bytes.rst:293
 msgid ""
 "The :c:type:`PyBytesWriter` API can be used to create a Python "
 ":class:`bytes` object."
-msgstr ""
+msgstr ":c:type:`PyBytesWriter` API 可用來建立 Python :class:`bytes` 物件。"
 
 #: ../../c-api/bytes.rst:300
 msgid "A bytes writer instance."
-msgstr ""
+msgstr "一個位元組寫入器實例。"
 
 #: ../../c-api/bytes.rst:302
 msgid ""
 "The API is **not thread safe**. To share a writer with multiple threads, a "
 "critical section or a lock is needed."
-msgstr ""
+msgstr "此 API **不是執行緒安全的** 。若要在多個執行緒間共用寫入器，需要使用臨界區段或鎖。"
 
 #: ../../c-api/bytes.rst:305
 msgid ""
 "The instance must be destroyed by :c:func:`PyBytesWriter_Finish` on success,"
 " or :c:func:`PyBytesWriter_Discard` on error."
 msgstr ""
+"成功時必須以 :c:func:`PyBytesWriter_Finish` 銷毀該實例，錯誤時則以 "
+":c:func:`PyBytesWriter_Discard` 銷毀。"
 
 #: ../../c-api/bytes.rst:310
 msgid "Create, Finish, Discard"
-msgstr ""
+msgstr "建立、完成、捨棄"
 
 #: ../../c-api/bytes.rst:314
 msgid "Create a :c:type:`PyBytesWriter` to write *size* bytes."
-msgstr ""
+msgstr "建立一個 :c:type:`PyBytesWriter` 以寫入 *size* 個位元組。"
 
 #: ../../c-api/bytes.rst:316
 msgid ""
@@ -475,6 +479,8 @@ msgid ""
 "size to *size*. The caller is responsible to write *size* bytes using "
 ":c:func:`PyBytesWriter_GetData`. This function does not overallocate."
 msgstr ""
+"如果 *size* 大於零，則配置 *size* 個位元組，並將寫入器大小設為 *size* 。呼叫者負責使用 "
+":c:func:`PyBytesWriter_GetData` 寫入 *size* 個位元組。此函式不會過度配置。"
 
 #: ../../c-api/bytes.rst:321 ../../c-api/bytes.rst:450
 msgid "On error, set an exception and return ``NULL``."
@@ -482,46 +488,51 @@ msgstr "錯誤時設定一個例外並回傳 ``NULL``。"
 
 #: ../../c-api/bytes.rst:323 ../../c-api/bytes.rst:426
 msgid "*size* must be positive or zero."
-msgstr ""
+msgstr "*size* 必須為正數或零。"
 
 #: ../../c-api/bytes.rst:327
 msgid ""
 "Finish a :c:type:`PyBytesWriter` created by :c:func:`PyBytesWriter_Create`."
-msgstr ""
+msgstr "完成由 :c:func:`PyBytesWriter_Create` 建立的 :c:type:`PyBytesWriter`\\ 。"
 
 #: ../../c-api/bytes.rst:330
 msgid ""
 "On success, return a Python :class:`bytes` object. On error, set an "
 "exception and return ``NULL``."
-msgstr ""
+msgstr "成功時回傳一個 Python :class:`bytes` 物件。發生錯誤時設定例外並回傳 ``NULL``\\ 。"
 
 #: ../../c-api/bytes.rst:333
 msgid ""
 "The writer instance is invalid after the call in any case. No API can be "
 "called on the writer after :c:func:`PyBytesWriter_Finish`."
 msgstr ""
+"無論如何，呼叫之後寫入器實例都會失效。在 :c:func:`PyBytesWriter_Finish` 之後，不能再對該寫入器呼叫任何 API。"
 
 #: ../../c-api/bytes.rst:338
 msgid ""
 "Similar to :c:func:`PyBytesWriter_Finish`, but resize the writer to *size* "
 "bytes before creating the :class:`bytes` object."
 msgstr ""
+"與 :c:func:`PyBytesWriter_Finish` 類似，但會在建立 :class:`bytes` 物件之前，將寫入器的大小調整為 "
+"*size* 個位元組。"
 
 #: ../../c-api/bytes.rst:343
 msgid ""
 "Similar to :c:func:`PyBytesWriter_Finish`, but resize the writer using *buf*"
 " pointer before creating the :class:`bytes` object."
 msgstr ""
+"與 :c:func:`PyBytesWriter_Finish` 類似，但會在建立 :class:`bytes` 物件之前，使用 *buf* "
+"指標來調整寫入器的大小。"
 
 #: ../../c-api/bytes.rst:346
 msgid ""
 "Set an exception and return ``NULL`` if *buf* pointer is outside the "
 "internal buffer bounds."
-msgstr ""
+msgstr "如果 *buf* 指標超出內部緩衝區的邊界，則設定例外並回傳 ``NULL``\\ 。"
 
 #: ../../c-api/bytes.rst:349 ../../c-api/bytes.rst:454
 msgid "Function pseudo-code::"
-msgstr ""
+msgstr "函式的虛擬碼： ::"
 
 #: ../../c-api/bytes.rst:351
 msgid ""
@@ -534,39 +545,41 @@ msgstr ""
 #: ../../c-api/bytes.rst:356
 msgid ""
 "Discard a :c:type:`PyBytesWriter` created by :c:func:`PyBytesWriter_Create`."
-msgstr ""
+msgstr "捨棄由 :c:func:`PyBytesWriter_Create` 建立的 :c:type:`PyBytesWriter`\\ 。"
 
 #: ../../c-api/bytes.rst:358
 msgid "Do nothing if *writer* is ``NULL``."
-msgstr ""
+msgstr "如果 *writer* 為 ``NULL``\\ ，則不做任何事。"
 
 #: ../../c-api/bytes.rst:360
 msgid ""
 "The writer instance is invalid after the call. No API can be called on the "
 "writer after :c:func:`PyBytesWriter_Discard`."
-msgstr ""
+msgstr "呼叫之後寫入器實例會失效。在 :c:func:`PyBytesWriter_Discard` 之後，不能再對該寫入器呼叫任何 API。"
 
 #: ../../c-api/bytes.rst:364
 msgid "High-level API"
-msgstr ""
+msgstr "高階 API"
 
 #: ../../c-api/bytes.rst:368
 msgid ""
 "Grow the *writer* internal buffer by *size* bytes, write *size* bytes of "
 "*bytes* at the *writer* end, and add *size* to the *writer* size."
 msgstr ""
+"將 *writer* 的內部緩衝區擴增 *size* 個位元組，在 *writer* 的結尾寫入 *bytes* 的 *size* 個位元組，並將 "
+"*writer* 的大小增加 *size* 。"
 
 #: ../../c-api/bytes.rst:372
 msgid ""
 "If *size* is equal to ``-1``, call ``strlen(bytes)`` to get the string "
 "length."
-msgstr ""
+msgstr "如果 *size* 等於 ``-1``\\ ，則呼叫 ``strlen(bytes)`` 來取得字串長度。"
 
 #: ../../c-api/bytes.rst:375 ../../c-api/bytes.rst:384
 #: ../../c-api/bytes.rst:423 ../../c-api/bytes.rst:436
 msgid ""
 "On success, return ``0``. On error, set an exception and return ``-1``."
-msgstr ""
+msgstr "成功時回傳 ``0``\\ 。發生錯誤時設定例外並回傳 ``-1``\\ 。"
 
 #: ../../c-api/bytes.rst:380
 msgid ""
@@ -574,28 +587,30 @@ msgid ""
 "the writer end. Grow the writer internal buffer on demand. Then add the "
 "written size to the writer size."
 msgstr ""
+"與 :c:func:`PyBytes_FromFormat` "
+"類似，但會將輸出直接寫入寫入器的結尾。內部緩衝區會視需要擴增，接著將寫入的大小加到寫入器的大小上。"
 
 #: ../../c-api/bytes.rst:389
 msgid "Getters"
-msgstr ""
+msgstr "取值函式 (getter)"
 
 #: ../../c-api/bytes.rst:393
 msgid "Get the writer size."
-msgstr ""
+msgstr "取得寫入器的大小。"
 
 #: ../../c-api/bytes.rst:395
 msgid ""
 "The function does not invalidate pointers returned by "
 ":c:func:`PyBytesWriter_GetData`."
-msgstr ""
+msgstr "此函式不會使 :c:func:`PyBytesWriter_GetData` 回傳的指標失效。"
 
 #: ../../c-api/bytes.rst:398 ../../c-api/bytes.rst:408
 msgid "The function cannot fail."
-msgstr ""
+msgstr "此函式不會失敗。"
 
 #: ../../c-api/bytes.rst:402
 msgid "Get the writer data: start of the internal buffer."
-msgstr ""
+msgstr "取得寫入器的資料：內部緩衝區的起始位置。"
 
 #: ../../c-api/bytes.rst:404
 msgid ""
@@ -603,32 +618,34 @@ msgid ""
 "than :c:func:`PyBytesWriter_GetData` or :c:func:`PyBytesWriter_GetSize` is "
 "called on *writer*."
 msgstr ""
+"在對 *writer* 呼叫 :c:func:`PyBytesWriter_GetData` 或 "
+":c:func:`PyBytesWriter_GetSize` 以外的 :c:type:`PyBytesWriter` 函式之前，該指標都保持有效。"
 
 #: ../../c-api/bytes.rst:412
 msgid "Low-level API"
-msgstr ""
+msgstr "低階 API"
 
 #: ../../c-api/bytes.rst:416
 msgid ""
 "Resize the writer to *size* bytes. It can be used to enlarge or to shrink "
 "the writer. This function typically overallocates to achieve amortized "
 "performance when resizing multiple times."
-msgstr ""
+msgstr "將寫入器的大小調整為 *size* 個位元組，可用來擴大或縮小寫入器。此函式通常會過度配置，以便在多次調整大小時達到攤銷後的效能。"
 
 #: ../../c-api/bytes.rst:421 ../../c-api/bytes.rst:434
 msgid "Newly allocated bytes are left uninitialized."
-msgstr ""
+msgstr "新配置的位元組不會被初始化。"
 
 #: ../../c-api/bytes.rst:430
 msgid ""
 "Resize the writer by adding *grow* bytes to the current writer size. This "
 "function typically overallocates to achieve amortized performance when "
 "resizing multiple times."
-msgstr ""
+msgstr "將 *grow* 個位元組加到目前寫入器的大小上，藉此調整寫入器的大小。此函式通常會過度配置，以便在多次調整大小時達到攤銷後的效能。"
 
 #: ../../c-api/bytes.rst:439
 msgid "*grow* can be negative to shrink the writer."
-msgstr ""
+msgstr "*grow* 可以是負數，用以縮小寫入器。"
 
 #: ../../c-api/bytes.rst:443
 msgid ""
@@ -639,11 +656,11 @@ msgstr "和 :c:func:`PyBytesWriter_Grow` 類似，但也會更新 *buf* 指標�
 msgid ""
 "The *buf* pointer is moved if the internal buffer is moved in memory. The "
 "*buf* relative position within the internal buffer is left unchanged."
-msgstr ""
+msgstr "如果內部緩衝區在記憶體中被移動，*buf* 指標也會跟著移動。*buf* 在內部緩衝區中的相對位置保持不變。"
 
 #: ../../c-api/bytes.rst:452
 msgid "*buf* must not be ``NULL``."
-msgstr ""
+msgstr "*buf* 不可為 ``NULL``\\ 。"
 
 #: ../../c-api/bytes.rst:456
 msgid ""
@@ -661,13 +678,13 @@ msgstr ""
 
 #: ../../c-api/bytes.rst:464
 msgid "Example creating the string ``b'abc'``"
-msgstr ""
+msgstr "建立字串 ``b'abc'`` 的範例"
 
 #: ../../c-api/bytes.rst:466
 msgid ""
 "Example creating the bytes string ``b\"abc\"``, with a fixed size of 3 "
 "bytes::"
-msgstr ""
+msgstr "以固定大小 3 個位元組建立位元組字串 ``b\"abc\"`` 的範例： ::"
 
 #: ../../c-api/bytes.rst:468
 msgid ""
@@ -697,7 +714,7 @@ msgstr ""
 
 #: ../../c-api/bytes.rst:480
 msgid "Variant using a pointer to compute the final size::"
-msgstr ""
+msgstr "使用指標計算最終大小的變體： ::"
 
 #: ../../c-api/bytes.rst:482
 msgid ""
@@ -729,13 +746,13 @@ msgstr ""
 
 #: ../../c-api/bytes.rst:497
 msgid "Update ``PyBytes_FromStringAndSize()`` code"
-msgstr ""
+msgstr "更新 ``PyBytes_FromStringAndSize()`` 程式碼"
 
 #: ../../c-api/bytes.rst:499
 msgid ""
 "Example of code using the soft deprecated ``PyBytes_FromStringAndSize(NULL, "
 "size)`` API::"
-msgstr ""
+msgstr "使用已軟性棄用之 ``PyBytes_FromStringAndSize(NULL, size)`` API 的程式碼範例： ::"
 
 #: ../../c-api/bytes.rst:502
 msgid ""
@@ -775,7 +792,7 @@ msgstr ""
 
 #: ../../c-api/bytes.rst:519 ../../c-api/bytes.rst:556
 msgid "It can now be updated to::"
-msgstr ""
+msgstr "現在可以更新為： ::"
 
 #: ../../c-api/bytes.rst:521
 msgid ""
@@ -807,11 +824,11 @@ msgstr ""
 
 #: ../../c-api/bytes.rst:536
 msgid "Update ``_PyBytes_Resize()`` code"
-msgstr ""
+msgstr "更新 ``_PyBytes_Resize()`` 程式碼"
 
 #: ../../c-api/bytes.rst:538
 msgid "Example of code using the soft deprecated ``_PyBytes_Resize()`` API::"
-msgstr ""
+msgstr "使用已軟性棄用之 ``_PyBytes_Resize()`` API 的程式碼範例： ::"
 
 #: ../../c-api/bytes.rst:540
 msgid ""

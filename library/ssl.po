@@ -384,14 +384,14 @@ msgstr ""
 
 #: ../../library/ssl.rst:219
 msgid "Signature algorithms"
-msgstr ""
+msgstr "簽章演算法"
 
 #: ../../library/ssl.rst:223
 msgid ""
 "Return a list of available TLS signature algorithm names used by servers to "
 "complete the TLS handshake or clients requesting certificate-based "
 "authentication. For example::"
-msgstr ""
+msgstr "回傳可用的 TLS 簽章演算法名稱串列，這些演算法由伺服器用於完成 TLS 交握，或由客戶端用於請求基於憑證的身分驗證。例如： ::"
 
 #: ../../library/ssl.rst:227
 msgid ""
@@ -407,6 +407,8 @@ msgid ""
 ":meth:`SSLContext.set_client_sigalgs` and "
 ":meth:`SSLContext.set_server_sigalgs` methods."
 msgstr ""
+"這些名稱可用於建構要傳遞給 :meth:`SSLContext.set_client_sigalgs` 和 "
+":meth:`SSLContext.set_server_sigalgs` 方法的字串值。"
 
 #: ../../library/ssl.rst:238
 msgid "Exceptions"
@@ -1522,6 +1524,8 @@ msgid ""
 "sends a file more efficiently because it performs TLS encryption in the "
 "kernel to avoid additional context switches."
 msgstr ""
+"Python 現在會在可行時於內部使用 ``SSL_sendfile``\\ 。由於 TLS "
+"加密在核心中執行，可避免額外的情境切換，因此此函式傳送檔案的效率更高。"
 
 #: ../../library/ssl.rst:1140
 msgid "SSL sockets also have the following additional methods and attributes:"
@@ -1782,6 +1786,8 @@ msgid ""
 "The verified chain is not stored with a session, so the list is empty when "
 "the session is resumed (see :attr:`~SSLSocket.session_reused`)."
 msgstr ""
+"驗證過的憑證鏈不會與 session 一同儲存，因此在 session 恢復時串列為空（請參閱 "
+":attr:`~SSLSocket.session_reused`\\ ）。"
 
 #: ../../library/ssl.rst:1295
 msgid ""
@@ -1796,6 +1802,8 @@ msgid ""
 " the session, which for a session resumed from a ticket on the server side "
 "is the peer's own certificate only."
 msgstr ""
+"恢復 session 時不會交換憑證（請參閱 :attr:`~SSLSocket.session_reused`\\ ）；此時串列中存放的是與 "
+"session 一同儲存的內容，對於在伺服器端從 ticket 恢復的 session 而言，僅包含對端自身的憑證。"
 
 #: ../../library/ssl.rst:1307
 msgid ""
@@ -1819,21 +1827,21 @@ msgstr ""
 msgid ""
 "Return the group used for doing key agreement on this connection. If no "
 "connection has been established, returns ``None``."
-msgstr ""
+msgstr "回傳此連線上用於金鑰協商的群組。若尚未建立連線，則回傳 ``None``\\ 。"
 
 #: ../../library/ssl.rst:1331
 msgid ""
 "Return the signature algorithm used for performing certificate-based client "
 "authentication on this connection, or ``None`` if no connection has been "
 "established or client authentication didn't occur."
-msgstr ""
+msgstr "回傳此連線上用於執行基於憑證之客戶端身分驗證的簽章演算法；若尚未建立連線或未進行客戶端身分驗證，則回傳 ``None``\\ 。"
 
 #: ../../library/ssl.rst:1339
 msgid ""
 "Return the signature algorithm used by the server to complete the TLS "
 "handshake on this connection, or ``None`` if no connection has been "
 "established or the cipher suite has no signature."
-msgstr ""
+msgstr "回傳此連線上伺服器用於完成 TLS 交握的簽章演算法；若尚未建立連線或加密套件沒有簽章，則回傳 ``None``\\ 。"
 
 #: ../../library/ssl.rst:1347
 msgid ""
@@ -2366,6 +2374,8 @@ msgid ""
 ":const:`True` this method will also return any associated aliases such as "
 "the ECDH curve names supported in older versions of OpenSSL."
 msgstr ""
+"預設情況下，此方法只會回傳可用群組的首選 IANA 名稱。然而，若將 ``include_aliases`` 參數設為 :const:`True`\\ "
+"，此方法也會回傳任何相關的別名，例如舊版 OpenSSL 所支援的 ECDH 曲線名稱。"
 
 #: ../../library/ssl.rst:1723
 msgid ""
@@ -2386,19 +2396,23 @@ msgid ""
 "format>`_. To set allowed TLS 1.3 ciphers, use "
 ":meth:`SSLContext.set_ciphersuites`."
 msgstr ""
+"設定使用此情境建立的 socket 在以 TLS 1.2 及更早版本連線時允許的加密方法。*ciphers* 引數應為 `OpenSSL 加密方法串列格式"
+" <https://docs.openssl.org/master/man1/openssl-ciphers/#cipher-list-"
+"format>`_\\ 的字串。若要設定允許的 TLS 1.3 加密方法，請使用 "
+":meth:`SSLContext.set_ciphersuites`\\ 。"
 
 #: ../../library/ssl.rst:1738
 msgid ""
 "If no cipher can be selected (because compile-time options or other "
 "configuration forbids use of all the specified ciphers), an "
 ":class:`SSLError` will be raised."
-msgstr ""
+msgstr "若無法選擇任何加密方法（因為編譯期選項或其他設定禁止使用所有指定的加密方法），則會引發 :class:`SSLError`\\ 。"
 
 #: ../../library/ssl.rst:1743 ../../library/ssl.rst:1755
 msgid ""
 "When connected, the :meth:`SSLSocket.cipher` method of SSL sockets will "
 "return details about the negotiated cipher."
-msgstr ""
+msgstr "連線後，SSL socket 的 :meth:`SSLSocket.cipher` 方法會回傳所協商之加密方法的詳細資訊。"
 
 #: ../../library/ssl.rst:1748
 msgid ""
@@ -2408,6 +2422,8 @@ msgid ""
 "(because compile-time options or other configuration forbids use of all the "
 "specified ciphers), an :class:`SSLError` will be raised."
 msgstr ""
+"設定使用此情境建立的 socket 在以 TLS 1.3 連線時允許的加密方法。*ciphersuites* 引數應為以冒號分隔的 TLS 1.3 "
+"加密方法名稱字串。若無法選擇任何加密方法（因為編譯期選項或其他設定禁止使用所有指定的加密方法），則會引發 :class:`SSLError`\\ 。"
 
 #: ../../library/ssl.rst:1762
 msgid ""
@@ -2415,12 +2431,14 @@ msgid ""
 "context.  It should be a string in the `OpenSSL group list format "
 "<https://docs.openssl.org/master/man3/SSL_CTX_set1_groups_list/>`_."
 msgstr ""
+"設定使用此情境建立的 socket 允許用於金鑰協商的群組。其應為 `OpenSSL 群組串列格式 "
+"<https://docs.openssl.org/master/man3/SSL_CTX_set1_groups_list/>`_\\ 的字串。"
 
 #: ../../library/ssl.rst:1768
 msgid ""
 "When connected, the :meth:`SSLSocket.group` method of SSL sockets will "
 "return the group used for key agreement on that connection."
-msgstr ""
+msgstr "連線後，SSL socket 的 :meth:`SSLSocket.group` 方法會回傳該連線上用於金鑰協商的群組。"
 
 #: ../../library/ssl.rst:1775
 msgid ""
@@ -2429,6 +2447,9 @@ msgid ""
 "format "
 "<https://docs.openssl.org/master/man3/SSL_CTX_set1_client_sigalgs_list/>`_."
 msgstr ""
+"設定允許用於基於憑證之客戶端身分驗證的簽章演算法。其應為 `OpenSSL 客戶端 sigalgs 串列格式 "
+"<https://docs.openssl.org/master/man3/SSL_CTX_set1_client_sigalgs_list/>`_\\ "
+"的字串。"
 
 #: ../../library/ssl.rst:1782
 msgid ""
@@ -2436,6 +2457,8 @@ msgid ""
 "will return the signature algorithm used for performing certificate-based "
 "client authentication on that connection."
 msgstr ""
+"連線後，SSL socket 的 :meth:`SSLSocket.client_sigalg` "
+"方法會回傳該連線上用於執行基於憑證之客戶端身分驗證的簽章演算法。"
 
 #: ../../library/ssl.rst:1790
 msgid ""
@@ -2443,6 +2466,8 @@ msgid ""
 "handshake. It should be a string in the `OpenSSL sigalgs list format "
 "<https://docs.openssl.org/master/man3/SSL_CTX_set1_sigalgs_list/>`_."
 msgstr ""
+"設定允許伺服器用於完成 TLS 交握的簽章演算法。其應為 `OpenSSL sigalgs 串列格式 "
+"<https://docs.openssl.org/master/man3/SSL_CTX_set1_sigalgs_list/>`_\\ 的字串。"
 
 #: ../../library/ssl.rst:1796
 msgid ""
@@ -2450,6 +2475,8 @@ msgid ""
 "will return the signature algorithm used by the server to complete the TLS "
 "handshake on that connection."
 msgstr ""
+"連線後，SSL socket 的 :meth:`SSLSocket.server_sigalg` 方法會回傳該連線上伺服器用於完成 TLS "
+"交握的簽章演算法。"
 
 #: ../../library/ssl.rst:1804
 msgid ""
@@ -2652,6 +2679,10 @@ msgid ""
 "performed on client connections accepted via the "
 ":meth:`~socket.socket.accept` method. The method may raise :exc:`SSLError`."
 msgstr ""
+"對於客戶端 socket，若 *sock* 尚未連線，底層的 SSL 物件會在呼叫 :meth:`~socket.socket.connect` "
+"時建立。對於伺服器端 socket，若該 socket 沒有遠端對等端，則會被視為監聽 socket，並且會自動對透過 "
+":meth:`~socket.socket.accept` 方法接受的客戶端連線執行伺服器端的 SSL 包裝。此方法可能會引發 "
+":exc:`SSLError`\\ 。"
 
 #: ../../library/ssl.rst:1960
 msgid ""
@@ -2973,6 +3004,11 @@ msgid ""
 "shared key. With TLS 1.2 and earlier, return a zero length PSK to reject the"
 " connection."
 msgstr ""
+"參數 ``callback`` 是一個可呼叫物件，其簽名為：``def callback(hint: str | None) -> tuple[str |"
+" None, bytes]``\\ 。``hint`` 參數是由伺服器傳送的可選身分提示。回傳值是 (client-identity, psk) "
+"形式的元組。Client-identity 是可選的字串，伺服器可用它為客戶端選擇對應的 PSK。該字串以 UTF-8 編碼時必須小於或等於 "
+"``256`` 個八位元組。PSK 是代表預共享金鑰的\\ :term:`類位元組串物件 <bytes-like object>`\\ 。在 TLS "
+"1.2 及更早版本中，回傳長度為零的 PSK 即可拒絕連線。"
 
 #: ../../library/ssl.rst:2235 ../../library/ssl.rst:2292
 msgid "Setting ``callback`` to :const:`None` removes any existing callback."
@@ -3000,18 +3036,22 @@ msgid ""
 "A PSK handshake does not need any CA certificates to be loaded when using "
 ":const:`CERT_REQUIRED`."
 msgstr ""
+"PSK 只是提供給伺服器，伺服器可能拒絕它並改以憑證進行身分驗證。該憑證會依據 :attr:`~SSLContext.verify_mode` "
+"進行檢查，因此依賴 PSK 來驗證伺服器身分的客戶端不應將其設為 :const:`CERT_NONE`\\ ，或者應檢查 "
+":attr:`SSLSocket.session_reused`\\ ，若使用了 PSK 則其為 true。使用 "
+":const:`CERT_REQUIRED` 時，PSK 交握不需要載入任何 CA 憑證。"
 
 #: ../../library/ssl.rst:2249
 msgid ""
 "a zero length PSK does not reject the connection, it only means that no PSK "
 "is offered.  An exception raised by the callback has the same effect."
-msgstr ""
+msgstr "長度為零的 PSK 不會拒絕連線，僅表示不提供任何 PSK。由回呼引發的例外也有相同效果。"
 
 #: ../../library/ssl.rst:2252
 msgid ""
 "the PSK is used with the SHA-256 handshake digest, so a server can only "
 "accept it with a cipher suite that uses SHA-256."
-msgstr ""
+msgstr "PSK 會搭配 SHA-256 交握摘要使用，因此伺服器只能以使用 SHA-256 的加密套件接受它。"
 
 #: ../../library/ssl.rst:2255 ../../library/ssl.rst:2313
 msgid "Example usage::"
@@ -3036,6 +3076,22 @@ msgid ""
 "    return 'ClientId_1', psk_table.get(hint, b'')\n"
 "context.set_psk_client_callback(callback)"
 msgstr ""
+"context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)\n"
+"context.check_hostname = False\n"
+"context.maximum_version = ssl.TLSVersion.TLSv1_2\n"
+"context.set_ciphers('PSK')\n"
+"\n"
+"# A simple lambda:\n"
+"psk = bytes.fromhex('c0ffee')\n"
+"context.set_psk_client_callback(lambda hint: (None, psk))\n"
+"\n"
+"# A table using the hint from the server:\n"
+"psk_table = { 'ServerId_1': bytes.fromhex('c0ffee'),\n"
+"              'ServerId_2': bytes.fromhex('facade')\n"
+"}\n"
+"def callback(hint):\n"
+"    return 'ClientId_1', psk_table.get(hint, b'')\n"
+"context.set_psk_client_callback(callback)"
 
 #: ../../library/ssl.rst:2274 ../../library/ssl.rst:2331
 msgid ""
@@ -3057,6 +3113,9 @@ msgid ""
 "representing the pre-shared key. With TLS 1.2 and earlier, return a zero "
 "length PSK to reject the connection."
 msgstr ""
+"參數 ``callback`` 是一個可呼叫物件，其簽名為：``def callback(identity: str | None) -> "
+"bytes``\\ 。``identity`` 參數是由客戶端傳送的可選身分，可用於選擇對應的 PSK。回傳值是代表預共享金鑰的\\ "
+":term:`類位元組串物件 <bytes-like object>`\\ 。在 TLS 1.2 及更早版本中，回傳長度為零的 PSK 即可拒絕連線。"
 
 #: ../../library/ssl.rst:2294
 msgid ""
@@ -3078,6 +3137,9 @@ msgid ""
 "PSK to authenticate clients should not load one, or should check "
 ":attr:`SSLSocket.session_reused`, which is true if the PSK was used."
 msgstr ""
+"長度為零的 PSK 或由回呼引發的例外，只會拒絕客戶端的 PSK。若已透過 :meth:`~SSLContext.load_cert_chain` "
+"載入憑證，交握會改以憑證驗證繼續進行而不會失敗，因此依賴 PSK 來驗證客戶端身分的伺服器不應載入憑證，或者應檢查 "
+":attr:`SSLSocket.session_reused`\\ ，若使用了 PSK 則其為 true。"
 
 #: ../../library/ssl.rst:2308
 msgid ""
@@ -3085,6 +3147,8 @@ msgid ""
 "certificate is loaded, OpenSSL's default TLS 1.3 cipher suite order selects "
 "a SHA-384 suite instead, so the PSK is declined even if it matches."
 msgstr ""
+"PSK 只能以使用 SHA-256 的加密套件接受。載入憑證時，OpenSSL 預設的 TLS 1.3 加密套件順序會改為選擇 SHA-384 "
+"套件，因此即使 PSK 相符也會被拒絕。"
 
 #: ../../library/ssl.rst:2315
 msgid ""
@@ -3870,7 +3934,7 @@ msgstr ""
 msgid ""
 "Any form of network IO; ``read()`` and ``write()`` read and write only to "
 "the underlying :class:`MemoryBIO` buffers."
-msgstr ""
+msgstr "任何形式的網路 IO；``read()`` 和 ``write()`` 只會讀寫底層的 :class:`MemoryBIO` 緩衝區。"
 
 #: ../../library/ssl.rst:2783
 msgid ""
@@ -4148,6 +4212,11 @@ msgid ""
 "cipher for both TLS 1.3 and earlier versions once a connection is "
 "established."
 msgstr ""
+"TLS 1.3 使用一組不相交的加密套件。所有 AES-GCM 和 ChaCha20 加密套件預設皆為啟用。若要限制允許哪些 TLS 1.3 "
+"加密方法，應呼叫 :meth:`SSLContext.set_ciphersuites` 方法，而非只影響舊版 TLS 加密方法的 "
+":meth:`SSLContext.set_ciphers`\\ 。:meth:`SSLContext.get_ciphers` 方法會回傳 TLS "
+"1.3 及更早版本的加密方法資訊，而 :meth:`SSLSocket.cipher` 方法會在連線建立後回傳 TLS 1.3 "
+"及更早版本所協商之加密方法的資訊。"
 
 #: ../../library/ssl.rst:2989
 msgid ""
@@ -4169,6 +4238,7 @@ msgid ""
 "TLS 1.3 features like early data, deferred TLS client cert request, and "
 "rekeying are not supported yet."
 msgstr ""
+"尚未支援 TLS 1.3 的功能，如提前資料 (early data)、延遲的 TLS 客戶端憑證請求以及重新產生金鑰 (rekeying)。"
 
 #: ../../library/ssl.rst:3002
 msgid "Class :class:`socket.socket`"

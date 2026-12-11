@@ -174,7 +174,7 @@ msgid ""
 "Subclass of :class:`FileNotFoundError` raised when attempting to load "
 "metadata from a distribution folder that is empty or otherwise does not "
 "contain a metadata file."
-msgstr ""
+msgstr ":class:`FileNotFoundError` 的子類別，在嘗試從空的或不包含元資料檔案的發行套件資料夾載入元資料時引發。"
 
 #: ../../library/importlib.metadata.rst:117
 msgid "Functional API"
@@ -203,6 +203,9 @@ msgid ""
 "`Distribution` instances do not currently compare equal, even if they have "
 "the same attributes)"
 msgstr ""
+"注意：若要根據 :attr:`!EntryPoint.dist` 屬性查詢入口點，請改用 "
+":meth:`Distribution.entry_points`\\ （因為不同的 :class:`Distribution` "
+"實例目前即使具有相同屬性也不會比較為相等）"
 
 #: ../../library/importlib.metadata.rst:140
 msgid "Details of a collection of installed entry points."
@@ -380,7 +383,7 @@ msgstr ""
 msgid ""
 "Raises :exc:`MetadataNotFound` if a distribution package is present but no "
 "METADATA file is present."
-msgstr ""
+msgstr "若發行套件存在但沒有 METADATA 檔案，則引發 :exc:`MetadataNotFound`\\ 。"
 
 #: ../../library/importlib.metadata.rst:240
 msgid ""
@@ -449,6 +452,8 @@ msgid ""
 "indistinguishable from an empty METADATA file. Now, a missing METADATA file "
 "triggers a ``MetadataNotFound`` exception."
 msgstr ""
+"先前若發行套件缺少 METADATA 檔案，會偶然地回傳一個空的 ``PackageMetadata``\\ ，與空的 METADATA "
+"檔案無法區分。現在缺少 METADATA 檔案會觸發 ``MetadataNotFound`` 例外。"
 
 #: ../../library/importlib.metadata.rst:272
 msgid ""
@@ -494,7 +499,7 @@ msgstr ""
 msgid ""
 "Return the full set of files contained within the named distribution package "
 "as :class:`PackagePath` instances."
-msgstr ""
+msgstr "以 :class:`PackagePath` 實例的形式，回傳指定名稱發行套件中所包含的完整檔案集合。"
 
 #: ../../library/importlib.metadata.rst:314
 msgid ""
@@ -509,12 +514,15 @@ msgid ""
 "``size``, and ``hash`` properties corresponding to the distribution "
 "package's installation metadata for that file, also:"
 msgstr ""
+"一個衍生自 :class:`pathlib.PurePath` 的物件，帶有額外的 ``dist``\\ 、``size`` 與 ``hash`` "
+"特性，對應於該檔案在發行套件安裝元資料中的資訊，此外還有："
 
 #: ../../library/importlib.metadata.rst:326
 msgid ""
 "If possible, return the concrete :class:`SimplePath` allowing to access "
 "data, or raise a :exc:`NotImplementedError` otherwise."
 msgstr ""
+"若可能，回傳可用於存取資料的具體 :class:`SimplePath`\\ ，否則引發 :exc:`NotImplementedError`\\ 。"
 
 #: ../../library/importlib.metadata.rst:331
 msgid ""
@@ -522,6 +530,8 @@ msgid ""
 "allows to check if it ``exists()``, to traverse using ``joinpath()`` and "
 "``parent``, and to retrieve data using ``read_text()`` and ``read_bytes()``."
 msgstr ""
+"一個協定，代表 :class:`pathlib.Path` 的最小子集，可用 ``exists()`` 檢查是否存在、用 ``joinpath()`` 與"
+" ``parent`` 進行遍歷，並以 ``read_text()`` 與 ``read_bytes()`` 讀取資料。"
 
 #: ../../library/importlib.metadata.rst:335
 msgid ""
@@ -529,6 +539,9 @@ msgid ""
 "python.org/en/latest/glossary/#term-Distribution-Package>`_ name and returns "
 "all of the files installed by this distribution. For example::"
 msgstr ""
+":func:`!files` 函式接受一個\\ `發行套件 "
+"<https://packaging.python.org/en/latest/glossary/#term-Distribution-"
+"Package>`_\\ 名稱，並回傳該發行套件所安裝的所有檔案。例如： ::"
 
 #: ../../library/importlib.metadata.rst:339
 msgid ""
@@ -682,6 +695,11 @@ msgid ""
 "Distribution` subclass instance for an installed distribution package by "
 "calling the :func:`distribution` function::"
 msgstr ""
+"雖然上述模組層級的 API 是最常見且最方便的用法，但所有資訊也都可以從 :class:`Distribution` "
+"類別取得。:class:`!Distribution` 是一個抽象物件，代表 Python `發行套件 "
+"<https://packaging.python.org/en/latest/glossary/#term-Distribution-"
+"Package>`_\\ 的元資料。透過呼叫 :func:`distribution` 函式，即可取得已安裝發行套件的具體 "
+":class:`!Distribution` 子類別實例： ::"
 
 #: ../../library/importlib.metadata.rst:437
 msgid ""
@@ -705,7 +723,7 @@ msgstr ""
 msgid ""
 "Thus, an alternative way to get e.g. the version number is through the :attr:"
 "`Distribution.version` attribute::"
-msgstr ""
+msgstr "因此，例如取得版本號的另一種方式，是透過 :attr:`Distribution.version` 屬性： ::"
 
 #: ../../library/importlib.metadata.rst:453
 msgid ""
@@ -717,7 +735,7 @@ msgstr ""
 
 #: ../../library/importlib.metadata.rst:456
 msgid "The same applies for :func:`entry_points` and :func:`files`."
-msgstr ""
+msgstr ":func:`entry_points` 與 :func:`files` 也是如此。"
 
 #: ../../library/importlib.metadata.rst:460
 msgid "Details of an installed distribution package."
@@ -734,13 +752,14 @@ msgstr ""
 msgid ""
 "Return a :class:`!Distribution` instance at the given path or with the given "
 "name."
-msgstr ""
+msgstr "回傳位於給定路徑或具有給定名稱的 :class:`!Distribution` 實例。"
 
 #: ../../library/importlib.metadata.rst:474
 msgid ""
 "Returns an iterable of :class:`!Distribution` instances for all packages "
 "(see distribution-discovery_)."
 msgstr ""
+"回傳所有套件的 :class:`!Distribution` 實例所組成的可疊代物件（參閱 distribution-discovery_）。"
 
 #: ../../library/importlib.metadata.rst:477
 msgid ""
@@ -749,18 +768,22 @@ msgid ""
 "*kwargs* may contain keyword arguments for constructing a new :class:`!"
 "DistributionFinder.Context`."
 msgstr ""
+"可選引數 *context* 是一個 :class:`DistributionFinder.Context` "
+"實例，用於調整發行套件的搜尋方式。或者，*kwargs* 可以包含用於建構新 :class:`!DistributionFinder.Context` "
+"的關鍵字引數。"
 
 #: ../../library/importlib.metadata.rst:485
 msgid ""
 "Raises :exc:`MetadataNotFound` if the METADATA file is not present in the "
 "distribution."
-msgstr ""
+msgstr "若發行套件中沒有 METADATA 檔案，則引發 :exc:`MetadataNotFound`\\ 。"
 
 #: ../../library/importlib.metadata.rst:488
 msgid ""
 "There are all kinds of additional metadata available on :class:`!"
 "Distribution` instances as a :class:`PackageMetadata` instance::"
 msgstr ""
+":class:`!Distribution` 實例上還有各式各樣的額外元資料，以 :class:`PackageMetadata` 實例的形式提供： ::"
 
 #: ../../library/importlib.metadata.rst:491
 msgid ""
@@ -776,7 +799,7 @@ msgstr ""
 
 #: ../../library/importlib.metadata.rst:506
 msgid "A few metadata fields are also available as shortcut properties."
-msgstr ""
+msgstr "部分元資料欄位也可以透過捷徑特性取得。"
 
 #: ../../library/importlib.metadata.rst:510
 msgid "The ``name`` shortcut was added."
@@ -787,6 +810,8 @@ msgid ""
 "For editable packages, an ``origin`` property may present :pep:`610` "
 "metadata (for non-editable packages, ``origin`` is :const:`None`)::"
 msgstr ""
+"對於可編輯 (editable) 套件，``origin`` 特性可能會提供 :pep:`610` 元資料（對於非可編輯套件，``origin`` 為 "
+":const:`None`\\ ）： ::"
 
 #: ../../library/importlib.metadata.rst:517
 msgid ""
@@ -801,32 +826,37 @@ msgid ""
 "The ``origin`` object follows the `Direct URL Data Structure <https://"
 "packaging.python.org/en/latest/specifications/direct-url-data-structure/>`_."
 msgstr ""
+"``origin`` 物件遵循 `Direct URL 資料結構 "
+"<https://packaging.python.org/en/latest/specifications/direct-url-data-"
+"structure/>`_\\ 。"
 
 #: ../../library/importlib.metadata.rst:528
 msgid "The entry points provided by this distribution package."
-msgstr ""
+msgstr "此發行套件所提供的入口點。"
 
 #: ../../library/importlib.metadata.rst:533
 msgid ""
 "All files contained in this distribution package. Like :func:`files`, this "
 "returns :const:`None` if there are no records."
-msgstr ""
+msgstr "此發行套件中包含的所有檔案。與 :func:`files` 相同，若沒有任何紀錄則回傳 :const:`None`\\ 。"
 
 #: ../../library/importlib.metadata.rst:536
 msgid ""
 "The following two abstract methods need to be implemented when implementing-"
 "custom-providers_:"
-msgstr ""
+msgstr "在 implementing-custom-providers_ 時，需要實作以下兩個抽象方法："
 
 #: ../../library/importlib.metadata.rst:540
 msgid ""
 "Like :meth:`!PackagePath.locate`, return a :class:`SimplePath` for the given "
 "path. Takes a :class:`os.PathLike` or a :class:`str`."
 msgstr ""
+"與 :meth:`!PackagePath.locate` 類似，為給定路徑回傳一個 :class:`SimplePath`\\ 。接受 "
+":class:`os.PathLike` 或 :class:`str`\\ 。"
 
 #: ../../library/importlib.metadata.rst:545
 msgid "A shortcut for ``distribution.locate_file(filename).read_text()``."
-msgstr ""
+msgstr "``distribution.locate_file(filename).read_text()`` 的捷徑。"
 
 #: ../../library/importlib.metadata.rst:550
 msgid "Distribution Discovery"
@@ -856,12 +886,12 @@ msgstr ""
 msgid ""
 "A :class:`~importlib.abc.MetaPathFinder` subclass capable of discovering "
 "installed distributions."
-msgstr ""
+msgstr "一個能夠探索已安裝發行套件的 :class:`~importlib.abc.MetaPathFinder` 子類別。"
 
 #: ../../library/importlib.metadata.rst:564
 msgid ""
 "Custom providers should implement this interface in order to supply metadata."
-msgstr ""
+msgstr "自訂提供者應實作此介面以提供元資料。"
 
 #: ../../library/importlib.metadata.rst:569
 msgid ""
@@ -870,6 +900,8 @@ msgid ""
 "`distributions` or :meth:`Distribution.discover` beyond :attr:`!.name` and :"
 "attr:`!.path` when searching for distributions."
 msgstr ""
+":class:`!Context` 讓自訂提供者在搜尋發行套件時，除了 :attr:`!.name` 與 :attr:`!.path` 之外，還能向 "
+":func:`distributions` 或 :meth:`Distribution.discover` 等發行套件探索函式的呼叫者索取額外的細節。"
 
 #: ../../library/importlib.metadata.rst:575
 msgid ""
@@ -879,42 +911,45 @@ msgid ""
 "could call ``distributions(realm=\"private\")`` to signal to the custom "
 "provider to only include distributions from that realm."
 msgstr ""
+"例如，提供者可以將套件組分別公開在 \"public\" 或 \"private\" 的 ``realm`` 中。發行套件探索函式的呼叫者可能只想查詢特定"
+" realm 中的發行套件，此時可以呼叫 ``distributions(realm=\"private\")``\\ ，告知自訂提供者只納入該 "
+"realm 中的發行套件。"
 
 #: ../../library/importlib.metadata.rst:582
 msgid ""
 "Each :class:`!DistributionFinder` must expect any parameters and should "
 "attempt to honor the canonical parameters defined below when appropriate."
-msgstr ""
+msgstr "每個 :class:`!DistributionFinder` 都必須能接受任何參數，並應在適當時盡量遵循下方定義的標準參數。"
 
 #: ../../library/importlib.metadata.rst:586
 msgid ""
 "See the section on :ref:`implementing-custom-providers` for more details."
-msgstr ""
+msgstr "更多細節請參閱 :ref:`implementing-custom-providers` 章節。"
 
 #: ../../library/importlib.metadata.rst:590
 msgid "Specific name for which a distribution finder should match."
-msgstr ""
+msgstr "發行套件尋檢器應比對的特定名稱。"
 
 #: ../../library/importlib.metadata.rst:592
 msgid "A :attr:`!.name` of ``None`` matches all distributions."
-msgstr ""
+msgstr ":attr:`!.name` 為 ``None`` 時會比對所有發行套件。"
 
 #: ../../library/importlib.metadata.rst:596
 msgid ""
 "A property providing the sequence of directory paths that a distribution "
 "finder should search."
-msgstr ""
+msgstr "一個特性，提供發行套件尋檢器應搜尋的目錄路徑序列。"
 
 #: ../../library/importlib.metadata.rst:599
 msgid ""
 "Typically refers to Python installed package paths such as \"site-packages\" "
 "directories and defaults to :attr:`sys.path`."
-msgstr ""
+msgstr "通常指 Python 已安裝套件的路徑，例如 \"site-packages\" 目錄，預設為 :attr:`sys.path`\\ 。"
 
 #: ../../library/importlib.metadata.rst:605
 msgid ""
 "Returns an iterable of :class:`Distribution` instances for all packages."
-msgstr ""
+msgstr "回傳所有套件的 :class:`Distribution` 實例所組成的可疊代物件。"
 
 #: ../../library/importlib.metadata.rst:607
 msgid ""
@@ -923,6 +958,9 @@ msgid ""
 "constructing a new :class:`!DistributionFinder.Context`. The :class:`!"
 "DistributionFinder.Context` is used to modify the search for distributions."
 msgstr ""
+"*kwargs* 引數可以包含關鍵字引數 ``context``\\ （一個 :class:`DistributionFinder.Context` "
+"實例），或傳入用於建構新 :class:`!DistributionFinder.Context` "
+"的關鍵字引數。:class:`!DistributionFinder.Context` 用於調整發行套件的搜尋方式。"
 
 #: ../../library/importlib.metadata.rst:616
 msgid "Implementing Custom Providers"
@@ -963,6 +1001,10 @@ msgid ""
 "and presents this extended interface as the :class:`DistributionFinder` "
 "abstract base class, which defines this abstract method::"
 msgstr ""
+"抽象類別 :py:class:`importlib.abc.MetaPathFinder` 定義了 Python "
+"引入系統預期尋檢器應有的介面。``importlib.metadata`` 擴充了此協定：它會在 :data:`sys.meta_path` "
+"的尋檢器上尋找可選的 ``find_distributions`` 可呼叫物件，並將這個擴充後的介面以 "
+":class:`DistributionFinder` 抽象基底類別的形式呈現，其定義了以下抽象方法： ::"
 
 #: ../../library/importlib.metadata.rst:644
 msgid ""
@@ -981,6 +1023,10 @@ msgid ""
 "name` properties indicating the path to search and name to match and may "
 "supply other relevant context sought by the consumer."
 msgstr ""
+":class:`DistributionFinder.Context` 物件提供 "
+":attr:`~DistributionFinder.Context.path` 與 "
+":attr:`~DistributionFinder.Context.name` "
+"特性，分別表示要搜尋的路徑與要比對的名稱，並可能提供使用者所需的其他相關情境。"
 
 #: ../../library/importlib.metadata.rst:656
 msgid ""
@@ -989,6 +1035,8 @@ msgid ""
 "the abstract methods. Then from a custom finder, return instances of this "
 "derived :class:`!Distribution` in the ``find_distributions()`` method."
 msgstr ""
+"實務上，若要支援在檔案系統以外的位置尋找發行套件的元資料，請繼承 :class:`!Distribution` 並實作其抽象方法。接著在自訂尋檢器的 "
+"``find_distributions()`` 方法中，回傳此衍生 :class:`!Distribution` 的實例。"
 
 #: ../../library/importlib.metadata.rst:663
 msgid "Example"
@@ -1025,6 +1073,8 @@ msgid ""
 "provide metadata, it would also need to implement :class:"
 "`DistributionFinder`::"
 msgstr ""
+"該引入器現在大概能從資料庫提供可引入的模組，但沒有提供任何元資料或入口點。若要讓這個自訂引入器提供元資料，它還需要實作 "
+":class:`DistributionFinder`\\ ： ::"
 
 #: ../../library/importlib.metadata.rst:681
 msgid ""
@@ -1111,6 +1161,9 @@ msgid ""
 "implementation of :attr:`!Distribution.files`. See the source for more "
 "inspiration."
 msgstr ""
+"``DatabaseDistribution`` 也可以提供其他元資料檔案，例如 ``RECORD``\\ "
+"（:attr:`!Distribution.files` 需要此檔案），或覆寫 :attr:`!Distribution.files` "
+"的實作。更多靈感請參閱原始碼。"
 
 #~ msgid "The ``.origin`` property was added."
 #~ msgstr "新增 ``.origin`` 屬性 (property)。"

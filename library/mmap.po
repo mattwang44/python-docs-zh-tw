@@ -401,11 +401,11 @@ msgstr ""
 msgid ""
 "The *flags* parameter specifies the synchronization behavior. *flags* must "
 "be one of the :ref:`MS_* constants <ms-constants>` available on the system."
-msgstr ""
+msgstr "*flags* 參數指定同步行為。*flags* 必須是系統上可用的 :ref:`MS_* 常數 <ms-constants>`\\ 之一。"
 
 #: ../../library/mmap.rst:229
 msgid "On Windows, the *flags* parameter is ignored."
-msgstr ""
+msgstr "在 Windows 上會忽略 *flags* 參數。"
 
 #: ../../library/mmap.rst:231
 msgid ""
@@ -427,10 +427,12 @@ msgid ""
 "alone, and the flush operation will extend from *offset* to the end of the "
 "mmap."
 msgstr ""
+"允許只指定 *offset* 而不指定 *size* 。先前 *offset* 與 *size* 參數必須一起指定。現在可以單獨指定 *offset* "
+"，清除操作會從 *offset* 延伸到 mmap 的結尾。"
 
 #: ../../library/mmap.rst:245
 msgid "Added *flags* parameter to control synchronization behavior."
-msgstr ""
+msgstr "新增 *flags* 參數以控制同步行為。"
 
 #: ../../library/mmap.rst:251
 msgid ""
@@ -559,6 +561,9 @@ msgid ""
 "<debug-build>`. The length of *name* must not exceed 67 bytes including the "
 "``'\\0'`` terminator."
 msgstr ""
+"若核心支援此功能，且 Python 啟動時傳入了 :option:`-X dev <-X>` 或 Python 是以\\ :ref:`除錯模式 "
+"<debug-build>`\\ 建置的，則以給定的 *name* 標註記憶體對映，以便在 ``/proc/<pid>/maps`` "
+"中更容易辨識。*name* 的長度包含 ``'\\0'`` 結束字元在內不得超過 67 個位元組。"
 
 #: ../../library/mmap.rst:354
 msgid ""
@@ -568,7 +573,7 @@ msgstr "回傳檔案的長度，該長度可以大於記憶體對映區域的大
 
 #: ../../library/mmap.rst:358
 msgid "Anonymous mappings are now supported on Unix."
-msgstr ""
+msgstr "Unix 上現在支援匿名對映。"
 
 #: ../../library/mmap.rst:364
 msgid "Returns the current position of the file pointer."
@@ -613,10 +618,13 @@ msgid ""
 "write access. :const:`ACCESS_DEFAULT` defers to the *prot* argument of "
 ":class:`~mmap.mmap`."
 msgstr ""
+"這些常數指定記憶體對映的存取模式。:const:`ACCESS_READ` 提供唯讀存取，:const:`ACCESS_WRITE` 提供直寫 "
+"(write-through) 存取，:const:`ACCESS_COPY` 提供寫入時複製 (copy-on-write) "
+"存取。:const:`ACCESS_DEFAULT` 則交由 :class:`~mmap.mmap` 的 *prot* 引數決定。"
 
 #: ../../library/mmap.rst:409
 msgid "Page size constants"
-msgstr ""
+msgstr "分頁大小常數"
 
 #: ../../library/mmap.rst:414
 msgid ""
@@ -625,6 +633,9 @@ msgid ""
 "for the *offset* argument of :class:`~mmap.mmap`. On Unix, "
 ":const:`ALLOCATIONGRANULARITY` is equal to :const:`PAGESIZE`."
 msgstr ""
+":const:`PAGESIZE` 是系統記憶體分頁的大小（以位元組為單位）。:const:`ALLOCATIONGRANULARITY` 是 "
+":class:`~mmap.mmap` 的 *offset* 引數所需的最小對齊（以位元組為單位）。在 Unix "
+"上，:const:`ALLOCATIONGRANULARITY` 等於 :const:`PAGESIZE`\\ 。"
 
 #: ../../library/mmap.rst:422
 msgid "PROT_* constants"
@@ -638,6 +649,9 @@ msgid ""
 "allows pages to be executed. Values can be combined using the bitwise OR "
 "operator. Not every option is present on every system."
 msgstr ""
+":class:`~mmap.mmap` 的 *prot* 引數所接受的記憶體保護旗標。:const:`PROT_READ` "
+"允許讀取分頁，:const:`PROT_WRITE` 允許寫入分頁，:const:`PROT_EXEC` 允許執行分頁。這些值可以使用位元 OR "
+"運算子組合。並非每個系統都具備所有選項。"
 
 #: ../../library/mmap.rst:439
 msgid "MADV_* constants"
@@ -698,22 +712,22 @@ msgstr "MS_* 常數"
 #: ../../library/mmap.rst:529
 msgid ""
 "These flags control the synchronization behavior for :meth:`mmap.flush`:"
-msgstr ""
+msgstr "這些旗標控制 :meth:`mmap.flush` 的同步行為："
 
 #: ../../library/mmap.rst:531
 msgid ""
 ":data:`MS_SYNC` - Synchronous flush: writes are scheduled and the call "
 "blocks until they are physically written to storage."
-msgstr ""
+msgstr ":data:`MS_SYNC` - 同步清除：排程寫入，且呼叫會阻塞直到資料實際寫入儲存裝置為止。"
 
 #: ../../library/mmap.rst:533
 msgid ""
 ":data:`MS_ASYNC` - Asynchronous flush: writes are scheduled but the call "
 "returns immediately without waiting for completion."
-msgstr ""
+msgstr ":data:`MS_ASYNC` - 非同步清除：排程寫入，但呼叫會立即回傳，不等待完成。"
 
 #: ../../library/mmap.rst:535
 msgid ""
 ":data:`MS_INVALIDATE` - Invalidate cached data: invalidates other mappings "
 "of the same file so they can see the changes."
-msgstr ""
+msgstr ":data:`MS_INVALIDATE` - 使快取資料失效：讓同一檔案的其他對映失效，使它們能看到變更。"

@@ -40,16 +40,20 @@ msgid ""
 "the same on all platforms; e.g. *pointer_size* is available even on 64-bit-"
 "only architectures."
 msgstr ""
+"包含目前執行中 Python 直譯器 ABI 相關資訊的物件。它應包含會影響 CPython ABI "
+"的資訊，這類影響使得必須從可共存於同一台機器上的各種變體中，選擇特定建置的直譯器。例如，它不會編碼基礎作業系統（Linux 或 "
+"Windows），但會包含指標大小，因為有些系統同時支援 32 位元和 64 位元建置。所有平台上可用的項目都相同；例如，即使在僅支援 64 "
+"位元的架構上，*pointer_size* 也可用。"
 
 #: ../../library/sys.rst:28
 msgid "The following attributes are available:"
-msgstr ""
+msgstr "可用的屬性如下："
 
 #: ../../library/sys.rst:32
 msgid ""
 "The width of pointers in bits, as an integer, equivalent to ``8 * "
 "sizeof(void *)``. Usually, this is  ``32`` or ``64``."
-msgstr ""
+msgstr "指標的寬度（以位元為單位），為整數，等同於 ``8 * sizeof(void *)``\\ 。通常為 ``32`` 或 ``64``\\ 。"
 
 #: ../../library/sys.rst:38
 msgid ""
@@ -58,6 +62,9 @@ msgid ""
 ":option:`--disable-gil` :file:`configure` option (on Unix) or setting the "
 "``DisableGil`` property (on Windows)."
 msgstr ""
+"表示直譯器建置時是否支援\\ :term:`自由執行緒 <free threading>`\\ 的布林值。這反映了是否有 "
+":option:`--disable-gil` :file:`configure` 選項（在 Unix 上）或是否設定了 ``DisableGil`` "
+"屬性（在 Windows 上）。"
 
 #: ../../library/sys.rst:46
 msgid ""
@@ -66,12 +73,14 @@ msgid ""
 "pydebug` :file:`configure` option (on Unix) or the ``Debug`` configuration "
 "(on Windows)."
 msgstr ""
+"表示直譯器是否以\\ :ref:`除錯模式 <debug-build>`\\ 建置的布林值。這反映了是否有 :option:`--with-"
+"pydebug` :file:`configure` 選項（在 Unix 上）或是否使用 ``Debug`` 組態（在 Windows 上）。"
 
 #: ../../library/sys.rst:54
 msgid ""
 "A string indicating the native byte order, either ``'big'`` or ``'little'``."
 " This is the same as the :data:`byteorder` attribute."
-msgstr ""
+msgstr "表示原生位元組順序的字串，為 ``'big'`` 或 ``'little'``\\ 。這與 :data:`byteorder` 屬性相同。"
 
 #: ../../library/sys.rst:61
 msgid ""
@@ -379,6 +388,10 @@ msgid ""
 "``*args`` and ``**kws`` straight through.  Whatever ``breakpointhook()`` "
 "returns is returned from ``breakpoint()``."
 msgstr ""
+"此函式的簽名取決於它所呼叫的內容。例如，預設的繫結（例如 ``pdb.set_trace()``\\ "
+"）不接受任何引數，但你可以將它繫結到一個需要額外引數（位置引數和/或關鍵字引數）的函式。內建的 ``breakpoint()`` 函式會將其 "
+"``*args`` 和 ``**kws`` 直接傳遞過去。``breakpointhook()`` 回傳的任何值都會從 ``breakpoint()`` "
+"回傳。"
 
 #: ../../library/sys.rst:301
 msgid ""
@@ -693,6 +706,8 @@ msgid ""
 " :keyword:`try` statements are honored, and it is possible to intercept the "
 "exit attempt at an outer level."
 msgstr ""
+"由於 :func:`~sys.exit` 最終「只是」引發一個例外，因此只有在從主執行緒呼叫且該例外未被攔截時，才會結束行程。:keyword:`try`"
+" 陳述式中 :keyword:`finally` 子句所指定的清理動作會被執行，並且可以在外層攔截此結束嘗試。"
 
 #: ../../library/sys.rst:575
 msgid ""
@@ -799,6 +814,8 @@ msgid ""
 ":option:`-X lazy_imports <-X>` and :envvar:`PYTHON_LAZY_IMPORTS` (``1`` for "
 "``all``, ``-1`` otherwise; not changed by :func:`set_lazy_imports`)"
 msgstr ""
+":option:`-X lazy_imports <-X>` 和 :envvar:`PYTHON_LAZY_IMPORTS`\\ （``1`` 代表 "
+"``all``\\ ，否則為 ``-1``\\ ；不受 :func:`set_lazy_imports` 影響）"
 
 #: ../../library/sys.rst:661
 msgid "Added ``quiet`` attribute for the new :option:`-q` flag."
@@ -1087,6 +1104,8 @@ msgid ""
 "against, as an integer. For runtime version information, see "
 ":func:`platform.android_ver`."
 msgstr ""
+"以整數形式回傳建置 Python 時所針對的 Android API 層級的主要部分。關於 runtime 版本資訊，請參閱 "
+":func:`platform.android_ver`\\ 。"
 
 #: ../../library/sys.rst:850
 msgid ""
@@ -1164,27 +1183,29 @@ msgstr ""
 
 #: ../../library/sys.rst:925
 msgid "Returns the current lazy imports mode as a string."
-msgstr ""
+msgstr "以字串形式回傳目前的惰性引入模式。"
 
 #: ../../library/sys.rst:927 ../../library/sys.rst:1809
 msgid ""
 "``\"normal\"``: Respect :keyword:`lazy` and :attr:`module.__lazy_modules__`."
 " This is the default mode."
 msgstr ""
+"``\"normal\"``\\ ：遵循 :keyword:`lazy` 和 :attr:`module.__lazy_modules__`\\ "
+"。這是預設模式。"
 
 #: ../../library/sys.rst:929 ../../library/sys.rst:1811
 msgid "``\"all\"``: Make all eligible module-scope imports potentially lazy."
-msgstr ""
+msgstr "``\"all\"``\\ ：讓所有符合條件的模組層級 import 都可能延遲。"
 
 #: ../../library/sys.rst:931 ../../library/sys.rst:1515
 msgid "See also :func:`set_lazy_imports` and :ref:`lazy-imports`."
-msgstr ""
+msgstr "另請參閱 :func:`set_lazy_imports` 和 :ref:`lazy-imports`\\ 。"
 
 #: ../../library/sys.rst:938
 msgid ""
 "Returns the current lazy imports filter function, or ``None`` if no filter "
 "is set."
-msgstr ""
+msgstr "回傳目前的惰性引入過濾函式；若未設定過濾器則回傳 ``None``\\ 。"
 
 #: ../../library/sys.rst:941
 msgid ""
@@ -1192,6 +1213,8 @@ msgid ""
 " whether it should actually be lazy. See :func:`set_lazy_imports_filter` for"
 " details on the filter function signature."
 msgstr ""
+"每個可能延遲的 import 都會呼叫此過濾函式，以決定它是否真的應該延遲。關於過濾函式簽名的詳細資訊，請參閱 "
+":func:`set_lazy_imports_filter`\\ 。"
 
 #: ../../library/sys.rst:951
 msgid ""
@@ -1818,32 +1841,36 @@ msgid ""
 "imported module is accessed for the first time, its name is typically "
 "removed from this set."
 msgstr ""
+"一個 :class:`set`\\ ，包含目前直譯器中已被惰性引入但尚未載入之模組的完整限定名稱字串。當惰性引入的模組首次被存取時，其名稱通常會從此 "
+"set 中移除。"
 
 #: ../../library/sys.rst:1500
 msgid ""
 "The set may contain some additional strings. It is intended for debugging "
 "and introspection, and consumers are expected to verify each entry's status."
-msgstr ""
+msgstr "此 set 可能包含一些額外的字串。它的用途是除錯與自我檢查 (introspection)，使用者應自行驗證每個項目的狀態。"
 
 #: ../../library/sys.rst:1506
 msgid "Currently, :data:`!lazy_modules` may also contain:"
-msgstr ""
+msgstr "目前 :data:`!lazy_modules` 也可能包含："
 
 #: ../../library/sys.rst:1508
 msgid ""
 "names of *attributes* (non-modules), such as ``\"pathlib.Path\"`` after "
 "running ``lazy from pathlib import Path``, and"
 msgstr ""
+"*屬性* （非模組）的名稱，例如執行 ``lazy from pathlib import Path`` 之後的 "
+"``\"pathlib.Path\"``\\ ，以及"
 
 #: ../../library/sys.rst:1510
 msgid "names of items than have already been accessed."
-msgstr ""
+msgstr "已被存取過的項目名稱。"
 
 #: ../../library/sys.rst:1512
 msgid ""
 "In future versions of Python, these may be removed, and/or additional extras"
 " may be added."
-msgstr ""
+msgstr "在未來的 Python 版本中，這些可能會被移除，和/或可能會新增其他額外項目。"
 
 #: ../../library/sys.rst:1522
 msgid ""
@@ -1990,23 +2017,23 @@ msgstr ""
 
 #: ../../library/sys.rst:1630
 msgid "Path prepended to :data:`sys.path` at Python startup:"
-msgstr ""
+msgstr "Python 啟動時加在 :data:`sys.path` 前面的路徑："
 
 #: ../../library/sys.rst:1632
 msgid ""
 "Current directory if running a module with ``python -m module`` command "
 "line."
-msgstr ""
+msgstr "若以 ``python -m module`` 命令列執行模組，則為目前目錄。"
 
 #: ../../library/sys.rst:1634
 msgid "Script's directory if running a script with ``python script.py``."
-msgstr ""
+msgstr "若以 ``python script.py`` 執行腳本，則為腳本所在目錄。"
 
 #: ../../library/sys.rst:1636
 msgid ""
 "Otherwise an empty string, which means the current working directory, for "
 "``python -c code`` or ``python`` (REPL) command line."
-msgstr ""
+msgstr "否則為空字串，代表目前工作目錄，適用於 ``python -c code`` 或 ``python``\\ （REPL）命令列。"
 
 #: ../../library/sys.rst:1639
 msgid ""
@@ -2014,6 +2041,8 @@ msgid ""
 ":envvar:`PYTHONSAFEPATH` environment variable is used, :data:`sys._path0` is"
 " ``None`` and :data:`sys.path` is left unchanged."
 msgstr ""
+"若使用了 :option:`-P` 或 :option:`-I` 命令列選項，或使用了 :envvar:`PYTHONSAFEPATH` 環境變數，則 "
+":data:`sys._path0` 為 ``None``\\ ，且 :data:`sys.path` 保持不變。"
 
 #: ../../library/sys.rst:1648
 msgid ""
@@ -2266,7 +2295,7 @@ msgstr ""
 msgid ""
 "Set the lazy import mode for the current interpreter. The *mode* parameter "
 "must be one of these strings:"
-msgstr ""
+msgstr "設定目前直譯器的惰性引入模式。*mode* 參數必須是下列字串之一："
 
 #: ../../library/sys.rst:1813
 msgid ""
@@ -2274,36 +2303,38 @@ msgid ""
 " mode. A mode change applies to subsequent import statements. It does not "
 "resolve lazy import proxies from earlier statements."
 msgstr ""
+":ref:`惰性引入限制 <lazy-imports>`\\ 在 ``\"all\"`` 模式下同樣適用。模式變更會套用到之後的 import "
+"陳述式，但不會解析先前陳述式產生的惰性引入代理。"
 
 #: ../../library/sys.rst:1817
 msgid ""
 "This function is intended for advanced users who need to control lazy "
 "imports across their entire application. Library developers should generally"
 " not use this function as it affects the runtime execution of applications."
-msgstr ""
+msgstr "此函式適用於需要控制整個應用程式惰性引入行為的進階使用者。函式庫開發者一般不應使用此函式，因為它會影響應用程式的 runtime 執行。"
 
 #: ../../library/sys.rst:1822
 msgid ""
 "In addition to the mode, lazy imports can be controlled via the filter "
 "provided by :func:`set_lazy_imports_filter`."
-msgstr ""
+msgstr "除了模式之外，惰性引入也可以透過 :func:`set_lazy_imports_filter` 提供的過濾器來控制。"
 
 #: ../../library/sys.rst:1825
 msgid "See also :func:`get_lazy_imports` and :ref:`lazy-imports`."
-msgstr ""
+msgstr "另請參閱 :func:`get_lazy_imports` 和 :ref:`lazy-imports`\\ 。"
 
 #: ../../library/sys.rst:1832
 msgid ""
 "Sets the lazy imports filter callback. The *filter* parameter must be a "
 "callable or ``None`` to clear the filter."
-msgstr ""
+msgstr "設定惰性引入過濾回呼。*filter* 參數必須是可呼叫物件，或是用來清除過濾器的 ``None``\\ 。"
 
 #: ../../library/sys.rst:1835
 msgid ""
 "The filter function is called for every potentially lazy import to determine"
 " whether it should actually be lazy. It should have the following "
 "signature::"
-msgstr ""
+msgstr "每個可能延遲的 import 都會呼叫此過濾函式，以決定它是否真的應該延遲。它應具有以下簽名： ::"
 
 #: ../../library/sys.rst:1839
 msgid ""
@@ -2315,31 +2346,35 @@ msgstr ""
 
 #: ../../library/sys.rst:1842
 msgid "The function is called with three positional arguments:"
-msgstr ""
+msgstr "此函式會以三個位置引數呼叫："
 
 #: ../../library/sys.rst:1844
 msgid ""
 "*importing_module* is the name of the module that executes the import, or "
 "``None`` if its globals do not contain ``__name__``"
 msgstr ""
+"*importing_module* 是執行該 import 的模組名稱；若其全域變數中不包含 ``__name__``\\ ，則為 ``None``"
 
 #: ../../library/sys.rst:1846
 msgid ""
 "*imported_module* is the resolved name of the module being imported (for "
 "example, ``lazy from .spam import eggs`` passes ``package.spam``)"
 msgstr ""
+"*imported_module* 是被引入模組的已解析名稱（例如 ``lazy from .spam import eggs`` 會傳入 "
+"``package.spam``\\ ）"
 
 #: ../../library/sys.rst:1849
 msgid ""
 "*fromlist* is the tuple of names being imported (for ``from ... import`` "
 "statements), or ``None`` for regular imports"
 msgstr ""
+"*fromlist* 是被引入名稱的元組（用於 ``from ... import`` 陳述式）；對一般 import 而言則為 ``None``"
 
 #: ../../library/sys.rst:1852
 msgid ""
 "The filter should return ``True`` to allow the import to be lazy, or "
 "``False`` to force an eager import."
-msgstr ""
+msgstr "過濾器應回傳 ``True`` 以允許惰性引入，或回傳 ``False`` 以強制立即引入。"
 
 #: ../../library/sys.rst:1855
 msgid ""
@@ -2347,16 +2382,18 @@ msgid ""
 "If the filter raises an exception, the exception propagates from that "
 "statement. The filter cannot make an otherwise eager import lazy."
 msgstr ""
+"過濾器會在 import 陳述式執行時、建立代理之前執行。若過濾器引發例外，該例外會從該陳述式傳播出去。過濾器無法讓原本會立即執行的 import "
+"變成惰性引入。"
 
 #: ../../library/sys.rst:1859
 msgid ""
 "This is an advanced feature intended for specialized users who need fine-"
 "grained control over lazy import behavior."
-msgstr ""
+msgstr "這是一項進階功能，適用於需要對惰性引入行為進行精細控制的特定使用者。"
 
 #: ../../library/sys.rst:1862
 msgid "See also :func:`get_lazy_imports_filter` and :ref:`lazy-imports`."
-msgstr ""
+msgstr "另請參閱 :func:`get_lazy_imports_filter` 和 :ref:`lazy-imports`\\ 。"
 
 #: ../../library/sys.rst:1873
 msgid ""
@@ -2661,6 +2698,9 @@ msgid ""
 "``asyncio.BaseEventLoop._asyncgen_finalizer_hook`` in "
 ":source:`Lib/asyncio/base_events.py`"
 msgstr ""
+"更多細節請參閱 :pep:`525`\\ ；關於 *finalizer* 方法的參考範例，請參閱 "
+":source:`Lib/asyncio/base_events.py` 中 "
+"``asyncio.BaseEventLoop._asyncgen_finalizer_hook`` 的實作"
 
 #: ../../library/sys.rst:2074
 msgid ""
@@ -2968,19 +3008,19 @@ msgstr ""
 
 #: ../../library/sys.rst:2316
 msgid "``\"semaphore\"``: a lock uses a semaphore (Python 3.14 and older)"
-msgstr ""
+msgstr "``\"semaphore\"``\\ ：鎖使用號誌 (semaphore)（Python 3.14 及更早版本）"
 
 #: ../../library/sys.rst:2317
 msgid ""
 "``\"mutex+cond\"``: a lock uses a mutex and a condition variable (Python "
 "3.14 and older)"
-msgstr ""
+msgstr "``\"mutex+cond\"``\\ ：鎖使用互斥鎖 (mutex) 和條件變數（Python 3.14 及更早版本）"
 
 #: ../../library/sys.rst:2318
 msgid ""
 "``\"pymutex\"``: a lock uses the :c:type:`PyMutex` implementation (Python "
 "3.15 and newer)"
-msgstr ""
+msgstr "``\"pymutex\"``\\ ：鎖使用 :c:type:`PyMutex` 實作（Python 3.15 及更新版本）"
 
 #: ../../library/sys.rst:2319
 msgid "``None`` if this information is unknown"
@@ -3044,6 +3084,10 @@ msgid ""
 "adds color to exceptions by default. This can be disabled using "
 ":ref:`environment variables <using-on-controlling-color>`."
 msgstr ""
+"預設的掛鉤會將 :attr:`!err_msg` 和 :attr:`!object` 格式化為：``f'{err_msg}: "
+"{object!r}'``\\ ；若 :attr:`!err_msg` 為 ``None``\\ ，則使用 \"Exception ignored "
+"in\" 錯誤訊息。與 :mod:`traceback` 模組類似，預設會為例外加上顏色。這可以透過\\ :ref:`環境變數 <using-on-"
+"controlling-color>`\\ 停用。"
 
 #: ../../library/sys.rst:2359
 msgid ""
@@ -3053,7 +3097,7 @@ msgstr ""
 
 #: ../../library/sys.rst:2362
 msgid "Exceptions are now printed with colorful text."
-msgstr ""
+msgstr "例外現在會以彩色文字印出。"
 
 #: ../../library/sys.rst:2367
 msgid ":func:`excepthook` which handles uncaught exceptions."

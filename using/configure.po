@@ -377,6 +377,8 @@ msgid ""
 "The :source:`Makefile.pre.in` file documents generated files, their inputs, "
 "and tools used to regenerate them. Search for ``regen-*`` make targets."
 msgstr ""
+":source:`Makefile.pre.in` 檔案記錄了自動產生的檔案、其輸入，以及用來重新產生它們的工具。請搜尋 ``regen-*`` make"
+" 目標。"
 
 #: ../../using/configure.rst:186
 msgid "configure script"
@@ -608,13 +610,15 @@ msgid ""
 "containing custom error messages for missing :term:`standard library` "
 "modules."
 msgstr ""
+"一個 `JSON <https://www.json.org/json-en.html>`_ 設定檔的路徑，其中包含針對缺少的\\ "
+":term:`標準函式庫 <standard library>`\\ 模組的自訂錯誤訊息。"
 
 #: ../../using/configure.rst:341
 msgid ""
 "This option is intended for Python distributors who wish to provide "
 "distribution-specific guidance when users encounter standard library modules"
 " that are missing or packaged separately."
-msgstr ""
+msgstr "此選項適用於希望在使用者遇到缺少或另行打包的標準函式庫模組時，提供發行版專屬指引的 Python 發行者。"
 
 #: ../../using/configure.rst:345
 msgid ""
@@ -623,6 +627,8 @@ msgid ""
 ":mod:`_tkinter` separately and excludes :mod:`!_gdbm` for legal reasons, the"
 " configuration could contain:"
 msgstr ""
+"該 JSON 檔案應將缺少的模組名稱對映到自訂的錯誤訊息字串。例如，如果你的發行版將 :mod:`tkinter` 和 :mod:`_tkinter` "
+"分開打包，並因法律因素排除了 :mod:`!_gdbm`\\ ，則設定檔可以包含："
 
 #: ../../using/configure.rst:350
 msgid ""
@@ -888,6 +894,9 @@ msgid ""
 ":manpage:`!epoll_create` or :manpage:`epoll_create1 <epoll_create1(2)>` is "
 "available but incompatible with Linux semantics."
 msgstr ""
+"建置時不使用 ``epoll``\\ ，這表示即使系統提供了 :manpage:`epoll_create <epoll_create(2)>` "
+"函式，:py:func:`select.epoll` 也不會存在。這可用於 :manpage:`!epoll_create` 或 "
+":manpage:`epoll_create1 <epoll_create1(2)>` 可用、但與 Linux 語意不相容的系統。"
 
 #: ../../using/configure.rst:490
 msgid "C compiler options"
@@ -1162,12 +1171,16 @@ msgid ""
 "than macOS, configure tries ``-fuse-ld=lld`` if the configured linker cannot"
 " link a Clang LTO program."
 msgstr ""
+"C 編譯器 Clang 進行 LTO 時需要 ``llvm-ar``\\ （在 macOS 上為 ``ar``\\ ），以及支援 LTO "
+"的連結器（``ld.gold`` 或 ``lld``\\ ）。GNU 連結器需要 ``LLVMgold.so`` 外掛程式才能進行 Clang "
+"LTO；``lld`` 則不需要。在 macOS 以外的平台上，如果所設定的連結器無法連結 Clang LTO 程式，configure 會嘗試使用 "
+"``-fuse-ld=lld``\\ 。"
 
 #: ../../using/configure.rst:736
 msgid ""
 "Fall back to ``lld`` when the configured linker cannot link Clang LTO "
 "programs."
-msgstr ""
+msgstr "當所設定的連結器無法連結 Clang LTO 程式時，退回使用 ``lld``\\ 。"
 
 #: ../../using/configure.rst:742
 msgid "To use ThinLTO feature, use ``--with-lto=thin`` on Clang."
@@ -1240,35 +1253,37 @@ msgstr ""
 
 #: ../../using/configure.rst:803
 msgid "Disable frame pointers, which are enabled by default (see :pep:`831`)."
-msgstr ""
+msgstr "停用 frame 指標，此功能預設為啟用（請參閱 :pep:`831`\\ ）。"
 
 #: ../../using/configure.rst:805
 msgid ""
 "By default, the build appends flags to generate frame or backchain pointers "
 "to ``BASECFLAGS``:"
-msgstr ""
+msgstr "預設情況下，建置會將用於產生 frame 或 backchain 指標的旗標附加到 ``BASECFLAGS``\\ ："
 
 #: ../../using/configure.rst:808
 msgid ""
 "``-fno-omit-frame-pointer`` and/or ``-mno-omit-leaf-frame-pointer`` are "
 "added when the compiler supports them."
 msgstr ""
+"當編譯器支援時，會加入 ``-fno-omit-frame-pointer`` 和/或 ``-mno-omit-leaf-frame-"
+"pointer``\\ 。"
 
 #: ../../using/configure.rst:810
 msgid "``-marm`` and/or ``-mno-thumb`` is added on 32-bit ARM when supported,"
-msgstr ""
+msgstr "在 32 位元 ARM 上，若支援則會加入 ``-marm`` 和/或 ``-mno-thumb``\\ ，"
 
 #: ../../using/configure.rst:811
 msgid ""
 "on s390x platforms, when supported, ``-mbackchain`` is added *instead*. of "
 "the above frame pointer flags."
-msgstr ""
+msgstr "在 s390x 平台上，若支援，則\\ *改為*\\ 加入 ``-mbackchain``\\ ，而非上述的 frame 指標旗標。"
 
 #: ../../using/configure.rst:813
 msgid ""
 "on ppc64le platforms, no compiler flags is needed since the power ABI "
 "requires that compilers maintain a back chain by default."
-msgstr ""
+msgstr "在 ppc64le 平台上不需要任何編譯器旗標，因為 power ABI 要求編譯器預設就要維護 back chain。"
 
 #: ../../using/configure.rst:816
 msgid ""
@@ -1278,13 +1293,16 @@ msgid ""
 ":mod:`sysconfig`. On compilers that do not understand them, the build "
 "silently skips them."
 msgstr ""
+"frame 指標讓分析器、除錯器和系統追蹤工具（``perf``\\ 、``eBPF``\\ 、``dtrace``\\ 、``gdb``\\ "
+"）能夠在沒有 DWARF 詮釋資料的情況下走訪 C 呼叫堆疊。這些旗標會透過 :mod:`sysconfig` 傳遞給第三方 C "
+"擴充。在無法辨識這些旗標的編譯器上，建置會直接略過它們。"
 
 #: ../../using/configure.rst:822
 msgid ""
 "Downstream packagers and authors of native libraries built with custom build"
 " systems should set the same flags so the unwind chain stays unbroken across"
 " all native frames."
-msgstr ""
+msgstr "使用自訂建置系統來建置原生函式庫的下游打包者和作者，應設定相同的旗標，讓 unwind 鏈在所有原生 frame 之間保持完整。"
 
 #: ../../using/configure.rst:830
 msgid ""
@@ -1314,6 +1332,9 @@ msgid ""
 " MiB and arena allocation uses ``MAP_HUGETLB`` (Linux) or "
 "``MEM_LARGE_PAGES`` (Windows) with automatic fallback to regular pages."
 msgstr ""
+"為 :ref:`pymalloc <pymalloc>` arena 啟用大型分頁支援（預設為停用）。啟用時，64 位元平台上的 arena 大小會增加到"
+" 2 MiB，且 arena 配置會使用 ``MAP_HUGETLB``\\ （Linux）或 ``MEM_LARGE_PAGES``\\ "
+"（Windows），並自動退回使用一般分頁。"
 
 #: ../../using/configure.rst:852
 msgid ""
@@ -1321,6 +1342,8 @@ msgid ""
 "unless the :envvar:`PYTHON_PYMALLOC_HUGEPAGES` environment variable is set "
 "to ``1``. This opt-in is required because huge pages"
 msgstr ""
+"即使以此選項編譯，除非 :envvar:`PYTHON_PYMALLOC_HUGEPAGES` 環境變數被設為 ``1``\\ ，否則 runtime "
+"時\\ **不會**\\ 使用大型分頁。之所以需要明確選擇啟用，是因為大型分頁"
 
 #: ../../using/configure.rst:856
 msgid ""
@@ -1328,6 +1351,8 @@ msgid ""
 "(including copy-on-write faults after :func:`os.fork`) deliver ``SIGBUS`` "
 "and kill the process."
 msgstr ""
+"在 Linux 上具有風險：如果大型分頁池耗盡，分頁錯誤（包括 :func:`os.fork` 之後的寫入時複製錯誤）會發送 ``SIGBUS`` "
+"並終止行程。"
 
 #: ../../using/configure.rst:860
 msgid ""
@@ -1338,18 +1363,26 @@ msgid ""
 "versions/windows/it-pro/windows-10/security/threat-protection/security-"
 "policy-settings/lock-pages-in-memory>`_ is not held by the user."
 msgstr ""
+"在 Windows 上需要特殊權限。詳情請參閱 `Windows 大型分頁文件 "
+"<https://learn.microsoft.com/windows/win32/memory/large-page-"
+"support>`_。如果使用者未持有所需的 `SeLockMemoryPrivilege "
+"<https://learn.microsoft.com/previous-versions/windows/it-"
+"pro/windows-10/security/threat-protection/security-policy-settings/lock-"
+"pages-in-memory>`_ 權限，Python 將在啟動時失敗。"
 
 #: ../../using/configure.rst:867
 msgid ""
 "The configure script checks that the platform supports ``MAP_HUGETLB`` and "
 "emits a warning if it is not available."
-msgstr ""
+msgstr "configure 腳本會檢查平台是否支援 ``MAP_HUGETLB``\\ ，若不支援則發出警告。"
 
 #: ../../using/configure.rst:870
 msgid ""
 "On Windows, use the ``--pymalloc-hugepages`` flag with ``build.bat`` or set "
 "the ``UsePymallocHugepages`` MSBuild property."
 msgstr ""
+"在 Windows 上，請在 ``build.bat`` 中使用 ``--pymalloc-hugepages`` 旗標，或設定 "
+"``UsePymallocHugepages`` MSBuild 屬性。"
 
 #: ../../using/configure.rst:877
 msgid ""
@@ -1365,7 +1398,7 @@ msgstr "Don't define the :c:macro:`WITH_DOC_STRINGS` macro."
 msgid ""
 "Define this macro to include static documentation strings in the build. It "
 "is defined by default, unless :option:`--without-doc-strings` is used."
-msgstr ""
+msgstr "定義此巨集以在建置中包含靜態的說明字串。除非使用了 :option:`--without-doc-strings`\\ ，否則預設會定義此巨集。"
 
 #: ../../using/configure.rst:887
 msgid "See the ``PyDoc_STRVAR()`` macro."
@@ -1635,16 +1668,18 @@ msgid ""
 "``libpython`` as if ``--enable-shared`` had not been used, but continue to "
 "build the shared ``libpython`` (for use by other programs)."
 msgstr ""
+"不要將 Python 直譯器二進位檔（``python3``\\ ）連結到共享 Python 函式庫；而是如同未使用 ``--enable-"
+"shared`` 一般，將直譯器靜態連結到 ``libpython``\\ ，但仍繼續建置共享的 ``libpython``\\ （供其他程式使用）。"
 
 #: ../../using/configure.rst:1077
 msgid "This option does nothing if ``--enable-shared`` is not used."
-msgstr ""
+msgstr "如果未使用 ``--enable-shared``\\ ，此選項不會有任何作用。"
 
 #: ../../using/configure.rst:1079
 msgid ""
 "The default (when ``--enable-shared`` is used) is to link the Python "
 "interpreter against the built shared library."
-msgstr ""
+msgstr "預設行為（使用 ``--enable-shared`` 時）是將 Python 直譯器連結到所建置的共享函式庫。"
 
 #: ../../using/configure.rst:1086
 msgid "Libraries options"
@@ -2100,6 +2135,10 @@ msgid ""
 " variable, ``@DEF_MAKE_ALL_RULE@`` to describe precisely which targets "
 "``make all`` will build. The choices are:"
 msgstr ""
+"在大多數情況下，於編輯部分程式碼或從上游更新 checkout 後重新建置時，你只需要執行 ``make``\\ ，它（依照 Make "
+"的語意）會建置預設目標，也就是 Makefile 中定義的第一個目標。依照慣例（包括在 CPython 專案中），這通常是 ``all`` "
+"目標。``configure`` 腳本會展開一個 ``autoconf`` 變數 ``@DEF_MAKE_ALL_RULE@``\\ ，以精確描述 "
+"``make all`` 將建置哪些目標。可能的選擇有："
 
 #: ../../using/configure.rst:1396
 msgid "``profile-opt`` (configured with ``--enable-optimizations``)"
@@ -2113,11 +2152,11 @@ msgstr "``bolt-opt``\\ （使用 ``--enable-bolt`` 配置）"
 msgid ""
 "``build_emscripten`` (chosen if the host platform matches "
 "``wasm32-emscripten``)"
-msgstr ""
+msgstr "``build_emscripten``\\ （當主機平台符合 ``wasm32-emscripten`` 時選用）"
 
 #: ../../using/configure.rst:1400
 msgid "``build_wasm`` (chosen if the host platform matches ``wasm32-wasi*``)"
-msgstr ""
+msgstr "``build_wasm``\\ （當主機平台符合 ``wasm32-wasi*`` 時選用）"
 
 #: ../../using/configure.rst:1401
 msgid "``build_all`` (configured without explicitly using any of the others)"
@@ -2143,6 +2182,9 @@ msgid ""
 "line describing the details of the build platform, for example, "
 "``macosx-14.3-arm64-3.12`` or ``linux-x86_64-3.13``."
 msgstr ""
+"建置 ``python`` 程式，但不建置標準函式庫擴充模組。這會產生一個名為 ``platform`` "
+"的檔案，其中只有一行，描述建置平台的詳細資訊，例如 ``macosx-14.3-arm64-3.12`` 或 "
+"``linux-x86_64-3.13``\\ 。"
 
 #: ../../using/configure.rst:1423
 msgid ""
@@ -2202,6 +2244,8 @@ msgid ""
 "to) bytecode cases, and parser generator files. See :ref:`generated-files` "
 "for the targets that must be run separately."
 msgstr ""
+"重新產生（幾乎）所有自動產生的檔案。這些檔案包括（但不限於）位元組碼 case 和剖析器產生器檔案。必須另外執行的目標請參閱 "
+":ref:`generated-files`\\ 。"
 
 #: ../../using/configure.rst:1470
 msgid "C extensions"
@@ -2238,6 +2282,8 @@ msgid ""
 "module. They are built with the ``Py_BUILD_CORE_MODULE`` macro defined. For "
 "example on Linux x86-64:"
 msgstr ""
+"其他 C 擴充則建置為動態函式庫，例如 ``_zoneinfo`` 模組。建置它們時會定義 ``Py_BUILD_CORE_MODULE`` 巨集。以 "
+"Linux x86-64 為例："
 
 #: ../../using/configure.rst:1490
 msgid ""
@@ -2267,6 +2313,9 @@ msgid ""
 ":c:macro:`PyMODINIT_FUNC` macros of :file:`Include/exports.h` are defined "
 "differently depending if the ``Py_BUILD_CORE_MODULE`` macro is defined:"
 msgstr ""
+":file:`Include/exports.h` 中的 :c:macro:`PyAPI_FUNC()`\\ "
+"、:c:macro:`PyAPI_DATA()` 和 :c:macro:`PyMODINIT_FUNC` 巨集，會依據是否定義了 "
+"``Py_BUILD_CORE_MODULE`` 巨集而有不同的定義："
 
 #: ../../using/configure.rst:1506
 msgid "Use ``Py_EXPORTED_SYMBOL`` if the ``Py_BUILD_CORE_MODULE`` is defined"
@@ -2530,7 +2579,7 @@ msgstr ""
 msgid ""
 "Please consider using ``EXE_LDFLAGS`` if the supplied linker flags are "
 "executable specific, e.g. GCC's ``-pie`` flag."
-msgstr ""
+msgstr "如果所提供的連結器旗標是執行檔專用的（例如 GCC 的 ``-pie`` 旗標），請考慮使用 ``EXE_LDFLAGS``\\ 。"
 
 #: ../../using/configure.rst:1739
 msgid ""
@@ -2576,12 +2625,14 @@ msgid ""
 "If supplied, :envvar:`PY_CORE_EXE_LDFLAGS` will be used in replacement of "
 ":envvar:`PY_CORE_LDFLAGS`."
 msgstr ""
+"用於建置執行檔目標（例如直譯器）的連結器旗標。若有提供，將使用 :envvar:`PY_CORE_EXE_LDFLAGS` 取代 "
+":envvar:`PY_CORE_LDFLAGS`\\ 。"
 
 #: ../../using/configure.rst:1782
 msgid ""
 "Value of :envvar:`EXE_LDFLAGS` variable passed to the ``./configure`` "
 "script."
-msgstr ""
+msgstr "傳給 ``./configure`` 腳本的 :envvar:`EXE_LDFLAGS` 變數值。"
 
 #: ../../using/configure.rst:1789
 msgid "Linker flags used for building the interpreter and executable targets."

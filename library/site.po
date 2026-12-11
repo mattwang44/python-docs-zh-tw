@@ -42,6 +42,10 @@ msgid ""
 "explicitly trigger the usual site-specific additions, call the :func:`main` "
 "function."
 msgstr ""
+"引入此模組通常會將特定於站點的路徑附加到模組搜尋路徑中，並將包括 :func:`help` 在內的\\ :ref:`可呼叫物件 <site-"
+"consts>`\\ 加入內建命名空間。然而，Python 啟動選項 :option:`-S` "
+"會阻止這件事，此時可以安全地引入此模組，而不會自動修改模組搜尋路徑或新增內建項目。若要明確觸發一般的特定站點新增項目，請呼叫 :func:`main` "
+"函式。"
 
 #: ../../library/site.rst:25
 msgid ""
@@ -94,6 +98,10 @@ msgid ""
 "level prefixes are not searched then the user site prefixes are also "
 "implicitly not searched for site-packages."
 msgstr ""
+"在\\ :ref:`虛擬環境 <sys-path-init-virtual-environments>`\\ 下執行時，會檢查 "
+":data:`sys.prefix` 中的 ``pyvenv.cfg`` 檔案是否有特定於站點的設定。如果 ``include-system-site-"
+"packages`` 鍵存在且設為 ``true``\\ （不區分大小寫），就會在系統層級的前綴中搜尋 site-"
+"packages，否則不會。如果沒有搜尋系統層級的前綴，則也會隱式地不在使用者站點前綴中搜尋 site-packages。"
 
 #: ../../library/site.rst:74
 msgid ""
@@ -103,10 +111,13 @@ msgid ""
 "directories mentioned above.  Within each directory, these files are sorted "
 "alphabetically by filename, then parsed in sorted order."
 msgstr ""
+":mod:`!site` 模組會辨識兩種啟動設定檔：用於路徑設定的 :file:`{name}.pth`\\ ，以及用於在第一行程式碼之前執行程式碼的 "
+":file:`{name}.start`\\ "
+"。這兩種檔案都可以存在於上述四個目錄中的任何一個。在每個目錄中，這些檔案會依檔名按字母順序排序，然後依排序後的順序進行剖析。"
 
 #: ../../library/site.rst:83
 msgid "Path extensions (:file:`.pth` files)"
-msgstr ""
+msgstr "路徑擴充 (:file:`.pth` 檔案)"
 
 #: ../../library/site.rst:85
 msgid ""
@@ -116,12 +127,15 @@ msgid ""
 "rather than a file.  No item is added to ``sys.path`` more than once.  Blank "
 "lines and lines beginning with ``#`` are skipped."
 msgstr ""
+":file:`{name}.pth` 包含要附加到 ``sys.path`` 的額外項目（每行一個）。指向不存在目錄的項目永遠不會被加入 "
+"``sys.path``\\ ，也不會檢查項目指向的是目錄而非檔案。任何項目都不會被加入 ``sys.path`` 超過一次。空白行與以 ``#`` "
+"開頭的行會被略過。"
 
 #: ../../library/site.rst:91
 msgid ""
 "For backward compatibility, lines starting with ``import`` (followed by "
 "space or tab) are executed with :func:`exec`."
-msgstr ""
+msgstr "為了向後相容，以 ``import`` 開頭（後面接著空格或 tab）的行會以 :func:`exec` 執行。"
 
 #: ../../library/site.rst:96
 msgid ""
@@ -136,19 +150,23 @@ msgid ""
 "below), but a diagnostic message is emitted only when the :option:`-v` flag "
 "is given."
 msgstr ""
+"以 ``import`` 開頭的 :file:`.pth` 檔案行已被棄用。在棄用期間，這類行仍會被執行（以下情況除外），但只有在給定 "
+":option:`-v` 旗標時才會發出診斷訊息。"
 
 #: ../../library/site.rst:106
 msgid ""
 "``import`` lines in :file:`{name}.pth` are silently ignored when a :ref:"
 "`matching <site-start-files>` :file:`{name}.start` file exists."
 msgstr ""
+"當存在\\ :ref:`相符的 <site-start-files>` :file:`{name}.start` "
+"檔案時，:file:`{name}.pth` 中的 ``import`` 行會被靜默忽略。"
 
 #: ../../library/site.rst:109
 msgid ""
 "Errors on individual lines no longer abort processing of the rest of the "
 "file.  Each error is reported and the remaining lines continue to be "
 "processed."
-msgstr ""
+msgstr "個別行的錯誤不再中止檔案其餘部分的處理。每個錯誤都會被回報，其餘的行則會繼續被處理。"
 
 #: ../../library/site.rst:115
 msgid ""
@@ -156,6 +174,8 @@ msgid ""
 "is deprecated in Python 3.15, and support for decoding from the locale "
 "encoding will be removed in Python 3.20."
 msgstr ""
+"在 Python 3.15 中，以 ``utf-8-sig`` 以外的任何編碼解碼 :file:`{name}.pth` "
+"檔案已被棄用，且從區域編碼解碼的支援將在 Python 3.20 中移除。"
 
 #: ../../library/site.rst:119
 msgid ""
@@ -163,10 +183,12 @@ msgid ""
 "silently ignored in Python 3.18 and 3.19.  In Python 3.20 a warning will be "
 "produced for ``import`` lines in :file:`{name}.pth` files."
 msgstr ""
+":file:`{name}.pth` 檔案中的 ``import`` 行已被棄用，並將在 Python 3.18 和 3.19 中被靜默忽略。在 "
+"Python 3.20 中，:file:`{name}.pth` 檔案中的 ``import`` 行將會產生警告。"
 
 #: ../../library/site.rst:127
 msgid "Startup entry points (:file:`.start` files)"
-msgstr ""
+msgstr "啟動進入點 (:file:`.start` 檔案)"
 
 #: ../../library/site.rst:131
 msgid ""
@@ -176,6 +198,9 @@ msgid ""
 "using the ``pkg.mod:callable`` syntax understood by :func:`pkgutil."
 "resolve_name`."
 msgstr ""
+"啟動進入點檔案是名稱形式為 :file:`{name}.start`\\ 、且存在於上述其中一個 site-packages "
+"目錄中的檔案。每個檔案會指定要在直譯器啟動期間呼叫的進入點，使用 :func:`pkgutil.resolve_name` 所理解的 "
+"``pkg.mod:callable`` 語法。"
 
 #: ../../library/site.rst:137
 msgid ""
@@ -184,6 +209,8 @@ msgid ""
 "portion are mandatory.  Each callable is invoked with no arguments, and any "
 "return value is discarded."
 msgstr ""
+"每個非空白且不以 ``#`` 開頭的行，都必須包含 ``pkg.mod:callable`` "
+"形式的進入點參照。冒號與可呼叫物件的部分是必要的。每個可呼叫物件都會在不帶引數的情況下被呼叫，任何回傳值都會被捨棄。"
 
 #: ../../library/site.rst:142
 msgid ""
@@ -191,6 +218,8 @@ msgid ""
 "have been applied to :data:`sys.path`, ensuring that paths are available "
 "before any startup code runs."
 msgstr ""
+":file:`.start` 檔案會在所有 :file:`.pth` 路徑擴充都已套用到 :data:`sys.path` "
+"之後才處理，以確保在任何啟動程式碼執行之前，路徑都已可用。"
 
 #: ../../library/site.rst:146
 msgid ""
@@ -198,21 +227,23 @@ msgid ""
 "points are **not** de-duplicated --- if an entry point appears more than "
 "once, it will be called more than once."
 msgstr ""
+"與 :file:`.pth` 檔案中的 :data:`sys.path` 擴充不同，重複的進入點\\ **不會**\\ "
+"被去除重複——如果某個進入點出現超過一次，它就會被呼叫超過一次。"
 
 #: ../../library/site.rst:150
 msgid ""
 "If an exception occurs during resolution or invocation of an entry point, a "
 "traceback is printed to :data:`sys.stderr` and processing continues with the "
 "remaining entry points."
-msgstr ""
+msgstr "如果在解析或呼叫進入點期間發生例外，會將回溯印至 :data:`sys.stderr`\\ ，並繼續處理其餘的進入點。"
 
 #: ../../library/site.rst:154
 msgid ":file:`.start` files must be encoded in UTF-8."
-msgstr ""
+msgstr ":file:`.start` 檔案必須以 UTF-8 編碼。"
 
 #: ../../library/site.rst:156
 msgid ":pep:`829` defined the original specification for these features."
-msgstr ""
+msgstr ":pep:`829` 定義了這些功能的原始規格。"
 
 #: ../../library/site.rst:160
 msgid ""
@@ -220,6 +251,8 @@ msgid ""
 "with the same base name, any ``import`` lines in the :file:`.pth` file are "
 "ignored in favor of the entry points in the :file:`.start` file."
 msgstr ""
+"如果 :file:`{name}.start` 檔案與具有相同主檔名的 :file:`{name}.pth` 檔案同時存在，則 :file:`.pth` "
+"檔案中的任何 ``import`` 行都會被忽略，改為使用 :file:`.start` 檔案中的進入點。"
 
 #: ../../library/site.rst:166
 msgid ""
@@ -228,16 +261,21 @@ msgid ""
 "option:`-S` is given to disable the ``site.py`` module entirely), regardless "
 "of whether a particular module is actually going to be used."
 msgstr ""
+"無論某個模組實際上是否會被使用，可執行的行（:file:`{name}.pth` 檔案中的 ``import`` 行與 "
+":file:`{name}.start` 檔案的進入點）一定會在 Python 啟動時執行（除非給定 :option:`-S` 以完全停用 "
+"``site.py`` 模組）。"
 
 #: ../../library/site.rst:173
 msgid ""
 ":file:`{name}.start` files invoke :func:`pkgutil.resolve_name` with "
 "``strict=True``, which requires the full ``pkg.mod:callable`` form."
 msgstr ""
+":file:`{name}.start` 檔案會以 ``strict=True`` 呼叫 :func:`pkgutil.resolve_name`\\ "
+"，這要求使用完整的 ``pkg.mod:callable`` 形式。"
 
 #: ../../library/site.rst:182
 msgid "Startup file examples"
-msgstr ""
+msgstr "啟動檔案範例"
 
 #: ../../library/site.rst:184
 msgid ""
@@ -248,6 +286,11 @@ msgid ""
 "`bar` and :file:`spam`, and two path configuration files, :file:`foo.pth` "
 "and :file:`bar.pth`.  Assume :file:`foo.pth` contains the following::"
 msgstr ""
+"舉例來說，假設 ``sys.prefix`` 和 ``sys.exec_prefix`` 被設定為 :file:`/usr/local`\\ "
+"。Python X.Y 函式庫便會安裝在 :file:`/usr/local/lib/python{X.Y}` 中。假設其中有一個子目錄 "
+":file:`/usr/local/lib/python{X.Y}/site-packages`\\ ，底下有三個子子目錄 :file:`foo`\\ "
+"、:file:`bar` 和 :file:`spam`\\ ，以及兩個路徑設定檔 :file:`foo.pth` 和 :file:`bar.pth`\\ "
+"。假設 :file:`foo.pth` 包含以下內容： ::"
 
 #: ../../library/site.rst:192
 msgid ""
@@ -295,7 +338,7 @@ msgstr ""
 msgid ""
 "Let's say that there is also a :file:`foo.start` file containing the "
 "following::"
-msgstr ""
+msgstr "假設還有一個 :file:`foo.start` 檔案，包含以下內容： ::"
 
 #: ../../library/site.rst:218
 msgid ""
@@ -313,10 +356,12 @@ msgid ""
 "control over to user code, the ``foo.submod`` module is imported and the "
 "``initialize()`` function from that module is called."
 msgstr ""
+"那麼，在 ``sys.path`` 如上所述被擴充之後、Python 將控制權交給使用者程式碼之前，會引入 ``foo.submod`` "
+"模組並呼叫該模組中的 ``initialize()`` 函式。"
 
 #: ../../library/site.rst:230
 msgid "Migrating from ``import`` lines in ``.pth`` files to ``.start`` files"
-msgstr ""
+msgstr "從 ``.pth`` 檔案中的 ``import`` 行遷移至 ``.start`` 檔案"
 
 #: ../../library/site.rst:232
 msgid ""
@@ -324,6 +369,8 @@ msgid ""
 "``sys.path`` extension lines unchanged.  Only ``import`` lines need to be "
 "migrated."
 msgstr ""
+"如果你的套件目前附帶了 :file:`{name}.pth` 檔案，你可以保持所有 ``sys.path`` 擴充行不變。只有 ``import`` "
+"行需要遷移。"
 
 #: ../../library/site.rst:236
 msgid ""
@@ -332,6 +379,9 @@ msgid ""
 "in a matching :file:`{name}.start` file.  Move everything on your ``import`` "
 "line after the first semi-colon into the ``callable()`` function."
 msgstr ""
+"要進行遷移，請在套件中某個可引入的模組內建立一個（不接受引數的）可呼叫物件。在相符的 :file:`{name}.start` 檔案中，以 "
+"``pkg.mod:callable`` 進入點的形式參照它。將 ``import`` 行中第一個分號之後的所有內容移到 ``callable()`` "
+"函式中。"
 
 #: ../../library/site.rst:241
 msgid ""
@@ -339,6 +389,8 @@ msgid ""
 "and newer Pythons that do, change the ``import`` lines in your :file:`{name}."
 "pth` to use the following form:"
 msgstr ""
+"如果你的套件必須同時支援不支援 :pep:`829` 的較舊 Python 與支援它的較新 Python，請將 :file:`{name}.pth` 中的"
+" ``import`` 行改為以下形式："
 
 #: ../../library/site.rst:245
 msgid "import pkg.mod; pkg.mod.callable()"
@@ -350,6 +402,8 @@ msgid ""
 "ignore them in favor of the :file:`{name}.start` file.  After the straddling "
 "period, remove all ``import`` lines from your :file:`.pth` files."
 msgstr ""
+"較舊的 Python 會執行這些 ``import`` 行，而較新的 Python 則會忽略它們，改用 :file:`{name}.start` "
+"檔案。過渡期結束後，請從你的 :file:`.pth` 檔案中移除所有 ``import`` 行。"
 
 #: ../../library/site.rst:255
 msgid ":mod:`!sitecustomize`"
@@ -471,6 +525,9 @@ msgid ""
 "If :func:`os.path.abspath` raises :exc:`OSError`, the joined path is used "
 "unchanged for the case-normalization step."
 msgstr ""
+"以 :func:`os.path.join` 連接 *paths* ，嘗試以 :func:`os.path.abspath` "
+"將結果轉為絕對路徑，並回傳一個 2 元組，其中包含該絕對路徑以及由 :func:`os.path.normcase` 產生的大小寫正規化形式。如果 "
+":func:`os.path.abspath` 引發 :exc:`OSError`\\ ，則在大小寫正規化步驟中會直接使用連接後的路徑。"
 
 #: ../../library/site.rst:368
 msgid ""
@@ -479,6 +536,8 @@ msgid ""
 "what populates the ``known_paths`` sets that prevent duplicate :data:`sys."
 "path` entries in various APIs within this module."
 msgstr ""
+"回傳元組的第二個元素是整個 :mod:`!site` 模組在不區分大小寫的檔案系統上比較路徑時所使用的形式，也是用來填入 ``known_paths`` "
+"集合的值；在此模組的各個 API 中，這些集合用於防止 :data:`sys.path` 項目重複。"
 
 #: ../../library/site.rst:376
 msgid ""
@@ -488,6 +547,8 @@ msgid ""
 "multiple site directories, so that every :data:`sys.path` extension is "
 "visible before any startup code runs."
 msgstr ""
+"此類別的實例會從一個或多個站點目錄累積直譯器啟動設定資料。它們是跨多個站點目錄批次處理 :file:`.pth` 與 :file:`.start` "
+"檔案的首選介面，讓每個 :data:`sys.path` 擴充在任何啟動程式碼執行之前都已可見。"
 
 #: ../../library/site.rst:382
 msgid ""
@@ -497,10 +558,13 @@ msgid ""
 "current :data:`sys.path`.  :func:`main` implicitly uses an instance of this "
 "class."
 msgstr ""
+"可選的 *known_paths* 引數是一個由大小寫正規化路徑組成的集合（可由 :func:`makepath` 產生），用於防止 "
+":data:`sys.path` 項目重複。當其為 ``None``\\ （預設值）時，此集合會由目前的 :data:`sys.path` "
+"建構。:func:`main` 會隱式地使用此類別的實例。"
 
 #: ../../library/site.rst:388
 msgid "Typical use:"
-msgstr ""
+msgstr "典型用法："
 
 #: ../../library/site.rst:390
 msgid ""
@@ -521,6 +585,9 @@ msgid ""
 "and :file:`.start` entry points on this state. The recorded data is not "
 "applied until :meth:`process` is called."
 msgstr ""
+"讀取 *sitedir* 中的 :file:`.pth` 與 :file:`.start` 檔案，並在此狀態上記錄其 :data:`sys.path` "
+"擴充、已棄用的 :file:`.pth` ``import`` 行以及 :file:`.start` 進入點。在呼叫 :meth:`process` "
+"之前，所記錄的資料不會被套用。"
 
 #: ../../library/site.rst:408
 msgid ""
@@ -528,6 +595,7 @@ msgid ""
 "directory's startup data is accumulated for later processing by :meth:"
 "`process`."
 msgstr ""
+"如果已啟用且存在，則加入個別使用者的 site-packages 目錄。該目錄的啟動資料會被累積，以供之後由 :meth:`process` 處理。"
 
 #: ../../library/site.rst:414
 msgid ""
@@ -535,6 +603,8 @@ msgid ""
 "global :data:`PREFIXES` when *prefixes* is ``None``.  Each directory's "
 "startup data is accumulated for later processing by :meth:`process`."
 msgstr ""
+"加入全域 site-packages 目錄，這些目錄由 *prefixes* 計算而得；當 *prefixes* 為 ``None`` 時則由全域的 "
+":data:`PREFIXES` 計算。每個目錄的啟動資料會被累積，以供之後由 :meth:`process` 處理。"
 
 #: ../../library/site.rst:421
 msgid ""
@@ -542,13 +612,15 @@ msgid ""
 "`sys.path`, then executing the :file:`.start` file entry points and :file:`."
 "pth` file ``import`` lines (:ref:`deprecated <site-pth-files>`)."
 msgstr ""
+"套用累積的狀態：先將路徑擴充加入 :data:`sys.path`\\ ，然後執行 :file:`.start` 檔案的進入點與 :file:`.pth`"
+" 檔案的 ``import`` 行（\\ :ref:`已棄用 <site-pth-files>`\\ ）。"
 
 #: ../../library/site.rst:426
 msgid ""
 "This method is not idempotent and must not be called more than once on the "
 "same instance.  Doing so will apply the accumulated state more than once, re-"
 "running entry points and ``import`` lines."
-msgstr ""
+msgstr "此方法不是冪等的，不得在同一個實例上呼叫超過一次。這樣做會將累積的狀態套用不只一次，重新執行進入點與 ``import`` 行。"
 
 #: ../../library/site.rst:433
 msgid ""
@@ -556,6 +628,8 @@ msgid ""
 "files found in that directory.  Typically used in :mod:`sitecustomize` or :"
 "mod:`usercustomize` (see above)."
 msgstr ""
+"將目錄加入 sys.path，並剖析在該目錄中找到的 :file:`.pth` 與 :file:`.start` 檔案。通常用於 "
+":mod:`sitecustomize` 或 :mod:`usercustomize`\\ （見上文）。"
 
 #: ../../library/site.rst:437
 msgid ""
@@ -563,6 +637,8 @@ msgid ""
 "to prevent duplicate :data:`sys.path` entries.  When ``None`` (the default), "
 "the set is built from the current :data:`sys.path`."
 msgstr ""
+"*known_paths* 引數是一個可選的、由大小寫正規化路徑組成的集合，用於防止 :data:`sys.path` 項目重複。當其為 "
+"``None``\\ （預設值）時，此集合會由目前的 :data:`sys.path` 建構。"
 
 #: ../../library/site.rst:441
 msgid ""
@@ -572,10 +648,14 @@ msgid ""
 "`StartupState.process` call, ensuring every :data:`sys.path` extension is "
 "visible before any startup code runs."
 msgstr ""
+"若要跨多個站點目錄進行批次處理，請明確建構一個 :class:`StartupState` 並對其呼叫 "
+":meth:`StartupState.addsitedir`\\ ；這會將 :file:`.pth` 與 :file:`.start` "
+"的處理延後到單一次 :meth:`StartupState.process` 呼叫時才進行，以確保每個 :data:`sys.path` "
+"擴充在任何啟動程式碼執行之前都已可見。"
 
 #: ../../library/site.rst:449
 msgid "Also processes :file:`.start` files.  See :ref:`site-start-files`."
-msgstr ""
+msgstr "也會處理 :file:`.start` 檔案。請參閱 :ref:`site-start-files`\\ 。"
 
 #: ../../library/site.rst:454
 msgid "Return a list containing all global site-packages directories."
@@ -664,7 +744,7 @@ msgstr ""
 msgid ""
 ":pep:`829` -- Startup entry points and the deprecation of import lines in ``."
 "pth`` files"
-msgstr ""
+msgstr ":pep:`829` -- 啟動進入點與 ``.pth`` 檔案中 import 行的棄用"
 
 #: ../../library/site.rst:527
 msgid ":ref:`sys-path-init` -- The initialization of :data:`sys.path`."

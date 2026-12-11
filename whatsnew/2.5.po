@@ -2036,6 +2036,10 @@ msgid ""
 "the :mod:`!profile` module's interface, will continue to be maintained in "
 "future versions of Python.  (Contributed by Armin Rigo.)"
 msgstr ""
+"新模組：:mod:`!cProfile` 模組是既有 :mod:`!profile` 模組的 C 實作，其開銷低得多。此模組的介面與 "
+":mod:`!profile` 相同：執行 ``cProfile.run('main()')`` 即可分析函式的效能、可將分析資料儲存到檔案等等。同樣以 "
+"C 撰寫、但與 :mod:`!profile` 模組介面不相符的 Hotshot 分析器，目前尚不確定在未來的 Python 版本中是否會繼續維護。（由 "
+"Armin Rigo 貢獻。）"
 
 #: ../../whatsnew/2.5.rst:1289
 msgid ""
@@ -3478,6 +3482,11 @@ msgid ""
 "these optimizations actually make the code faster.  (Contributed by Fredrik "
 "Lundh at the NeedForSpeed sprint.)"
 msgstr ""
+"有兩個新巨集可用來標示目前檔案內的區域 C 函式，以便使用更快速的呼叫慣例。:c:macro:`Py_LOCAL` 宣告該函式回傳指定 *type* "
+"的值，並使用快速呼叫的限定詞。:c:macro:`Py_LOCAL_INLINE` 做同樣的事，並且還會要求將該函式內聯 (inline)。如果在引入 "
+":file:`Python.h` 之前定義了巨集 :c:macro:`!PY_LOCAL_AGGRESSIVE`\\ "
+"，則會為該模組啟用一組更積極的最佳化；你應該對結果進行基準測試，以確認這些最佳化是否真的讓程式碼變快。（由 Fredrik Lundh 在 "
+"NeedForSpeed 衝刺活動中貢獻。）"
 
 #: ../../whatsnew/2.5.rst:2190
 msgid ""

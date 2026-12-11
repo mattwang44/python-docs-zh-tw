@@ -18,7 +18,7 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:7
 msgid "Migrating to stable ABI for free threading (``abi3t``)"
-msgstr ""
+msgstr "遷移到自由執行緒的穩定 ABI（\\ ``abi3t``\\ ）"
 
 #: ../../howto/abi3t-migration.rst:9
 msgid ""
@@ -27,17 +27,20 @@ msgid ""
 " for Free-Threaded Builds, or ``abi3t`` for short. This document describes "
 "how to adapt C API extensions to support free threading."
 msgstr ""
+"從 3.15 版開始，CPython 支援一種穩定 ABI 的變體，可支援\\ :term:`自由執行緒 <free threading>` "
+"Python：即「自由執行緒建置的穩定 ABI (Stable ABI for Free-Threaded Builds)」，簡稱 ``abi3t``\\"
+" 。本文件說明如何調整 C API 擴充以支援自由執行緒。"
 
 #: ../../howto/abi3t-migration.rst:15
 msgid "Why do this"
-msgstr ""
+msgstr "為何要這麼做"
 
 #: ../../howto/abi3t-migration.rst:17
 msgid ""
 "The typical reason to use the Stable ABI is to reduce the number of "
 "artifacts that you need to build and distribute for each version of your "
 "library."
-msgstr ""
+msgstr "使用穩定 ABI 的典型理由，是為了減少你需要為函式庫的每個版本建置與發布的產出物數量。"
 
 #: ../../howto/abi3t-migration.rst:20
 msgid ""
@@ -46,21 +49,23 @@ msgid ""
 "wish to support. For example, each tag in the following table represents a "
 "separate library/wheel:"
 msgstr ""
+"如果不使用穩定 ABI，你必須為每個想支援的 CPython 功能版本，各別建置一個獨立的共享函式庫，通常也包括一個 *wheel* "
+"發行版。例如，下表中的每個標籤都代表一個獨立的函式庫／wheel："
 
 #: ../../howto/abi3t-migration.rst:27 ../../howto/abi3t-migration.rst:49
 #: ../../howto/abi3t-migration.rst:69
 msgid "CPython version"
-msgstr ""
+msgstr "CPython 版本"
 
 #: ../../howto/abi3t-migration.rst:27 ../../howto/abi3t-migration.rst:49
 #: ../../howto/abi3t-migration.rst:69
 msgid "Non-free-threaded"
-msgstr ""
+msgstr "非自由執行緒"
 
 #: ../../howto/abi3t-migration.rst:27 ../../howto/abi3t-migration.rst:49
 #: ../../howto/abi3t-migration.rst:69
 msgid "Free-threaded"
-msgstr ""
+msgstr "自由執行緒"
 
 #: ../../howto/abi3t-migration.rst:29 ../../howto/abi3t-migration.rst:51
 #: ../../howto/abi3t-migration.rst:71
@@ -133,7 +138,7 @@ msgstr "``cpython-316t``"
 #: ../../howto/abi3t-migration.rst:39 ../../howto/abi3t-migration.rst:61
 #: ../../howto/abi3t-migration.rst:81
 msgid "Later versions"
-msgstr ""
+msgstr "後續版本"
 
 #: ../../howto/abi3t-migration.rst:39
 msgid ":samp:`cpython-3{XX}`"
@@ -147,7 +152,7 @@ msgstr ":samp:`cpython-3{XX}t`"
 msgid ""
 "That's a lot of builds, especially when multiplied by the number of "
 "supported platforms."
-msgstr ""
+msgstr "這樣的建置數量很多，尤其是再乘上所支援的平台數量時。"
 
 #: ../../howto/abi3t-migration.rst:45
 msgid ""
@@ -155,6 +160,8 @@ msgid ""
 "extension (per platform) can cover all *non-free-threaded* builds of "
 "CPython:"
 msgstr ""
+"使用穩定 ABI（\\ ``abi3``\\ ，於 CPython 3.2 引入）時，單一擴充（每個平台一個）即可涵蓋 CPython 所有的\\ "
+"*非自由執行緒*\\ 建置："
 
 #: ../../howto/abi3t-migration.rst:51
 msgid "``abi3``"
@@ -166,6 +173,8 @@ msgid ""
 "3.15, does the same for free-threaded builds. And it's compatible with non-"
 "free-threaded ones as well:"
 msgstr ""
+"自由執行緒建置的穩定 ABI（\\ ``abi3t``\\ ，於 CPython 3.15 "
+"引入）則為自由執行緒建置做到相同的事。而且它也與非自由執行緒建置相容："
 
 #: ../../howto/abi3t-migration.rst:71
 msgid "``abi3`` *"
@@ -180,15 +189,15 @@ msgid ""
 "\\* (As above, the ``abi3`` extension is compatible with all non-free-"
 "threaded builds; even the 3.15+ ones that this table \"attributes\" to "
 "``abi3t``.)"
-msgstr ""
+msgstr "\\*（如上所述，\\ ``abi3`` 擴充與所有非自由執行緒建置相容；即使是本表「歸屬」於 ``abi3t`` 的 3.15+ 建置也是如此。）"
 
 #: ../../howto/abi3t-migration.rst:88
 msgid "Why *not* do this"
-msgstr ""
+msgstr "為何\\ *不*\\ 這麼做"
 
 #: ../../howto/abi3t-migration.rst:90
 msgid "There are two main downsides to the Stable ABI."
-msgstr ""
+msgstr "穩定 ABI 有兩個主要缺點。"
 
 #: ../../howto/abi3t-migration.rst:92
 msgid ""
@@ -197,13 +206,15 @@ msgid ""
 "and often can be mitigated by using the same source to build both a Stable "
 "ABI build and a few version-specific ones for \"tier 1\" CPython versions."
 msgstr ""
+"首先，你的擴充可能會變慢，因為穩定 ABI 將相容性的優先順序置於效能之上。這個差異通常不明顯，而且通常可以透過用相同的原始碼同時建置一個穩定 ABI "
+"版本，以及幾個針對「第一級 (tier 1)」CPython 版本的特定版本建置來緩解。"
 
 #: ../../howto/abi3t-migration.rst:98
 msgid ""
 "Second, not all of the C API is available. Extensions need to be ported to "
 "build for the Stable ABI, which may be difficult or, in rare cases, "
 "impossible."
-msgstr ""
+msgstr "其次，並非所有 C API 都可以使用。擴充需要經過移植才能針對穩定 ABI 建置，這可能很困難，在少數情況下甚至不可能。"
 
 #: ../../howto/abi3t-migration.rst:102
 msgid ""
@@ -211,10 +222,12 @@ msgid ""
 "build your extension for older versions of CPython from the same source, you"
 " have two main options:"
 msgstr ""
+"具體來說，\\ ``abi3t`` 需要 CPython 3.15 新增的 API。如果你想用相同的原始碼為較舊版本的 CPython "
+"建置擴充，主要有兩個選擇："
 
 #: ../../howto/abi3t-migration.rst:106
 msgid "Use preprocessor conditionals."
-msgstr ""
+msgstr "使用前置處理器條件式。"
 
 #: ../../howto/abi3t-migration.rst:108
 msgid ""
@@ -222,6 +235,8 @@ msgid ""
 "you are told to do a change that breaks the build on CPython versions you "
 "care about. Keep the pre-existing code in ``#else`` blocks."
 msgstr ""
+"依照本指南操作時，每當你被要求進行的修改會破壞你在意的 CPython 版本上的建置時，請使用 ``#ifdef Py_TARGET_ABI3T`` "
+"區塊，並將原有的程式碼保留在 ``#else`` 區塊中。"
 
 #: ../../howto/abi3t-migration.rst:112
 msgid ""
@@ -229,18 +244,20 @@ msgid ""
 "3.12, due to additions introduced in :pep:`697`. Keeping compatibility with "
 "3.11 and below may be worth it for code generators (for example, Cython)."
 msgstr ""
+"對於手寫的 C 擴充，由於 :pep:`697` 引入的新增功能，這種做法最低可合理地支援到 CPython 3.12。對於程式碼產生器（例如 "
+"Cython）來說，保持與 3.11 及更早版本的相容性可能是值得的。"
 
 #: ../../howto/abi3t-migration.rst:117
 msgid ""
 "Do not port to ``abi3t``, and continue building separate extensions for each"
 " version of CPython, until you can drop support for the older versions."
-msgstr ""
+msgstr "不要移植到 ``abi3t``\\ ，並繼續為每個 CPython 版本建置獨立的擴充，直到你可以停止支援較舊的版本為止。"
 
 #: ../../howto/abi3t-migration.rst:120
 msgid ""
 "This is a valid approach. Not all extensions need to switch to ``abi3t`` "
 "right now."
-msgstr ""
+msgstr "這是一種合理的做法。並非所有擴充都需要立即切換到 ``abi3t``\\ 。"
 
 #: ../../howto/abi3t-migration.rst:125
 msgid "Prerequisites"
@@ -250,7 +267,7 @@ msgstr "先決條件"
 msgid ""
 "This guide assumes that you have an extension written directly in C (or "
 "C++), which you want to port to ``abi3t``."
-msgstr ""
+msgstr "本指南假設你有一個直接以 C（或 C++）撰寫的擴充，並想將它移植到 ``abi3t``\\ 。"
 
 #: ../../howto/abi3t-migration.rst:130
 msgid ""
@@ -259,10 +276,12 @@ msgid ""
 " you maintain such a tool, you might be able to adapt the instructions here "
 "for your tool."
 msgstr ""
+"如果你的擴充使用程式碼產生器（如 Cython）或語言繫結（如 PyO3），最好等到該工具支援 ``abi3t`` "
+"再說。如果你是這類工具的維護者，或許可以將這裡的說明調整後套用到你的工具上。"
 
 #: ../../howto/abi3t-migration.rst:136
 msgid "Non-free-threaded Stable ABI"
-msgstr ""
+msgstr "非自由執行緒的穩定 ABI"
 
 #: ../../howto/abi3t-migration.rst:138
 msgid ""
@@ -270,10 +289,12 @@ msgid ""
 "If not, either port it first, or follow this guide but be prepared to fix "
 "issues it does not mention."
 msgstr ""
+"你的擴充應該要支援非自由執行緒的穩定 ABI（\\ ``abi3``\\ "
+"）。如果尚未支援，請先進行移植，或者依照本指南操作，但要準備好修正本指南未提及的問題。"
 
 #: ../../howto/abi3t-migration.rst:143
 msgid "Free-threading support"
-msgstr ""
+msgstr "自由執行緒支援"
 
 #: ../../howto/abi3t-migration.rst:145
 msgid ""
@@ -281,6 +302,8 @@ msgid ""
 " prepare your extension for free threading before you port it to ``abi3t``. "
 "See :ref:`freethreading-extensions-howto` for instructions."
 msgstr ""
+"雖然技術上並非硬性的先決條件，但在將擴充移植到 ``abi3t`` 之前，你多半會想先讓它支援自由執行緒。相關說明請參閱 "
+":ref:`freethreading-extensions-howto`\\ 。"
 
 #: ../../howto/abi3t-migration.rst:151
 msgid ""
@@ -288,10 +311,12 @@ msgid ""
 "threading.github.io/porting/>`__: A community-maintained porting guide for "
 "extension authors."
 msgstr ""
+"`移植擴充模組以支援自由執行緒 <https://py-free-threading.github.io/porting/>`__\\ "
+"：一份由社群維護、為擴充作者所寫的移植指南。"
 
 #: ../../howto/abi3t-migration.rst:156
 msgid "Isolating extension modules"
-msgstr ""
+msgstr "隔離擴充模組"
 
 #: ../../howto/abi3t-migration.rst:158
 msgid ""
@@ -301,10 +326,13 @@ msgid ""
 ":ref:`isolating-extensions-howto` first. (See the :ref:`opt-out section "
 "<isolating-extensions-optout>` for a shortcut.)"
 msgstr ""
+"你的模組應該使用\\ :ref:`多階段初始化 <multi-phase-initialization>`\\ "
+"，而且應該要是隔離的，或是限制自己在每個行程中最多只被載入一次。如果你的情況不是這樣，請先依照 :ref:`isolating-extensions-"
+"howto` 操作。（捷徑請參閱\\ :ref:`選擇退出章節 <isolating-extensions-optout>`\\ 。）"
 
 #: ../../howto/abi3t-migration.rst:165
 msgid "Avoiding variable-sized types"
-msgstr ""
+msgstr "避免使用可變大小的型別"
 
 #: ../../howto/abi3t-migration.rst:167
 msgid ""
@@ -312,10 +340,12 @@ msgid ""
 ":c:macro:`Py_tp_itemsize` or :c:member:`PyTypeObject.tp_itemsize`), it "
 "cannot be ported to ``abi3t`` 3.15."
 msgstr ""
+"如果你的擴充定義了可變大小的型別（使用 :c:macro:`Py_tp_itemsize` 或 "
+":c:member:`PyTypeObject.tp_itemsize`\\ ），它就無法被移植到 ``abi3t`` 3.15。"
 
 #: ../../howto/abi3t-migration.rst:175
 msgid "Setting up the build"
-msgstr ""
+msgstr "設定建置"
 
 #: ../../howto/abi3t-migration.rst:177
 msgid ""
@@ -323,6 +353,7 @@ msgid ""
 "follow any instructions to select the ABI. For reference, here are direct "
 "links for several popular build tools:"
 msgstr ""
+"如果你使用建置工具，請在其說明文件中搜尋「\\ ``abi3t``\\ 」，並依照其中的說明選擇 ABI。以下是幾個熱門建置工具的直接連結，供你參考："
 
 #: ../../howto/abi3t-migration.rst:181
 msgid ""
@@ -350,7 +381,7 @@ msgstr "`Maturin <https://www.maturin.rs/bindings#py_limited_apiabi3>`__"
 msgid ""
 "You may want to verify that the tool set the right flag by temporarily "
 "adding the following just after ``#include <Python.h>``::"
-msgstr ""
+msgstr "你可能會想透過暫時在 ``#include <Python.h>`` 之後加入以下內容，來確認工具是否設定了正確的旗標： ::"
 
 #: ../../howto/abi3t-migration.rst:190
 msgid ""
@@ -368,6 +399,8 @@ msgid ""
 "set\". (If you get no error at all, either the module is already ported or "
 "you're not compiling the code you changed.)"
 msgstr ""
+"這應該會產生一個與「\\ ``abi3t`` define is not "
+"set」不同的錯誤。（如果完全沒有錯誤，那麼不是模組已經移植完成，就是你編譯的並不是你修改過的程式碼。）"
 
 #: ../../howto/abi3t-migration.rst:198
 msgid ""
@@ -375,12 +408,14 @@ msgid ""
 "threading.github.io/abi3t/>`__: Build configuration and wheel testing "
 "examples in the community-maintained Python Free-Threading Guide."
 msgstr ""
+"`建置與發布 abi3t 擴充 <https://py-free-threading.github.io/abi3t/>`__\\ ：由社群維護的 "
+"Python 自由執行緒指南 (Python Free-Threading Guide) 中的建置設定與 wheel 測試範例。"
 
 #: ../../howto/abi3t-migration.rst:205
 msgid ""
 "If your build tool doesn't support ``abi3t`` yet, set the following macro "
 "before including ``Python.h``::"
-msgstr ""
+msgstr "如果你的建置工具尚未支援 ``abi3t``\\ ，請在引入 ``Python.h`` 之前設定以下巨集： ::"
 
 #: ../../howto/abi3t-migration.rst:208
 msgid "#define Py_TARGET_ABI3T 0x30f0000"
@@ -388,7 +423,7 @@ msgstr "#define Py_TARGET_ABI3T 0x30f0000"
 
 #: ../../howto/abi3t-migration.rst:210
 msgid "or specify it as a compiler flag, for example::"
-msgstr ""
+msgstr "或將其指定為編譯器旗標，例如： ::"
 
 #: ../../howto/abi3t-migration.rst:212
 msgid "-DPy_TARGET_ABI3T=0x30f0000"
@@ -398,7 +433,7 @@ msgstr "-DPy_TARGET_ABI3T=0x30f0000"
 msgid ""
 "Once your extension builds with this setting, it will be compatible with "
 "CPython 3.15 and above."
-msgstr ""
+msgstr "一旦你的擴充能以此設定建置，它就會與 CPython 3.15 及更新版本相容。"
 
 #: ../../howto/abi3t-migration.rst:217
 msgid ""
@@ -406,6 +441,7 @@ msgid ""
 "resulting extension manually as well. This is covered in "
 ":ref:`abi3t-migration-tagging` below."
 msgstr ""
+"如果你手動設定此巨集，之後也需要手動為產生的擴充命名並加上標籤。這部分會在下方的 :ref:`abi3t-migration-tagging` 中說明。"
 
 #: ../../howto/abi3t-migration.rst:221
 msgid ""
@@ -414,10 +450,12 @@ msgid ""
 "configuration, and ideally run tests on all Python versions you support. "
 "This will ensure that nothing breaks as you are porting."
 msgstr ""
+"本指南會要求你進行一連串的修改。每次修改後，請確認你的擴充在原本的（非 ``abi3t``\\ ）設定下仍能建置，最好也在你支援的所有 Python "
+"版本上執行測試。這能確保在移植過程中不會有任何東西壞掉。"
 
 #: ../../howto/abi3t-migration.rst:231
 msgid "Module export hook"
-msgstr ""
+msgstr "模組匯出鉤子"
 
 #: ../../howto/abi3t-migration.rst:233
 msgid ""
@@ -428,12 +466,16 @@ msgid ""
 "hook>`, :samp:`PyModExport_{<modname>}`, a feature added in CPython 3.15 in "
 ":pep:`793`."
 msgstr ""
+"除非你已經完成這個步驟，否則你的擴充模組會定義一個名為 :samp:`PyInit_{<modname>}`\\ （其中 ``modname`` "
+"是你的模組名稱）的\\ :ref:`模組初始化函式 <extension-pyinit>`\\ 。你需要將它移植為\\ :ref:`模組匯出鉤子 "
+"<extension-export-hook>` :samp:`PyModExport_{<modname>}`\\ ，這是 CPython 3.15 在"
+" :pep:`793` 中新增的功能。"
 
 #: ../../howto/abi3t-migration.rst:240
 msgid ""
 "Your existing init function should look like this (with your own names for "
 "``<modname>`` and ``<moddef>``):"
-msgstr ""
+msgstr "你現有的初始化函式應該會像這樣（\\ ``<modname>`` 和 ``<moddef>`` 換成你自己的名稱）："
 
 #: ../../howto/abi3t-migration.rst:243
 msgid ""
@@ -455,6 +497,9 @@ msgid ""
 ":c:macro:`Py_mod_create` or :c:macro:`Py_mod_exec` slot function. See the "
 ":ref:`PyInit documentation <extension-pyinit>` for related information."
 msgstr ""
+"如果在 ``return`` 之前有一些程式碼，請將它移到 :c:macro:`Py_mod_create` 或 "
+":c:macro:`Py_mod_exec` slot 函式中。相關資訊請參閱 :ref:`PyInit 說明文件 <extension-"
+"pyinit>`\\ 。"
 
 #: ../../howto/abi3t-migration.rst:256
 msgid ""
@@ -462,6 +507,8 @@ msgid ""
 "above). Its definition should be similar to the following, with different "
 "values and perhaps some fields unnamed or left out:"
 msgstr ""
+"該函式參照了一個 ``PyModuleDef`` 物件（上方程式碼中的 ``<moddef>``\\ "
+"）。它的定義應該類似於以下內容，只是值不同，可能有些欄位沒有指定名稱或被省略："
 
 #: ../../howto/abi3t-migration.rst:261
 msgid ""
@@ -495,6 +542,8 @@ msgid ""
 "``#ifndef Py_TARGET_ABI3T`` block, to retain backwards compatibility), and "
 "replace them with the following:"
 msgstr ""
+"移除這個定義和 ``PyInit`` 函式（或將它們放在 ``#ifndef Py_TARGET_ABI3T`` "
+"區塊中，以保留回溯相容性），並替換為以下內容："
 
 #: ../../howto/abi3t-migration.rst:280
 msgid ""
@@ -544,13 +593,15 @@ msgstr ""
 msgid ""
 "Leave out any fields that were missing (except the new "
 ":c:macro:`Py_mod_abi`), and substitute your own values."
-msgstr ""
+msgstr "省略原本就缺少的欄位（新的 :c:macro:`Py_mod_abi` 除外），並代入你自己的值。"
 
 #: ../../howto/abi3t-migration.rst:307
 msgid ""
 "See the :c:type:`PySlot` and :c:ref:`export hook <extension-export-hook>` "
 "documentation for details on this API."
 msgstr ""
+"此 API 的詳細資訊請參閱 :c:type:`PySlot` 和\\ :c:ref:`匯出鉤子 <extension-export-hook>`\\ "
+"的說明文件。"
 
 #: ../../howto/abi3t-migration.rst:310
 msgid ""
@@ -558,6 +609,8 @@ msgid ""
 "pointer to static data. If you cannot avoid additional code, refer to the "
 ":ref:`caveats in PyModExport documentation <pymodexport-api-caveats>`."
 msgstr ""
+"如同範例所示，你的 ``PyModExport_`` 函式應該\\ *只*\\ 回傳一個指向靜態資料的指標。如果無法避免額外的程式碼，請參閱\\ "
+":ref:`PyModExport 說明文件中的注意事項 <pymodexport-api-caveats>`\\ 。"
 
 #: ../../howto/abi3t-migration.rst:317
 msgid ""
@@ -570,6 +623,12 @@ msgid ""
 "never call this function if :samp:`PyModExport_{<modname>}` is present, so "
 "it can always fail:"
 msgstr ""
+"在 Windows 上使用 Setuptools_ 建置工具進行建置時，移除 :samp:`PyInit_{<modname>}` "
+"函式可能會導致連結器錯誤 :samp:`LINK : error LNK2001: unresolved external symbol "
+"PyInit_{<modname>}`\\ 。這是因為 Setuptools 傳遞了 ``/EXPORT`` 連結器旗標，而自 Python 3.15 "
+"起這個旗標已是多餘的（參見 :gh:`141671`\\ ）。一個替代做法是在你的程式碼中加入一個虛設的 "
+":samp:`PyInit_{<modname>}` 函式。如果 :samp:`PyModExport_{<modname>}` 存在，Python "
+"3.15+ 永遠不會呼叫這個函式，因此它可以一律回傳失敗："
 
 #: ../../howto/abi3t-migration.rst:327
 msgid ""
@@ -595,17 +654,19 @@ msgstr ""
 msgid ""
 "(This issue is present in Setuptools 84.0.0; it might be fixed in newer "
 "versions.)"
-msgstr ""
+msgstr "（此問題存在於 Setuptools 84.0.0 中；在較新的版本中可能已經修正。）"
 
 #: ../../howto/abi3t-migration.rst:345
 msgid "Existing slots"
-msgstr ""
+msgstr "既有的 slot"
 
 #: ../../howto/abi3t-migration.rst:347
 msgid ""
 "If you have a ``Py_mod_slots`` slot, check the array it refers to. It should"
 " be a :c:type:`PyModuleDef_Slot` array like the following:"
 msgstr ""
+"如果你有 ``Py_mod_slots`` slot，請檢查它所參照的陣列。它應該是一個像下面這樣的 :c:type:`PyModuleDef_Slot`"
+" 陣列："
 
 #: ../../howto/abi3t-migration.rst:350
 msgid ""
@@ -646,6 +707,8 @@ msgid ""
 ":c:type:`PyModuleDef`, which you are removing). Often, this argument isn't "
 "used at all; you can check by renaming it:"
 msgstr ""
+"如果你有 :c:macro:`Py_mod_create` 項目，請確保該函式可以用 ``NULL`` 作為第二個引數來呼叫（取代你正要移除的 "
+":c:type:`PyModuleDef`\\ ）。這個引數通常完全沒有被使用；你可以透過重新命名它來檢查："
 
 #: ../../howto/abi3t-migration.rst:375
 msgid ""
@@ -660,10 +723,11 @@ msgid ""
 "reusing a single function for several different modules, consider defining "
 "several functions instead.)"
 msgstr ""
+"如果有使用到該引數，請找出其他傳入資料的方式。這些資訊通常是靜態的，你可以直接參照它。（如果你為多個不同的模組重複使用同一個函式，請考慮改為定義多個函式。）"
 
 #: ../../howto/abi3t-migration.rst:387
 msgid "Multiple ``Py_mod_exec``"
-msgstr ""
+msgstr "多個 ``Py_mod_exec``"
 
 #: ../../howto/abi3t-migration.rst:389
 msgid ""
@@ -671,6 +735,8 @@ msgid ""
 "create a new function that calls the others, and replace existing slots with"
 " it."
 msgstr ""
+"如果你有\\ *多於一個*\\ 的 :c:macro:`Py_mod_exec` 項目，請將它們合併：建立一個呼叫其他函式的新函式，並用它取代現有的 "
+"slot。"
 
 #: ../../howto/abi3t-migration.rst:393
 msgid ""
@@ -706,11 +772,11 @@ msgstr ""
 msgid ""
 "If the functions aren't used elsewhere, you can combine their bodies "
 "instead."
-msgstr ""
+msgstr "如果這些函式沒有在其他地方使用，你也可以改為合併它們的函式本體。"
 
 #: ../../howto/abi3t-migration.rst:414
 msgid "Merging slot arrays"
-msgstr ""
+msgstr "合併 slot 陣列"
 
 #: ../../howto/abi3t-migration.rst:416
 msgid ""
@@ -718,6 +784,8 @@ msgid ""
 "the code by moving slots into the :c:type:`PySlot` array, and converting the"
 " definitions to :c:macro:`PySlot_DATA` and :c:macro:`PySlot_FUNC`:"
 msgstr ""
+"你也可以選擇在放棄與 Python 3.14 的相容性時，將 slot 移到 :c:type:`PySlot` 陣列中，並將定義轉換為 "
+":c:macro:`PySlot_DATA` 和 :c:macro:`PySlot_FUNC`\\ ，藉此清理程式碼："
 
 #: ../../howto/abi3t-migration.rst:420
 msgid ""
@@ -745,18 +813,18 @@ msgstr ""
 msgid ""
 "If you do this, delete the original :c:type:`PyModuleDef_Slot` array and its"
 " ``Py_mod_slots`` entry."
-msgstr ""
+msgstr "如果你這麼做，請刪除原本的 :c:type:`PyModuleDef_Slot` 陣列及其 ``Py_mod_slots`` 項目。"
 
 #: ../../howto/abi3t-migration.rst:438
 msgid "Associated ``PyModuleDef``"
-msgstr ""
+msgstr "關聯的 ``PyModuleDef``"
 
 #: ../../howto/abi3t-migration.rst:440
 msgid ""
 "Since the new API does not use a :c:type:`!PyModuleDef` structure, a "
 "definition will not be associated with the resulting module. This changes "
 "the behavior of the following functions:"
-msgstr ""
+msgstr "由於新的 API 不使用 :c:type:`!PyModuleDef` 結構，產生的模組不會與任何定義相關聯。這會改變以下函式的行為："
 
 #: ../../howto/abi3t-migration.rst:444
 msgid ":c:func:`PyModule_GetDef`"
@@ -770,11 +838,11 @@ msgstr ":c:func:`PyType_GetModuleByDef`"
 msgid ""
 "Check your code for these. If you do not use them, you can skip this "
 "section."
-msgstr ""
+msgstr "請檢查你的程式碼是否使用了這些函式。如果沒有使用，可以跳過本節。"
 
 #: ../../howto/abi3t-migration.rst:450
 msgid "These functions are typically used for two purposes:"
-msgstr ""
+msgstr "這些函式通常用於兩個目的："
 
 #: ../../howto/abi3t-migration.rst:452
 msgid ""
@@ -782,7 +850,7 @@ msgid ""
 "possible using the new API. Modules no longer keep a reference to the "
 "definition, so you will need to figure out a different way to pass the "
 "relevant data around."
-msgstr ""
+msgstr "取得建立模組時所使用的定義。使用新的 API 已無法做到這點。模組不再保有對定義的參照，因此你需要想出其他方式來傳遞相關資料。"
 
 #: ../../howto/abi3t-migration.rst:459
 msgid ""
@@ -791,6 +859,8 @@ msgid ""
 "module. To use a token, declare (or reuse) a unique static variable, for "
 "example:"
 msgstr ""
+"檢查給定的模組物件是否是「你的」。這個用途現在由\\ :ref:`模組權杖 <ext-module-token>`\\ "
+"來處理——也就是用來識別模組的不透明指標。要使用權杖，請宣告（或重複使用）一個唯一的靜態變數，例如："
 
 #: ../../howto/abi3t-migration.rst:464
 msgid "static char my_token;"
@@ -799,7 +869,7 @@ msgstr "static char my_token;"
 #: ../../howto/abi3t-migration.rst:469
 msgid ""
 "and add a pointer to it in a new entry to your module's ``PySlot`` array:"
-msgstr ""
+msgstr "並在模組的 ``PySlot`` 陣列中新增一個項目，加入指向它的指標："
 
 #: ../../howto/abi3t-migration.rst:471
 msgid ""
@@ -817,7 +887,7 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:481
 msgid "Then, switch from :c:func:`PyModule_GetDef` calls such as:"
-msgstr ""
+msgstr "接著，將 :c:func:`PyModule_GetDef` 呼叫，例如："
 
 #: ../../howto/abi3t-migration.rst:483
 msgid "PyModuleDef *def = PyModule_GetDef(module);"
@@ -827,7 +897,7 @@ msgstr "PyModuleDef *def = PyModule_GetDef(module);"
 msgid ""
 "to :c:func:`PyModule_GetToken` (which uses an output argument and may fail "
 "with an exception):"
-msgstr ""
+msgstr "改為 :c:func:`PyModule_GetToken`\\ （它使用輸出引數，並可能因例外而失敗）："
 
 #: ../../howto/abi3t-migration.rst:491
 msgid ""
@@ -843,7 +913,7 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:499
 msgid "and from :c:func:`PyType_GetModuleByDef` calls such as:"
-msgstr ""
+msgstr "並將 :c:func:`PyType_GetModuleByDef` 呼叫，例如："
 
 #: ../../howto/abi3t-migration.rst:501
 msgid ""
@@ -856,7 +926,7 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:507
 msgid ""
 "to :c:func:`PyType_GetModuleByToken` (which returns a strong reference):"
-msgstr ""
+msgstr "改為 :c:func:`PyType_GetModuleByToken`\\ （它會回傳一個強參照）："
 
 #: ../../howto/abi3t-migration.rst:509
 msgid ""
@@ -870,19 +940,19 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:517
 msgid "``PyObject`` opaqueness"
-msgstr ""
+msgstr "``PyObject`` 的不透明性"
 
 #: ../../howto/abi3t-migration.rst:519
 msgid ""
 "The :c:type:`PyObject` and :c:type:`PyVarObject` structures are opaque in "
 "``abi3t``."
-msgstr ""
+msgstr "在 ``abi3t`` 中，:c:type:`PyObject` 和 :c:type:`PyVarObject` 結構是不透明的。"
 
 #: ../../howto/abi3t-migration.rst:522
 msgid ""
 "Accessing their members is prohibited. If you do this, switch to "
 "getter/setter functions mentioned in their documentation:"
-msgstr ""
+msgstr "禁止存取它們的成員。如果你有這樣做，請改用其說明文件中提到的 getter／setter 函式："
 
 #: ../../howto/abi3t-migration.rst:526
 msgid ":c:member:`PyObject.ob_type`"
@@ -901,6 +971,8 @@ msgid ""
 "Also, the *size* of the :c:type:`PyObject` structures is unknown to the "
 "compiler. It can -- and *does* -- change between different CPython builds."
 msgstr ""
+"此外，編譯器也無法得知 :c:type:`PyObject` 結構的\\ *大小*\\ 。它可能會——而且\\ *確實*\\ 會——在不同的 "
+"CPython 建置之間改變。"
 
 #: ../../howto/abi3t-migration.rst:536
 msgid ""
@@ -909,16 +981,18 @@ msgid ""
 "temptation to calculate pointer offsets from it. The object memory layout is"
 " subject to change in future ``abi3t`` implementations."
 msgstr ""
+"雖然可以在 runtime 取得其大小（例如在 Python 程式碼中使用 ``sys.getsizeof(object())``\\ "
+"），但你應該克制根據它來計算指標偏移量的衝動。在未來的 ``abi3t`` 實作中，物件的記憶體配置可能會改變。"
 
 #: ../../howto/abi3t-migration.rst:544
 msgid "Custom type definitions"
-msgstr ""
+msgstr "自訂型別定義"
 
 #: ../../howto/abi3t-migration.rst:546
 msgid ""
 "Since :c:type:`!PyObject` is opaque, the traditional way of defining custom "
 "types no longer works:"
-msgstr ""
+msgstr "由於 :c:type:`!PyObject` 是不透明的，定義自訂型別的傳統方式已不再適用："
 
 #: ../../howto/abi3t-migration.rst:549
 msgid ""
@@ -951,7 +1025,7 @@ msgid ""
 "Most likely, all your class definitions, *and* all code that accesses your "
 "classes' data, will need to be rewritten. This will probably be the biggest "
 "change you need to support ``abi3t``."
-msgstr ""
+msgstr "你所有的類別定義，\\ *以及*\\ 所有存取你類別資料的程式碼，很可能都需要重寫。這大概會是你為了支援 ``abi3t`` 所需進行的最大修改。"
 
 #: ../../howto/abi3t-migration.rst:568
 msgid ""
@@ -959,6 +1033,8 @@ msgid ""
 "instance, define one with only the “additional” fields -- ones specific to "
 "your class, not its superclasses:"
 msgstr ""
+"對於每個這樣的型別，不要為整個實例定義一個 ``struct``\\ ，而是定義一個只包含「額外」欄位的 "
+"struct——也就是你的類別特有、而非其超類別所擁有的欄位："
 
 #: ../../howto/abi3t-migration.rst:572
 msgid ""
@@ -979,12 +1055,15 @@ msgid ""
 "typing the type name, this won't work. Be extra careful, and consider "
 "running tools to detect undefined behavior.)"
 msgstr ""
+"請變更名稱。幾乎所有使用該 struct 的程式碼都需要修改（特別是，指向新結構的指標無法與 ``PyObject*`` "
+"互相轉型），而變更名稱可以讓這些用到的地方以編譯器錯誤的形式凸顯出來。（如果你使用 ``typeof``\\ 、C++ 的 ``auto`` "
+"或類似方式來避免輸入型別名稱，這個方法就行不通。請格外小心，並考慮執行偵測未定義行為的工具。）"
 
 #: ../../howto/abi3t-migration.rst:587
 msgid ""
 "Then, to create the class, use *negative* ``basicsize`` to indicate “extra” "
 "storage space rather than *total* instance size:"
-msgstr ""
+msgstr "接著，在建立類別時，使用\\ *負值*\\ 的 ``basicsize`` 來表示「額外」的儲存空間，而不是實例的\\ *總*\\ 大小："
 
 #: ../../howto/abi3t-migration.rst:590
 msgid ""
@@ -1006,10 +1085,12 @@ msgid ""
 "flag on each member and specify the :c:member:`~PyMemberDef.offset` relative"
 " to your new struct."
 msgstr ""
+"如果你使用 :c:macro:`Py_tp_members`\\ ，請在每個成員上設定 :c:macro:`Py_RELATIVE_OFFSET` "
+"旗標，並指定相對於你新 struct 的 :c:member:`~PyMemberDef.offset`\\ 。"
 
 #: ../../howto/abi3t-migration.rst:605
 msgid "Custom type data access"
-msgstr ""
+msgstr "自訂型別的資料存取"
 
 #: ../../howto/abi3t-migration.rst:607
 msgid ""
@@ -1017,6 +1098,8 @@ msgid ""
 "will need an additional :c:func:`PyObject_GetTypeData` call to retrieve a "
 "``CustomObjectData *`` pointer from ``PyObject *``:"
 msgstr ""
+"接下來是困難的部分：在所有需要存取這個 struct 的程式碼中，你都需要額外呼叫一次 :c:func:`PyObject_GetTypeData`\\ "
+"，以從 ``PyObject *`` 取得 ``CustomObjectData *`` 指標："
 
 #: ../../howto/abi3t-migration.rst:611
 msgid ""
@@ -1029,7 +1112,7 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:617
 msgid ""
 "Note that this call requires the *type object* for your class (``cls``)."
-msgstr ""
+msgstr "請注意，這個呼叫需要你類別的\\ *型別物件*\\ （\\ ``cls``\\ ）。"
 
 #: ../../howto/abi3t-migration.rst:619
 msgid ""
@@ -1039,6 +1122,10 @@ msgid ""
 "it might return memory reserved to an unrelated subclass! For example, if a "
 "user makes a subclass like this:"
 msgstr ""
+"如果你的類別無法被子類別化（也就是沒有使用 :c:macro:`Py_TPFLAGS_BASETYPE` 旗標），\\ ``cls`` 就會是 "
+"``Py_TYPE(obj)``\\ 。否則，\\ **絕對不要**\\ 將 ``Py_TYPE`` 與 "
+":c:func:`!PyObject_GetTypeData` "
+"搭配使用：它可能會回傳保留給某個不相關子類別的記憶體！例如，如果使用者建立了像這樣的子類別："
 
 #: ../../howto/abi3t-migration.rst:625
 msgid ""
@@ -1052,7 +1139,7 @@ msgstr ""
 msgid ""
 "then ``Py_TYPE(obj)`` is ``Sub``, and the underlying memory may look like "
 "this:"
-msgstr ""
+msgstr "那麼 ``Py_TYPE(obj)`` 會是 ``Sub``\\ ，而底層的記憶體可能看起來像這樣："
 
 #: ../../howto/abi3t-migration.rst:633
 msgid ""
@@ -1077,11 +1164,11 @@ msgid ""
 "(Ellipses indicate possible padding. Note that this memory layout is not "
 "guaranteed: future versions of Python may add different padding or even "
 "switch the order of the structures.)"
-msgstr ""
+msgstr "（省略號表示可能存在的填充。請注意，這個記憶體配置並沒有保證：未來的 Python 版本可能會加入不同的填充，甚至調換結構的順序。）"
 
 #: ../../howto/abi3t-migration.rst:647
 msgid "There are two main ways to get the right class:"
-msgstr ""
+msgstr "取得正確類別的主要方式有兩種："
 
 #: ../../howto/abi3t-migration.rst:649
 msgid ""
@@ -1090,12 +1177,14 @@ msgid ""
 ":c:member:`PyMethodDef.ml_flags`), and get the class as the "
 "``defining_class`` argument."
 msgstr ""
+"在實例方法中，你的實作可以使用 :c:type:`PyCMethod` 簽名（以及 :c:member:`PyMethodDef.ml_flags` 中的"
+" :c:macro:`METH_METHOD` 位元），並以 ``defining_class`` 引數取得類別。"
 
 #: ../../howto/abi3t-migration.rst:653
 msgid ""
 "Otherwise, give your class a unique static token using the "
 ":c:macro:`Py_tp_token` slot, and use:"
-msgstr ""
+msgstr "否則，請使用 :c:macro:`Py_tp_token` slot 為你的類別提供一個唯一的靜態權杖，並使用："
 
 #: ../../howto/abi3t-migration.rst:656
 msgid ""
@@ -1117,11 +1206,11 @@ msgstr ""
 msgid ""
 "Type tokens work similarly to module tokens covered :ref:`earlier in this "
 "guide <abi3t-migration-module-token>`."
-msgstr ""
+msgstr "型別權杖的運作方式與\\ :ref:`本指南前面 <abi3t-migration-module-token>`\\ 介紹的模組權杖類似。"
 
 #: ../../howto/abi3t-migration.rst:672
 msgid "Avoid build-time conditionals"
-msgstr ""
+msgstr "避免建置時期的條件式"
 
 #: ../../howto/abi3t-migration.rst:674
 msgid ""
@@ -1130,6 +1219,8 @@ msgid ""
 "extension runs on, so code that uses this information often needs changing. "
 "The macros to check for are:"
 msgstr ""
+"請檢查你的程式碼中是否有用來識別\\ *建置*\\ 擴充時所用 Python 版本的 API。這個版本不再對應到執行擴充的 "
+"Python，因此使用這項資訊的程式碼通常需要修改。需要檢查的巨集有："
 
 #: ../../howto/abi3t-migration.rst:680
 msgid ""
@@ -1141,13 +1232,13 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:683
 msgid "to get the run-time version, use :c:data:`Py_Version`;"
-msgstr ""
+msgstr "若要取得 runtime 版本，請使用 :c:data:`Py_Version`\\ ；"
 
 #: ../../howto/abi3t-migration.rst:684
 msgid ""
 "to determine what C API is available, use :c:macro:`Py_TARGET_ABI3T`. This "
 "macro is set to the minimum supported version."
-msgstr ""
+msgstr "若要判斷有哪些 C API 可用，請使用 :c:macro:`Py_TARGET_ABI3T`\\ 。這個巨集會被設為所支援的最低版本。"
 
 #: ../../howto/abi3t-migration.rst:687
 msgid ""
@@ -1157,17 +1248,20 @@ msgid ""
 "(unless it, for some reason, requires more than one :term:`attached thread "
 "state <attached thread state>` at one time)."
 msgstr ""
+":c:macro:`Py_GIL_DISABLED`\\ ：在 ``abi3t`` 下，這個巨集一律會被定義。能在自由執行緒 Python "
+"上運作的程式碼，在啟用 GIL 時\\ *應該*\\ 也能運作（因為 GIL 可以在 runtime 啟用），而且通常也\\ *確實*\\ "
+"能運作（除非它因為某些原因，需要同時擁有多於一個\\ :term:`附加的執行緒狀態 <attached thread state>`\\ ）。"
 
 #: ../../howto/abi3t-migration.rst:695
 msgid "Further code changes"
-msgstr ""
+msgstr "進一步的程式碼修改"
 
 #: ../../howto/abi3t-migration.rst:697
 msgid ""
 "If you are still left with compiler errors or warnings, find a way to fix "
 "them. Alas, this guide is limited, and cannot cover all possible code "
 "changes extensions may need."
-msgstr ""
+msgstr "如果你仍然遇到編譯器錯誤或警告，請設法修正它們。可惜本指南的範圍有限，無法涵蓋擴充可能需要的所有程式碼修改。"
 
 #: ../../howto/abi3t-migration.rst:701
 msgid ""
@@ -1175,31 +1269,33 @@ msgid ""
 ":ref:`reporting an issue <reporting-documentation-bugs>` (or sending a pull "
 "request) for this guide."
 msgstr ""
+"如果你發現了其他擴充作者也可能遇到的問題，請考慮為本指南\\ :ref:`回報問題 <reporting-documentation-bugs>`\\ "
+"（或發送 pull request）。"
 
 #: ../../howto/abi3t-migration.rst:705
 msgid ""
 "It is possible your issue cannot be fixed for the current version of "
 "``abi3t``. In that case, reporting it may help it get prioritized for the "
 "next version of CPython."
-msgstr ""
+msgstr "你的問題有可能無法在目前版本的 ``abi3t`` 中修正。在這種情況下，回報問題可能有助於讓它在下一個 CPython 版本中被優先處理。"
 
 #: ../../howto/abi3t-migration.rst:713
 msgid "Tagging and distribution"
-msgstr ""
+msgstr "標籤與發布"
 
 #: ../../howto/abi3t-migration.rst:715
 msgid ""
 "If you are using a build tool with ``abi3t`` support, your extension is "
 "ready, but you might want to check that it was built correctly."
-msgstr ""
+msgstr "如果你使用的建置工具支援 ``abi3t``\\ ，你的擴充就已經準備好了，但你可能會想確認它是否被正確建置。"
 
 #: ../../howto/abi3t-migration.rst:718
 msgid "Extensions built with ``abi3t`` should have the following extension:"
-msgstr ""
+msgstr "以 ``abi3t`` 建置的擴充應具有以下副檔名："
 
 #: ../../howto/abi3t-migration.rst:720
 msgid "On Windows: ``.pyd`` (like any other extension);"
-msgstr ""
+msgstr "在 Windows 上：\\ ``.pyd``\\ （與其他任何擴充相同）；"
 
 #: ../../howto/abi3t-migration.rst:721
 msgid ""
@@ -1207,15 +1303,18 @@ msgid ""
 "(**not** ``.cpython-315t.so`` or ``.abi3.so``). Note that both free-threaded"
 " and non-free-threaded builds will load ``.abi3t.so`` extensions;"
 msgstr ""
+"Linux、macOS 以及其他使用 ``.so`` 後綴的系統：\\ ``.abi3t.so``\\ （\\ **不是** "
+"``.cpython-315t.so`` 或 ``.abi3.so``\\ ）。請注意，自由執行緒與非自由執行緒建置都會載入 ``.abi3t.so`` "
+"擴充；"
 
 #: ../../howto/abi3t-migration.rst:725
 msgid ""
 "Other systems: consult your distributor, and perhaps update this guide."
-msgstr ""
+msgstr "其他系統：請洽詢你的發行者，或許也可以順便更新本指南。"
 
 #: ../../howto/abi3t-migration.rst:727
 msgid "If you distribute the extension as a *wheel*, use the following tags:"
-msgstr ""
+msgstr "如果你以 *wheel* 的形式發布擴充，請使用以下標籤："
 
 #: ../../howto/abi3t-migration.rst:729
 msgid ""
@@ -1224,16 +1323,21 @@ msgid ""
 "``Py_TARGET_ABI3T`` to ``0x30f0000``. See :ref:`abi3-compiling` for more "
 "values.)"
 msgstr ""
+"Python 標籤：:samp:`cp3{XX}`\\ ，其中 *XX* 是建置擴充時所針對的最低 Python 版本。（例如，如果你將 "
+"``Py_TARGET_ABI3T`` 設為 ``0x30f0000``\\ ，則為 ``cp315``\\ 。更多值請參閱 "
+":ref:`abi3-compiling`\\ 。）"
 
 #: ../../howto/abi3t-migration.rst:733
 msgid ""
 "ABI tag: ``abi3.abi3t``. This is a *compressed tag set* that indicates "
 "support for both non-free-threaded and free-threaded builds."
 msgstr ""
+"ABI 標籤：\\ ``abi3.abi3t``\\ 。這是一個\\ *壓縮標籤集 (compressed tag set)*\\ "
+"，表示同時支援非自由執行緒與自由執行緒建置。"
 
 #: ../../howto/abi3t-migration.rst:736
 msgid "For example, the wheel filename may look like this:"
-msgstr ""
+msgstr "例如，wheel 的檔名可能看起來像這樣："
 
 #: ../../howto/abi3t-migration.rst:738
 msgid "myproject-1.0-cp315-abi3.abi3t-macosx_11_0_arm64.whl"
@@ -1245,14 +1349,17 @@ msgid ""
 "<https://packaging.python.org/en/latest/specifications/platform-"
 "compatibility-tags/>`__ in the PyPA package distribution metadata."
 msgstr ""
+"PyPA 套件發布詮釋資料中的\\ `平台相容性標籤 "
+"<https://packaging.python.org/en/latest/specifications/platform-"
+"compatibility-tags/>`__\\ 。"
 
 #: ../../howto/abi3t-migration.rst:744
 msgid "If the filename or tags are incorrect, fix them."
-msgstr ""
+msgstr "如果檔名或標籤不正確，請修正它們。"
 
 #: ../../howto/abi3t-migration.rst:748
 msgid "Testing"
-msgstr ""
+msgstr "測試"
 
 #: ../../howto/abi3t-migration.rst:750
 msgid ""
@@ -1262,13 +1369,15 @@ msgid ""
 "compatibility; there may also be behavior changes -- both intentional ones "
 "(covered by :pep:`387`) and bugs."
 msgstr ""
+"請注意，當你建置與多個 CPython 版本相容的擴充時，應該一律在它所支援的每個版本上進行\\ *測試*\\ （例如 3.15、3.16 等等）。穩定 "
+"ABI 只保證 *ABI* 相容性；行為上仍可能有所改變——包括刻意的改變（由 :pep:`387` 規範）以及錯誤。"
 
 #: ../../howto/abi3t-migration.rst:756
 msgid ""
 "Be sure to run tests on both free-threaded and non-free-threaded builds of "
 "CPython."
-msgstr ""
+msgstr "請務必在 CPython 的自由執行緒與非自由執行緒建置上都執行測試。"
 
 #: ../../howto/abi3t-migration.rst:759
 msgid "If they pass, congratulations! You have an ``abi3t`` extension."
-msgstr ""
+msgstr "如果測試都通過了，恭喜！你擁有了一個 ``abi3t`` 擴充。"

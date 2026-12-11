@@ -18,13 +18,15 @@ msgstr ""
 
 #: ../../c-api/sentinel.rst:6
 msgid "Sentinel objects"
-msgstr ""
+msgstr "哨兵物件"
 
 #: ../../c-api/sentinel.rst:10
 msgid ""
 "This instance of :c:type:`PyTypeObject` represents the Python :class:"
 "`sentinel` type.  This is the same object as :class:`sentinel`."
 msgstr ""
+"此 :c:type:`PyTypeObject` 實例代表 Python 的 :class:`sentinel` 型別。它與 "
+":class:`sentinel` 是同一個物件。"
 
 #: ../../c-api/sentinel.rst:17
 msgid ""
@@ -33,6 +35,8 @@ msgid ""
 "Future Python versions may choose to allow subtyping. This function always "
 "succeeds."
 msgstr ""
+"如果 *o* 是 :class:`sentinel` 物件或其子型別則回傳 true。:class:`sentinel` "
+"型別目前不允許建立子類別，因此此檢查是精確的。未來的 Python 版本可能會選擇允許子型別化。此函式一定會成功。"
 
 #: ../../c-api/sentinel.rst:27
 msgid ""
@@ -40,6 +44,8 @@ msgid ""
 "class:`sentinel` type does not currently allow subclasses. Future Python "
 "versions may choose to allow subtyping. This function always succeeds."
 msgstr ""
+"如果 *o* 是 :class:`sentinel` 物件但不是子型別則回傳 true。:class:`sentinel` "
+"型別目前不允許建立子類別。未來的 Python 版本可能會選擇允許子型別化。此函式一定會成功。"
 
 #: ../../c-api/sentinel.rst:36
 msgid ""
@@ -49,6 +55,11 @@ msgid ""
 "is set to ``None``. If *repr* is ``NULL``, ``repr()`` returns :attr:"
 "`~sentinel.__name__`. Return ``NULL`` with an exception set on failure."
 msgstr ""
+"回傳一個新的 :class:`sentinel` 物件，其 :attr:`~sentinel.__name__` 設為 *name* "
+"，:attr:`~sentinel.__module__` 設為 *module_name* 。*name* 不得為 ``NULL``\\ 。如果 "
+"*module_name* 為 ``NULL``\\ ，則 :attr:`~sentinel.__module__` 會設為 ``None``\\ 。如果"
+" *repr* 為 ``NULL``\\ ，則 ``repr()`` 會回傳 :attr:`~sentinel.__name__`\\ 。失敗時回傳 "
+"``NULL`` 並設定例外。"
 
 #: ../../c-api/sentinel.rst:42
 msgid ""
@@ -57,3 +68,6 @@ msgid ""
 "matching *name*.  Pickle treats *name* as a global variable name in "
 "*module_name* (see :meth:`object.__reduce__`)."
 msgstr ""
+"為了讓 pickle 能正常運作，*module_name* 必須是一個可引入模組的名稱，且該哨兵必須能從該模組中透過與 *name* "
+"相符的路徑存取。pickle 會將 *name* 視為 *module_name* 中的全域變數名稱（請參閱 "
+":meth:`object.__reduce__`\\ ）。"

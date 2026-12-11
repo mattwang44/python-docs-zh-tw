@@ -18,7 +18,7 @@ msgstr ""
 
 #: ../../c-api/pyexpat.rst:4
 msgid "Expat C API"
-msgstr ""
+msgstr "Expat C API"
 
 #: ../../c-api/pyexpat.rst:6
 msgid ""
@@ -27,6 +27,9 @@ msgid ""
 "Expat library as Python. The interface is declared in :file:`pyexpat.h`, "
 "which must be included after Expat's :file:`expat.h` header."
 msgstr ""
+":mod:`xml.parsers.expat` 模組透過其 ``expat_CAPI`` capsule 公開部分 Expat "
+"函式。這讓擴充模組可以使用與 Python 相同的 Expat 函式庫。此介面宣告於 :file:`pyexpat.h`\\ ，它必須在 Expat 的 "
+":file:`expat.h` 標頭檔之後引入。"
 
 #: ../../c-api/pyexpat.rst:13
 msgid ""
@@ -34,6 +37,8 @@ msgid ""
 "expat_CAPI\"``. Pass this to :c:func:`PyCapsule_Import` to obtain a pointer "
 "to a :c:struct:`PyExpat_CAPI`."
 msgstr ""
+"包含 Expat C API 的 capsule 名稱：``\"pyexpat.expat_CAPI\"``\\ 。將其傳給 "
+":c:func:`PyCapsule_Import` 以取得指向 :c:struct:`PyExpat_CAPI` 的指標。"
 
 #: ../../c-api/pyexpat.rst:20
 msgid ""
@@ -42,6 +47,9 @@ msgid ""
 "compares equal to this string using ``strcmp()`` and  its ``size`` member is "
 "at least :c:expr:`sizeof(struct PyExpat_CAPI)`."
 msgstr ""
+"用於識別 :c:struct:`PyExpat_CAPI` 佈局的字串。在使用該結構中的函式指標之前，請使用 ``strcmp()`` 檢查其 "
+"``magic`` 成員是否等於此字串，且其 ``size`` 成員至少為 :c:expr:`sizeof(struct PyExpat_CAPI)`\\"
+" 。"
 
 #: ../../c-api/pyexpat.rst:28
 msgid ""
@@ -49,28 +57,32 @@ msgid ""
 "owns this structure: treat it as read-only and do not free it. Keep a strong "
 "reference to the capsule while using the table."
 msgstr ""
+"由 :mod:`xml.parsers.expat` 匯出的函式指標表。此結構由 capsule 擁有：請將其視為唯讀，且不要釋放它。使用該表時，請保留對"
+" capsule 的強參照。"
 
 #: ../../c-api/pyexpat.rst:32
 msgid ""
 "Check the compatibility fields as described under :c:macro:"
 "`PyExpat_CAPI_MAGIC` before using the function pointers."
-msgstr ""
+msgstr "在使用函式指標之前，請依照 :c:macro:`PyExpat_CAPI_MAGIC` 中的說明檢查相容性欄位。"
 
 #: ../../c-api/pyexpat.rst:37
 msgid "Interface identifier, set to :c:macro:`PyExpat_CAPI_MAGIC`."
-msgstr ""
+msgstr "介面識別碼，設為 :c:macro:`PyExpat_CAPI_MAGIC`\\ 。"
 
 #: ../../c-api/pyexpat.rst:41
 msgid ""
 "Size of the structure in bytes, set to ``sizeof(struct PyExpat_CAPI)`` by "
 "the :mod:`xml.parsers.expat` module that created the capsule."
 msgstr ""
+"結構的大小（以位元組為單位），由建立該 capsule 的 :mod:`xml.parsers.expat` 模組設為 ``sizeof(struct "
+"PyExpat_CAPI)``\\ 。"
 
 #: ../../c-api/pyexpat.rst:48
 msgid ""
 "Major, minor, and micro version numbers of the Expat library used by :mod:"
 "`xml.parsers.expat`."
-msgstr ""
+msgstr ":mod:`xml.parsers.expat` 所使用之 Expat 函式庫的主要、次要和微版本號。"
 
 #: ../../c-api/pyexpat.rst:53
 msgid ""
@@ -79,6 +91,9 @@ msgid ""
 "exception on failure. The caller must check for a Python exception after "
 "parsing."
 msgstr ""
+"指向 `XML_SetUnknownEncodingHandler "
+"<https://libexpat.github.io/doc/api/latest/#XML_SetUnknownEncodingHandler>`_ "
+"的指標。此處理函式在失敗時可能會設定 Python 例外。呼叫者必須在剖析後檢查是否有 Python 例外。"
 
 #: ../../c-api/pyexpat.rst:60
 msgid ""
@@ -87,12 +102,17 @@ msgid ""
 "*info*. The *encodingHandlerData* argument is unused. Calling this handler "
 "requires an :term:`attached thread state`."
 msgstr ""
+"Python 為 Expat 提供的未知編碼處理函式，與 ``XML_SetUnknownEncodingHandler`` 搭配使用。它使用 "
+"Python 的編解碼器註冊表來填入 *info* 。*encodingHandlerData* 引數未被使用。呼叫此處理函式需要 "
+":term:`attached thread state`\\ 。"
 
 #: ../../c-api/pyexpat.rst:66
 msgid ""
 "Pointers to the corresponding Expat functions, or ``NULL`` if not available "
 "in the Expat version used by :mod:`xml.parsers.expat`, are listed below."
 msgstr ""
+"以下列出對應 Expat 函式的指標；若 :mod:`xml.parsers.expat` 所使用的 Expat 版本中沒有該函式，則為 "
+"``NULL``\\ 。"
 
 #: ../../c-api/pyexpat.rst:70
 msgid ""
@@ -101,8 +121,11 @@ msgid ""
 "libexpat.github.io/doc/api/latest/>`_ for their behavior and the minimum "
 "Expat version they appear in."
 msgstr ""
+"成員名稱省略了 ``XML_`` 前綴；例如 ``SetHashSalt`` 公開的是 Expat 的 ``XML_SetHashSalt`` "
+"函式。關於它們的行為以及它們首次出現的最低 Expat 版本，請參閱 `Expat API 參考文件 "
+"<https://libexpat.github.io/doc/api/latest/>`_\\ 。"
 
 #: ../../c-api/pyexpat.rst:99
 msgid ""
 "See the `Expat API reference <https://libexpat.github.io/doc/api/latest/>`_."
-msgstr ""
+msgstr "請參閱 `Expat API 參考文件 <https://libexpat.github.io/doc/api/latest/>`_\\ 。"

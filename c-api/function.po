@@ -38,6 +38,8 @@ msgid ""
 "synchronization if another thread may modify the function. See "
 ":ref:`freethreading-extensions-howto`."
 msgstr ""
+"在自由執行緒建置中，如果另一個執行緒可能修改該函式，直接存取可變欄位時需要同步。請參閱 :ref:`freethreading-extensions-"
+"howto`\\ 。"
 
 #: ../../c-api/function.rst:26
 msgid ""
@@ -121,6 +123,8 @@ msgid ""
 ":c:func:`Py_XNewRef` immediately, before calling any other Python API. The "
 "same applies to :c:func:`PyFunction_GET_MODULE`."
 msgstr ""
+"在自由執行緒建置中，如果該屬性可能被並行修改，請在呼叫任何其他 Python API 之前，立即使用 :c:func:`Py_XNewRef` "
+"將借用參照轉換為強參照。:c:func:`PyFunction_GET_MODULE` 也適用相同的規則。"
 
 #: ../../c-api/function.rst:86
 msgid ""
@@ -250,6 +254,9 @@ msgid ""
 "must accept one event name and supply any punctuation needed between "
 "expansions."
 msgstr ""
+"將巨集 *V* 套用到每個 :c:type:`PyFunction_WatchEvent` 常數的後綴上。目前展開為 ``V(CREATE) "
+"V(DESTROY) V(MODIFY_CODE) V(MODIFY_DEFAULTS) V(MODIFY_KWDEFAULTS) "
+"V(MODIFY_QUALNAME)``\\ 。巨集 *V* 必須接受一個事件名稱，並提供展開之間所需的任何標點符號。"
 
 #: ../../c-api/function.rst:211
 msgid "Type of a function watcher callback function."
@@ -288,6 +295,8 @@ msgid ""
 " it from being freed at this time. When the resurrected object is destroyed "
 "later, any watcher callbacks active at that time will be called again."
 msgstr ""
+"如果 *event* 為 ``PyFunction_EVENT_DESTROY``\\ "
+"，在回呼中取得對即將被銷毀之函式的參照會使其復活，使它此時不會被釋放。當復活的物件之後被銷毀時，屆時所有作用中的監視器回呼都會再次被呼叫。"
 
 #: ../../c-api/function.rst:235
 msgid ""

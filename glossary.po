@@ -783,7 +783,7 @@ msgstr ""
 
 #: ../../glossary.rst:374
 msgid "CPU-bound"
-msgstr ""
+msgstr "CPU-bound（CPU 密集型）"
 
 #: ../../glossary.rst:376
 msgid ""
@@ -799,6 +799,12 @@ msgid ""
 "threads in the same interpreter do not speed up CPU-bound Python code.  See "
 "also :term:`I/O-bound`."
 msgstr ""
+"描述一個大部分時間都在進行運算、使 CPU 核心保持忙碌的任務。在單一核心上\\ :term:`並行地 <concurrency>`\\ "
+"執行多個這類任務並不會讓工作更快完成，因為它們只是輪流使用該核心；但在多個核心上\\ :term:`平行 <parallelism>`\\ "
+"執行則可以。例如，假設一個 Python 迴圈需要一秒鐘來計算一個 list "
+"中所有整數的平方和。三個這樣的計算在單一核心上大約需要三秒，但如果每個迴圈都在各自的核心上平行執行，最快只需要一秒。在啟用\\ :term:`全域直譯器鎖"
+" <global interpreter lock>`\\ 的情況下，每個直譯器一次只有一個執行緒能執行 Python "
+"位元組碼，因此同一個直譯器中的多個執行緒並不能加速 CPU 密集型的 Python 程式碼。另請參閱 :term:`I/O-bound`\\ 。"
 
 #: ../../glossary.rst:388
 msgid "CPython"
@@ -1638,7 +1644,7 @@ msgstr ""
 
 #: ../../glossary.rst:783
 msgid "I/O-bound"
-msgstr ""
+msgstr "I/O-bound（I/O 密集型）"
 
 #: ../../glossary.rst:785
 msgid ""
@@ -1650,6 +1656,10 @@ msgid ""
 "second can finish in about one second when run concurrently, instead of "
 "three.  See also :term:`CPU-bound`."
 msgstr ""
+"描述一個大部分時間都在等待輸入或輸出（例如網路回應或磁碟讀取），而很少使用 CPU 的任務。當一個 I/O "
+"密集型任務在等待時，程式可以處理另一個任務，因此\\ :term:`並行地 <concurrency>`\\ "
+"執行這類任務可以讓它們的等待時間重疊，即使只有單一 CPU 核心也是如此。例如，三個各需一秒的下載在並行執行時，大約一秒就能完成，而不是三秒。另請參閱 "
+":term:`CPU-bound`\\ 。"
 
 #: ../../glossary.rst:792
 msgid "IDLE"
@@ -1997,6 +2007,8 @@ msgid ""
 " imported name. A proxy represents the imported object until resolution. See"
 " :ref:`lazy-imports`."
 msgstr ""
+"一種會將模組的搜尋與執行延遲到被引入名稱首次使用時才進行的引入。在解析之前，會由一個代理物件代表被引入的物件。請參閱 :ref:`lazy-"
+"imports`\\ 。"
 
 #: ../../glossary.rst:960
 msgid "LBYL"
@@ -3646,7 +3658,7 @@ msgstr ""
 
 #: ../../glossary.rst:1759
 msgid "virtual subclass"
-msgstr ""
+msgstr "virtual subclass（虛擬子類別）"
 
 #: ../../glossary.rst:1761
 msgid ""
@@ -3655,6 +3667,9 @@ msgid ""
 "A class is made a virtual subclass by registering it with the ABC's "
 ":meth:`~abc.ABCMeta.register` method."
 msgstr ""
+"一個被 :func:`issubclass` 和 :func:`isinstance` 視為某個\\ :term:`抽象基底類別 <abstract "
+"base class>`\\ 之子類別的類別，即使它並未繼承自該抽象基底類別。透過 ABC 的 :meth:`~abc.ABCMeta.register`"
+" 方法註冊一個類別，即可使其成為虛擬子類別。"
 
 #: ../../glossary.rst:1765
 msgid "walrus operator"

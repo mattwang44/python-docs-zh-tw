@@ -453,6 +453,7 @@ msgid ""
 "The type of frame locals proxy objects, as found on "
 "the :attr:`frame.f_locals` attribute."
 msgstr ""
+"框架區域變數代理物件 (frame locals proxy object) 的型別，見於 :attr:`frame.f_locals` 屬性。"
 
 #: ../../library/types.rst:343
 msgid ":pep:`667`"
@@ -463,13 +464,15 @@ msgid ""
 "The type of :ref:`lazy import proxies <lazy-imports>`. A proxy represents a "
 "module or an imported attribute until resolution. You cannot create "
 "instances of this type directly."
-msgstr ""
+msgstr ":ref:`惰性引入代理 <lazy-imports>`\\ 的型別。代理在解析之前代表一個模組或被引入的屬性。你無法直接建立此型別的實例。"
 
 #: ../../library/types.rst:352
 msgid ""
 "A direct read of an imported global name resolves its proxy. Access "
 "through :func:`globals` or :attr:`module.__dict__` returns the proxy itself::"
 msgstr ""
+"直接讀取被引入的全域名稱會解析其代理。透過 :func:`globals` 或 :attr:`module.__dict__` 存取則會回傳代理本身： "
+"::"
 
 #: ../../library/types.rst:356
 msgid ""
@@ -480,23 +483,31 @@ msgid ""
 "json.dumps({\"key\": \"value\"})  # Resolves the import.\n"
 "isinstance(globals()[\"json\"], types.LazyImportType)  # False"
 msgstr ""
+"import types\n"
+"lazy import json\n"
+"\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # True\n"
+"json.dumps({\"key\": \"value\"})  # Resolves the import.\n"
+"isinstance(globals()[\"json\"], types.LazyImportType)  # False"
 
 #: ../../library/types.rst:365
 msgid ":ref:`lazy-imports`"
-msgstr ""
+msgstr ":ref:`lazy-imports`"
 
 #: ../../library/types.rst:369
 msgid ""
 "Resolve the lazy import and return the imported module or attribute. This "
 "method can leave the proxy in its namespace. To replace the proxy "
 "explicitly, assign the result to the imported name::"
-msgstr ""
+msgstr "解析惰性引入並回傳被引入的模組或屬性。此方法可能會將代理留在其命名空間中。若要明確取代代理，請將結果賦值給被引入的名稱： ::"
 
 #: ../../library/types.rst:373
 msgid ""
 "lazy import json\n"
 "json = globals()[\"json\"].resolve()"
 msgstr ""
+"lazy import json\n"
+"json = globals()[\"json\"].resolve()"
 
 #: ../../library/types.rst:376
 msgid ""
@@ -504,6 +515,8 @@ msgid ""
 "does not store :func:`!resolve`'s result, relying on the import mechanism to "
 "use :attr:`sys.modules` to reuse modules that have already been imported."
 msgstr ""
+"每次呼叫 :func:`!resolve` 都會重新進行一次引入。代理本身不會儲存 :func:`!resolve` 的結果，而是依賴引入機制透過 "
+":attr:`sys.modules` 重複使用已引入的模組。"
 
 #: ../../library/types.rst:383
 msgid ""
@@ -702,7 +715,7 @@ msgstr ""
 
 #: ../../library/types.rst:539
 msgid "Route attribute access on a class to :meth:`~object.__getattr__`."
-msgstr ""
+msgstr "將類別上的屬性存取導向 :meth:`~object.__getattr__`\\ 。"
 
 #: ../../library/types.rst:541
 msgid ""
@@ -712,6 +725,8 @@ msgid ""
 "class's ``__getattr__`` method; this is done by "
 "raising :exc:`AttributeError`."
 msgstr ""
+"這是一個描述器，用於定義透過實例存取與透過類別存取時行為不同的屬性。透過實例存取時行為照常，但透過類別存取屬性時會被導向類別的 "
+"``__getattr__`` 方法；這是藉由引發 :exc:`AttributeError` 來達成的。"
 
 #: ../../library/types.rst:546
 msgid ""

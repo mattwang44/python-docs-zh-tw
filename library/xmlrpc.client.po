@@ -67,6 +67,10 @@ msgid ""
 "is an encoding, by default UTF-8. The optional fourth argument is a "
 "debugging flag."
 msgstr ""
+":class:`ServerProxy` 實例是一個管理與遠端 XML-RPC 伺服器之間通訊的物件。必要的第一個引數是 "
+"URI（統一資源指示符），通常會是伺服器的 URL。可選的第二個引數是傳輸工廠實例；預設情況下，對於 https: URL 是內部的 "
+":class:`!SafeTransport` 實例，否則為內部的 HTTP :class:`!Transport` 實例。可選的第三個引數是編碼，預設為"
+" UTF-8。可選的第四個引數是除錯旗標。"
 
 #: ../../library/xmlrpc.client.rst:46
 msgid ""
@@ -253,6 +257,8 @@ msgid ""
 ":class:`!Server` is retained as an alias for :class:`ServerProxy` for "
 "backwards compatibility.  New code should use :class:`ServerProxy`."
 msgstr ""
+"為了向後相容，:class:`!Server` 被保留作為 :class:`ServerProxy` 的別名。新的程式碼應使用 "
+":class:`ServerProxy`\\ 。"
 
 #: ../../library/xmlrpc.client.rst:148
 msgid "Added the *context* argument."
@@ -309,12 +315,15 @@ msgid ""
 "finishes either by returning data in a conformant type or by raising a "
 ":class:`Fault` or :class:`ProtocolError` exception indicating an error."
 msgstr ""
+":class:`ServerProxy` 實例對於 XML-RPC 伺服器所接受的每個遠端程序呼叫都有一個對應的方法。呼叫該方法會執行一次 "
+"RPC，並依名稱和引數簽名進行分派（例如同一個方法名稱可以用多個引數簽名進行多載）。RPC 的結束方式是以符合規範的型別回傳資料，或是引發表示錯誤的 "
+":class:`Fault` 或 :class:`ProtocolError` 例外。"
 
 #: ../../library/xmlrpc.client.rst:183
 msgid ""
 "Servers that support the XML introspection API support some common methods "
 "grouped under the reserved :attr:`!system` attribute:"
-msgstr ""
+msgstr "支援 XML 內省 API 的伺服器會支援一些常見方法，這些方法歸類在保留的 :attr:`!system` 屬性之下："
 
 #: ../../library/xmlrpc.client.rst:189
 msgid ""
@@ -597,13 +606,13 @@ msgstr "錯誤物件"
 msgid ""
 "Base class of the :exc:`Fault`, :exc:`ProtocolError` and "
 ":exc:`ResponseError` exceptions."
-msgstr ""
+msgstr ":exc:`Fault`\\ 、:exc:`ProtocolError` 和 :exc:`ResponseError` 例外的基底類別。"
 
 #: ../../library/xmlrpc.client.rst:375
 msgid ""
 "Raised when an XML-RPC response is malformed and cannot be unmarshalled, for"
 " example when it contains an unsupported type tag."
-msgstr ""
+msgstr "當 XML-RPC 回應格式錯誤而無法解封送 (unmarshal) 時引發，例如包含不支援的型別標籤時。"
 
 #: ../../library/xmlrpc.client.rst:382
 msgid "Fault Objects"
@@ -739,6 +748,10 @@ msgid ""
 " of this call is a :term:`generator`; iterating over this generator yields "
 "the individual results."
 msgstr ""
+"建立一個用來將方法呼叫打包 (boxcar) 的物件。*server* 是呼叫最終的目標。可以對結果物件進行呼叫，但它們會立即回傳 ``None``\\ "
+"，且只會將呼叫名稱和引數儲存在 :class:`MultiCall` 物件中。呼叫物件本身會使所有已儲存的呼叫以單一 "
+"``system.multicall`` 請求傳送。此呼叫的結果是一個\\ :term:`產生器 <generator>`\\ "
+"；疊代此產生器會產出各個結果。"
 
 #: ../../library/xmlrpc.client.rst:495
 msgid "A usage example of this class follows.  The server code::"

@@ -68,6 +68,9 @@ msgid ""
 "member:`!ob_refcnt` and :c:member:`!ob_type` fields are available, but using "
 "them directly is discouraged."
 msgstr ""
+"在自由執行緒建置的\\ :ref:`穩定 ABI <stable-abi>` (``abi3t``) 中，此結構是不透明的；其大小和佈局可能在不同 "
+"Python 版本之間變更。在非自由執行緒建置的穩定 ABI (``abi3``) 中，可以使用 :c:member:`!ob_refcnt` 和 "
+":c:member:`!ob_type` 欄位，但不建議直接使用它們。"
 
 #: ../../c-api/structures.rst:45
 msgid ""
@@ -94,6 +97,8 @@ msgid ""
 "threaded <free threading>` build (when :c:macro:`Py_GIL_DISABLED` is "
 "defined)."
 msgstr ""
+"一個\\ :ref:`個別物件鎖 <per-object-locks>`\\ ，僅存在於\\ :term:`自由執行緒 <free "
+"threading>`\\ 建置中（當有定義 :c:macro:`Py_GIL_DISABLED` 時）。"
 
 #: ../../c-api/structures.rst:63
 msgid ""
@@ -103,6 +108,9 @@ msgid ""
 "deadlocks.  If you need your own lock, add a separate :c:type:`PyMutex` "
 "field to your object struct."
 msgstr ""
+"此欄位\\ **保留給臨界區段 API 使用** (:c:macro:`Py_BEGIN_CRITICAL_SECTION` / "
+":c:macro:`Py_END_CRITICAL_SECTION`)。**不要**\\ 直接用 ``PyMutex_Lock`` "
+"鎖定它；這麼做可能導致死鎖。如果你需要自己的鎖，請在你的物件結構中另外加入一個 :c:type:`PyMutex` 欄位。"
 
 #: ../../c-api/structures.rst:74
 msgid ""
@@ -126,12 +134,16 @@ msgid ""
 "member:`!ob_base` and :c:member:`!ob_size` fields are available, but using "
 "them directly is discouraged."
 msgstr ""
+"在自由執行緒建置的\\ :ref:`穩定 ABI <stable-abi>` (``abi3t``) 中，此結構是不透明的；其大小和佈局可能在不同 "
+"Python 版本之間變更。在非自由執行緒建置的穩定 ABI (``abi3``) 中，可以使用 :c:member:`!ob_base` 和 "
+":c:member:`!ob_size` 欄位，但不建議直接使用它們。"
 
 #: ../../c-api/structures.rst:91
 msgid ""
 "Common object header. Typically, this field is not accessed directly; "
 "instead :c:type:`!PyVarObject` can be cast to :c:type:`PyObject`."
 msgstr ""
+"通用的物件標頭。通常不會直接存取此欄位；而是將 :c:type:`!PyVarObject` 轉型為 :c:type:`PyObject`\\ 。"
 
 #: ../../c-api/structures.rst:97
 msgid ""
@@ -415,7 +427,7 @@ msgstr ""
 
 #: ../../c-api/structures.rst:316
 msgid "A ``NULL`` *ml_name* marks the end of a :c:type:`!PyMethodDef` array."
-msgstr ""
+msgstr "*ml_name* 為 ``NULL`` 表示 :c:type:`!PyMethodDef` 陣列的結尾。"
 
 #: ../../c-api/structures.rst:320
 msgid "Pointer to the C implementation."
@@ -745,12 +757,14 @@ msgid ""
 "c:member:`~PyMethodDef.ml_flags` includes :c:macro:`METH_METHOD`. Otherwise, "
 "return ``NULL`` without setting an exception."
 msgstr ""
+"如果 *func* 的 :c:member:`~PyMethodDef.ml_flags` 包含 :c:macro:`METH_METHOD`\\ "
+"，則回傳 *func* 之定義類別的 :term:`borrowed reference`\\ 。否則回傳 ``NULL`` 且不設定例外。"
 
 #: ../../c-api/structures.rst:619
 msgid ""
 "*func* must be a C function object and must not be ``NULL``. This function "
 "does not perform error or type checking."
-msgstr ""
+msgstr "*func* 必須是 C 函式物件，且不得為 ``NULL``\\ 。此函式不會進行錯誤或型別檢查。"
 
 #: ../../c-api/structures.rst:626
 msgid "Accessing attributes of extension types"
@@ -934,26 +948,31 @@ msgid ""
 "\"structmember.h\"``. The header is still available and it provides the old "
 "names."
 msgstr ""
+":c:macro:`!READONLY` 巨集已重新命名為 :c:macro:`Py_READONLY`\\ "
+"。:c:macro:`PY_AUDIT_READ` 巨集已加上 ``Py_`` 前綴重新命名。新名稱現在一律可用。以前需要 ``#include "
+"\"structmember.h\"`` 才能使用。該標頭檔仍然可用，並提供舊名稱。"
 
 #: ../../c-api/structures.rst:782
 msgid ""
 "Soft-deprecated alias of :c:macro:`Py_AUDIT_READ` (note capitalization of "
 "the ``y``). Only available with  ``#include \"structmember.h\"``."
 msgstr ""
+":c:macro:`Py_AUDIT_READ` 的軟性棄用別名（請注意 ``y`` 的大小寫）。只有在 ``#include "
+"\"structmember.h\"`` 時才可用。"
 
 #: ../../c-api/structures.rst:786
 msgid "Use :c:macro:`Py_AUDIT_READ` instead."
-msgstr ""
+msgstr "請改用 :c:macro:`Py_AUDIT_READ`\\ 。"
 
 #: ../../c-api/structures.rst:792
 msgid ""
 "A member flag that has no effect, retained solely for backwards "
 "compatibility. This is only available with ``#include \"structmember.h\"``."
-msgstr ""
+msgstr "一個沒有作用的成員旗標，僅為了向後相容而保留。只有在 ``#include \"structmember.h\"`` 時才可用。"
 
 #: ../../c-api/structures.rst:795
 msgid "Omit this flag instead."
-msgstr ""
+msgstr "請改為省略此旗標。"
 
 #: ../../c-api/structures.rst:802
 msgid "Member types"
@@ -978,7 +997,7 @@ msgstr ""
 msgid ""
 "These values are available when compiling for the :ref:`Stable ABI <stable>` "
 "since version 3.12."
-msgstr ""
+msgstr "自 3.12 版起，針對\\ :ref:`穩定 ABI <stable>` 編譯時即可使用這些值。"
 
 #: ../../c-api/structures.rst:827
 msgid "Macro name"

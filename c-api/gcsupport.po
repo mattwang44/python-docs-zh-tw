@@ -89,6 +89,8 @@ msgid ""
 ":c:member:`~PyTypeObject.tp_traverse` handler or explicitly use one from a "
 "base class."
 msgstr ""
+"如果型別加入了 Py_TPFLAGS_HAVE_GC，則它\\ *必須*\\ 至少實作一個 "
+":c:member:`~PyTypeObject.tp_traverse` 處理函式，或明確地使用基底類別的處理函式。"
 
 #: ../../c-api/gcsupport.rst:47
 msgid ""
@@ -188,6 +190,8 @@ msgid ""
 "resized object of type ``TYPE*`` (refers to any C type) or ``NULL`` on "
 "failure."
 msgstr ""
+"調整由 :c:macro:`PyObject_GC_NewVar` 配置之物件的大小。回傳調整大小後、型別為 ``TYPE*``\\ （代表任意 C "
+"型別）的物件，失敗時則回傳 ``NULL``\\ 。"
 
 #: ../../c-api/gcsupport.rst:134
 msgid ""
@@ -321,7 +325,7 @@ msgstr ""
 
 #: ../../c-api/gcsupport.rst:240
 msgid "Traversal"
-msgstr ""
+msgstr "遍歷"
 
 #: ../../c-api/gcsupport.rst:242
 msgid ""
@@ -339,6 +343,9 @@ msgid ""
 "argument.  If *visit* returns a non-zero value, that value should be "
 "returned immediately. Otherwise, return zero."
 msgstr ""
+"垃圾回收物件的遍歷函式，垃圾回收器用它來偵測參照循環。實作必須對 *self* 直接包含的每個物件呼叫 *visit* 函式，傳給 *visit* "
+"的參數為被包含的物件以及傳給處理函式的 *arg* 值。不得以 ``NULL`` 物件引數呼叫 *visit* 函式。如果 *visit* "
+"回傳非零值，則應立即回傳該值，否則回傳零。"
 
 #: ../../c-api/gcsupport.rst:256
 msgid ""
@@ -349,6 +356,8 @@ msgid ""
 " visits a reference and a later traversal skips it, the collector can clear "
 "an object that is still reachable."
 msgstr ""
+"在一次回收期間，垃圾回收器可能會對同一個物件多次呼叫 :c:member:`~PyTypeObject.tp_traverse`\\ "
+"。如果物件的參照沒有改變，每次遍歷都必須瀏覽相同的參照。特別是不要因為鎖正被占用而跳過某個參照。如果某次遍歷瀏覽了一個參照，而之後的遍歷卻跳過了它，回收器可能會清除一個仍可到達的物件。"
 
 #: ../../c-api/gcsupport.rst:263
 msgid ""
@@ -357,6 +366,8 @@ msgid ""
 "that the instance owns. For example, this is a (slightly outdated) traversal"
 " function for the :py:class:`threading.local` class::"
 msgstr ""
+"典型的 :c:member:`!tp_traverse` 函式會對實例所擁有、且為 Python 物件的每個成員呼叫 :c:func:`Py_VISIT`"
+" 便利巨集。例如，以下是 :py:class:`threading.local` 類別的（稍微過時的）遍歷函式： ::"
 
 #: ../../c-api/gcsupport.rst:269
 msgid ""
@@ -388,12 +399,14 @@ msgid ""
 ":c:func:`!local_traverse` to have these specific names; don't name them just"
 " anything."
 msgstr ""
+":c:func:`Py_VISIT` 要求 :c:func:`!local_traverse` 的 *visit* 和 *arg* "
+"參數必須使用這些特定名稱；不要隨意命名。"
 
 #: ../../c-api/gcsupport.rst:285
 msgid ""
 "Instances of :ref:`heap-allocated types <heap-types>` hold a reference to "
 "their type. Their traversal function must therefore visit the type::"
-msgstr ""
+msgstr ":ref:`堆積配置型別 <heap-types>`\\ 的實例會持有對其型別的參照。因此它們的遍歷函式必須瀏覽該型別： ::"
 
 #: ../../c-api/gcsupport.rst:288
 msgid "Py_VISIT(Py_TYPE(self));"
@@ -406,6 +419,8 @@ msgid ""
 "type, if applicable). If they do not, the type object may not be garbage-"
 "collected."
 msgstr ""
+"或者，型別也可以透過呼叫堆積配置之父類別（或其他適用的堆積配置型別）的 ``tp_traverse`` "
+"來委派此責任。如果沒有這樣做，該型別物件可能無法被垃圾回收。"
 
 #: ../../c-api/gcsupport.rst:295
 msgid ""
@@ -413,6 +428,9 @@ msgid ""
 ":c:member:`~PyTypeObject.tp_flags` field, the traverse function must call "
 ":c:func:`PyObject_VisitManagedDict` like this::"
 msgstr ""
+"如果 :c:member:`~PyTypeObject.tp_flags` 欄位中設定了 "
+":c:macro:`Py_TPFLAGS_MANAGED_DICT` 位元，遍歷函式必須像這樣呼叫 "
+":c:func:`PyObject_VisitManagedDict`\\ ： ::"
 
 #: ../../c-api/gcsupport.rst:299
 msgid ""
@@ -435,17 +453,20 @@ msgid ""
 "linked list (what *tp_weaklist* points to) must **not** be visited as the "
 "instance does not directly own the weak references to itself."
 msgstr ""
+"只有實例所\\ *擁有*\\ （藉由持有對它們的\\ :term:`強參照 <strong reference>`\\ "
+"）的成員才必須被瀏覽。例如，如果物件透過 :c:member:`~PyTypeObject.tp_weaklist` "
+"插槽支援弱參照，則支援該鏈結串列的指標（*tp_weaklist* 所指向的東西）**不得**\\ 被瀏覽，因為實例並不直接擁有指向自身的弱參照。"
 
 #: ../../c-api/gcsupport.rst:311
 msgid "The traversal function has a limitation:"
-msgstr ""
+msgstr "遍歷函式有一項限制："
 
 #: ../../c-api/gcsupport.rst:315
 msgid ""
 "The traversal function must not have any side effects.  Implementations may "
 "not modify the reference counts of any Python objects nor create or destroy "
 "any Python objects, directly or indirectly."
-msgstr ""
+msgstr "遍歷函式不得有任何副作用。實作不得修改任何 Python 物件的參照計數，也不得直接或間接地建立或銷毀任何 Python 物件。"
 
 #: ../../c-api/gcsupport.rst:319
 msgid ""
@@ -455,12 +476,14 @@ msgid ""
 "functions that happen to not have side effects may start having them in "
 "future versions, without warning."
 msgstr ""
+"這表示\\ *大多數*\\ Python C API "
+"函式都不能使用，因為它們可能會引發新的例外、回傳對結果物件的新參照，或具有使用副作用的內部邏輯。此外，除非另有說明，碰巧沒有副作用的函式在未來版本中也可能在沒有警告的情況下開始產生副作用。"
 
 #: ../../c-api/gcsupport.rst:325
 msgid ""
 "For a list of safe functions, see a :ref:`separate section <duringgc-"
 "functions>` below."
-msgstr ""
+msgstr "安全函式的列表請參閱下方的\\ :ref:`獨立章節 <duringgc-functions>`\\ 。"
 
 #: ../../c-api/gcsupport.rst:330
 msgid ""
@@ -469,6 +492,8 @@ msgid ""
 "above, there is also a ``self->key`` member, but it can only be ``NULL`` or "
 "a Python string and therefore cannot be part of a reference cycle."
 msgstr ""
+"對於可證明無法參與參照循環的成員，可以略過 :c:func:`Py_VISIT` 呼叫。在上面的 ``local_traverse`` 範例中，還有一個 "
+"``self->key`` 成員，但它只能是 ``NULL`` 或 Python 字串，因此不可能是參照循環的一部分。"
 
 #: ../../c-api/gcsupport.rst:336
 msgid ""
@@ -476,6 +501,8 @@ msgid ""
 "as a debugging aid you may want to visit it anyway just so the :mod:`gc` "
 "module's :func:`~gc.get_referents` function will include it."
 msgstr ""
+"另一方面，即使你知道某個成員永遠不會是循環的一部分，作為除錯輔助，你可能仍會想瀏覽它，好讓 :mod:`gc` 模組的 "
+":func:`~gc.get_referents` 函式將其包含在內。"
 
 #: ../../c-api/gcsupport.rst:342
 msgid ""
@@ -489,6 +516,9 @@ msgid ""
 "threading` builds, only one thread state is :term:`attached <attached thread"
 " state>` when :c:member:`!tp_traverse` handlers run."
 msgstr ""
+"垃圾回收是一種「停止世界 (stop-the-world)」的操作：即使在\\ :term:`自由執行緒 <free threading>`\\ "
+"建置中，當 :c:member:`!tp_traverse` 處理函式執行時，也只有一個執行緒狀態是\\ :term:`已附加的 <attached "
+"thread state>`\\ 。"
 
 #: ../../c-api/gcsupport.rst:354
 msgid ""
@@ -497,6 +527,8 @@ msgid ""
 "<https://bugs.python.org/issue40217>`_, doing this may lead to crashes in "
 "subclasses."
 msgstr ""
+"堆積配置型別應在 ``tp_traverse`` 中瀏覽 ``Py_TYPE(self)``\\ 。在較早的 Python 版本中，由於 `bug "
+"40217 <https://bugs.python.org/issue40217>`_\\ ，這樣做可能會導致子類別當掉。"
 
 #: ../../c-api/gcsupport.rst:359
 msgid ""
@@ -505,6 +537,9 @@ msgid ""
 ":c:member:`~PyTypeObject.tp_traverse` implementation must name its arguments"
 " exactly *visit* and *arg*:"
 msgstr ""
+"為了簡化 :c:member:`~PyTypeObject.tp_traverse` 處理函式的撰寫，提供了 :c:func:`Py_VISIT` "
+"巨集。要使用此巨集，:c:member:`~PyTypeObject.tp_traverse` 的實作必須將其引數精確地命名為 *visit* 和 "
+"*arg* ："
 
 #: ../../c-api/gcsupport.rst:366
 msgid ""
@@ -512,10 +547,12 @@ msgid ""
 "with arguments *o* and *arg*. If *visit* returns a non-zero value, then "
 "return it."
 msgstr ""
+"如果 :c:expr:`PyObject *` *o* 不為 ``NULL``\\ ，則以引數 *o* 和 *arg* 呼叫 *visit* 回呼。如果 "
+"*visit* 回傳非零值，則將其回傳。"
 
 #: ../../c-api/gcsupport.rst:370
 msgid "This corresponds roughly to::"
-msgstr ""
+msgstr "這大致相當於： ::"
 
 #: ../../c-api/gcsupport.rst:372
 msgid ""
@@ -537,17 +574,17 @@ msgstr ""
 
 #: ../../c-api/gcsupport.rst:382
 msgid "Traversal-safe functions"
-msgstr ""
+msgstr "遍歷安全函式"
 
 #: ../../c-api/gcsupport.rst:384
 msgid ""
 "The following functions and macros are safe to use in a "
 ":c:member:`~PyTypeObject.tp_traverse` handler:"
-msgstr ""
+msgstr "以下函式和巨集可以安全地在 :c:member:`~PyTypeObject.tp_traverse` 處理函式中使用："
 
 #: ../../c-api/gcsupport.rst:387
 msgid "the *visit* function passed to ``tp_traverse``"
-msgstr ""
+msgstr "傳給 ``tp_traverse`` 的 *visit* 函式"
 
 #: ../../c-api/gcsupport.rst:388
 msgid ":c:func:`Py_VISIT`"
@@ -563,6 +600,8 @@ msgid ""
 ":c:func:`!Py_TYPE`'s result will be valid for the duration of the handler "
 "call"
 msgstr ""
+":c:func:`Py_TYPE`\\ ：如果從 :c:member:`!tp_traverse` 處理函式中呼叫，:c:func:`!Py_TYPE` "
+"的結果在該處理函式呼叫期間內都是有效的"
 
 #: ../../c-api/gcsupport.rst:392
 msgid ":c:func:`PyObject_VisitManagedDict`"
@@ -581,6 +620,8 @@ msgid ""
 ":samp:`Py{<type>}_Check` and :samp:`Py{<type>}_CheckExact` -- for example, "
 ":c:func:`PyTuple_Check`"
 msgstr ""
+":samp:`Py{<type>}_Check` 和 :samp:`Py{<type>}_CheckExact`\\ ——例如 "
+":c:func:`PyTuple_Check`"
 
 #: ../../c-api/gcsupport.rst:397
 msgid ":ref:`duringgc-functions`"
@@ -588,7 +629,7 @@ msgstr ":ref:`duringgc-functions`"
 
 #: ../../c-api/gcsupport.rst:402
 msgid "\"DuringGC\" functions"
-msgstr ""
+msgstr "「DuringGC」函式"
 
 #: ../../c-api/gcsupport.rst:404
 msgid ""
@@ -596,6 +637,8 @@ msgid ""
 ":c:member:`~PyTypeObject.tp_traverse` handler; calling them in other "
 "contexts may have unintended consequences."
 msgstr ""
+"以下函式\\ *只*\\ 應在 :c:member:`~PyTypeObject.tp_traverse` "
+"處理函式中使用；在其他情境中呼叫它們可能會造成非預期的後果。"
 
 #: ../../c-api/gcsupport.rst:408
 msgid ""
@@ -604,6 +647,8 @@ msgid ""
 " exception on failure, and they return/set :term:`borrowed references "
 "<borrowed reference>` as detailed in the individual documentation."
 msgstr ""
+"這些函式的行為與不帶 ``_DuringGC`` 後綴的對應函式相同，但保證沒有副作用、失敗時不會設定例外，並且會依各函式文件所述回傳或設定\\ "
+":term:`借用參照 <borrowed reference>`\\ 。"
 
 #: ../../c-api/gcsupport.rst:413
 msgid ""
@@ -611,11 +656,13 @@ msgid ""
 "do not set an exception, no error information is available. In some cases, "
 "failure is not distinguishable from a successful ``NULL`` result."
 msgstr ""
+"請注意，這些函式可能會失敗（回傳 ``NULL`` 或 ``-1``\\ ），但由於它們不會設定例外，因此沒有可用的錯誤資訊。在某些情況下，失敗與成功的 "
+"``NULL`` 結果無法區分。"
 
 #: ../../c-api/gcsupport.rst:423 ../../c-api/gcsupport.rst:438
 #: ../../c-api/gcsupport.rst:451
 msgid "See :ref:`duringgc-functions` for common information."
-msgstr ""
+msgstr "一般資訊請參閱 :ref:`duringgc-functions`\\ 。"
 
 #: ../../c-api/gcsupport.rst:429
 msgid ""
@@ -633,6 +680,8 @@ msgid ""
 "The reference is valid for the duration of the :c:member:`!tp_traverse` "
 "handler call."
 msgstr ""
+"將 *\\*result* 設為\\ :term:`borrowed reference`\\ ，而非強參照。該參照在 "
+":c:member:`!tp_traverse` 處理函式呼叫期間內有效。"
 
 #: ../../c-api/gcsupport.rst:446
 msgid ":c:func:`PyType_GetBaseByToken`"
@@ -643,6 +692,8 @@ msgid ""
 "These functions return a :term:`borrowed reference`, which is valid for the "
 "duration of the :c:member:`!tp_traverse` handler call."
 msgstr ""
+"這些函式回傳\\ :term:`borrowed reference`\\ ，該參照在 :c:member:`!tp_traverse` "
+"處理函式呼叫期間內有效。"
 
 #: ../../c-api/gcsupport.rst:460
 msgid ":c:func:`PyType_GetModule`, :c:func:`PyType_GetModuleByToken`"

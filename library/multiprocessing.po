@@ -63,6 +63,10 @@ msgid ""
 "demonstrates the common practice of defining such functions in a module so "
 "that child processes can successfully import that module::"
 msgstr ""
+":mod:`!multiprocessing` 模組還引入了 :class:`~multiprocessing.pool.Pool` "
+"物件，它提供了一種方便的方式，可以將函式在多個輸入值上的執行平行化，並將輸入資料分配到各個行程（資料平行化）。下面的範例（必須以獨立腳本執行）展示了如何使用"
+" :class:`~multiprocessing.pool.Pool` "
+"進行資料平行化，並示範了在模組中定義這類函式的常見做法，以便子行程能成功引入該模組： ::"
 
 #: ../../library/multiprocessing.rst:34
 msgid ""
@@ -1909,6 +1913,8 @@ msgid ""
 "processes. This can be used as a performance enhancement to avoid repeated "
 "work in every process."
 msgstr ""
+"設定一個模組名稱的 list，讓 forkserver 主行程嘗試引入，使已引入的狀態能由 fork "
+"出的行程繼承。這可以作為效能上的改進，避免在每個行程中重複工作。"
 
 #: ../../library/multiprocessing.rst:1256
 msgid ""
@@ -1925,6 +1931,10 @@ msgid ""
 "subprocess to exit with the exception traceback on stderr, making subsequent "
 "process creation fail with :exc:`EOFError` or :exc:`ConnectionError`."
 msgstr ""
+"*on_error* 參數控制模組預先載入期間 :exc:`ImportError` 例外的處理方式：``\"ignore\"``\\ "
+"（預設）會默默忽略失敗，``\"warn\"`` 會讓 forkserver 子行程向 stderr 發出 :exc:`ImportWarning`\\ "
+"，而 ``\"fail\"`` 會讓 forkserver 子行程在 stderr 上輸出例外的 traceback 並結束，導致後續建立行程時以 "
+":exc:`EOFError` 或 :exc:`ConnectionError` 失敗。"
 
 #: ../../library/multiprocessing.rst:1267
 msgid ""
@@ -3610,6 +3620,8 @@ msgid ""
 "context manager or by calling :meth:`close` and :meth:`terminate` manually. "
 "Failure to do this can lead to the process hanging on finalization."
 msgstr ""
+":class:`~multiprocessing.pool.Pool` 物件擁有需要妥善管理的內部資源（就像其他任何資源一樣），可透過將 pool "
+"作為情境管理器使用，或手動呼叫 :meth:`close` 與 :meth:`terminate` 來管理。若未這麼做，可能會導致行程在最終化時停滯。"
 
 #: ../../library/multiprocessing.rst:2472
 msgid ""
@@ -3945,6 +3957,12 @@ msgid ""
 "then the socket will be created in a private temporary directory created "
 "using :func:`tempfile.mkdtemp`."
 msgstr ""
+"*family* 是要使用的 socket（或具名管道）類型。可以是字串 ``'AF_INET'``\\ （TCP "
+"socket）、``'AF_UNIX'``\\ （Unix 域 socket）或 ``'AF_PIPE'``\\ （Windows "
+"具名管道）之一。其中只有第一種保證可用。若 *family* 為 ``None``\\ ，則會從 *address* 的格式推斷 family。若 "
+"*address* 也是 ``None``\\ ，則會選擇一個預設值，這個預設值是被認為最快可用的 family。請參閱 "
+":ref:`multiprocessing-address-formats`\\ 。請注意，若 *family* 為 ``'AF_UNIX'`` 且 "
+"address 為 ``None``\\ ，則 socket 會建立在使用 :func:`tempfile.mkdtemp` 所建立的私有暫存目錄中。"
 
 #: ../../library/multiprocessing.rst:2741
 msgid ""

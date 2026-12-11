@@ -109,3 +109,25 @@ msgstr ""
 ```
 
 Each line must be <= 79 characters including quotes.
+
+## Inline-Markup Boundaries Next to Full-Width Punctuation (CI-breaking)
+
+Docutils only recognizes inline markup (roles, ``literals``, *emphasis*) when the
+characters around it are whitespace or specific punctuation classes. Getting this
+wrong silently drops the markup and Sphinx then fails with
+`i18n.inconsistent_references` (CI uses `--fail-on-warning`).
+
+- **After** a closing backtick, an opening bracket (Unicode Ps: `（「『【`) is NOT a
+  valid boundary. Write `:class:`Foo`\\ （` (in the .po file: `\\\\ `).
+- **Before** a role, a closing bracket (Unicode Pe: `）」』】`) is NOT a valid
+  boundary. Write `（非 ``lazy``\\ ）\\ :keyword:`import``.
+- `，。：；、！？` (Unicode Po) are valid on both sides, but `\\ ` is harmless.
+- `*emphasis*` directly followed by full-width punctuation: add a real space
+  (`*name* （`), matching existing project content.
+
+## Applying Translations Programmatically
+
+The .po files are not uniformly wrapped (some by msgcat, some by polib, with
+different gettext versions). Re-saving a whole file with polib or running
+`powrap` on it rewraps hundreds of unrelated entries. To fill entries in bulk,
+edit the raw text and only replace each target entry's `msgstr ""` line.

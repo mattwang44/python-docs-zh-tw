@@ -535,6 +535,9 @@ msgid ""
 "way may be passed to SMTP servers that support the ``SMTPUTF8`` extension (:"
 "rfc:`6531`)."
 msgstr ""
+"如果為 ``False``\\ ，則遵循 :rfc:`5322`\\ ，透過將標頭中的非 ASCII 字元編碼為 :rfc:`2047` "
+"的「編碼字」來支援它們。如果為 ``True``\\ ，則遵循 :rfc:`6532` 並對標頭使用 ``utf-8`` "
+"編碼。以此方式格式化的訊息可以傳送給支援 ``SMTPUTF8`` 擴充（:rfc:`6531`\\ ）的 SMTP 伺服器。"
 
 #: ../../library/email.policy.rst:411
 msgid ""
@@ -548,6 +551,12 @@ msgid ""
 "idna`. It is not possible to use a non-ASCII username (\"local-part\") in a "
 "mailbox when ``utf8=False``."
 msgstr ""
+"當為 ``False`` 時，如果任何標頭在 :rfc:`2047` 不允許使用編碼字的情境中包含非 ASCII 字元，產生器會引發 "
+":exc:`~email.errors.HeaderWriteError`\\ 。這特別適用於包含非 ASCII 字元的信箱（「addr-"
+"spec」），這類信箱可以透過 :class:`~email.headerregistry.Address` 建立。若要在 ``utf8=False`` "
+"時使用具有非 ASCII 網域名稱的信箱，請先使用第三方的 :pypi:`idna` 或 :pypi:`uts46` 模組，或使用 "
+":mod:`encodings.idna` 對網域進行編碼。當 ``utf8=False`` 時，無法在信箱中使用非 ASCII "
+"的使用者名稱（「local-part」）。"
 
 #: ../../library/email.policy.rst:422
 msgid ""
@@ -555,6 +564,8 @@ msgid ""
 "versions incorrectly applied :rfc:`2047` in certain contexts, mostly notably "
 "in addr-specs.)"
 msgstr ""
+"可能會觸發引發 :exc:`~email.errors.HeaderWriteError`\\ 。（較早的版本在某些情境中錯誤地套用了 "
+":rfc:`2047`\\ ，最明顯的是在 addr-spec 中。）"
 
 #: ../../library/email.policy.rst:429
 msgid ""
@@ -690,6 +701,8 @@ msgid ""
 "the ``refold_source`` setting, since there is no way to know whether the "
 "binary data consists of single byte characters or multibyte characters."
 msgstr ""
+"如果 :attr:`~Policy.cte_type` 為 ``8bit``\\ ，非 ASCII 的二進位資料會被轉換回 bytes。無論 "
+"``refold_source`` 設定為何，包含二進位資料的標頭都不會被重新摺疊，因為無法得知二進位資料是由單位元組字元還是多位元組字元組成。"
 
 #: ../../library/email.policy.rst:542
 msgid ""

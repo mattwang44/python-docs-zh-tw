@@ -606,7 +606,7 @@ msgstr ""
 
 #: ../../reference/datamodel.rst:499
 msgid "There are two intrinsic mapping types:"
-msgstr ""
+msgstr "有兩種內建的對映型別："
 
 #: ../../reference/datamodel.rst:503
 msgid "Dictionaries"
@@ -663,6 +663,10 @@ msgid ""
 " of a set, or as a key in another mapping.  :class:`!frozendict` is not a "
 "subclass of :class:`dict`; it inherits directly from :class:`object`."
 msgstr ""
+"這些代表不可變的字典。它們是由內建的 :func:`frozendict` 建構函式所建立。若 frozendict 的所有鍵和值都是可雜湊的，則它是\\"
+" :term:`可雜湊的 <hashable>`\\ "
+"，在這種情況下，它可以作為集合的元素，或作為另一個對映中的鍵。:class:`!frozendict` 不是 :class:`dict` "
+"的子類別；它直接繼承自 :class:`object`\\ 。"
 
 #: ../../reference/datamodel.rst:553
 msgid "Callable types"
@@ -1285,7 +1289,7 @@ msgstr ""
 msgid ""
 ":attr:`!__file__` is an optional attribute that may or may not be set. Both "
 "attributes should be a :class:`str` when they are available."
-msgstr ""
+msgstr ":attr:`!__file__` 是一個可選屬性，不一定會被設定。當兩個屬性存在時，都應該是 :class:`str`\\ 。"
 
 #: ../../reference/datamodel.rst:1095
 msgid ""
@@ -1297,12 +1301,15 @@ msgid ""
 ":ref:`import system <importsystem>` may opt to leave it unset if it has no "
 "semantic meaning (for example, a module loaded from a database)."
 msgstr ""
+":attr:`!__file__` "
+"是一個可選屬性，表示模組被載入的檔案路徑名稱（如果是從檔案載入），或者對於從共享函式庫動態載入的擴充模組，表示該共享函式庫檔案的路徑名稱。某些種類的模組可能沒有這個屬性，例如靜態連結到直譯器中的"
+" C 模組；而若它沒有語義上的意義（例如從資料庫載入的模組），:ref:`引入系統 <importsystem>`\\ 可能會選擇不設定它。"
 
 #: ../../reference/datamodel.rst:1103
 msgid ""
 "The ``__cached__`` attribute is no longer set on modules or taken into "
 "consideration by the import system or standard library."
-msgstr ""
+msgstr "``__cached__`` 屬性不再被設定於模組上，引入系統或標準函式庫也不再考慮它。"
 
 #: ../../reference/datamodel.rst:1108
 msgid "Other writable attributes on module objects"
@@ -1344,6 +1351,10 @@ msgid ""
 "bodies, or :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks are "
 "unaffected."
 msgstr ""
+"一個由完整限定模組名稱字串組成的容器（實作了 :meth:`~object.__contains__` "
+"的物件）。當在模組作用域中定義時，該模組中任何目標模組名稱出現在此容器中的一般 :keyword:`import` 陳述式，都會被視為\\ "
+":ref:`惰性引入 <lazy-imports>`\\ ，就像使用了 :keyword:`lazy` 關鍵字一樣。函式、類別主體或 "
+":keyword:`try`/:keyword:`except`/:keyword:`finally` 區塊內的引入則不受影響。"
 
 #: ../../reference/datamodel.rst:1145
 msgid "See :ref:`lazy-modules-compat` for details and examples."
@@ -1371,6 +1382,8 @@ msgid ""
 " See :class:`types.LazyImportType` for proxy detection and explicit "
 "resolution."
 msgstr ""
+"字典存取不會解析\\ :ref:`惰性引入代理 <lazy-imports>`\\ 。這也適用於 :func:`globals` "
+"所回傳的字典。關於代理的偵測和明確解析，請參閱 :class:`types.LazyImportType`\\ 。"
 
 #: ../../reference/datamodel.rst:1168
 msgid ""
@@ -2164,6 +2177,8 @@ msgid ""
 " example, ``slice[float]`` may be used in type annotations to indicate a "
 "slice containing :type:`float` objects."
 msgstr ""
+":func:`slice` 型別現在支援\\ :ref:`下標 <subscriptions>`\\ 。例如，``slice[float]`` "
+"可用於型別註釋中，表示包含 :type:`float` 物件的切片。"
 
 #: ../../reference/datamodel.rst:1908
 msgid ""
@@ -2556,6 +2571,10 @@ msgid ""
 "values of the components of the object that also play a part in comparison "
 "of objects by packing them into a tuple and hashing the tuple. Example::"
 msgstr ""
+"由內建函式 :func:`hash` 呼叫，也用於雜湊集合（包括 :class:`set`\\ 、:class:`frozenset`\\ "
+"、:class:`dict` 和 :class:`frozendict`\\ ）成員的操作。``__hash__()`` "
+"方法應回傳一個整數。唯一要求的特性是比較結果相等的物件具有相同的雜湊值；建議將物件中也參與物件比較的各元件之雜湊值混合在一起，方法是將它們打包成一個元組並對該元組進行雜湊。範例："
+" ::"
 
 #: ../../reference/datamodel.rst:2251
 msgid ""
@@ -3117,6 +3136,9 @@ msgid ""
 "length\" built-in type <PyTypeObject.tp_itemsize>` such as :class:`int`, "
 ":class:`bytes`, and :class:`type`, except :class:`tuple`."
 msgstr ""
+"若一個類別衍生自\\ :c:member:`「可變長度」的內建型別 <PyTypeObject.tp_itemsize>`\\ （例如 "
+":class:`int`\\ 、:class:`bytes` 和 :class:`type`\\ ，但 :class:`tuple` 除外），且定義了除 "
+"*__dict__* 和 *__weakref__* 以外的 *__slots__* 時，會引發 :exc:`TypeError`\\ 。"
 
 #: ../../reference/datamodel.rst:2703
 msgid "Any non-string :term:`iterable` may be assigned to *__slots__*."
@@ -3143,6 +3165,8 @@ msgid ""
 "attributes created by slots (the other bases must have empty slot layouts) -"
 " violations raise :exc:`TypeError`."
 msgstr ""
+"可以使用具有多個帶 slots 父類別的\\ :ref:`多重繼承 <multiple-inheritance>`\\ ，但只允許其中一個父類別具有由 "
+"slots 建立的屬性（其他基底必須具有空的 slot 佈局）——違反此規則會引發 :exc:`TypeError`\\ 。"
 
 #: ../../reference/datamodel.rst:2719
 msgid ""
@@ -3156,6 +3180,8 @@ msgid ""
 "Allowed defining the *__dict__* and *__weakref__* *__slots__* for any class."
 " Allowed defining any *__slots__* for a class derived from :class:`tuple`."
 msgstr ""
+"允許任何類別將 *__dict__* 和 *__weakref__* 定義於 *__slots__* 中。允許衍生自 :class:`tuple` "
+"的類別定義任意的 *__slots__* 內容。"
 
 #: ../../reference/datamodel.rst:2732
 msgid "Customizing class creation"
@@ -3788,6 +3814,22 @@ msgid ""
 ">>> type(Menu['SPAM'])\n"
 "<enum 'Menu'>"
 msgstr ""
+">>> from enum import Enum\n"
+">>> class Menu(Enum):\n"
+"...     \"\"\"A breakfast menu\"\"\"\n"
+"...     SPAM = 'spam'\n"
+"...     BACON = 'bacon'\n"
+"...\n"
+">>> # Enum 類別具有自訂的元類別：\n"
+">>> type(Menu)\n"
+"<class 'enum.EnumType'>\n"
+">>> # EnumType 定義了 __getitem__，\n"
+">>> # 所以 __class_getitem__ 不會被呼叫，\n"
+">>> # 且結果不是 GenericAlias 物件：\n"
+">>> Menu['SPAM']\n"
+"<Menu.SPAM: 'spam'>\n"
+">>> type(Menu['SPAM'])\n"
+"<enum 'Menu'>"
 
 #: ../../reference/datamodel.rst:3175
 msgid ":pep:`560` - Core Support for typing module and generic types"

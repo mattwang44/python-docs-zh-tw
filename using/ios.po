@@ -64,6 +64,9 @@ msgid ""
 "associated with getting an iOS project running, so you only need to deal "
 "with the Python code itself."
 msgstr ""
+"如果你是第一次嘗試用 Python 撰寫 iOS 應用程式，像是 `BeeWare <https://beeware.org>`__、`Kivy "
+"<https://kivy.org>`__ 和 `Flet <https://flet.dev/>`__ "
+"等專案能提供更容易上手的使用者體驗。這些專案會處理讓 iOS 專案運作起來的種種複雜細節，因此你只需要處理 Python 程式碼本身。"
 
 #: ../../using/ios.rst:35
 msgid "Python at runtime on iOS"
@@ -278,6 +281,10 @@ msgid ""
 "minimum, you will need a build that supports ``arm64-apple-ios``, plus one "
 "of either ``arm64-apple-ios-simulator`` or ``x86_64-apple-ios-simulator``."
 msgstr ""
+"建置或取得 Python ``XCFramework``\\ 。關於如何建置 Python ``XCFramework`` 的詳細資訊，請參閱 "
+":source:`Platforms/Apple/iOS/README.md` 中的說明（位於 CPython 原始碼發行版中）。你至少需要一個支援 "
+"``arm64-apple-ios`` 的建置，再加上 ``arm64-apple-ios-simulator`` 或 ``x86_64-apple-"
+"ios-simulator`` 兩者之一。"
 
 #: ../../using/ios.rst:179
 msgid ""
@@ -306,6 +313,10 @@ msgid ""
 "can use any other location by adjusting paths as needed. These folders "
 "*should not* be associated with the app target."
 msgstr ""
+"建立資料夾來存放你的第三方相依套件（例如你從 PyPI 安裝的套件）。iOS 裝置和 iOS "
+"模擬器需要各自獨立的相依套件資料夾。在以下說明中，我們假設你使用的資料夾名稱為 ``app_packages.iphoneos`` 和 "
+"``app_packages.iphonesimulator``\\ ，並位於專案的根目錄；你可以視需要調整路徑來使用任何其他位置。這些資料夾\\ "
+"*不應該*\\ 與 app target 相關聯。"
 
 #: ../../using/ios.rst:198
 msgid ""
@@ -380,6 +391,16 @@ msgid ""
 "app_packages\"\n"
 "install_site_packages Python.xcframework app_packages"
 msgstr ""
+"set -e\n"
+"source \"$PROJECT_DIR/Python.xcframework/build/utils.sh\"\n"
+"install_python Python.xcframework app\n"
+"if [ \"$EFFECTIVE_PLATFORM_NAME\" = \"-iphonesimulator\" ]; then\n"
+"  APP_PACKAGES_DIR=\"$PROJECT_DIR/app_packages.iphonesimulator/\"\n"
+"else\n"
+"  APP_PACKAGES_DIR=\"$PROJECT_DIR/app_packages.iphoneos/\"\n"
+"fi\n"
+"rsync -au --delete \"$APP_PACKAGES_DIR\" \"$CODESIGNING_FOLDER_PATH/app_packages\"\n"
+"install_site_packages Python.xcframework app_packages"
 
 #: ../../using/ios.rst:240
 msgid ""
@@ -421,12 +442,13 @@ msgid ""
 "The interpreter's home direectory (:c:member:`PyConfig.home`) is configured "
 "to point at the ``python`` subfolder of your app's bundle; and"
 msgstr ""
+"直譯器的家目錄（:c:member:`PyConfig.home`\\ ）被設定為指向 app bundle 中的 ``python`` 子資料夾；以及"
 
 #: ../../using/ios.rst:254
 msgid ""
 "The interpreter's module search paths (:c:member:`PyConfig.home`) includes "
 "the ``app`` subfolder of your app's bundle."
-msgstr ""
+msgstr "直譯器的模組搜尋路徑（:c:member:`PyConfig.home`\\ ）包含 app bundle 中的 ``app`` 子資料夾。"
 
 #: ../../using/ios.rst:257
 msgid ""
@@ -445,6 +467,9 @@ msgid ""
 "This testbed can also be used as a testbed project for running your Python "
 "library's test suite on iOS."
 msgstr ""
+"CPython 原始碼樹包含一個 :source:`testbed 專案 <Platforms/Apple/testbed>`\\ ，用於在 iOS "
+"模擬器上執行 CPython 測試套件。這個 testbed 也可以作為 testbed 專案，用來在 iOS 上執行你的 Python "
+"函式庫的測試套件。"
 
 #: ../../using/ios.rst:267
 msgid ""
@@ -453,6 +478,9 @@ msgid ""
 "project. If you used the ``Platforms/Apple`` build script to build the "
 "XCframework, you can run:"
 msgstr ""
+"在建置或取得 iOS XCFramework 之後（詳情請參閱 :source:`Platforms/Apple/iOS/README.md`\\ "
+"），建立 Python iOS testbed 專案的複本。如果你使用 ``Platforms/Apple`` 建置腳本來建置 "
+"XCframework，你可以執行："
 
 #: ../../using/ios.rst:271
 msgid ""

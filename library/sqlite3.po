@@ -510,7 +510,7 @@ msgstr "新增 *autocommit* 參數。"
 
 #: ../../library/sqlite3.rst:358
 msgid "All parameters except *database* are now keyword-only."
-msgstr ""
+msgstr "除了 *database* 以外的所有參數現在皆為僅限關鍵字參數。"
 
 #: ../../library/sqlite3.rst:363
 msgid ""
@@ -617,6 +617,11 @@ msgid ""
 "   n number(10)            -- will look up a converter named \"number\"\n"
 " )"
 msgstr ""
+"CREATE TABLE test(\n"
+"   i integer primary key,  -- will look up a converter named \"integer\"\n"
+"   p point,                -- will look up a converter named \"point\"\n"
+"   n number(10)            -- will look up a converter named \"number\"\n"
+" )"
 
 #: ../../library/sqlite3.rst:451
 msgid ""
@@ -630,6 +635,8 @@ msgid ""
 "the :ref:`default type conversions <sqlite3-types>`. Use :const:`!"
 "PARSE_COLNAMES` to specify a converter for such expressions."
 msgstr ""
+"像 ``MAX(p)`` 這樣的運算式沒有宣告型別，因此其結果會使用\\ :ref:`預設型別轉換 <sqlite3-types>`\\ 。請使用 "
+":const:`!PARSE_COLNAMES` 為這類運算式指定轉換器。"
 
 #: ../../library/sqlite3.rst:462
 msgid ""
@@ -644,7 +651,7 @@ msgstr ""
 msgid ""
 "SELECT MAX(p) as \"p [point]\" FROM test;  -- will look up converter "
 "\"point\""
-msgstr ""
+msgstr "SELECT MAX(p) as \"p [point]\" FROM test;  -- will look up converter \"point\""
 
 #: ../../library/sqlite3.rst:473
 msgid ""
@@ -702,13 +709,13 @@ msgstr ""
 
 #: ../../library/sqlite3.rst:513
 msgid "A :class:`tuple` containing all SQLite keywords."
-msgstr ""
+msgstr "包含所有 SQLite 關鍵字的 :class:`tuple`\\ 。"
 
 #: ../../library/sqlite3.rst:515
 msgid ""
 "This constant is only available if Python was compiled with SQLite 3.24.0 or "
 "greater."
-msgstr ""
+msgstr "此常數僅在 Python 以 SQLite 3.24.0 或更新版本編譯時可用。"
 
 #: ../../library/sqlite3.rst:522
 msgid ""
@@ -981,7 +988,7 @@ msgstr "新增 *deterministic* 參數。"
 
 #: ../../library/sqlite3.rst:729
 msgid "The first three parameters are now positional-only."
-msgstr ""
+msgstr "前三個參數現在為僅限位置參數。"
 
 #: ../../library/sqlite3.rst:732 ../../library/sqlite3.rst:774
 #: ../../library/sqlite3.rst:837 ../../library/sqlite3.rst:1113
@@ -1060,7 +1067,7 @@ msgstr ""
 
 #: ../../library/sqlite3.rst:771
 msgid "All three parameters are now positional-only."
-msgstr ""
+msgstr "三個參數現在皆為僅限位置參數。"
 
 #: ../../library/sqlite3.rst:776
 msgid ""
@@ -1129,6 +1136,10 @@ msgid ""
 "*num_params*.  Set to ``None`` to remove an existing SQL aggregate window "
 "function."
 msgstr ""
+"必須實作下列方法的類別：  * ``step()``\\ ：在目前視窗中新增一列。 * ``value()``\\ ：回傳聚合的目前值。 * "
+"``inverse()``\\ ：從目前視窗中移除一列。 * ``finalize()``\\ ：以\\ :ref:`SQLite 原生支援的型別 "
+"<sqlite3-types>`\\ 回傳聚合的最終結果。  ``step()`` 和 ``inverse()`` 方法必須接受的引數數量由 "
+"*num_params* 控制。  設為 ``None`` 以移除既有的 SQL 聚合視窗函式。"
 
 #: ../../library/sqlite3.rst:816
 msgid "A class that must implement the following methods:"
@@ -1150,7 +1161,7 @@ msgstr ""
 msgid ""
 "The number of arguments that the ``step()`` and ``inverse()`` methods must "
 "accept is controlled by *num_params*."
-msgstr ""
+msgstr "``step()`` 和 ``inverse()`` 方法必須接受的引數數量由 *num_params* 控制。"
 
 #: ../../library/sqlite3.rst:827
 msgid "Set to ``None`` to remove an existing SQL aggregate window function."
@@ -1325,7 +1336,7 @@ msgstr "新增使用 ``None`` 來停用授權器的支援。"
 
 #: ../../library/sqlite3.rst:968
 msgid "The only parameter is now positional-only."
-msgstr ""
+msgstr "唯一的參數現在為僅限位置參數。"
 
 #: ../../library/sqlite3.rst:974
 msgid ""
@@ -1544,7 +1555,7 @@ msgstr ""
 msgid ""
 "The number of seconds to wait before retrying a backup step when the "
 "database is busy or locked."
-msgstr ""
+msgstr "當資料庫忙碌或被鎖定時，重試備份步驟前所等待的秒數。"
 
 #: ../../library/sqlite3.rst:1167
 msgid "Example 1, copy an existing database into another:"
@@ -1781,7 +1792,7 @@ msgstr ""
 
 #: ../../library/sqlite3.rst:1385
 msgid "``True`` if a transaction is active, ``False`` otherwise."
-msgstr ""
+msgstr "若有交易正在進行中則為 ``True``\\ ，否則為 ``False``\\ 。"
 
 #: ../../library/sqlite3.rst:1391
 msgid ""
@@ -2642,6 +2653,9 @@ msgid ""
 "``__conform__(self, protocol)`` method which returns the adapted value. The "
 "parameter *protocol* will be :class:`PrepareProtocol`."
 msgstr ""
+"假設我們有一個 :class:`!Point` 類別，代表笛卡兒座標系中的一對座標 ``x`` 和 ``y``\\ "
+"。該座標對將以文字字串的形式儲存在資料庫中，並以分號分隔兩個座標。這可以透過新增一個回傳轉接後之值的 ``__conform__(self, "
+"protocol)`` 方法來實作。參數 *protocol* 將會是 :class:`PrepareProtocol`\\ 。"
 
 #: ../../library/sqlite3.rst:2147
 msgid ""
@@ -2941,6 +2955,8 @@ msgid ""
 "closes the connection. If you need a closing context manager, consider "
 "using :meth:`contextlib.closing`."
 msgstr ""
+"此情境管理器在進入時不會隱式開啟新的交易，也不會關閉連線。如果你需要會關閉連線的情境管理器，可以考慮使用 "
+":meth:`contextlib.closing`\\ 。"
 
 #: ../../library/sqlite3.rst:2420
 msgid ""
@@ -2996,7 +3012,7 @@ msgstr ""
 msgid ""
 "Open an existing database in read/write mode. If the file does not "
 "exist, :func:`connect` raises :exc:`OperationalError`:"
-msgstr ""
+msgstr "以讀寫模式開啟既有的資料庫。若檔案不存在，:func:`connect` 會引發 :exc:`OperationalError`\\ ："
 
 #: ../../library/sqlite3.rst:2467
 msgid ""

@@ -547,7 +547,7 @@ msgid ""
 "Cancel the task group.  This is a non-exceptional, early exit of the task "
 "group's lifetime -- useful once the group's goal has been met or its "
 "services no longer needed."
-msgstr ""
+msgstr "取消任務群組。這是一種非例外性的提前結束任務群組生命週期的方式——適用於群組目標已經達成、或不再需要其服務的情況。"
 
 #: ../../library/asyncio-task.rst:375
 msgid ""
@@ -556,6 +556,8 @@ msgid ""
 "context manager will exit *without* :exc:`asyncio.CancelledError` being "
 "raised."
 msgstr ""
+"群組中所有尚未完成的任務以及群組的父任務（主體）都會被呼叫 :meth:`~asyncio.Task.cancel`\\ 。任務群組情境管理器結束時\\ "
+"*不會*\\ 引發 :exc:`asyncio.CancelledError`\\ 。"
 
 #: ../../library/asyncio-task.rst:379
 msgid ""
@@ -564,32 +566,34 @@ msgid ""
 "code passes an unused :class:`asyncio.TaskGroup` instance to another in "
 "order to have the ability to cancel anything run within the group."
 msgstr ""
+"如果在進入任務群組之前就呼叫了 :meth:`cancel`\\ ，群組會在進入時被取消。這適用於以下模式：一段程式碼將一個尚未使用的 "
+":class:`asyncio.TaskGroup` 實例傳給另一段程式碼，以便能夠取消在該群組中執行的任何東西。"
 
 #: ../../library/asyncio-task.rst:384
 msgid ""
 ":meth:`cancel` is idempotent and may be called after the task group has "
 "already exited."
-msgstr ""
+msgstr ":meth:`cancel` 是冪等的，且可以在任務群組已經結束後呼叫。"
 
 #: ../../library/asyncio-task.rst:387
 msgid "Some ways to use :meth:`cancel`:"
-msgstr ""
+msgstr "使用 :meth:`cancel` 的幾種方式："
 
 #: ../../library/asyncio-task.rst:389
 msgid "call it from the task group body based on some condition or event"
-msgstr ""
+msgstr "根據某個條件或事件，從任務群組主體中呼叫它"
 
 #: ../../library/asyncio-task.rst:390
 msgid ""
 "pass the task group instance to child tasks via :meth:`create_task`, "
 "allowing a child task to conditionally cancel the entire group"
-msgstr ""
+msgstr "透過 :meth:`create_task` 將任務群組實例傳給子任務，讓子任務可以視條件取消整個群組"
 
 #: ../../library/asyncio-task.rst:392
 msgid ""
 "pass the task group instance or bound :meth:`cancel` method to some other "
 "task *before* opening the task group, allowing remote cancellation"
-msgstr ""
+msgstr "在開啟任務群組\\ *之前*\\ 將任務群組實例或已繫結的 :meth:`cancel` 方法傳給其他任務，以便從遠端取消"
 
 #: ../../library/asyncio-task.rst:397 ../../library/asyncio-task.rst:565
 #: ../../library/asyncio-task.rst:738 ../../library/asyncio-task.rst:799
@@ -623,6 +627,9 @@ msgid ""
 "last task has finished and the ``async with`` block is exited, no new tasks "
 "may be added to the group."
 msgstr ""
+"``async with`` 陳述式會等待群組中的所有任務完成。在等待期間，仍然可以新增任務到群組中（例如將 ``tg`` "
+"傳入其中一個協程，並在該協程中呼叫 ``tg.create_task()``\\ ）。也可以根據某些條件，透過 ``tg.cancel()`` "
+"請求終止整個任務群組。一旦最後一個任務完成且離開 ``async with`` 區塊，就無法再新增任務到群組中。"
 
 #: ../../library/asyncio-task.rst:413
 msgid ""
@@ -668,6 +675,12 @@ msgid ""
 "tasks raise exceptions that would be reported, then the :exc:`GeneratorExit` "
 "is reraised."
 msgstr ""
+"如果 ``async with`` 陳述式的主體因例外而結束（因此呼叫 :meth:`~object.__aexit__` "
+"時會帶有一個例外），這會被視為與其中一個任務失敗相同：剩餘的任務將被取消並等待，而非取消類的例外會被組合成一個例外群組並引發。傳入 "
+":meth:`~object.__aexit__` 的例外，除非是 :exc:`asyncio.CancelledError`\\ "
+"，也會被包含在例外群組中。對 :exc:`KeyboardInterrupt` 和 :exc:`SystemExit` "
+"的特殊處理與上一段相同。另外還有一個僅針對 ``async with`` 主體的特殊情況：如果主體引發 :exc:`GeneratorExit`\\ "
+"，且其他任務都沒有引發需要回報的例外，則會重新引發該 :exc:`GeneratorExit`\\ 。"
 
 #: ../../library/asyncio-task.rst:452
 msgid ""
@@ -703,7 +716,7 @@ msgstr ""
 
 #: ../../library/asyncio-task.rst:476
 msgid "Addition of the special case for :exc:`GeneratorExit`."
-msgstr ""
+msgstr "新增 :exc:`GeneratorExit` 的特殊情況處理。"
 
 #: ../../library/asyncio-task.rst:479
 msgid "Sleeping"
@@ -1458,6 +1471,8 @@ msgid ""
 "executing :term:`I/O-bound` functions/methods that would otherwise block the "
 "event loop if they were run in the main thread. For example::"
 msgstr ""
+"此協程函式主要用於執行 :term:`I/O 密集 <I/O-bound>`\\ 的函式或方法，這些函式或方法若在主執行緒中執行會阻塞事件迴圈。例如： "
+"::"
 
 #: ../../library/asyncio-task.rst:1045
 msgid ""
@@ -1487,6 +1502,31 @@ msgid ""
 "# blocking_io complete at 19:50:54\n"
 "# finished main at 19:50:54"
 msgstr ""
+"def blocking_io():\n"
+"    print(f\"start blocking_io at {time.strftime('%X')}\")\n"
+"    # Note that time.sleep() can be replaced with any blocking\n"
+"    # I/O-bound operation, such as file operations.\n"
+"    time.sleep(1)\n"
+"    print(f\"blocking_io complete at {time.strftime('%X')}\")\n"
+"\n"
+"async def main():\n"
+"    print(f\"started main at {time.strftime('%X')}\")\n"
+"\n"
+"    await asyncio.gather(\n"
+"        asyncio.to_thread(blocking_io),\n"
+"        asyncio.sleep(1))\n"
+"\n"
+"    print(f\"finished main at {time.strftime('%X')}\")\n"
+"\n"
+"\n"
+"asyncio.run(main())\n"
+"\n"
+"# Expected output:\n"
+"#\n"
+"# started main at 19:50:53\n"
+"# start blocking_io at 19:50:53\n"
+"# blocking_io complete at 19:50:54\n"
+"# finished main at 19:50:54"
 
 #: ../../library/asyncio-task.rst:1071
 msgid ""
@@ -1511,6 +1551,13 @@ msgid ""
 "using :ref:`subinterpreters <interp-concurrency>` in parallel with the event "
 "loop."
 msgstr ""
+"``asyncio.to_thread()`` 讓事件迴圈在 *func* 於另一個執行緒中執行時能繼續運作。在啟用 :term:`GIL` "
+"的情況下，兩個執行緒會輪流執行 Python 程式碼，而執行 :term:`CPU 密集 <CPU-bound>`\\ "
+"函式的執行緒會拖慢事件迴圈。當函式處於會釋放 GIL 的呼叫中時（長時間執行的\\ :term:`原生程式碼 <native code>`\\ "
+"呼叫通常會如此），事件迴圈不會被拖慢。在停用 GIL 的\\ :term:`自由執行緒建置 <free-threaded build>`\\ "
+"上，兩個執行緒不必輪流執行，多個 CPU 密集函式可以與事件迴圈\\ :term:`平行 <parallelism>`\\ 推進。另請參閱 "
+":meth:`loop.run_in_executor() <asyncio.loop.run_in_executor>` "
+"中的直譯器池範例，其中展示了如何使用\\ :ref:`子直譯器 <interp-concurrency>`\\ 與事件迴圈平行執行 CPU 密集的程式碼。"
 
 #: ../../library/asyncio-task.rst:1096
 msgid "Scheduling from other threads"
@@ -1696,6 +1743,8 @@ msgid ""
 "coroutine.  If a coroutine is awaiting on a future-like object during "
 "cancellation, the awaited object will be cancelled."
 msgstr ""
+"要取消一個正在執行的 Task，請使用 :meth:`cancel` 方法。呼叫它會使該 Task 向被包裝的協程拋出一個 "
+":exc:`CancelledError` 例外。如果協程在取消時正在等待一個類 Future 物件，則該被等待的物件也會被取消。"
 
 #: ../../library/asyncio-task.rst:1248
 msgid ""
@@ -1945,7 +1994,7 @@ msgid ""
 "If the Task being cancelled is currently awaiting on a future-like object, "
 "that awaited object will also be cancelled. This cancellation propagates "
 "down the entire chain of awaited objects."
-msgstr ""
+msgstr "如果被取消的 Task 目前正在等待一個類 Future 物件，則該被等待的物件也會被取消。此取消動作會沿著整條被等待物件的鏈向下傳播。"
 
 #: ../../library/asyncio-task.rst:1442
 msgid "Added the *msg* parameter."

@@ -19,7 +19,7 @@ msgstr ""
 
 #: ../../library/profile.rst:5
 msgid ":mod:`!profile` --- Pure Python profiler"
-msgstr ""
+msgstr ":mod:`!profile` --- 純 Python 分析器"
 
 #: ../../library/profile.rst:11
 msgid "**Source code:** :source:`Lib/profile.py`"
@@ -30,6 +30,7 @@ msgid ""
 "The :mod:`!profile` module is deprecated and will be removed in Python 3.17. "
 "Use :mod:`profiling.tracing` instead."
 msgstr ""
+":mod:`!profile` 模組已被棄用，並將在 Python 3.17 中移除。請改用 :mod:`profiling.tracing`\\ 。"
 
 #: ../../library/profile.rst:20
 msgid ""
@@ -39,18 +40,20 @@ msgid ""
 "implementation introduces significant overhead compared to the C-"
 "based :mod:`profiling.tracing` module."
 msgstr ""
+":mod:`!profile` 模組提供確定性分析器的純 Python 實作。雖然它有助於了解分析器的內部運作，或透過子類別化擴充分析器的行為，但相較於以"
+" C 為基礎的 :mod:`profiling.tracing` 模組，其純 Python 實作會帶來顯著的開銷。"
 
 #: ../../library/profile.rst:26
 msgid "For most profiling tasks, use:"
-msgstr ""
+msgstr "對於大多數的效能分析工作，請使用："
 
 #: ../../library/profile.rst:28
 msgid ":mod:`profiling.sampling` for production debugging with zero overhead"
-msgstr ""
+msgstr ":mod:`profiling.sampling`\\ ：用於正式環境中的除錯，且零開銷"
 
 #: ../../library/profile.rst:29
 msgid ":mod:`profiling.tracing` for development and testing"
-msgstr ""
+msgstr ":mod:`profiling.tracing`\\ ：用於開發與測試"
 
 #: ../../library/profile.rst:33
 msgid "Migration"
@@ -60,7 +63,7 @@ msgstr "遷移"
 msgid ""
 "Migrating from :mod:`!profile` to :mod:`profiling.tracing` is "
 "straightforward. The APIs are compatible::"
-msgstr ""
+msgstr "從 :mod:`!profile` 遷移到 :mod:`profiling.tracing` 相當簡單，兩者的 API 是相容的： ::"
 
 #: ../../library/profile.rst:38
 msgid ""
@@ -86,6 +89,8 @@ msgid ""
 "profiling.tracing`` (and using ``profiling.tracing`` instead of ``profile`` "
 "throughout) provides a straightforward migration path."
 msgstr ""
+"對於大多數程式碼，將 ``import profile`` 替換為 ``import profiling.tracing``\\ （並在各處使用 "
+"``profiling.tracing`` 取代 ``profile``\\ ）即可直接完成遷移。"
 
 #: ../../library/profile.rst:52
 msgid ""
@@ -93,6 +98,8 @@ msgid ""
 "to :mod:`profiling.tracing`. Existing code using ``import cProfile`` will "
 "continue to work without modification."
 msgstr ""
+"``cProfile`` 模組仍作為 :mod:`profiling.tracing` 的向後相容別名提供。使用 ``import cProfile`` "
+"的既有程式碼無需修改即可繼續運作。"
 
 #: ../../library/profile.rst:58
 msgid ":mod:`!profile` and :mod:`!profiling.tracing` module reference"
@@ -141,7 +148,7 @@ msgstr ""
 msgid ""
 "This class is normally only used if more precise control over profiling is "
 "needed than what the :func:`profiling.tracing.run` function provides."
-msgstr ""
+msgstr "通常只有在需要比 :func:`profiling.tracing.run` 函式所提供的更精確地控制效能分析時，才會使用此類別。"
 
 #: ../../library/profile.rst:91
 msgid ""
@@ -152,6 +159,9 @@ msgid ""
 "example, if the timer returns times measured in thousandths of seconds, the "
 "time unit would be ``.001``."
 msgstr ""
+"可以透過 *timer* "
+"引數提供自訂計時器，用於測量程式碼執行所花費的時間。它必須是一個回傳單一數字（代表目前時間）的函式。若該數字為整數，*timeunit* "
+"會指定一個乘數，代表每個時間單位的長度。例如，若計時器回傳以千分之一秒為單位的時間，則時間單位為 ``.001``\\ 。"
 
 #: ../../library/profile.rst:98
 msgid ""
@@ -197,6 +207,8 @@ msgid ""
 "only in :mod:`profiling.tracing`, not in the deprecated :mod:`!profile` "
 "module; see :ref:`typecontextmanager`)::"
 msgstr ""
+":class:`Profile` 類別也可以作為情境管理器使用（僅 :mod:`profiling.tracing` 支援，已棄用的 "
+":mod:`!profile` 模組不支援；請參閱 :ref:`typecontextmanager`\\ ）： ::"
 
 #: ../../library/profile.rst:120
 msgid ""
@@ -220,11 +232,11 @@ msgstr "新增情境管理器的支援。"
 
 #: ../../library/profile.rst:132
 msgid "Start collecting profiling data. Only in :mod:`profiling.tracing`."
-msgstr ""
+msgstr "開始收集效能分析資料。僅限 :mod:`profiling.tracing`\\ 。"
 
 #: ../../library/profile.rst:136
 msgid "Stop collecting profiling data. Only in :mod:`profiling.tracing`."
-msgstr ""
+msgstr "停止收集效能分析資料。僅限 :mod:`profiling.tracing`\\ 。"
 
 #: ../../library/profile.rst:140
 msgid ""
@@ -244,6 +256,8 @@ msgid ""
 "statistics. It accepts a single key or a tuple of keys to enable multi-level "
 "sorting, as in :meth:`pstats.Stats.sort_stats`."
 msgstr ""
+"*sort* 參數指定所顯示統計資料的排序順序。它接受單一鍵或由多個鍵組成的 tuple 以進行多層級排序，如同 "
+":meth:`pstats.Stats.sort_stats`\\ 。"
 
 #: ../../library/profile.rst:152
 msgid ":meth:`~Profile.print_stats` now accepts a tuple of keys."
@@ -277,20 +291,20 @@ msgstr ""
 
 #: ../../library/profile.rst:179
 msgid "Differences from :mod:`!profiling.tracing`"
-msgstr ""
+msgstr "與 :mod:`!profiling.tracing` 的差異"
 
 #: ../../library/profile.rst:181
 msgid ""
 "The :mod:`!profile` module differs from :mod:`profiling.tracing` in several "
 "ways:"
-msgstr ""
+msgstr ":mod:`!profile` 模組與 :mod:`profiling.tracing` 有以下幾點不同："
 
 #: ../../library/profile.rst:184
 msgid ""
 "**Higher overhead.** The pure Python implementation is significantly slower "
 "than the C implementation, making it unsuitable for profiling long-running "
 "programs or performance-sensitive code."
-msgstr ""
+msgstr "**較高的開銷。** 純 Python 實作明顯比 C 實作慢，因此不適合用來分析長時間執行的程式或對效能敏感的程式碼。"
 
 #: ../../library/profile.rst:188
 msgid ""
@@ -299,6 +313,8 @@ msgid ""
 "in :mod:`profiling.tracing` because the C implementation has negligible "
 "overhead."
 msgstr ""
+"**支援校正。** :mod:`!profile` 模組支援校正，以補償效能分析的開銷。:mod:`profiling.tracing` 不需要校正，因為"
+" C 實作的開銷可以忽略不計。"
 
 #: ../../library/profile.rst:192
 msgid ""
@@ -306,16 +322,18 @@ msgid ""
 "accepts timer functions that return tuples (like :func:`os.times`), "
 "while :mod:`profiling.tracing` requires a function returning a single number."
 msgstr ""
+"**自訂計時器。** 兩個模組都支援自訂計時器，但 :mod:`!profile` 接受回傳 tuple 的計時器函式（例如 "
+":func:`os.times`\\ ），而 :mod:`profiling.tracing` 則要求函式回傳單一數字。"
 
 #: ../../library/profile.rst:196
 msgid ""
 "**Subclassing.** The pure Python implementation is easier to subclass and "
 "extend for custom profiling behavior."
-msgstr ""
+msgstr "**子類別化。** 純 Python 實作較容易被子類別化與擴充，以達成自訂的效能分析行為。"
 
 #: ../../library/profile.rst:203
 msgid "What is deterministic profiling?"
-msgstr ""
+msgstr "什麼是確定性效能分析？"
 
 #: ../../library/profile.rst:205
 msgid ""
@@ -329,6 +347,10 @@ msgid ""
 "overhead (as the code does not need to be instrumented), but provides only "
 "relative indications of where time is being spent."
 msgstr ""
+":dfn:`確定性效能分析 (deterministic profiling)` 指的是所有\\ *函式呼叫* 、*函式回傳*\\ 與\\ *例外*\\ "
+"事件都會被監控，並精確計時這些事件之間的間隔（在這段時間內執行的是使用者的程式碼）。相對地，:dfn:`統計式效能分析 (statistical "
+"profiling)`\\ （由 :mod:`profiling.sampling` "
+"模組提供）會定期取樣有效的指令指標，並推斷時間花費在哪裡。後者傳統上開銷較低（因為程式碼不需要被插入監測程式碼），但只能提供時間花費位置的相對指標。"
 
 #: ../../library/profile.rst:215
 msgid ""
@@ -395,6 +417,10 @@ msgid ""
 "should *only* appear if you have calibrated your profiler, and the results "
 "are actually better than without calibration."
 msgstr ""
+"這個問題在已棄用的 :mod:`!profile` 模組中比在開銷較低的 :mod:`profiling.tracing` "
+"中更為嚴重。因此，:mod:`!profile` "
+"提供了一種針對特定平台自我校正的方法，讓這個誤差可以在機率上（平均而言）被消除。分析器校正後會更準確（以最小平方法的意義而言），但有時會產生負數（當呼叫次數異常低，而機率之神又與你作對時"
+" :-)。）*不要*\\ 因為分析結果中的負數而驚慌。它們\\ *只*\\ 應該在你校正過分析器時出現，而且結果實際上會比未校正時更好。"
 
 #: ../../library/profile.rst:272
 msgid "Calibration"
@@ -408,6 +434,8 @@ msgid ""
 "following procedure can be used to obtain a better constant for a given "
 "platform (see :ref:`profile-limitations`). ::"
 msgstr ""
+":mod:`!profile` 模組的分析器會從每個事件處理時間中減去一個常數，以補償呼叫時間函式並儲存結果所產生的開銷。預設情況下，該常數為 "
+"0。以下程序可用於為特定平台取得更好的常數（參閱 :ref:`profile-limitations`\\ ）。 ::"
 
 #: ../../library/profile.rst:280
 msgid ""
@@ -487,6 +515,8 @@ msgid ""
 "or :class:`profiling.tracing.Profile`, ``your_time_func``'s return value "
 "will be interpreted differently:"
 msgstr ""
+"產生的分析器接著會呼叫 ``your_time_func``\\ 。根據你使用的是 :class:`profile.Profile` 還是 "
+":class:`profiling.tracing.Profile`\\ ，``your_time_func`` 的回傳值會有不同的解讀方式："
 
 #: ../../library/profile.rst:328
 msgid ":class:`profile.Profile`"
@@ -525,6 +555,8 @@ msgid ""
 "``your_integer_time_func`` returns times measured in thousandths of seconds, "
 "you would construct the :class:`Profile` instance as follows::"
 msgstr ""
+"``your_time_func`` 應回傳單一數字。若它回傳整數，你也可以在呼叫類別建構函式時傳入第二個引數，指定一個時間單位的實際長度。例如，若 "
+"``your_integer_time_func`` 回傳以千分之一秒為單位的時間，則可以如下建構 :class:`Profile` 實例： ::"
 
 #: ../../library/profile.rst:351
 msgid "pr = profiling.tracing.Profile(your_integer_time_func, 0.001)"
@@ -537,6 +569,9 @@ msgid ""
 "For the best results with a custom timer, it might be necessary to hard-code "
 "it in the C source of the internal :mod:`!_lsprof` module."
 msgstr ""
+"由於 :class:`profiling.tracing.Profile` "
+"類別無法被校正，使用自訂計時器函式時應謹慎，且應盡可能快速。若要在使用自訂計時器時獲得最佳結果，可能需要將其寫死在內部 :mod:`!_lsprof` "
+"模組的 C 原始碼中。"
 
 #: ../../library/profile.rst:358
 msgid ""
@@ -551,7 +586,7 @@ msgstr ":mod:`profiling`"
 
 #: ../../library/profile.rst:366
 msgid "Overview of Python profiling tools."
-msgstr ""
+msgstr "Python 效能分析工具概覽。"
 
 #: ../../library/profile.rst:368
 msgid ":mod:`profiling.tracing`"
@@ -559,7 +594,7 @@ msgstr ":mod:`profiling.tracing`"
 
 #: ../../library/profile.rst:369
 msgid "Recommended replacement for this module."
-msgstr ""
+msgstr "此模組的建議替代方案。"
 
 #: ../../library/profile.rst:371
 msgid ":mod:`pstats`"
@@ -567,7 +602,7 @@ msgstr ":mod:`pstats`"
 
 #: ../../library/profile.rst:372
 msgid "Statistical analysis and formatting for profile data."
-msgstr ""
+msgstr "效能分析資料的統計分析與格式化。"
 
 #~ msgid "The Python Profilers"
 #~ msgstr "Python 的分析器"

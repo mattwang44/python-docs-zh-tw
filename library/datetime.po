@@ -262,12 +262,16 @@ msgid ""
 "A :class:`.datetime` object ``d`` is aware if :meth:`d.utcoffset() <datetime."
 "utcoffset>` does not return ``None``. Otherwise, ``d`` is naive."
 msgstr ""
+"如果 :meth:`d.utcoffset() <datetime.utcoffset>` 不回傳 ``None``\\ ，則 "
+":class:`.datetime` 物件 ``d`` 是 aware 的。否則 ``d`` 是 naive 的。"
 
 #: ../../library/datetime.rst:187
 msgid ""
 "A :class:`.time` object ``t`` is aware if :meth:`t.utcoffset() <time."
 "utcoffset>` does not return ``None``. Otherwise, ``t`` is naive."
 msgstr ""
+"如果 :meth:`t.utcoffset() <time.utcoffset>` 不回傳 ``None``\\ ，則 :class:`.time` 物件"
+" ``t`` 是 aware 的。否則 ``t`` 是 naive 的。"
 
 #: ../../library/datetime.rst:191
 msgid ""
@@ -973,6 +977,9 @@ msgid ""
 "include a year in your *format*.  If parsing *date_string* values that do "
 "not have a year, explicitly add a year that is a leap year before parsing:"
 msgstr ""
+"如果 *format* 指定了月份中的日期（``%d``\\ ）但沒有指定年份，則會引發 :exc:`ValueError`\\ "
+"。這是為了避免在只想剖析月份和日期的程式碼中出現每四年一次的閏年錯誤，因為格式中未包含年份時所使用的預設年份並非閏年。解決方法是一律在 *format* "
+"中包含年份。如果要剖析不含年份的 *date_string* 值，請在剖析前明確加上一個閏年的年份："
 
 #: ../../library/datetime.rst:611
 msgid ""
@@ -2010,6 +2017,8 @@ msgid ""
 "specified to create a naive datetime from an aware datetime with no "
 "conversion of date and time data."
 msgstr ""
+"回傳一個具有相同屬性的新 :class:`~datetime.datetime` 物件，但會更新指定的參數。請注意，可以指定 "
+"``tzinfo=None`` 來從 aware datetime 建立 naive datetime，而不轉換日期和時間資料。"
 
 #: ../../library/datetime.rst:1394
 msgid ""
@@ -3706,7 +3715,7 @@ msgstr ""
 msgid ""
 "The following is a list of all the format codes that the 2011 C standard "
 "requires, and these work on all supported platforms."
-msgstr ""
+msgstr "以下是 2011 C 標準所要求的所有格式碼的列表，這些格式碼在所有支援的平台上都能運作。"
 
 #: ../../library/datetime.rst:2535 ../../library/datetime.rst:2690
 msgid "Directive"
@@ -3812,7 +3821,7 @@ msgstr "``%C``"
 msgid ""
 "The year divided by 100 and truncated to an integer as a zero-padded decimal "
 "number."
-msgstr ""
+msgstr "年份除以 100 並截斷為整數，以補零的十進位數字表示。"
 
 #: ../../library/datetime.rst:2563
 msgid "01, 02, ..., 99"
@@ -3880,7 +3889,7 @@ msgstr "``%F``"
 
 #: ../../library/datetime.rst:2576
 msgid "Equivalent to ``%Y-%m-%d``, the ISO 8601 format."
-msgstr ""
+msgstr "等同於 ``%Y-%m-%d``\\ ，即 ISO 8601 格式。"
 
 #: ../../library/datetime.rst:2576
 msgid "2025-10-11, 1001-12-30"
@@ -3894,7 +3903,7 @@ msgstr "``%g``"
 msgid ""
 "Last 2 digits of ISO 8601 year representing the year that contains the "
 "greater part of the ISO week (``%V``)."
-msgstr ""
+msgstr "ISO 8601 年份的最後 2 位數，表示包含 ISO 週（``%V``\\ ）大部分日子的那一年。"
 
 #: ../../library/datetime.rst:2579 ../../library/datetime.rst:2665
 msgid "00, 01, ..., 99"
@@ -3994,7 +4003,7 @@ msgstr "``%n``"
 msgid ""
 "The newline character (``'\\n'``). For :meth:`!strptime`, zero or more "
 "whitespace."
-msgstr ""
+msgstr "換行字元（``'\\n'``\\ ）。對於 :meth:`!strptime`\\ ，表示零或多個空白。"
 
 #: ../../library/datetime.rst:2606
 msgid "``\\n``"
@@ -4026,11 +4035,11 @@ msgstr "``%r``"
 
 #: ../../library/datetime.rst:2614
 msgid "Locale's 12-hour clock time."
-msgstr ""
+msgstr "區域設定的 12 小時制時間。"
 
 #: ../../library/datetime.rst:2614
 msgid "12:00:00 AM"
-msgstr ""
+msgstr "12:00:00 AM"
 
 #: ../../library/datetime.rst:2614
 msgid "\\(1), \\(0)"
@@ -4068,7 +4077,7 @@ msgstr "``%t``"
 msgid ""
 "The tab character (``'\\t'``). For :meth:`!strptime`, zero or more "
 "whitespace."
-msgstr ""
+msgstr "tab 字元（``'\\t'``\\ ）。對於 :meth:`!strptime`\\ ，表示零或多個空白。"
 
 #: ../../library/datetime.rst:2622
 msgid "``\\t``"
@@ -4080,7 +4089,7 @@ msgstr "``%T``"
 
 #: ../../library/datetime.rst:2626
 msgid "ISO 8601 time format, equivalent to ``%H:%M:%S``."
-msgstr ""
+msgstr "ISO 8601 時間格式，等同於 ``%H:%M:%S``\\ 。"
 
 #: ../../library/datetime.rst:2626
 msgid "10:01:59"
@@ -4260,12 +4269,14 @@ msgid ""
 "strptime` with incomplete or ambiguous ISO 8601 directives will raise a :exc:"
 "`ValueError`."
 msgstr ""
+"ISO 8601 年份和 ISO 8601 週的指令不能與上述的年份和週數指令互換使用。以不完整或有歧義的 ISO 8601 指令呼叫 "
+":meth:`~.datetime.strptime` 會引發 :exc:`ValueError`\\ 。"
 
 #: ../../library/datetime.rst:2686
 msgid ""
 "Several additional directives not required by the C11 standard are included "
 "for convenience."
-msgstr ""
+msgstr "為了方便起見，也包含了數個 C11 標準未要求的額外指令。"
 
 #: ../../library/datetime.rst:2692
 msgid "``%f``"
@@ -4313,13 +4324,15 @@ msgstr "新增 ``%G``、``%u`` 與 ``%V``。"
 
 #: ../../library/datetime.rst:2711
 msgid "``%:z`` was added for :meth:`~.datetime.strftime`."
-msgstr ""
+msgstr "為 :meth:`~.datetime.strftime` 新增 ``%:z``\\ 。"
 
 #: ../../library/datetime.rst:2714
 msgid ""
 "``%D``, ``%F``, ``%n``, ``%t``, and ``%:z`` were added for :meth:`~.datetime."
 "strptime`."
 msgstr ""
+"為 :meth:`~.datetime.strptime` 新增 ``%D``\\ 、``%F``\\ 、``%n``\\ 、``%t`` 和 "
+"``%:z``\\ 。"
 
 #: ../../library/datetime.rst:2720
 msgid "Technical detail"
@@ -4363,6 +4376,9 @@ msgid ""
 "used. For example, parsing ``200099`` with ``%Y%y`` gives the year 1999. "
 "Repeating the same directive, like ``%Y%Y``, raises an error."
 msgstr ""
+"如果 :meth:`~.datetime.strptime` 的格式字串包含多個針對同一欄位的指令，例如同時包含 ``%Y`` 和 ``%y``\\ "
+"，則每個指令仍都必須與輸入相符，但只會使用最後一個指令的值。例如，以 ``%Y%y`` 剖析 ``200099`` 會得到 1999 "
+"年。重複相同的指令（如 ``%Y%Y``\\ ）則會引發錯誤。"
 
 #: ../../library/datetime.rst:2764
 msgid ""
@@ -4418,7 +4434,7 @@ msgstr ""
 #: ../../library/datetime.rst:2800
 msgid ""
 "This format code is currently unsupported by :meth:`~.datetime.strptime`."
-msgstr ""
+msgstr ":meth:`~.datetime.strptime` 目前不支援此格式碼。"
 
 #: ../../library/datetime.rst:2803
 msgid ""
@@ -4499,12 +4515,16 @@ msgid ""
 "will be parsed as an offset of one hour. In addition, providing ``'Z'`` is "
 "identical to ``'+00:00'``."
 msgstr ""
+"當 ``%z`` 指令提供給 :meth:`~.datetime.strptime` 方法時，UTC "
+"偏移量可以使用冒號作為時、分、秒之間的分隔符號。例如，``'+010000'`` 和 ``'+01:00:00'`` "
+"都會被剖析為一小時的偏移量。此外，提供 ``'Z'`` 等同於 ``'+00:00'``\\ 。"
 
 #: ../../library/datetime.rst:2864
 msgid ""
 "When used with :meth:`~.datetime.strftime`, behaves exactly as ``%z``, "
 "except that a colon separator is added between hours, minutes and seconds."
 msgstr ""
+"與 :meth:`~.datetime.strftime` 一起使用時，其行為與 ``%z`` 完全相同，只是會在時、分、秒之間加上冒號分隔符號。"
 
 #: ../../library/datetime.rst:2867
 msgid ""
@@ -4513,6 +4533,9 @@ msgid ""
 "``'+01:00:00'`` (but *not* ``'+010000'``) will be parsed as an offset of one "
 "hour. In addition, providing ``'Z'`` is identical to ``'+00:00'``."
 msgstr ""
+"與 :meth:`~.datetime.strptime` 一起使用時，UTC 偏移量\\ *必須*\\ "
+"使用冒號作為時、分、秒之間的分隔符號。例如，``'+01:00:00'``\\ （但\\ *不是* ``'+010000'``\\ "
+"）會被剖析為一小時的偏移量。此外，提供 ``'Z'`` 等同於 ``'+00:00'``\\ 。"
 
 #: ../../library/datetime.rst:2874
 msgid ""
@@ -4593,13 +4616,15 @@ msgstr ""
 
 #: ../../library/datetime.rst:2921
 msgid "Using ``%d`` without a year now raises :exc:`ValueError`."
-msgstr ""
+msgstr "在沒有年份的情況下使用 ``%d`` 現在會引發 :exc:`ValueError`\\ 。"
 
 #: ../../library/datetime.rst:2924
 msgid ""
 ":meth:`~.datetime.strptime` calls using a format string containing ``%e`` "
 "without a year now emit a :exc:`DeprecationWarning`."
 msgstr ""
+"使用包含 ``%e`` 但沒有年份的格式字串呼叫 :meth:`~.datetime.strptime` 時，現在會發出 "
+":exc:`DeprecationWarning`\\ 。"
 
 #: ../../library/datetime.rst:2929
 msgid "Footnotes"
