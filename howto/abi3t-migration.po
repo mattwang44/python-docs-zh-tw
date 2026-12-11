@@ -23,9 +23,9 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:9
 msgid ""
-"Starting with the 3.15 release, CPython supports a variant of the Stable ABI "
-"that supports :term:`free-threaded <free threading>` Python: the Stable ABI "
-"for Free-Threaded Builds, or ``abi3t`` for short. This document describes "
+"Starting with the 3.15 release, CPython supports a variant of the Stable ABI"
+" that supports :term:`free-threaded <free threading>` Python: the Stable ABI"
+" for Free-Threaded Builds, or ``abi3t`` for short. This document describes "
 "how to adapt C API extensions to support free threading."
 msgstr ""
 
@@ -153,7 +153,8 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:45
 msgid ""
 "With the Stable ABI (``abi3``, introduced in CPython 3.2), a single "
-"extension (per platform) can cover all *non-free-threaded* builds of CPython:"
+"extension (per platform) can cover all *non-free-threaded* builds of "
+"CPython:"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:51
@@ -208,8 +209,8 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:102
 msgid ""
 "Specifically, ``abi3t`` requires APIs added in CPython 3.15. If you want to "
-"build your extension for older versions of CPython from the same source, you "
-"have two main options:"
+"build your extension for older versions of CPython from the same source, you"
+" have two main options:"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:106
@@ -232,8 +233,8 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:117
 msgid ""
-"Do not port to ``abi3t``, and continue building separate extensions for each "
-"version of CPython, until you can drop support for the older versions."
+"Do not port to ``abi3t``, and continue building separate extensions for each"
+" version of CPython, until you can drop support for the older versions."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:120
@@ -248,15 +249,15 @@ msgstr "先決條件"
 
 #: ../../howto/abi3t-migration.rst:127
 msgid ""
-"This guide assumes that you have an extension written directly in C (or C+"
-"+), which you want to port to ``abi3t``."
+"This guide assumes that you have an extension written directly in C (or "
+"C++), which you want to port to ``abi3t``."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:130
 msgid ""
 "If your extension uses a code generator (like Cython) or language binding "
-"(like PyO3), it's best to wait until that tool has support for ``abi3t``. If "
-"you maintain such a tool, you might be able to adapt the instructions here "
+"(like PyO3), it's best to wait until that tool has support for ``abi3t``. If"
+" you maintain such a tool, you might be able to adapt the instructions here "
 "for your tool."
 msgstr ""
 
@@ -277,8 +278,8 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:145
 msgid ""
-"While it's technically not a hard prerequisite, you will most likely want to "
-"prepare your extension for free threading before you port it to ``abi3t``. "
+"While it's technically not a hard prerequisite, you will most likely want to"
+" prepare your extension for free threading before you port it to ``abi3t``. "
 "See :ref:`freethreading-extensions-howto` for instructions."
 msgstr ""
 
@@ -297,9 +298,9 @@ msgstr ""
 msgid ""
 "Your module should use :ref:`multi-phase initialization <multi-phase-"
 "initialization>`, and it should either be isolated or limit itself to be "
-"loaded at most once per process. If it is not your case, "
-"follow :ref:`isolating-extensions-howto` first. (See the :ref:`opt-out "
-"section <isolating-extensions-optout>` for a shortcut.)"
+"loaded at most once per process. If it is not your case, follow "
+":ref:`isolating-extensions-howto` first. (See the :ref:`opt-out section "
+"<isolating-extensions-optout>` for a shortcut.)"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:165
@@ -308,9 +309,9 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:167
 msgid ""
-"If your extension defines variable-sized types "
-"(using :c:macro:`Py_tp_itemsize` or :c:member:`PyTypeObject.tp_itemsize`), "
-"it cannot be ported to ``abi3t`` 3.15."
+"If your extension defines variable-sized types (using "
+":c:macro:`Py_tp_itemsize` or :c:member:`PyTypeObject.tp_itemsize`), it "
+"cannot be ported to ``abi3t`` 3.15."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:175
@@ -334,11 +335,13 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:183
 msgid ""
-"`scikit-build-core <https://scikit-build-core.readthedocs.io/en/stable/"
-"configuration/#customizing-the-output-wheel>`__"
+"`scikit-build-core <https://scikit-build-"
+"core.readthedocs.io/en/stable/configuration/#customizing-the-output-"
+"wheel>`__"
 msgstr ""
-"`scikit-build-core <https://scikit-build-core.readthedocs.io/en/stable/"
-"configuration/#customizing-the-output-wheel>`__"
+"`scikit-build-core <https://scikit-build-"
+"core.readthedocs.io/en/stable/configuration/#customizing-the-output-"
+"wheel>`__"
 
 #: ../../howto/abi3t-migration.rst:185
 msgid "`Maturin <https://www.maturin.rs/bindings#py_limited_apiabi3>`__"
@@ -351,13 +354,12 @@ msgid ""
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:190
-#, fuzzy
 msgid ""
 "#if Py_TARGET_ABI3T+0 < 0x30f0000\n"
 "#error \"abi3t define is not set!\"\n"
 "#endif"
 msgstr ""
-"#if Py_TARGET_ABI3T+0 <= 0x30f0000\n"
+"#if Py_TARGET_ABI3T+0 < 0x30f0000\n"
 "#error \"abi3t define is not set!\"\n"
 "#endif"
 
@@ -402,8 +404,8 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:217
 msgid ""
 "If you set this macro manually, you will later need to name and tag the "
-"resulting extension manually as well. This is covered in :ref:`abi3t-"
-"migration-tagging` below."
+"resulting extension manually as well. This is covered in "
+":ref:`abi3t-migration-tagging` below."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:221
@@ -420,12 +422,12 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:233
 msgid ""
-"Unless you've done this step already, your extension module defines "
-"a :ref:`module initialization function <extension-pyinit>` "
-"named :samp:`PyInit_{<modname>}` (where ``modname`` is the name of your "
-"module). You will need to port it to a :ref:`module export hook <extension-"
-"export-hook>`, :samp:`PyModExport_{<modname>}`, a feature added in CPython "
-"3.15 in :pep:`793`."
+"Unless you've done this step already, your extension module defines a "
+":ref:`module initialization function <extension-pyinit>` named "
+":samp:`PyInit_{<modname>}` (where ``modname`` is the name of your module). "
+"You will need to port it to a :ref:`module export hook <extension-export-"
+"hook>`, :samp:`PyModExport_{<modname>}`, a feature added in CPython 3.15 in "
+":pep:`793`."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:240
@@ -450,9 +452,9 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:252
 msgid ""
-"If there is some code before the ``return``, move it to "
-"a :c:macro:`Py_mod_create` or :c:macro:`Py_mod_exec` slot function. See "
-"the :ref:`PyInit documentation <extension-pyinit>` for related information."
+"If there is some code before the ``return``, move it to a "
+":c:macro:`Py_mod_create` or :c:macro:`Py_mod_exec` slot function. See the "
+":ref:`PyInit documentation <extension-pyinit>` for related information."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:256
@@ -541,8 +543,8 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:304
 msgid ""
-"Leave out any fields that were missing (except the "
-"new :c:macro:`Py_mod_abi`), and substitute your own values."
+"Leave out any fields that were missing (except the new "
+":c:macro:`Py_mod_abi`), and substitute your own values."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:307
@@ -554,20 +556,20 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:310
 msgid ""
 "As in the example, your ``PyModExport_`` function should *only* return a "
-"pointer to static data. If you cannot avoid additional code, refer to "
-"the :ref:`caveats in PyModExport documentation <pymodexport-api-caveats>`."
+"pointer to static data. If you cannot avoid additional code, refer to the "
+":ref:`caveats in PyModExport documentation <pymodexport-api-caveats>`."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:317
 msgid ""
-"When building for Windows using the Setuptools_ build tool, removing "
-"the :samp:`PyInit_{<modname>}` function may result in the linker "
-"error :samp:`LINK : error LNK2001: unresolved external symbol "
-"PyInit_{<modname>}`. This is caused by Setuptools passing an ``/EXPORT`` "
-"linker flag, which is redundant since Python 3.15 (see :gh:`141671`). A "
-"workaround is to add a dummy :samp:`PyInit_{<modname>}` function to your "
-"code. Python 3.15+ will never call this function "
-"if :samp:`PyModExport_{<modname>}` is present, so it can always fail:"
+"When building for Windows using the Setuptools_ build tool, removing the "
+":samp:`PyInit_{<modname>}` function may result in the linker error "
+":samp:`LINK : error LNK2001: unresolved external symbol PyInit_{<modname>}`."
+" This is caused by Setuptools passing an ``/EXPORT`` linker flag, which is "
+"redundant since Python 3.15 (see :gh:`141671`). A workaround is to add a "
+"dummy :samp:`PyInit_{<modname>}` function to your code. Python 3.15+ will "
+"never call this function if :samp:`PyModExport_{<modname>}` is present, so "
+"it can always fail:"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:327
@@ -602,12 +604,11 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:347
 msgid ""
-"If you have a ``Py_mod_slots`` slot, check the array it refers to. It should "
-"be a :c:type:`PyModuleDef_Slot` array like the following:"
+"If you have a ``Py_mod_slots`` slot, check the array it refers to. It should"
+" be a :c:type:`PyModuleDef_Slot` array like the following:"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:350
-#, fuzzy
 msgid ""
 "static PyObject *create_module(PyObject *spec, PyModuleDef *def) { ... }\n"
 "static int my_first_module_exec(PyObject *module) { ... }\n"
@@ -629,23 +630,22 @@ msgstr ""
 "static PyModuleDef_Slot my_slots[] = {\n"
 "   {Py_mod_gil, Py_MOD_GIL_NOT_USED},\n"
 "   {Py_mod_multiple_interpreters, Py_MOD_PER_INTERPRETER_GIL_SUPPORTED},\n"
-"   {Py_mod_create, my_module_create},\n"
+"   {Py_mod_create, create_module},\n"
 "   {Py_mod_exec, my_first_module_exec},\n"
 "   {Py_mod_exec, my_second_module_exec},\n"
 "   {0, NULL}\n"
 "};"
 
 #: ../../howto/abi3t-migration.rst:367
-#, fuzzy
 msgid "``Py_mod_create``"
-msgstr "``py_mod_create``"
+msgstr "``Py_mod_create``"
 
 #: ../../howto/abi3t-migration.rst:370
 msgid ""
 "If you have a :c:macro:`Py_mod_create` entry, make sure the function can be "
-"called with ``NULL`` as its second argument (instead of "
-"the :c:type:`PyModuleDef`, which you are removing). Often, this argument "
-"isn't used at all; you can check by renaming it:"
+"called with ``NULL`` as its second argument (instead of the "
+":c:type:`PyModuleDef`, which you are removing). Often, this argument isn't "
+"used at all; you can check by renaming it:"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:375
@@ -656,8 +656,8 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:380
 msgid ""
-"If the argument is used, find a different way to pass in the data. Commonly, "
-"the information is static and you can refer to it directly. (If you're "
+"If the argument is used, find a different way to pass in the data. Commonly,"
+" the information is static and you can refer to it directly. (If you're "
 "reusing a single function for several different modules, consider defining "
 "several functions instead.)"
 msgstr ""
@@ -669,12 +669,11 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:389
 msgid ""
 "If you have *more than one* :c:macro:`Py_mod_exec` entry, consolidate them: "
-"create a new function that calls the others, and replace existing slots with "
-"it."
+"create a new function that calls the others, and replace existing slots with"
+" it."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:393
-#, fuzzy
 msgid ""
 "static int my_module_exec(PyObject *module) {\n"
 "   if (my_first_module_exec(module) < 0) return -1;\n"
@@ -693,11 +692,12 @@ msgstr ""
 "static int my_module_exec(PyObject *module) {\n"
 "   if (my_first_module_exec(module) < 0) return -1;\n"
 "   if (my_second_module_exec(module) < 0) return -1;\n"
+"   return 0;\n"
 "}\n"
 "\n"
 "static PyModuleDef_Slot my_slots[] = {\n"
 "   ...\n"
-"   /* （移除其他 Py_mod_exec 插槽） */\n"
+"   /* (remove other Py_mod_exec slots) */\n"
 "   ...\n"
 "   {Py_mod_exec, my_module_exec},\n"
 "   {0, NULL}\n"
@@ -705,7 +705,8 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:410
 msgid ""
-"If the functions aren't used elsewhere, you can combine their bodies instead."
+"If the functions aren't used elsewhere, you can combine their bodies "
+"instead."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:414
@@ -715,12 +716,11 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:416
 msgid ""
 "Optionally, when you break compatibility with Python 3.14, you may clean up "
-"the code by moving slots into the :c:type:`PySlot` array, and converting the "
-"definitions to :c:macro:`PySlot_DATA` and :c:macro:`PySlot_FUNC`:"
+"the code by moving slots into the :c:type:`PySlot` array, and converting the"
+" definitions to :c:macro:`PySlot_DATA` and :c:macro:`PySlot_FUNC`:"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:420
-#, fuzzy
 msgid ""
 "static PySlot my_slot_array[] = {\n"
 "    ...\n"
@@ -736,16 +736,16 @@ msgstr ""
 "    ...\n"
 "    PySlot_DATA(Py_mod_gil, Py_MOD_GIL_NOT_USED),\n"
 "    PySlot_DATA(Py_mod_multiple_interpreters,\n"
-"         Py_MOD_PER_INTERPRETER_GIL_SUPPORTED)\n"
-"    PySlot_FUNC(Py_mod_create, my_module_create),\n"
+"         Py_MOD_PER_INTERPRETER_GIL_SUPPORTED),\n"
+"    PySlot_FUNC(Py_mod_create, create_module),\n"
 "    PySlot_FUNC(Py_mod_exec, my_module_exec),\n"
 "    PySlot_END\n"
 "};"
 
 #: ../../howto/abi3t-migration.rst:433
 msgid ""
-"If you do this, delete the original :c:type:`PyModuleDef_Slot` array and its "
-"``Py_mod_slots`` entry."
+"If you do this, delete the original :c:type:`PyModuleDef_Slot` array and its"
+" ``Py_mod_slots`` entry."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:438
@@ -769,7 +769,8 @@ msgstr ":c:func:`PyType_GetModuleByDef`"
 
 #: ../../howto/abi3t-migration.rst:447
 msgid ""
-"Check your code for these. If you do not use them, you can skip this section."
+"Check your code for these. If you do not use them, you can skip this "
+"section."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:450
@@ -786,9 +787,9 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:459
 msgid ""
-"To check if a given module object is “yours”. This use case is now served "
-"by :ref:`module tokens <ext-module-token>` -- opaque pointers that identify "
-"a module. To use a token, declare (or reuse) a unique static variable, for "
+"To check if a given module object is “yours”. This use case is now served by"
+" :ref:`module tokens <ext-module-token>` -- opaque pointers that identify a "
+"module. To use a token, declare (or reuse) a unique static variable, for "
 "example:"
 msgstr ""
 
@@ -802,7 +803,6 @@ msgid ""
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:471
-#, fuzzy
 msgid ""
 "static PySlot my_slot_array[] = {\n"
 "   ...\n"
@@ -814,7 +814,7 @@ msgstr ""
 "   ...\n"
 "   PySlot_STATIC_DATA(Py_mod_token, &my_token),\n"
 "   PySlot_END\n"
-"}"
+"};"
 
 #: ../../howto/abi3t-migration.rst:481
 msgid "Then, switch from :c:func:`PyModule_GetDef` calls such as:"
@@ -860,13 +860,12 @@ msgid ""
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:509
-#, fuzzy
 msgid ""
 "PyObject *module = PyType_GetModuleByToken(type, &my_token);\n"
 "/* handle error; use module */\n"
 "Py_XDECREF(module);"
 msgstr ""
-"PyObject *module = PyType_GetModuleByToken(type, my_token);\n"
+"PyObject *module = PyType_GetModuleByToken(type, &my_token);\n"
 "/* 處理錯誤；使用 module */\n"
 "Py_XDECREF(module);"
 
@@ -882,8 +881,8 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:522
 msgid ""
-"Accessing their members is prohibited. If you do this, switch to getter/"
-"setter functions mentioned in their documentation:"
+"Accessing their members is prohibited. If you do this, switch to "
+"getter/setter functions mentioned in their documentation:"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:526
@@ -908,8 +907,8 @@ msgstr ""
 msgid ""
 "While the size is available at runtime (for example as "
 "``sys.getsizeof(object())`` in Python code), you should resist the "
-"temptation to calculate pointer offsets from it. The object memory layout is "
-"subject to change in future ``abi3t`` implementations."
+"temptation to calculate pointer offsets from it. The object memory layout is"
+" subject to change in future ``abi3t`` implementations."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:544
@@ -1005,8 +1004,8 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:599
 msgid ""
 "If you use :c:macro:`Py_tp_members`, set the :c:macro:`Py_RELATIVE_OFFSET` "
-"flag on each member and specify the :c:member:`~PyMemberDef.offset` relative "
-"to your new struct."
+"flag on each member and specify the :c:member:`~PyMemberDef.offset` relative"
+" to your new struct."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:605
@@ -1035,8 +1034,8 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:619
 msgid ""
-"If your class is not subclassable (that is, it does not use "
-"the :c:macro:`Py_TPFLAGS_BASETYPE` flag), ``cls`` will be ``Py_TYPE(obj)``. "
+"If your class is not subclassable (that is, it does not use the "
+":c:macro:`Py_TPFLAGS_BASETYPE` flag), ``cls`` will be ``Py_TYPE(obj)``. "
 "Otherwise, **DO NOT USE** ``Py_TYPE`` with :c:func:`!PyObject_GetTypeData`: "
 "it might return memory reserved to an unrelated subclass! For example, if a "
 "user makes a subclass like this:"
@@ -1060,8 +1059,7 @@ msgstr ""
 msgid ""
 "╭─ PyObject *obj\n"
 "│              ╭─ the pointer you want\n"
-"│              │                    ╭─ PyObject_GetTypeData(obj, "
-"Py_TYPE(obj))\n"
+"│              │                    ╭─ PyObject_GetTypeData(obj, Py_TYPE(obj))\n"
 "▼              ▼                    ▼\n"
 "┌──────────┬───┬────────────────┬───┬─────────────┬───┬─────────────┐\n"
 "│ PyObject │...│ CustomTypeData │...│ PyObject *a │...│ PyObject *b │\n"
@@ -1069,8 +1067,7 @@ msgid ""
 msgstr ""
 "╭─ PyObject *obj\n"
 "│              ╭─ the pointer you want\n"
-"│              │                    ╭─ PyObject_GetTypeData(obj, "
-"Py_TYPE(obj))\n"
+"│              │                    ╭─ PyObject_GetTypeData(obj, Py_TYPE(obj))\n"
 "▼              ▼                    ▼\n"
 "┌──────────┬───┬────────────────┬───┬─────────────┬───┬─────────────┐\n"
 "│ PyObject │...│ CustomTypeData │...│ PyObject *a │...│ PyObject *b │\n"
@@ -1090,19 +1087,18 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:649
 msgid ""
 "In instance methods, your implementation may use the :c:type:`PyCMethod` "
-"signature (and the :c:macro:`METH_METHOD` bit "
-"in :c:member:`PyMethodDef.ml_flags`), and get the class as the "
+"signature (and the :c:macro:`METH_METHOD` bit in "
+":c:member:`PyMethodDef.ml_flags`), and get the class as the "
 "``defining_class`` argument."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:653
 msgid ""
-"Otherwise, give your class a unique static token using "
-"the :c:macro:`Py_tp_token` slot, and use:"
+"Otherwise, give your class a unique static token using the "
+":c:macro:`Py_tp_token` slot, and use:"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:656
-#, fuzzy
 msgid ""
 "PyTypeObject *cls;\n"
 "if (PyType_GetBaseByToken(Py_TYPE(obj), my_tp_token, &cls) < 0) {\n"
@@ -1111,11 +1107,12 @@ msgid ""
 "CustomObjectData *data = PyObject_GetTypeData(obj, cls);\n"
 "Py_DECREF(cls);"
 msgstr ""
-"PyTypeObject cls;\n"
+"PyTypeObject *cls;\n"
 "if (PyType_GetBaseByToken(Py_TYPE(obj), my_tp_token, &cls) < 0) {\n"
 "    /* 處理錯誤 */\n"
 "}\n"
-"CustomObjectData *data = PyObject_GetTypeData(obj, cls);"
+"CustomObjectData *data = PyObject_GetTypeData(obj, cls);\n"
+"Py_DECREF(cls);"
 
 #: ../../howto/abi3t-migration.rst:666
 msgid ""
@@ -1136,8 +1133,12 @@ msgid ""
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:680
-msgid ":c:macro:`PY_VERSION_HEX`, :c:macro:`PY_MAJOR_VERSION`, :c:macro:`PY_MINOR_VERSION`:"
-msgstr ":c:macro:`PY_VERSION_HEX`, :c:macro:`PY_MAJOR_VERSION`, :c:macro:`PY_MINOR_VERSION`:"
+msgid ""
+":c:macro:`PY_VERSION_HEX`, :c:macro:`PY_MAJOR_VERSION`, "
+":c:macro:`PY_MINOR_VERSION`:"
+msgstr ""
+":c:macro:`PY_VERSION_HEX`, :c:macro:`PY_MAJOR_VERSION`, "
+":c:macro:`PY_MINOR_VERSION`:"
 
 #: ../../howto/abi3t-migration.rst:683
 msgid "to get the run-time version, use :c:data:`Py_Version`;"
@@ -1171,9 +1172,9 @@ msgstr ""
 
 #: ../../howto/abi3t-migration.rst:701
 msgid ""
-"If you find a problem that other extension authors might run into, "
-"consider :ref:`reporting an issue <reporting-documentation-bugs>` (or "
-"sending a pull request) for this guide."
+"If you find a problem that other extension authors might run into, consider "
+":ref:`reporting an issue <reporting-documentation-bugs>` (or sending a pull "
+"request) for this guide."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:705
@@ -1204,12 +1205,13 @@ msgstr ""
 #: ../../howto/abi3t-migration.rst:721
 msgid ""
 "Linux, macOS, and other systems that use the ``.so`` suffix: ``.abi3t.so`` "
-"(**not** ``.cpython-315t.so`` or ``.abi3.so``). Note that both free-threaded "
-"and non-free-threaded builds will load ``.abi3t.so`` extensions;"
+"(**not** ``.cpython-315t.so`` or ``.abi3.so``). Note that both free-threaded"
+" and non-free-threaded builds will load ``.abi3t.so`` extensions;"
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:725
-msgid "Other systems: consult your distributor, and perhaps update this guide."
+msgid ""
+"Other systems: consult your distributor, and perhaps update this guide."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:727
@@ -1240,9 +1242,9 @@ msgstr "myproject-1.0-cp315-abi3.abi3t-macosx_11_0_arm64.whl"
 
 #: ../../howto/abi3t-migration.rst:742
 msgid ""
-"`Platform Compatibility Tags <https://packaging.python.org/en/latest/"
-"specifications/platform-compatibility-tags/>`__ in the PyPA package "
-"distribution metadata."
+"`Platform Compatibility Tags "
+"<https://packaging.python.org/en/latest/specifications/platform-"
+"compatibility-tags/>`__ in the PyPA package distribution metadata."
 msgstr ""
 
 #: ../../howto/abi3t-migration.rst:744
