@@ -1695,6 +1695,12 @@ msgid ""
 "...     yield 456\n"
 "...     print(\"generator ending\")"
 msgstr ""
+">>> def generator_function():\n"
+"...     print(\"generator starting\")\n"
+"...     yield 123\n"
+"...     print(\"generator at line 4\")\n"
+"...     yield 456\n"
+"...     print(\"generator ending\")"
 
 #: ../../builtins/stdtypes.rst:992
 msgid ""
@@ -1702,6 +1708,9 @@ msgid ""
 "defined-funcs>` (for example, they have the same attributes), except that "
 "calling a generator function returns a :term:`generator iterator`::"
 msgstr ""
+"產生器函式的行為與一般的\\ :ref:`使用者定義函式 <user-defined-funcs>`\\ 相同"
+"（例如，它們具有相同的屬性），差別在於呼叫產生器函式會回傳一個\\ :term:`產生"
+"器疊代器 <generator iterator>`： ::"
 
 #: ../../builtins/stdtypes.rst:997
 msgid ""
@@ -1709,18 +1718,27 @@ msgid ""
 ">>> generator_iterator\n"
 "<generator object generator_function at ...>"
 msgstr ""
+">>> generator_iterator = generator_function()\n"
+">>> generator_iterator\n"
+"<generator object generator_function at ...>"
 
 #: ../../builtins/stdtypes.rst:1001
 msgid ""
 "The iterator then allows control over the execution of the underlying "
-"function. Initially, the function is *suspended*. Execution starts when "
-"a :dfn:`consumer` asks the iterator to produce the next value, for example "
-"using the :func:`next` function (which calls the "
-"generator's :meth:`~generator.__next__` method). The execution starts at the "
-"beginning of the function body and proceeds to the first :keyword:`!yield` "
-"expression. The expression after the :keyword:`!yield` keyword is evaluated "
-"and returned to the consumer (here, the caller of ``next``)::"
+"function. Initially, the function is *suspended*. Execution starts when a :"
+"dfn:`consumer` asks the iterator to produce the next value, for example "
+"using the :func:`next` function (which calls the generator's :meth:"
+"`~generator.__next__` method). The execution starts at the beginning of the "
+"function body and proceeds to the first :keyword:`!yield` expression. The "
+"expression after the :keyword:`!yield` keyword is evaluated and returned to "
+"the consumer (here, the caller of ``next``)::"
 msgstr ""
+"接著便可透過該疊代器控制底層函式的執行。一開始，函式處於\\ *暫停*\\ 狀態。當"
+"\\ :dfn:`消費者 (consumer)` 要求疊代器產生下一個值時，執行才會開始，例如使"
+"用 :func:`next` 函式（它會呼叫產生器的 :meth:`~generator.__next__` 方法）。執"
+"行會從函式主體的開頭開始，並推進到第一個 :keyword:`!yield` 運算式。:keyword:"
+"`!yield` 關鍵字後面的運算式會被求值，並回傳給消費者（在此為 ``next`` 的呼叫"
+"者）： ::"
 
 #: ../../builtins/stdtypes.rst:1011
 msgid ""
@@ -1729,6 +1747,10 @@ msgid ""
 ">>> print(first_value)\n"
 "123"
 msgstr ""
+">>> first_value = next(generator_iterator)\n"
+"generator starting\n"
+">>> print(first_value)\n"
+"123"
 
 #: ../../builtins/stdtypes.rst:1016
 msgid ""
@@ -1738,6 +1760,9 @@ msgid ""
 "of the :keyword:`!yield` expression at which execution is suspended), the "
 "internal evaluation stack, and the state of any exception handling."
 msgstr ""
+"此時，產生器函式的執行再次\\ *暫停*。所謂\\ *暫停*，是指所有區域執行狀態都會"
+"被保留，包括區域變數目前的繫結、「指令指標」（執行暫停處的 :keyword:`!yield` "
+"運算式的索引）、內部求值堆疊，以及任何例外處理的狀態。"
 
 #: ../../builtins/stdtypes.rst:1022
 msgid ""
@@ -1746,6 +1771,8 @@ msgid ""
 "suspended and continues until the next :keyword:`!yield` expression is "
 "encountered::"
 msgstr ""
+"當疊代器被要求產生另一個值時，執行會\\ *恢復*：函式會從先前暫停處的 :keyword:"
+"`!yield` 運算式繼續執行，直到遇到下一個 :keyword:`!yield` 運算式為止： ::"
 
 #: ../../builtins/stdtypes.rst:1027
 msgid ""
@@ -1754,15 +1781,23 @@ msgid ""
 ">>> print(second_value)\n"
 "456"
 msgstr ""
+">>> second_value = next(generator_iterator)\n"
+"generator at line 4\n"
+">>> print(second_value)\n"
+"456"
 
 #: ../../builtins/stdtypes.rst:1032
 msgid ""
 "If the generator function returns before a :keyword:`!yield` expression is "
 "encountered (either with a :keyword:`return` statement, or implicitly at the "
 "end of the function), the generator iterator becomes :term:`exhausted`. All "
-"further attempts to get the next value from it will raise "
-"a :exc:`StopIteration` exception::"
+"further attempts to get the next value from it will raise a :exc:"
+"`StopIteration` exception::"
 msgstr ""
+"如果產生器函式在遇到 :keyword:`!yield` 運算式之前就已回傳（無論是透過 :"
+"keyword:`return` 陳述式，還是隱式地在函式結尾回傳），產生器疊代器就會\\ :"
+"term:`耗盡 <exhausted>`。之後所有試圖從中取得下一個值的操作都會引發 :exc:"
+"`StopIteration` 例外： ::"
 
 #: ../../builtins/stdtypes.rst:1038
 msgid ""
@@ -1775,12 +1810,22 @@ msgid ""
 "  ...\n"
 "StopIteration"
 msgstr ""
+">>> third_value = next(generator_iterator)\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"StopIteration\n"
+">>> third_value = next(generator_iterator)\n"
+"Traceback (most recent call last):\n"
+"  ...\n"
+"StopIteration"
 
 #: ../../builtins/stdtypes.rst:1047
 msgid ""
 "Commonly, an iterator is consumed via a :keyword:`for` loop, which "
 "implicitly calls :func:`next` repeatedly, and handles :exc:`StopIteration`::"
 msgstr ""
+"疊代器通常是透過 :keyword:`for` 迴圈來消費，該迴圈會隱式地反覆呼叫 :func:"
+"`next`，並處理 :exc:`StopIteration`： ::"
 
 #: ../../builtins/stdtypes.rst:1050
 msgid ""
@@ -1792,6 +1837,13 @@ msgid ""
 "value from generator: 456\n"
 "generator ending"
 msgstr ""
+">>> for value in generator_function():\n"
+"...     print(\"value from generator:\", value)\n"
+"generator starting\n"
+"value from generator: 123\n"
+"generator at line 4\n"
+"value from generator: 456\n"
+"generator ending"
 
 #: ../../builtins/stdtypes.rst:1060
 msgid ""
@@ -1799,6 +1851,8 @@ msgid ""
 "with its own local execution state. The exhausted ``generator_iterator`` "
 "from earlier examples is not reused."
 msgstr ""
+"在這個範例中，``generator_function()`` 呼叫會建立一個新的疊代器，它擁有自己的"
+"區域執行狀態。先前範例中已耗盡的 ``generator_iterator`` 並不會被重複使用。"
 
 #: ../../builtins/stdtypes.rst:1064
 msgid ""
@@ -1825,40 +1879,44 @@ msgstr ""
 "['three of clubs', 'ace of hearts']"
 
 #: ../../builtins/stdtypes.rst:1078
-#, fuzzy
 msgid ":pep:`255` - Simple Generators"
-msgstr ":pep:`484` - 型別提示"
+msgstr ":pep:`255` - 簡單產生器"
 
 #: ../../builtins/stdtypes.rst:1079
 msgid ""
 "The proposal for adding generators and the :keyword:`yield` statement to "
 "Python."
-msgstr ""
+msgstr "將產生器與 :keyword:`yield` 陳述式加入 Python 的提案。"
 
 #: ../../builtins/stdtypes.rst:1082
-#, fuzzy
 msgid "Generator finalization"
-msgstr "產生器疊代器"
+msgstr "產生器的最終化"
 
 #: ../../builtins/stdtypes.rst:1084
 msgid ""
-"If a generator iterator is not resumed before it is destroyed "
-"(:term:`garbage collected <garbage collection>`), "
-"its :meth:`~generator.close` method will be called, raising "
-"a :exc:`GeneratorExit` at the :keyword:`!yield` expression where the "
-"function is suspended. If that :keyword:`!yield` expression is in "
-"a :keyword:`try` construct, pending :keyword:`finally` clauses execute."
+"If a generator iterator is not resumed before it is destroyed (:term:"
+"`garbage collected <garbage collection>`), its :meth:`~generator.close` "
+"method will be called, raising a :exc:`GeneratorExit` at the :keyword:`!"
+"yield` expression where the function is suspended. If that :keyword:`!yield` "
+"expression is in a :keyword:`try` construct, pending :keyword:`finally` "
+"clauses execute."
 msgstr ""
+"如果產生器疊代器在被銷毀（被\\ :term:`垃圾回收 <garbage collection>`）之前沒"
+"有被恢復執行，它的 :meth:`~generator.close` 方法會被呼叫，並在函式暫停處的 :"
+"keyword:`!yield` 運算式引發 :exc:`GeneratorExit`。如果該 :keyword:`!yield` 運"
+"算式位於 :keyword:`try` 結構中，尚未執行的 :keyword:`finally` 子句就會執行。"
 
 #: ../../builtins/stdtypes.rst:1092
 msgid "CPython implementation detail"
-msgstr ""
+msgstr "CPython 實作細節"
 
 #: ../../builtins/stdtypes.rst:1094
 msgid ""
 "In the following example, ``iterator`` is garbage collected immediately "
 "after the ``del iterator`` statement, triggering the ``finally`` block::"
 msgstr ""
+"在以下範例中，``iterator`` 會在 ``del iterator`` 陳述式之後立即被垃圾回收，進"
+"而觸發 ``finally`` 區塊： ::"
 
 #: ../../builtins/stdtypes.rst:1097
 msgid ""
@@ -1874,6 +1932,17 @@ msgid ""
 ">>> del iterator\n"
 "shutting down"
 msgstr ""
+">>> def gen():\n"
+"...     try:\n"
+"...         yield 123\n"
+"...     finally:\n"
+"...         print('shutting down')\n"
+"...\n"
+">>> iterator = gen()\n"
+">>> next(iterator)\n"
+"123\n"
+">>> del iterator\n"
+"shutting down"
 
 #: ../../builtins/stdtypes.rst:1109
 msgid ""
@@ -1881,6 +1950,8 @@ msgid ""
 "collection (and thus printing the message) may happen at any later point, or "
 "even not at all."
 msgstr ""
+"在非 CPython 的實作或未來版本的 CPython 中，垃圾回收（以及隨之印出的訊息）可"
+"能會在之後的任何時間點發生，甚至完全不會發生。"
 
 #: ../../builtins/stdtypes.rst:1113
 msgid ""
@@ -1888,6 +1959,8 @@ msgid ""
 "function must not yield. If it does, :exc:`RuntimeError` is raised instead "
 "of suspending the function::"
 msgstr ""
+"在 :meth:`~generator.close` 引發 :exc:`!GeneratorExit` 之後，底層函式不得再 "
+"yield。如果它這麼做，則會引發 :exc:`RuntimeError`，而不是暫停該函式： ::"
 
 #: ../../builtins/stdtypes.rst:1117
 msgid ""
@@ -1908,11 +1981,26 @@ msgid ""
 "   ~~~~~~~~^^\n"
 "RuntimeError: generator ignored GeneratorExit"
 msgstr ""
+">>> def gen():\n"
+"...     try:\n"
+"...         yield 123\n"
+"...     except GeneratorExit:\n"
+"...         pass  # ignore the exception\n"
+"...     yield 456\n"
+"...\n"
+">>> iterator = gen()\n"
+">>> next(iterator)\n"
+"123\n"
+">>> iterator.close()\n"
+"Traceback (most recent call last):\n"
+"File \"<python-input-4>\", line 1, in <module>\n"
+"   iterator.close()\n"
+"   ~~~~~~~~^^\n"
+"RuntimeError: generator ignored GeneratorExit"
 
 #: ../../builtins/stdtypes.rst:1140
-#, fuzzy
 msgid "Generator iterator methods"
-msgstr "產生器疊代器"
+msgstr "產生器疊代器的方法"
 
 #: ../../builtins/stdtypes.rst:1142
 msgid ""
@@ -1923,16 +2011,21 @@ msgstr ""
 
 #: ../../builtins/stdtypes.rst:1150
 msgid ""
-"Starts the execution of a generator function or resumes it at "
-"the :ref:`yield expression <yieldexpr>` where the function is currently "
-"suspended. The :keyword:`!yield` expression (if any) evaluates to :const:`!"
-"None`. The execution then continues to the next :keyword:`!yield` "
-"expression, where the generator is suspended again, and the value of the "
-"expression after the :keyword:`!yield` keyword is returned to :meth:`!"
-"__next__`'s caller. If the generator exits without yielding another "
-"value, :meth:`!__next__` raises a :exc:`StopIteration` exception, signalling "
-"that iteration has completed."
+"Starts the execution of a generator function or resumes it at the :ref:"
+"`yield expression <yieldexpr>` where the function is currently suspended. "
+"The :keyword:`!yield` expression (if any) evaluates to :const:`!None`. The "
+"execution then continues to the next :keyword:`!yield` expression, where the "
+"generator is suspended again, and the value of the expression after the :"
+"keyword:`!yield` keyword is returned to :meth:`!__next__`'s caller. If the "
+"generator exits without yielding another value, :meth:`!__next__` raises a :"
+"exc:`StopIteration` exception, signalling that iteration has completed."
 msgstr ""
+"開始執行產生器函式，或是從函式目前暫停處的 :ref:`yield 運算式 <yieldexpr>`\\ "
+"恢復執行。該 :keyword:`!yield` 運算式（如果有的話）的求值結果為 :const:`!"
+"None`。接著執行會繼續到下一個 :keyword:`!yield` 運算式，產生器在該處再次暫"
+"停，而 :keyword:`!yield` 關鍵字後面運算式的值會回傳給 :meth:`!__next__` 的呼"
+"叫者。如果產生器沒有再 yield 出另一個值就結束，:meth:`!__next__` 會引發 :exc:"
+"`StopIteration` 例外，表示疊代已經完成。"
 
 #: ../../builtins/stdtypes.rst:1161
 msgid ""
@@ -1945,6 +2038,8 @@ msgid ""
 "Generator iterators have a few more methods than generic iterators. These "
 "can be used to control the execution of the underlying generator function:"
 msgstr ""
+"產生器疊代器比一般的疊代器多了幾個方法。它們可以用來控制底層產生器函式的執"
+"行："
 
 #: ../../builtins/stdtypes.rst:1169
 msgid ""
@@ -1961,10 +2056,12 @@ msgstr ""
 
 #: ../../builtins/stdtypes.rst:1176
 msgid ""
-"When :meth:`!send` is called to start the generator, it must be called "
-"with :const:`!None` as the argument, because there is no current yield "
-"expression that could receive the value."
+"When :meth:`!send` is called to start the generator, it must be called with :"
+"const:`!None` as the argument, because there is no current yield expression "
+"that could receive the value."
 msgstr ""
+"當呼叫 :meth:`!send` 來啟動產生器時，必須以 :const:`!None` 作為引數，因為此時"
+"還沒有可以接收該值的 yield 運算式。"
 
 #: ../../builtins/stdtypes.rst:1184
 msgid ""
@@ -1986,6 +2083,9 @@ msgid ""
 "immediately :term:`exhausted`, the underlying function is not executed, and "
 "the thrown exception is propagated to :meth:`throw`'s caller."
 msgstr ""
+"當呼叫 :meth:`throw` 來啟動產生器時，產生器會立即\\ :term:`耗盡 "
+"<exhausted>`，底層函式不會被執行，而被拋出的例外會傳播給 :meth:`throw` 的呼叫"
+"者。"
 
 #: ../../builtins/stdtypes.rst:1196 ../../builtins/stdtypes.rst:1323
 msgid ""
@@ -2026,6 +2126,11 @@ msgid ""
 "exception, it is propagated to the caller. If a generator returns a value "
 "upon being closed, that value is returned by :meth:`close`."
 msgstr ""
+"接著，如果產生器函式已經結束（因為例外或正常回傳），或是引發了 :exc:"
+"`GeneratorExit`\\ （包括未捕捉該例外的情況），:meth:`close` 會回傳 :const:"
+"`None`。如果產生器 yield 出一個值，則會引發 :exc:`RuntimeError`。如果產生器引"
+"發任何其他例外，該例外會傳播給呼叫者。如果產生器在被關閉時回傳了一個值，:"
+"meth:`close` 會回傳該值。"
 
 #: ../../builtins/stdtypes.rst:1228
 msgid ""
@@ -2049,13 +2154,15 @@ msgstr ""
 
 #: ../../builtins/stdtypes.rst:1245
 msgid ":pep:`342` - Coroutines via Enhanced Generators"
-msgstr ""
+msgstr ":pep:`342` - 透過增強型產生器實作協程"
 
 #: ../../builtins/stdtypes.rst:1246
 msgid ""
 "The proposal to add :meth:`!send`, :meth:`!throw` and :meth:`!close`, making "
 "generators usable as simple coroutines."
 msgstr ""
+"新增 :meth:`!send`、:meth:`!throw` 和 :meth:`!close` 的提案，讓產生器可以作為"
+"簡單的協程使用。"
 
 #: ../../builtins/stdtypes.rst:1254
 msgid "Asynchronous generator iterators"
@@ -11068,14 +11175,12 @@ msgid "generator"
 msgstr "generator（產生器）"
 
 #: ../../builtins/stdtypes.rst:965
-#, fuzzy
 msgid "generator iterator"
-msgstr "產生器疊代器"
+msgstr "generator iterator（產生器疊代器）"
 
 #: ../../builtins/stdtypes.rst:965
-#, fuzzy
 msgid "generator function"
-msgstr "generator（產生器）"
+msgstr "generator function（產生器函式）"
 
 #: ../../builtins/stdtypes.rst:1146 ../../builtins/stdtypes.rst:1213
 #: ../../builtins/stdtypes.rst:1260 ../../builtins/stdtypes.rst:1337

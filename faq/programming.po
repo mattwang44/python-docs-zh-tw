@@ -1985,7 +1985,6 @@ msgid ""
 msgstr "以奇數個反斜線結尾的原始字串會跳脫字串的引號： ::"
 
 #: ../../faq/programming.rst:1038
-#, fuzzy
 msgid ""
 ">>> r'C:\\this\\will\\not\\work\\'\n"
 "  File \"<stdin>\", line 1\n"
@@ -1998,7 +1997,8 @@ msgstr ""
 "  File \"<stdin>\", line 1\n"
 "    r'C:\\this\\will\\not\\work\\'\n"
 "    ^\n"
-"SyntaxError: unterminated string literal (detected at line 1)"
+"SyntaxError: unterminated string literal (detected at line 1); perhaps you "
+"escaped the end quote?"
 
 #: ../../faq/programming.rst:1044
 msgid ""
@@ -3562,20 +3562,19 @@ msgid "Why does the result of ``id()`` appear to be not unique?"
 msgstr "為什麼 ``id()`` 的結果看起來不唯一？"
 
 #: ../../faq/programming.rst:1838
-#, fuzzy
 msgid ""
 "The :func:`id` builtin returns an integer that is guaranteed to be unique "
 "during the lifetime of the object.  In CPython, this is the object's memory "
 "address. The first temporary list below can be freed before the second is "
 "created, so CPython may reuse its address:"
 msgstr ""
-":func:`id` 內建函式回傳一個整數，保證在物件的生命週期內是唯一的。由於在 "
-"CPython 中這是物件的記憶體位址，因此經常會發生在從記憶體中刪除一個物件後，下"
-"一個新建立的物件被分配在記憶體中的相同位置。以下範例說明了這一點："
+":func:`id` 內建函式回傳一個整數，保證在物件的生命週期內是唯一的。在 CPython "
+"中，這個整數就是物件的記憶體位址。下面的第一個臨時串列可以在第二個被建立之前"
+"就被釋放，因此 CPython 可能會重複使用它的位址："
 
 #: ../../faq/programming.rst:1846
 msgid "If you keep both lists alive, their IDs must differ:"
-msgstr ""
+msgstr "如果你讓兩個串列都保持存活，它們的 ID 就必定不同："
 
 #: ../../faq/programming.rst:1856
 msgid "When can I rely on identity tests with the *is* operator?"

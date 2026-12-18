@@ -41,6 +41,11 @@ msgid ""
 "the same on all platforms; for example, *pointer_bits* is available even on "
 "64-bit-only architectures."
 msgstr ""
+"一個包含目前執行中 Python 直譯器 ABI 相關資訊的物件。它應包含會影響 CPython "
+"ABI 的資訊，也就是那些使得必須從可共存於同一台機器上的多種變體中選用特定直譯"
+"器建置的資訊。例如，它不會編碼基礎作業系統（Linux 或 Windows），但會包含指標"
+"大小，因為有些系統同時支援 32 位元與 64 位元建置。可用的項目在所有平台上都相"
+"同；例如，即使在僅有 64 位元的架構上也能使用 *pointer_bits*。"
 
 #: ../../library/sys.rst:28
 msgid "The following attributes are available:"
@@ -575,9 +580,11 @@ msgstr ""
 #: ../../library/sys.rst:460
 msgid ""
 "The :func:`sys.unraisablehook` function handles unraisable exceptions and "
-"the :func:`threading.excepthook` function handles exceptions raised "
-"by :func:`threading.Thread.run`."
+"the :func:`threading.excepthook` function handles exceptions raised by :func:"
+"`threading.Thread.run`."
 msgstr ""
+":func:`sys.unraisablehook` 函式處理不可被引發的例外，而 :func:`threading."
+"excepthook` 函式處理由 :func:`threading.Thread.run` 引發的例外。"
 
 #: ../../library/sys.rst:470
 msgid ""
@@ -624,6 +631,8 @@ msgid ""
 "If no exception is being handled anywhere on the stack, this function "
 "returns a tuple containing three ``None`` values."
 msgstr ""
+"如果堆疊上沒有任何正在處理的例外，此函式會回傳一個包含三個 ``None`` 值的 "
+"tuple。"
 
 #: ../../library/sys.rst:511
 msgid ""
@@ -715,6 +724,8 @@ msgid ""
 "Flags should only be accessed by name and not by index.  The attributes are "
 "read only."
 msgstr ""
+":term:`附名元組 <named tuple>` *flags* 揭示了命令列旗標的狀態。旗標只應透過名"
+"稱存取，而非透過索引。這些屬性是唯讀的。"
 
 #: ../../library/sys.rst:590
 msgid ":option:`-d`"
@@ -1066,6 +1077,10 @@ msgid ""
 "== x``.  Otherwise, it has value ``'legacy'`` and ``repr(x)`` is equivalent "
 "to ``format(x, '.17g')``."
 msgstr ""
+"一個指出 :func:`repr` 函式對 float 的行為的字串。如果字串的值為 ``'short'``，"
+"那麼對於有限的 float ``x``，``repr(x)`` 會力求產生滿足 ``float(repr(x)) == "
+"x`` 的最短字串。否則其值為 ``'legacy'``，此時 ``repr(x)`` 等價於 ``format(x, "
+"'.17g')``。"
 
 #: ../../library/sys.rst:815
 msgid ""
@@ -1438,6 +1453,8 @@ msgid ""
 "different version than the OS. Use the :mod:`platform` module to get the "
 "accurate OS version."
 msgstr ""
+"*platform_version* 是從 kernel32.dll 取得版本，而其版本可能與作業系統不同。請"
+"使用 :mod:`platform` 模組來取得準確的作業系統版本。"
 
 #: ../../library/sys.rst:1137
 msgid ""
@@ -1846,7 +1863,7 @@ msgstr ""
 
 #: ../../library/sys.rst:1508
 msgid "names of items that have already been accessed."
-msgstr ""
+msgstr "已被存取過的項目名稱。"
 
 #: ../../library/sys.rst:1510
 msgid ""
@@ -2379,6 +2396,13 @@ msgid ""
 "Also, its return value is not used, so it can simply return ``None``.  An "
 "error in the profile function will cause it to be unset."
 msgstr ""
+"設定系統的分析函式 (profile function)，它讓你能以 Python 實作 Python 原始碼分"
+"析器。關於 Python 分析器的更多資訊請參閱 :ref:`profile` 章節。系統分析函式的"
+"呼叫方式與系統追蹤函式類似（參閱 :func:`settrace`），但呼叫它的事件不同，例如"
+"它不會在每行程式碼執行時被呼叫（只會在呼叫與回傳時被呼叫，但即使已設定例外，"
+"仍會回報回傳事件）。此函式是執行緒限定的，但分析器無從得知執行緒之間的情境切"
+"換，因此在有多個執行緒時使用它並沒有意義。此外，它的回傳值不會被使用，所以可"
+"以直接回傳 ``None``。分析函式中發生錯誤會導致它被取消設定。"
 
 #: ../../library/sys.rst:1883
 msgid ""
@@ -2526,6 +2550,8 @@ msgid ""
 "If any error occurs in the trace function, it will be unset, just as if "
 "``settrace(None)`` were called."
 msgstr ""
+"如果追蹤函式中發生任何錯誤，它會被取消設定，就如同呼叫了 ``settrace(None)`` "
+"一樣。"
 
 #: ../../library/sys.rst:1976
 msgid ""
@@ -3147,6 +3173,8 @@ msgid ""
 "Namespace containing functions and constants for registering callbacks and "
 "controlling monitoring events. See  :mod:`sys.monitoring` for details."
 msgstr ""
+"包含用於註冊回呼與控制監控事件的函式和常數的命名空間。詳情請參閱 :mod:`sys."
+"monitoring`。"
 
 #: ../../library/sys.rst:2444
 msgid ""

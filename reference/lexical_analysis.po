@@ -221,7 +221,7 @@ msgstr ""
 msgid ""
 "A physical line is a sequence of characters terminated by one of the "
 "following end-of-line sequences:"
-msgstr ""
+msgstr "物理列是一串字元，以下列其中一種列尾序列作為結束："
 
 #: ../../reference/lexical_analysis.rst:118
 msgid "the Unix form using ASCII LF (linefeed),"
@@ -287,7 +287,7 @@ msgstr "# -*- coding: <encoding-name> -*-"
 
 #: ../../reference/lexical_analysis.rst:172
 msgid "which is also recognized by GNU Emacs, and ::"
-msgstr ""
+msgstr "GNU Emacs 也能辨識這種形式；以及： ::"
 
 #: ../../reference/lexical_analysis.rst:174
 msgid "# vim:fileencoding=<encoding-name>"
@@ -331,6 +331,9 @@ msgid ""
 "following line, forming a single logical line, deleting the backslash and "
 "the following end-of-line character.  For example::"
 msgstr ""
+"兩個或多個物理列可以使用反斜線字元 (``\\``) 連接成邏輯列，方式如下：當一個物"
+"理列以反斜線結尾，且該反斜線不屬於字串常數或註解的一部分時，它會與下一列連接"
+"而形成單一邏輯列，並刪除該反斜線及其後的列尾字元。例如： ::"
 
 #: ../../reference/lexical_analysis.rst:213
 msgid ""
@@ -398,6 +401,11 @@ msgid ""
 "containing not even whitespace or a comment) terminates a multi-line "
 "statement."
 msgstr ""
+"只包含空格、tab、換頁符號 (formfeed)，以及可能還有一則註解的邏輯列會被忽略"
+"（也就是說，不會產生 :data:`~token.NEWLINE` token）。在以互動方式輸入陳述式"
+"時，空白列的處理方式可能會因讀取-求值-輸出迴圈 (read-eval-print loop) 的實作"
+"而異。在標準互動式直譯器中，完全空白的邏輯列（即連空白字元或註解都沒有的邏輯"
+"列）會終止多列陳述式。"
 
 #: ../../reference/lexical_analysis.rst:264
 msgid "Indentation"
@@ -1018,6 +1026,8 @@ msgid ""
 "except that three unescaped quotes in a row terminate the literal, if they "
 "are of the same kind (``'`` or ``\"``) as used at the start::"
 msgstr ""
+"在三引號常數中，允許出現未跳脫的引號（且會被保留），但連續三個未跳脫的引號若"
+"與開頭所用的引號種類相同（``'`` 或 ``\"``），就會終止該常數： ::"
 
 #: ../../reference/lexical_analysis.rst:693
 msgid "\"\"\"This string has \"quotes\" inside.\"\"\""
@@ -1560,11 +1570,11 @@ msgstr "f-string（f 字串）"
 msgid ""
 ":keyword:`await` and :keyword:`async for` can be used in expressions within "
 "f-strings."
-msgstr ""
+msgstr ":keyword:`await` 和 :keyword:`async for` 可以用在 f 字串內的運算式中。"
 
 #: ../../reference/lexical_analysis.rst:1051
 msgid "Added the debug specifier (``=``)."
-msgstr ""
+msgstr "新增除錯說明符 (``=``)。"
 
 #: ../../reference/lexical_analysis.rst:1053
 msgid ""
@@ -1714,6 +1724,9 @@ msgid ""
 "braces and quotes). This means that replacement fields with comments must be "
 "closed on a different line:"
 msgstr ""
+"在單引號和三引號的 f 字串中，替換運算式都可以包含換行，也可以包含註解。在替換"
+"欄位中，``#`` 之後的所有內容都是註解（即使是右大括號和引號也一樣）。這表示帶"
+"有註解的替換欄位必須在另一列結束："
 
 #: ../../reference/lexical_analysis.rst:1138
 msgid ""
@@ -1851,6 +1864,10 @@ msgid ""
 "evaluation rules, see the :ref:`Standard Library section on t-strings "
 "<stdtypes-tstrings>`."
 msgstr ""
+":dfn:`模板字串常數 (template string literal)` 或 :dfn:`t 字串 (t-string)` 是"
+"以 '``t``' 或 '``T``' 為前綴的字串常數。這些字串遵循與\\ :ref:`格式化字串常"
+"數 <f-strings>`\\ 相同的語法規則。關於求值規則的差異，請參閱\\ :ref:`標準函式"
+"庫中關於 t 字串的章節 <stdtypes-tstrings>`。"
 
 #: ../../reference/lexical_analysis.rst:1216
 msgid "Formal grammar for f-strings"
@@ -2183,6 +2200,8 @@ msgid ""
 "No whitespace is allowed *within* each token. In particular, the ``j`` "
 "suffix may not be separated from the number before it."
 msgstr ""
+"每個 token *內部*\\ 都不允許有空白字元。特別是，``j`` 後綴不可與其前面的數字"
+"分開。"
 
 #: ../../reference/lexical_analysis.rst:1503
 msgid ""
@@ -2214,6 +2233,8 @@ msgid ""
 "imaginary number only has an integer part. The number is still evaluated as "
 "a floating-point number, not an integer::"
 msgstr ""
+"與浮點數常數不同的是，如果虛數只有整數部分，小數點可以省略。該數字仍會被求值"
+"為浮點數，而不是整數： ::"
 
 #: ../../reference/lexical_analysis.rst:1518
 msgid ""
@@ -2266,6 +2287,9 @@ msgid ""
 "for sequence unpacking, and ``@`` is both the matrix multiplication operator "
 "and a delimiter that introduces decorators."
 msgstr ""
+"有些 token 可以作為運算子或分隔符號，視用法而定。例如，``*`` 既是乘法運算子，"
+"也是用於序列解包的分隔符號；而 ``@`` 既是矩陣乘法運算子，也是引入裝飾器的分隔"
+"符號。"
 
 #: ../../reference/lexical_analysis.rst:1584
 msgid ""
@@ -2273,6 +2297,8 @@ msgid ""
 "consider ``.``, ``(``, and ``)`` to be delimiters, while others see them as "
 "the :py:func:`getattr` operator and the function call operator(s)."
 msgstr ""
+"對於某些 token，兩者的區別並不明確。例如，有些人認為 ``.``、``(`` 和 ``)`` 是"
+"分隔符號，而另一些人則將它們視為 :py:func:`getattr` 運算子和函式呼叫運算子。"
 
 #: ../../reference/lexical_analysis.rst:1588
 msgid ""
