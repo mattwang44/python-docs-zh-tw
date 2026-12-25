@@ -26,7 +26,6 @@ msgid "**Source code:** :source:`Lib/calendar.py`"
 msgstr "**原始碼：**\\ :source:`Lib/calendar.py`"
 
 #: ../../library/calendar.rst:12
-#, fuzzy
 msgid ""
 "This module allows you to output calendars like the Unix :program:`cal` "
 "program, and provides additional useful functions related to the calendar. "
@@ -38,8 +37,7 @@ msgstr ""
 "這個模組讓你可以像 Unix 的 :program:`cal` 程式一樣輸出日曆，並額外提供有用的"
 "日曆相關函式。這些日曆預設把週一當作一週的第一天，而週日當作最後一天（歐洲的"
 "慣例）。可以使用 :func:`setfirstweekday` 設定一週的第一天為週日 (6) 或一週的"
-"其它任一天，其中指定日期的參數是整數。相關功能參考 :mod:`datetime` "
-"和 :mod:`time` 模組。"
+"其它任一天。指定日期的參數會以整數給定。"
 
 #: ../../library/calendar.rst:19
 msgid ""
@@ -261,17 +259,19 @@ msgid ""
 "If *day* is ``0``, return a string of spaces of the specified width, "
 "representing an empty day. The *weekday* parameter is unused."
 msgstr ""
+"回傳一個字串，表示以給定的 *width* 格式化的單一日期。如果 *day* 為 ``0``\\ ，"
+"則回傳一個指定寬度的空格字串，表示空白的日期。*weekday* 參數未被使用。"
 
 #: ../../library/calendar.rst:185
-#, fuzzy
 msgid ""
 "Return a single week in a string with no newline. *width* specifies the "
 "width of the date columns, which are centered. Depends on the first weekday "
-"as specified in the constructor or set by "
-"the :meth:`~Calendar.setfirstweekday` method."
+"as specified in the constructor or set by the :meth:`~Calendar."
+"setfirstweekday` method."
 msgstr ""
-"以沒有換行符的字串回傳單週。*width* 指定以置中方式顯示的日期欄寬度。日期分隔"
-"符預設為空字串。"
+"以沒有換行符的字串回傳單週。*width* 指定以置中方式顯示的日期欄寬度。結果取決"
+"於在建構函式中指定或者透過 :meth:`~Calendar.setfirstweekday` 方法設定的一週的"
+"第一天。"
 
 #: ../../library/calendar.rst:193
 msgid ""
@@ -279,6 +279,8 @@ msgid ""
 "specified *width*. The *day* parameter is an integer representing the day of "
 "the week, where ``0`` is Monday and ``6`` is Sunday."
 msgstr ""
+"回傳一個字串，表示以指定的 *width* 格式化的單一星期名稱。*day* 參數是一個表示"
+"星期幾的整數，其中 ``0`` 為星期一，``6`` 為星期日。"
 
 #: ../../library/calendar.rst:200
 msgid ""
@@ -288,17 +290,16 @@ msgid ""
 msgstr ""
 
 #: ../../library/calendar.rst:207
-#, fuzzy
 msgid ""
 "Return a month's calendar in a multi-line string. If *w* is provided, it "
 "specifies the width of the date columns, which are centered. If *l* is "
 "given, it specifies the number of lines that each week will use. Depends on "
-"the first weekday as specified in the constructor or set by "
-"the :meth:`~Calendar.setfirstweekday` method."
+"the first weekday as specified in the constructor or set by the :meth:"
+"`~Calendar.setfirstweekday` method."
 msgstr ""
 "以多行字串的形式回傳一個月份的日曆。如果給定 *w*，它會指定置中的日期欄的寬"
-"度。如果給定 *l*，它會指定每一週使用的行數。這個日曆會依據在建構函式中指定或"
-"者透過 :meth:`setfirstweekday` 方法設定的一週的第一天來輸出。"
+"度。如果給定 *l*，它會指定每一週使用的行數。結果取決於在建構函式中指定或者透"
+"過 :meth:`~Calendar.setfirstweekday` 方法設定的一週的第一天。"
 
 #: ../../library/calendar.rst:216
 msgid ""
@@ -313,18 +314,17 @@ msgid "Print a month's calendar as returned by :meth:`formatmonth`."
 msgstr "印出一個月份的日曆，內容和 :meth:`formatmonth` 回傳的一樣。"
 
 #: ../../library/calendar.rst:229
-#, fuzzy
 msgid ""
 "Return an *m*-column calendar for an entire year as a multi-line string. "
 "Optional parameters *w*, *l*, and *c* are for date column width, lines per "
 "week, and number of spaces between month columns, respectively. Depends on "
-"the first weekday as specified in the constructor or set by "
-"the :meth:`~Calendar.setfirstweekday` method.  The earliest year for which a "
-"calendar can be generated is platform-dependent."
+"the first weekday as specified in the constructor or set by the :meth:"
+"`~Calendar.setfirstweekday` method.  The earliest year for which a calendar "
+"can be generated is platform-dependent."
 msgstr ""
 "以多行字串的形式回傳有 *m* 欄的一整年的日曆。可選的參數 *w*、*l* 及 *c* 分別"
-"是日期欄寬度、每週行數及月份欄中間的空白數。這個日曆會依據在建構函式中指定或"
-"者透過 :meth:`setfirstweekday` 方法設定的一週的第一天來輸出。最早可以產生日曆"
+"是日期欄寬度、每週行數及月份欄中間的空白數。結果取決於在建構函式中指定或者透"
+"過 :meth:`~Calendar.setfirstweekday` 方法設定的一週的第一天。最早可以產生日曆"
 "的年份會依據平台而不同。"
 
 #: ../../library/calendar.rst:239
@@ -452,16 +452,15 @@ msgstr ""
 "``\"year\"``。"
 
 #: ../../library/calendar.rst:340
-#, fuzzy
 msgid ""
 "Note that although the naming for the above described class attributes is "
 "singular (for example, ``cssclass_month`` or ``cssclass_noday``), one can "
 "replace the single CSS class with a space-separated list of CSS classes, for "
 "example::"
 msgstr ""
-"注意雖然上面提到的 CSS 屬性名稱是單數（例如 ``cssclass_month``、"
-"``cssclass_noday``），你可以使用多個以空格隔開的 CSS 類別取代單一 CSS 類別，"
-"例如： ::"
+"請注意，雖然上述類別屬性的名稱是單數（例如 ``cssclass_month`` 或 "
+"``cssclass_noday``\\ ），你可以使用以空格分隔的多個 CSS 類別來取代單一 CSS 類"
+"別，例如： ::"
 
 #: ../../library/calendar.rst:345
 msgid "\"text-bold text-red\""
@@ -558,13 +557,12 @@ msgid "This function works for ranges spanning a century change."
 msgstr "這個函式也適用在跨越世紀的時間範圍。"
 
 #: ../../library/calendar.rst:411
-#, fuzzy
 msgid ""
 "Returns the day of the week (``0`` is Monday) for *year*, *month* (``1``--"
 "``12``), *day* (``1``--``31``)."
 msgstr ""
-"回傳 *year* 年 (``1970``--...) *month* 月 (``1``--``12``) *day* 日 (``1``--"
-"``31``) 是週幾（``0`` 是星期一）。"
+"回傳 *year* 年 *month* 月 (``1``--``12``) *day* 日 (``1``--``31``) 是週幾"
+"（``0`` 是星期一）。"
 
 #: ../../library/calendar.rst:417
 msgid ""
@@ -606,14 +604,13 @@ msgid ""
 msgstr "印出一整年的日曆，跟 :func:`~calendar.calendar` 回傳的內容一樣。"
 
 #: ../../library/calendar.rst:453
-#, fuzzy
 msgid ""
 "Returns an *m*-column calendar for an entire year as a multi-line string "
 "using the :meth:`~TextCalendar.formatyear` of the :class:`TextCalendar` "
 "class."
 msgstr ""
-"以多行字串回傳三欄形式的一整年日曆，使用 :class:`TextCalendar` 類別"
-"的 :meth:`~TextCalendar.formatyear`。"
+"以多行字串回傳有 *m* 欄的一整年日曆，使用 :class:`TextCalendar` 類別的 :meth:"
+"`~TextCalendar.formatyear`\\ 。"
 
 #: ../../library/calendar.rst:459
 msgid ""
@@ -673,12 +670,15 @@ msgid ""
 "In locales with alternative month name forms, the :data:`!month_name` "
 "sequence may not be suitable when a month name stands by itself and not as "
 "part of a date. For instance, in Greek and in many Slavic and Baltic "
-"languages, :data:`!month_name` will produce the month in genitive case. "
-"Use :data:`standalone_month_name` for a form suitable for standalone use."
+"languages, :data:`!month_name` will produce the month in genitive case. Use :"
+"data:`standalone_month_name` for a form suitable for standalone use."
 msgstr ""
+"在月份名稱有不同形式的語系中，當月份名稱單獨出現、而非作為日期的一部分時，:"
+"data:`!month_name` 序列可能不適用。例如在希臘語以及許多斯拉夫語和波羅的語"
+"中，:data:`!month_name` 會產生屬格形式的月份名稱。請使用 :data:"
+"`standalone_month_name` 取得適合單獨使用的形式。"
 
 #: ../../library/calendar.rst:530
-#, fuzzy
 msgid ""
 "A sequence that represents the abbreviated months of the year in the current "
 "locale.  This follows normal convention of January being month number 1, so "
@@ -694,6 +694,9 @@ msgid ""
 "part of a date. Use :data:`standalone_month_abbr` for a form suitable for "
 "standalone use."
 msgstr ""
+"在月份名稱有不同形式的語系中，當月份名稱單獨出現、而非作為日期的一部分時，:"
+"data:`!month_abbr` 序列可能不適用。請使用 :data:`standalone_month_abbr` 取得"
+"適合單獨使用的形式。"
 
 #: ../../library/calendar.rst:547
 msgid ""
@@ -746,6 +749,8 @@ msgid ""
 ":exc:`IllegalMonthError` is now also a subclass of :exc:`IndexError`. New "
 "code should avoid catching :exc:`IndexError`."
 msgstr ""
+":exc:`IllegalMonthError` 現在也是 :exc:`IndexError` 的子類別。新的程式碼應避"
+"免捕獲 :exc:`IndexError`\\ 。"
 
 #: ../../library/calendar.rst:605
 msgid "The invalid month number."
@@ -947,6 +952,8 @@ msgid ""
 "week are also in color. This behavior can be :ref:`controlled using "
 "environment variables <using-on-controlling-color>`."
 msgstr ""
+"預設情況下，月份現在也會以顏色標示，星期幾也會以顏色顯示。此行為可以\\ :ref:`"
+"透過環境變數控制 <using-on-controlling-color>`\\ 。"
 
 #: ../../library/calendar.rst:767
 msgid "*HTML-mode options:*"

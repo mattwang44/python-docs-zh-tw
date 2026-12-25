@@ -69,23 +69,23 @@ msgid ""
 "define interfaces when other techniques like :func:`hasattr` would be clumsy "
 "or subtly wrong (for example with :ref:`magic methods <special-lookup>`).  "
 "ABCs introduce :term:`virtual subclasses <virtual subclass>`, which are "
-"classes that don't inherit from a class but are still recognized "
-"by :func:`isinstance` and :func:`issubclass`; see the :mod:`abc` module "
+"classes that don't inherit from a class but are still recognized by :func:"
+"`isinstance` and :func:`issubclass`; see the :mod:`abc` module "
 "documentation.  Python comes with many built-in ABCs for data structures (in "
 "the :mod:`collections.abc` module), numbers (in the :mod:`numbers` module), "
-"streams (in the :mod:`io` module), import finders and loaders (in "
-"the :mod:`importlib.abc` module).  You can create your own ABCs with "
-"the :mod:`abc` module."
+"streams (in the :mod:`io` module), import finders and loaders (in the :mod:"
+"`importlib.abc` module).  You can create your own ABCs with the :mod:`abc` "
+"module."
 msgstr ""
 "抽象基底類別（又稱為 ABC）提供了一種定義介面的方法，作為 :term:`duck-"
-"typing`\\ （鴨子型別）的補充。其他類似的技術，像是 :func:`hasattr`，則顯得笨"
-"拙或是帶有細微的錯誤（例如使用\\ :ref:`魔術方法 (magic method) <special-"
-"lookup>`\\ ）。ABC 採用虛擬的 subclass（子類別），它們並不繼承自另一個 class"
-"（類別），但仍可被 :func:`isinstance` 及 :func:`issubclass` 辨識；請參"
-"閱 :mod:`abc` 模組的說明文件。Python 有許多內建的 ABC，用於資料結構"
-"（在 :mod:`collections.abc` 模組）、數字（在 :mod:`numbers` 模組）、串流"
-"（在 :mod:`io` 模組）及 import 尋檢器和載入器（在 :mod:`importlib.abc` 模"
-"組）。你可以使用 :mod:`abc` 模組建立自己的 ABC。"
+"typing`\\ （鴨子型別）的補充。其他類似的技術，像是 :func:`hasattr`\\ ，則顯得"
+"笨拙或是帶有細微的錯誤（例如使用\\ :ref:`魔術方法 (magic method) <special-"
+"lookup>`\\ ）。ABC 引進了\\ :term:`虛擬子類別 <virtual subclass>`\\ ，它們並"
+"不繼承自另一個 class（類別），但仍可被 :func:`isinstance` 及 :func:"
+"`issubclass` 辨識；請參閱 :mod:`abc` 模組的說明文件。Python 有許多內建的 "
+"ABC，用於資料結構（在 :mod:`collections.abc` 模組）、數字（在 :mod:`numbers` "
+"模組）、串流（在 :mod:`io` 模組）及 import 尋檢器和載入器（在 :mod:"
+"`importlib.abc` 模組）。你可以使用 :mod:`abc` 模組建立自己的 ABC。"
 
 #: ../../glossary.rst:41
 msgid "annotate function"
@@ -828,7 +828,7 @@ msgstr ""
 
 #: ../../glossary.rst:374
 msgid "CPU-bound"
-msgstr ""
+msgstr "CPU-bound（CPU 密集型）"
 
 #: ../../glossary.rst:376
 msgid ""
@@ -841,9 +841,18 @@ msgid ""
 "on one core, but can take as little as one second if each loop runs in "
 "parallel on its own core. With the :term:`global interpreter lock` enabled, "
 "only one thread per interpreter runs Python bytecode at a time, so threads "
-"in the same interpreter do not speed up CPU-bound Python code.  See "
-"also :term:`I/O-bound`."
+"in the same interpreter do not speed up CPU-bound Python code.  See also :"
+"term:`I/O-bound`."
 msgstr ""
+"描述一個大部分時間都在進行運算、使 CPU 核心保持忙碌的任務。在單一核心上\\ :"
+"term:`並行地 <concurrency>`\\ 執行多個這類任務並不會讓工作更快完成，因為它們"
+"只是輪流使用該核心；但在多個核心上\\ :term:`平行 <parallelism>`\\ 執行則可"
+"以。例如，假設一個 Python 迴圈需要一秒鐘來計算一個 list 中所有整數的平方和。"
+"三個這樣的計算在單一核心上大約需要三秒，但如果每個迴圈都在各自的核心上平行執"
+"行，最快只需要一秒。在啟用\\ :term:`全域直譯器鎖 <global interpreter "
+"lock>`\\ 的情況下，每個直譯器一次只有一個執行緒能執行 Python 位元組碼，因此同"
+"一個直譯器中的多個執行緒並不能加速 CPU 密集型的 Python 程式碼。另請參閱 :"
+"term:`I/O-bound`\\ 。"
 
 #: ../../glossary.rst:388
 msgid "CPython"
@@ -1558,7 +1567,7 @@ msgstr "generic function（泛型函式）"
 
 #: ../../glossary.rst:710
 msgid "This term has two distinct meanings:"
-msgstr ""
+msgstr "這個術語有兩種不同的意義："
 
 #: ../../glossary.rst:712
 msgid ""
@@ -1587,10 +1596,15 @@ msgid ""
 "written with explicit :class:`typing.TypeVar` objects, which was the only "
 "way before Python 3.12."
 msgstr ""
+"一個以一或多個型別變數 (type variable) 參數化的函式，因此它可以用於許多型別，"
+"而\\ :term:`靜態型別檢查器 <static type checker>`\\ 仍能追蹤其引數型別與回傳"
+"值型別之間的關係。這種函式通常會以\\ :ref:`型別參數列表 <type-params>`\\ 來宣"
+"告，例如 ``def first[T](values: list[T]) -> T: ...``\\ ；也可以使用明確的 :"
+"class:`typing.TypeVar` 物件來撰寫，這是 Python 3.12 之前唯一的方式。"
 
 #: ../../glossary.rst:728
 msgid "See :ref:`generic-functions` and :pep:`695`."
-msgstr ""
+msgstr "請參閱 :ref:`generic-functions` 和 :pep:`695`\\ 。"
 
 #: ../../glossary.rst:729
 msgid "generic type"
@@ -1741,7 +1755,7 @@ msgstr ""
 
 #: ../../glossary.rst:796
 msgid "I/O-bound"
-msgstr ""
+msgstr "I/O-bound（I/O 密集型）"
 
 #: ../../glossary.rst:798
 msgid ""
@@ -1753,6 +1767,11 @@ msgid ""
 "second can finish in about one second when run concurrently, instead of "
 "three.  See also :term:`CPU-bound`."
 msgstr ""
+"描述一個大部分時間都在等待輸入或輸出（例如網路回應或磁碟讀取），而很少使用 "
+"CPU 的任務。當一個 I/O 密集型任務在等待時，程式可以處理另一個任務，因此\\ :"
+"term:`並行地 <concurrency>`\\ 執行這類任務可以讓它們的等待時間重疊，即使只有"
+"單一 CPU 核心也是如此。例如，三個各需一秒的下載在並行執行時，大約一秒就能完"
+"成，而不是三秒。另請參閱 :term:`CPU-bound`\\ 。"
 
 #: ../../glossary.rst:805
 msgid "IDLE"
@@ -2121,9 +2140,11 @@ msgstr "惰性引入"
 #: ../../glossary.rst:970
 msgid ""
 "An import that delays module search and execution until the first use of the "
-"imported name. A proxy represents the imported object until resolution. "
-"See :ref:`lazy-imports`."
+"imported name. A proxy represents the imported object until resolution. See :"
+"ref:`lazy-imports`."
 msgstr ""
+"一種會將模組的搜尋與執行延遲到被引入名稱首次使用時才進行的引入。在解析之前，"
+"會由一個代理物件代表被引入的物件。請參閱 :ref:`lazy-imports`\\ 。"
 
 #: ../../glossary.rst:973
 msgid "LBYL"
@@ -3853,15 +3874,19 @@ msgstr ""
 
 #: ../../glossary.rst:1772
 msgid "virtual subclass"
-msgstr ""
+msgstr "virtual subclass（虛擬子類別）"
 
 #: ../../glossary.rst:1774
 msgid ""
 "A class that :func:`issubclass` and :func:`isinstance` treat as a subclass "
 "of an :term:`abstract base class` even though it does not inherit from it.  "
-"A class is made a virtual subclass by registering it with the "
-"ABC's :meth:`~abc.ABCMeta.register` method."
+"A class is made a virtual subclass by registering it with the ABC's :meth:"
+"`~abc.ABCMeta.register` method."
 msgstr ""
+"一個被 :func:`issubclass` 和 :func:`isinstance` 視為某個\\ :term:`抽象基底類"
+"別 <abstract base class>`\\ 之子類別的類別，即使它並未繼承自該抽象基底類別。"
+"透過 ABC 的 :meth:`~abc.ABCMeta.register` 方法註冊一個類別，即可使其成為虛擬"
+"子類別。"
 
 #: ../../glossary.rst:1778
 msgid "walrus operator"

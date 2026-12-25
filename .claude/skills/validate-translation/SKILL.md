@@ -53,6 +53,23 @@ Validate translated PO entries against project rules and report issues.
 
 After review, run: `make lint`, `make wrap`, `make build <file>.po`
 
+## Full Build (same check as CI)
+
+CI fails on any Sphinx warning, and `make lint` / `msgfmt --check` miss many of
+them. When `python/cpython` can be cloned, run the full build before pushing:
+
+```bash
+git clone --depth 1 -b 3.15 https://github.com/python/cpython.git <tmp>/cpython
+cd <tmp>/cpython/Doc
+# copy the .po files, keeping their paths, into locales/zh_TW/LC_MESSAGES/
+uv venv ../venv && . ../venv/bin/activate
+uv pip install -r requirements.txt && uv pip install "sphinx<9.0"
+make html SPHINXOPTS='-j4 -D locale_dirs=locales -D language=zh_TW -D gettext_compact=0'
+```
+
+Then search the log for `WARNING:`. Warnings about untouched entries can come
+from the sync itself: build the base commit too before blaming the translation.
+
 ## References
 
 - `references/validation-rules.md` - Complete validation checklist

@@ -1228,23 +1228,32 @@ msgstr "延遲引入"
 #: ../../reference/simple_stmts.rst:867
 msgid ""
 "The :keyword:`lazy` keyword is a :ref:`soft keyword <soft-keywords>` that "
-"only has special meaning when it appears immediately before "
-"an :keyword:`import` or :keyword:`from` statement. When an import statement "
-"is preceded by the :keyword:`lazy` keyword, the import becomes *lazy*: the "
-"module is not loaded immediately at the import statement. Instead, a lazy "
-"proxy object is created and bound to the name. The actual module is loaded "
-"on first use of that name."
+"only has special meaning when it appears immediately before an :keyword:"
+"`import` or :keyword:`from` statement. When an import statement is preceded "
+"by the :keyword:`lazy` keyword, the import becomes *lazy*: the module is not "
+"loaded immediately at the import statement. Instead, a lazy proxy object is "
+"created and bound to the name. The actual module is loaded on first use of "
+"that name."
 msgstr ""
+":keyword:`lazy` 關鍵字是一個\\ :ref:`軟關鍵字 <soft-keywords>`\\ ，只有在緊接"
+"於 :keyword:`import` 或 :keyword:`from` 陳述式之前出現時才具有特殊意義。當 "
+"import 陳述式前面有 :keyword:`lazy` 關鍵字時，該引入就會成為\\ *延遲* (lazy) "
+"引入：模組不會在 import 陳述式處立即載入，而是會建立一個延遲代理物件並繫結到"
+"該名稱。實際的模組會在第一次使用該名稱時才載入。"
 
 #: ../../reference/simple_stmts.rst:875
 msgid ""
 "Lazy imports are only permitted at module scope. Using :keyword:`lazy` "
-"inside a function, class body, "
-"or :keyword:`try`/:keyword:`except`/:keyword:`finally` block raises "
-"a :exc:`SyntaxError`. Star imports cannot be lazy (``lazy from module import "
-"*`` is a syntax error). Explicit :keyword:`lazy` syntax is also invalid "
-"for :ref:`future statements <future>`."
+"inside a function, class body, or :keyword:`try`/:keyword:`except`/:keyword:"
+"`finally` block raises a :exc:`SyntaxError`. Star imports cannot be lazy "
+"(``lazy from module import *`` is a syntax error). Explicit :keyword:`lazy` "
+"syntax is also invalid for :ref:`future statements <future>`."
 msgstr ""
+"惰性引入只允許在模組作用域中使用。在函式、類別主體或 :keyword:`try`/:keyword:"
+"`except`/:keyword:`finally` 區塊內使用 :keyword:`lazy` 會引發 :exc:"
+"`SyntaxError`\\ 。星號引入不能是延遲的（``lazy from module import *`` 是語法"
+"錯誤）。明確的 :keyword:`lazy` 語法也不能用於\\ :ref:`future 陳述式 "
+"<future>`\\ 。"
 
 #: ../../reference/simple_stmts.rst:882
 msgid ""
@@ -1254,6 +1263,10 @@ msgid ""
 "requested name. Other names remain unresolved until access. If a name refers "
 "to a submodule, access loads that submodule and its dependencies."
 msgstr ""
+"使用 ``lazy from ... import`` 時，每個被引入的名稱都可以有自己的代理。如果模"
+"組已經初始化，Python 可以直接繫結屬性而不使用代理。否則，第一次存取時會載入模"
+"組並解析所請求的名稱。其他名稱在被存取前都保持未解析的狀態。如果名稱參照的是"
+"子模組，存取時會載入該子模組及其相依項目。"
 
 #: ../../reference/simple_stmts.rst:890
 msgid "Example::"
@@ -1283,23 +1296,26 @@ msgstr ""
 
 #: ../../reference/simple_stmts.rst:902
 msgid ""
-"If an error occurs during module loading (such as :exc:`ImportError` "
-"or :exc:`SyntaxError`), it is raised at the point where the lazy import is "
-"first used, not at the import statement itself."
+"If an error occurs during module loading (such as :exc:`ImportError` or :exc:"
+"`SyntaxError`), it is raised at the point where the lazy import is first "
+"used, not at the import statement itself."
 msgstr ""
+"如果在模組載入期間發生錯誤（例如 :exc:`ImportError` 或 :exc:"
+"`SyntaxError`\\ ），該錯誤會在惰性引入第一次被使用時引發，而不是在 import 陳"
+"述式本身引發。"
 
 #: ../../reference/simple_stmts.rst:906
 msgid "The sections below describe name resolution and runtime controls."
-msgstr ""
+msgstr "以下各節描述名稱解析與 runtime 控制。"
 
 #: ../../reference/simple_stmts.rst:908
 msgid ""
 ":pep:`810` provides the rationale and initial specification for lazy imports."
-msgstr ""
+msgstr ":pep:`810` 提供了惰性引入的基本原理與初始規格。"
 
 #: ../../reference/simple_stmts.rst:914
 msgid "Resolution and side effects"
-msgstr ""
+msgstr "解析與副作用"
 
 #: ../../reference/simple_stmts.rst:916
 msgid ""
@@ -1307,15 +1323,21 @@ msgid ""
 "name as a module attribute. After resolution, Python replaces the proxy if "
 "the namespace permits writes and the entry still contains that proxy."
 msgstr ""
+"當程式碼讀取被引入的名稱，或將該名稱作為模組屬性存取時，Python 會解析代理。解"
+"析完成後，如果命名空間允許寫入且該條目仍包含該代理，Python 就會將代理取代掉。"
 
 #: ../../reference/simple_stmts.rst:920
 msgid ""
 "Direct access through :func:`globals` or a module's :attr:`~module.__dict__` "
 "returns the proxy without resolution. The same applies to dictionary "
 "iteration. :func:`dir` lists the names of a module and does not resolve its "
-"lazy imports. Use :class:`types.LazyImportType` to identify a proxy. "
-"Its :meth:`~types.LazyImportType.resolve` method returns the imported object."
+"lazy imports. Use :class:`types.LazyImportType` to identify a proxy. Its :"
+"meth:`~types.LazyImportType.resolve` method returns the imported object."
 msgstr ""
+"透過 :func:`globals` 或模組的 :attr:`~module.__dict__` 直接存取會回傳代理而不"
+"進行解析。字典疊代也是如此。:func:`dir` 會列出模組的名稱，但不會解析其惰性引"
+"入。請使用 :class:`types.LazyImportType` 來識別代理。其 :meth:`~types."
+"LazyImportType.resolve` 方法會回傳被引入的物件。"
 
 #: ../../reference/simple_stmts.rst:927
 msgid ""
@@ -1324,6 +1346,9 @@ msgid ""
 "Direct calls to :func:`__import__` and :func:`importlib.import_module` are "
 "eager."
 msgstr ""
+"模組搜尋發生在解析時。在解析之前對 :data:`sys.path` 或引入鉤子所做的變更，可"
+"能會改變 Python 所引入的模組。直接呼叫 :func:`__import__` 和 :func:"
+"`importlib.import_module` 則是立即引入。"
 
 #: ../../reference/simple_stmts.rst:932
 msgid ""
@@ -1333,17 +1358,23 @@ msgid ""
 "the default ``\"normal\"`` mode, omit :keyword:`lazy` and exclude the module "
 "from :attr:`~module.__lazy_modules__`."
 msgstr ""
+"模組程式碼會在解析時載入模組的當下執行。副作用（例如外掛註冊）會在那時發生。"
+"如果程式需要在第一次使用被引入的名稱之前就產生這些副作用，請使用立即引入。在"
+"預設的 ``\"normal\"`` 模式下，請省略 :keyword:`lazy`\\ ，並將該模組從 :attr:"
+"`~module.__lazy_modules__` 中排除。"
 
 #: ../../reference/simple_stmts.rst:939
 msgid ""
 "An import failure leaves the proxy available for a later attempt. If "
-"resolution recursively accesses the same unresolved proxy, Python "
-"raises :exc:`ImportCycleError`."
+"resolution recursively accesses the same unresolved proxy, Python raises :"
+"exc:`ImportCycleError`."
 msgstr ""
+"引入失敗時，代理會保留下來，以供之後再次嘗試。如果解析過程遞迴存取同一個尚未"
+"解析的代理，Python 會引發 :exc:`ImportCycleError`\\ 。"
 
 #: ../../reference/simple_stmts.rst:944
 msgid "Runtime controls"
-msgstr ""
+msgstr "Runtime 控制"
 
 #: ../../reference/simple_stmts.rst:946
 msgid ""
@@ -1353,43 +1384,60 @@ msgid ""
 "and :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks remain eager. "
 "Star imports also remain eager."
 msgstr ""
+"預設的 ``\"normal\"`` 模式會遵循明確的 :keyword:`lazy` 陳述式和 :attr:"
+"`~module.__lazy_modules__`\\ 。``\"all\"`` 模式還會讓其他符合條件的模組作用域"
+"引入成為惰性引入。函式、類別主體和 :keyword:`try`/:keyword:`except`/:keyword:"
+"`finally` 區塊內的引入仍然是立即的。星號引入也仍然是立即的。"
 
 #: ../../reference/simple_stmts.rst:953
 msgid ""
-"Set the mode with :option:`-X lazy_imports <-"
-"X>`, :envvar:`PYTHON_LAZY_IMPORTS`, "
-"or :func:`sys.set_lazy_imports`. :func:`sys.get_lazy_imports` returns the "
-"current mode. A mode change applies to subsequent import statements. It does "
-"not resolve proxies from earlier statements."
+"Set the mode with :option:`-X lazy_imports <-X>`, :envvar:"
+"`PYTHON_LAZY_IMPORTS`, or :func:`sys.set_lazy_imports`. :func:`sys."
+"get_lazy_imports` returns the current mode. A mode change applies to "
+"subsequent import statements. It does not resolve proxies from earlier "
+"statements."
 msgstr ""
+"使用 :option:`-X lazy_imports <-X>`\\ 、:envvar:`PYTHON_LAZY_IMPORTS` 或 :"
+"func:`sys.set_lazy_imports` 設定模式。:func:`sys.get_lazy_imports` 會回傳目前"
+"的模式。模式的變更會套用到後續的 import 陳述式，但不會解析先前陳述式所建立的"
+"代理。"
 
 #: ../../reference/simple_stmts.rst:959
 msgid ""
 ":func:`sys.set_lazy_imports_filter` supplies a filter that can force any "
-"potentially lazy import to be eager. This also applies to "
-"explicit :keyword:`lazy` statements. The filter runs when the import "
-"statement executes. A filter exception therefore occurs at the import "
-"statement. The filter cannot make an otherwise eager import lazy."
+"potentially lazy import to be eager. This also applies to explicit :keyword:"
+"`lazy` statements. The filter runs when the import statement executes. A "
+"filter exception therefore occurs at the import statement. The filter cannot "
+"make an otherwise eager import lazy."
 msgstr ""
+":func:`sys.set_lazy_imports_filter` 提供一個過濾器，可以強制任何可能延遲的引"
+"入變成立即引入。這也適用於明確的 :keyword:`lazy` 陳述式。過濾器會在 import 陳"
+"述式執行時運行，因此過濾器的例外會在 import 陳述式處發生。過濾器無法讓原本立"
+"即的引入變成惰性引入。"
 
 #: ../../reference/simple_stmts.rst:965
 msgid "See also :data:`sys.lazy_modules`."
-msgstr ""
+msgstr "另請參閱 :data:`sys.lazy_modules`\\ 。"
 
 #: ../../reference/simple_stmts.rst:970
 msgid "Compatibility via ``__lazy_modules__``"
-msgstr ""
+msgstr "透過 ``__lazy_modules__`` 達成相容"
 
 #: ../../reference/simple_stmts.rst:975
 msgid ""
 "As an alternative to using the :keyword:`lazy` keyword, a module can opt "
-"into lazy loading for specific imports by defining a module-"
-"level :attr:`~module.__lazy_modules__` variable.  When present, it must be a "
-"container of fully qualified module name strings.  Any regular (non-"
-"``lazy``) :keyword:`import` statement at module scope whose target appears "
-"in :attr:`!__lazy_modules__` is treated as a lazy import, exactly as if "
-"the :keyword:`lazy` keyword had been used."
+"into lazy loading for specific imports by defining a module-level :attr:"
+"`~module.__lazy_modules__` variable.  When present, it must be a container "
+"of fully qualified module name strings.  Any regular (non-``lazy``) :keyword:"
+"`import` statement at module scope whose target appears in :attr:`!"
+"__lazy_modules__` is treated as a lazy import, exactly as if the :keyword:"
+"`lazy` keyword had been used."
 msgstr ""
+"作為使用 :keyword:`lazy` 關鍵字的替代方案，模組可以透過定義模組層級的 :attr:"
+"`~module.__lazy_modules__` 變數，選擇對特定引入啟用延遲載入。若有定義，它必須"
+"是由完整限定模組名稱字串組成的容器。在模組作用域中，任何目標出現在 :attr:`!"
+"__lazy_modules__` 中的一般（非 ``lazy``\\ ）\\ :keyword:`import` 陳述式，都會"
+"被視為惰性引入，就像使用了 :keyword:`lazy` 關鍵字一樣。"
 
 #: ../../reference/simple_stmts.rst:983
 msgid ""
@@ -1397,6 +1445,9 @@ msgid ""
 "changing individual ``import`` statements. This is useful when supporting "
 "Python versions older than 3.15 while using lazy imports in 3.15+::"
 msgstr ""
+"這提供了一種不必修改個別 ``import`` 陳述式，就能為特定相依項目啟用延遲載入的"
+"方式。這在需要支援早於 3.15 的 Python 版本、同時又要在 3.15+ 中使用惰性引入時"
+"很有用： ::"
 
 #: ../../reference/simple_stmts.rst:987
 msgid ""
@@ -1416,16 +1467,19 @@ msgstr ""
 
 #: ../../reference/simple_stmts.rst:994
 msgid ""
-"Relative imports are resolved to their absolute name before the lookup, "
-"so :attr:`!__lazy_modules__` must always contain fully qualified module "
-"names."
+"Relative imports are resolved to their absolute name before the lookup, so :"
+"attr:`!__lazy_modules__` must always contain fully qualified module names."
 msgstr ""
+"相對引入會在查找之前被解析為其絕對名稱，因此 :attr:`!__lazy_modules__` 必須總"
+"是包含完整限定的模組名稱。"
 
 #: ../../reference/simple_stmts.rst:997
 msgid ""
 "For ``from``-style imports, the relevant name is the module following "
 "``from``, not the names of its members::"
 msgstr ""
+"對於 ``from`` 形式的引入，相關的名稱是 ``from`` 後面的模組，而不是其成員的名"
+"稱： ::"
 
 #: ../../reference/simple_stmts.rst:1000
 msgid ""
@@ -1447,10 +1501,12 @@ msgstr ""
 
 #: ../../reference/simple_stmts.rst:1007
 msgid ""
-"Imports inside functions, class bodies, "
-"or :keyword:`try`/:keyword:`except`/:keyword:`finally` blocks are always "
-"eager, regardless of :attr:`!__lazy_modules__`."
+"Imports inside functions, class bodies, or :keyword:`try`/:keyword:`except`/:"
+"keyword:`finally` blocks are always eager, regardless of :attr:`!"
+"__lazy_modules__`."
 msgstr ""
+"函式、類別主體或 :keyword:`try`/:keyword:`except`/:keyword:`finally` 區塊內的"
+"引入一律是立即的，與 :attr:`!__lazy_modules__` 無關。"
 
 #: ../../reference/simple_stmts.rst:1016
 msgid "Future statements"
@@ -2200,7 +2256,7 @@ msgstr "as"
 
 #: ../../reference/simple_stmts.rst:723 ../../reference/simple_stmts.rst:863
 msgid "lazy"
-msgstr ""
+msgstr "lazy"
 
 #: ../../reference/simple_stmts.rst:723
 msgid "ImportError"
@@ -2225,7 +2281,7 @@ msgstr "lazy import（延遲引入）"
 
 #: ../../reference/simple_stmts.rst:972
 msgid "__lazy_modules__"
-msgstr ""
+msgstr "__lazy_modules__"
 
 #: ../../reference/simple_stmts.rst:1018
 msgid "future"

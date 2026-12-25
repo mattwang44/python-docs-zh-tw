@@ -26,7 +26,6 @@ msgid ":mod:`!marshal` --- Internal Python object serialization"
 msgstr ":mod:`!marshal` --- 內部 Python 物件序列化"
 
 #: ../../library/marshal.rst:10
-#, fuzzy
 msgid ""
 "This module contains functions that can read and write Python values in a "
 "binary format.  The format is specific to Python, but independent of machine "
@@ -35,10 +34,10 @@ msgid ""
 "the format are undocumented on purpose; it may change between Python "
 "versions. [#]_"
 msgstr ""
-"此模組包含一個能以二進位制格式來讀寫 Python 值的函式。這種格式是 Python 專屬"
-"但獨立於機器架構的（例如，你可以在一臺 PC 上寫入某個 Python 值，再將檔案傳到"
-"一臺 Mac 上並在那裡讀取它）。這種格式的細節是有意地不在文件上說明的；它可能在"
-"不同 Python 版本中被改變（雖然這種情況極少發生）。[#]_"
+"此模組包含能以二進位格式來讀寫 Python 值的函式。這種格式是 Python 專屬的，但"
+"與機器架構無關。例如，你可以在 Windows 上將某個 Python 值寫入檔案，再將檔案傳"
+"到 macOS 上並在那裡讀取它。此格式的細節刻意不記載於文件中；它可能會在不同 "
+"Python 版本之間有所改變。[#]_"
 
 #: ../../library/marshal.rst:20
 msgid ""
@@ -47,6 +46,9 @@ msgid ""
 "and :mod:`shelve`.  Read the :ref:`comparison with pickle <marshal-compare-"
 "pickle>` for more detail."
 msgstr ""
+"這不是一個通用的「持久化 (persistence)」模組。若需要通用的持久化功能，以及透"
+"過 RPC 呼叫傳輸 Python 物件，請參閱 :mod:`pickle` 和 :mod:`shelve` 模組。更多"
+"細節請閱讀\\ :ref:`與 pickle 的比較 <marshal-compare-pickle>`\\ 。"
 
 #: ../../library/marshal.rst:25
 msgid ""
@@ -56,6 +58,9 @@ msgid ""
 "serializing a code object in the incorrect Python version has undefined "
 "behavior."
 msgstr ""
+"Python 維護者保留以不向後相容的方式修改 marshal 格式的權利。即使格式的版本相"
+"同，程式碼物件的格式在不同 Python 版本之間也不相容。在不正確的 Python 版本中"
+"將程式碼物件去序列化，會產生未定義行為。"
 
 #: ../../library/marshal.rst:33
 msgid ""
@@ -93,12 +98,17 @@ msgstr ""
 
 #: ../../library/marshal.rst:50
 msgid ""
-"Containers: :class:`tuple`, :class:`list`, :class:`dict`, :class:`frozendict` "
-"(since :data:`version` 6), :class:`set`, :class:`frozenset`, "
+"Containers: :class:`tuple`, :class:`list`, :class:`dict`, :class:"
+"`frozendict` (since :data:`version` 6), :class:`set`, :class:`frozenset`, "
 "and :class:`slice` (since :data:`version` 5). It should be understood that "
 "these are supported only if the values contained therein are themselves "
 "supported. Recursive containers are supported since :data:`version` 3."
 msgstr ""
+"容器：:class:`tuple`\\ 、:class:`list`\\ 、:class:`dict`\\ 、:class:"
+"`frozendict`\\ （自 :data:`version` 6 起）、:class:`set`\\ 、:class:"
+"`frozenset` 和 :class:`slice`\\ （自 :data:`version` 5 起）。需要注意的是，只"
+"有在其中所包含的值本身也受支援時，這些容器才受支援。遞迴容器自 :data:"
+"`version` 3 起受支援。"
 
 #: ../../library/marshal.rst:56
 msgid ""
@@ -110,6 +120,8 @@ msgid ""
 ":class:`code <types.CodeType>` objects, if *allow_code* is true. See note "
 "above about version dependence."
 msgstr ""
+"若 *allow_code* 為 true，則支援 :class:`程式碼 <types.CodeType>`\\ 物件。請參"
+"閱上方關於版本相依性的說明。"
 
 #: ../../library/marshal.rst:62
 msgid ""
@@ -129,7 +141,7 @@ msgstr ""
 
 #: ../../library/marshal.rst:73
 msgid "Added format version 6, which allows marshalling :class:`frozendict`."
-msgstr ""
+msgstr "新增格式版本 6，允許 marshal :class:`frozendict`\\ 。"
 
 #: ../../library/marshal.rst:76
 msgid "The module defines these functions:"
@@ -350,37 +362,44 @@ msgstr "Python 3.15"
 
 #: ../../library/marshal.rst:178
 msgid "Support for :class:`frozendict` objects"
-msgstr ""
+msgstr "對 :class:`frozendict` 物件的支援"
 
 #: ../../library/marshal.rst:185
 msgid "Comparison with ``pickle``"
-msgstr ""
+msgstr "與 ``pickle`` 的比較"
 
 #: ../../library/marshal.rst:187
 msgid ""
 "Although :mod:`pickle` appears to be very similar to :mod:`!marshal`, it "
 "serves a different audience and set of needs."
 msgstr ""
+"雖然 :mod:`pickle` 看起來與 :mod:`!marshal` 非常相似，但兩者的對象與所要滿足"
+"的需求並不相同。"
 
 #: ../../library/marshal.rst:190
 msgid ""
-"While :mod:`!marshal` is meant to be limited, and therefore less "
-"complex, :mod:`!pickle` aims to be a complete and extensible tool."
+"While :mod:`!marshal` is meant to be limited, and therefore less complex, :"
+"mod:`!pickle` aims to be a complete and extensible tool."
 msgstr ""
+":mod:`!marshal` 刻意限制其功能，因而較不複雜，而 :mod:`!pickle` 的目標則是成"
+"為一個完整且可擴充的工具。"
 
 #: ../../library/marshal.rst:193
 msgid ""
-"While :mod:`!marshal` supports a restricted set of supported "
-"datatypes, :mod:`!pickle` can be customized to support any user-defined "
-"types."
+"While :mod:`!marshal` supports a restricted set of supported datatypes, :mod:"
+"`!pickle` can be customized to support any user-defined types."
 msgstr ""
+":mod:`!marshal` 僅支援一組有限的資料型別，而 :mod:`!pickle` 可以自訂以支援任"
+"何使用者定義的型別。"
 
 #: ../../library/marshal.rst:196
 msgid ""
-"While :mod:`!marshal` produces data specific to the interpreter "
-"version, :mod:`!pickle` produces data in a format which is independent from "
-"Python versions."
+"While :mod:`!marshal` produces data specific to the interpreter version, :"
+"mod:`!pickle` produces data in a format which is independent from Python "
+"versions."
 msgstr ""
+":mod:`!marshal` 產生的資料專屬於特定的直譯器版本，而 :mod:`!pickle` 產生的資"
+"料格式則與 Python 版本無關。"
 
 #: ../../library/marshal.rst:202
 msgid "Footnotes"
