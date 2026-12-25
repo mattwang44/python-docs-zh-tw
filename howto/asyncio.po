@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Python 3.15\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 02:55+0000\n"
+"POT-Creation-Date: 2026-12-25 03:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,10 +30,11 @@ msgid ""
 "network and web servers, database connection libraries, distributed task "
 "queues, etc."
 msgstr ""
-":mod:`asyncio` 模組讓撰寫高效能的並行程式碼變得更容易。它藉由 :keyword:"
-"`async`/:keyword:`await` 語法提供一套高階 API，用來建立與管理事件迴圈、協程與"
-"任務，以及執行非同步 I/O 操作。許多 Python 非同步框架都以它為基礎，這些框架提"
-"供了高效能的網路與網頁伺服器、資料庫連線函式庫、分散式任務佇列等等。"
+":mod:`asyncio` 模組讓撰寫高效能的並行程式碼變得更容易。它藉"
+"由 :keyword:`async`/:keyword:`await` 語法提供一套高階 API，用來建立與管理事件"
+"迴圈、協程與任務，以及執行非同步 I/O 操作。許多 Python 非同步框架都以它為基"
+"礎，這些框架提供了高效能的網路與網頁伺服器、資料庫連線函式庫、分散式任務佇列"
+"等等。"
 
 #: ../../howto/asyncio.rst:17
 msgid ""
@@ -45,8 +46,8 @@ msgid ""
 msgstr ""
 "在這份指南中，我們會探討 asyncio 內部是如何運作的：事件迴圈如何排程任務、協"
 "程、future 與任務之間有什麼關係，以及協程等待某個東西時會發生什麼事。這份指南"
-"並不是撰寫 asyncio 程式的入門教學，那方面請參閱 :ref:`coroutine` 以及 :mod:"
-"`asyncio` 的其他文件。"
+"並不是撰寫 asyncio 程式的入門教學，那方面請參閱 :ref:`coroutine` 以"
+"及 :mod:`asyncio` 的其他文件。"
 
 #: ../../howto/asyncio.rst:25
 msgid ""
@@ -62,14 +63,14 @@ msgstr ""
 
 #: ../../howto/asyncio.rst:31
 msgid ""
-"`500 Lines or Less: A Web Crawler With asyncio Coroutines <https://aosabook."
-"org/en/500L/a-web-crawler-with-asyncio-coroutines.html>`__ by A. Jesse Jiryu "
-"Davis and Guido van Rossum, which builds an event loop and coroutines from "
-"scratch."
+"`500 Lines or Less: A Web Crawler With asyncio Coroutines <https://"
+"aosabook.org/en/500L/a-web-crawler-with-asyncio-coroutines.html>`__ by A. "
+"Jesse Jiryu Davis and Guido van Rossum, which builds an event loop and "
+"coroutines from scratch."
 msgstr ""
-"`500 Lines or Less: A Web Crawler With asyncio Coroutines <https://aosabook."
-"org/en/500L/a-web-crawler-with-asyncio-coroutines.html>`__，由 A. Jesse "
-"Jiryu Davis 與 Guido van Rossum 撰寫，從零開始打造事件迴圈與協程。"
+"`500 Lines or Less: A Web Crawler With asyncio Coroutines <https://"
+"aosabook.org/en/500L/a-web-crawler-with-asyncio-coroutines.html>`__，由 A. "
+"Jesse Jiryu Davis 與 Guido van Rossum 撰寫，從零開始打造事件迴圈與協程。"
 
 #: ../../howto/asyncio.rst:38
 msgid "The event loop"
@@ -91,11 +92,11 @@ msgstr ""
 #: ../../howto/asyncio.rst:46
 msgid ""
 "The following program simulates downloading three pages. Each download "
-"spends most of its time waiting, which is simulated here using :func:"
-"`asyncio.sleep`::"
+"spends most of its time waiting, which is simulated here "
+"using :func:`asyncio.sleep`::"
 msgstr ""
-"下面的程式模擬下載三個頁面。每次下載的大部分時間都花在等待上，這裡用 :func:"
-"`asyncio.sleep` 來模擬： ::"
+"下面的程式模擬下載三個頁面。每次下載的大部分時間都花在等待上，這裡"
+"用 :func:`asyncio.sleep` 來模擬： ::"
 
 #: ../../howto/asyncio.rst:50
 msgid ""
@@ -263,8 +264,8 @@ msgstr ""
 
 #: ../../howto/asyncio.rst:132
 msgid ""
-"Callbacks can be scheduled directly using :meth:`loop.call_soon` and :meth:"
-"`loop.call_later`::"
+"Callbacks can be scheduled directly using :meth:`loop.call_soon` "
+"and :meth:`loop.call_later`::"
 msgstr ""
 "回呼函式可以直接用 :meth:`loop.call_soon` 和 :meth:`loop.call_later` 來排"
 "程： ::"
@@ -336,8 +337,8 @@ msgid ""
 "without an event loop. The :meth:`~coroutine.send` method of a coroutine "
 "runs it until it suspends::"
 msgstr ""
-"協程通常由 asyncio 執行，但也可以不透過事件迴圈手動執行。協程的 :meth:"
-"`~coroutine.send` 方法會執行它，直到它暫停為止： ::"
+"協程通常由 asyncio 執行，但也可以不透過事件迴圈手動執行。協程"
+"的 :meth:`~coroutine.send` 方法會執行它，直到它暫停為止： ::"
 
 #: ../../howto/asyncio.rst:172
 msgid ""
@@ -402,9 +403,9 @@ msgid ""
 "``await`` can be used with any object which has an :meth:`~object.__await__` "
 "method returning an iterator. In this example, ``Suspend.__await__`` is a "
 "generator and its ``yield`` is what suspends the coroutine. A coroutine "
-"cannot use ``yield`` directly to suspend itself as that would make it an :"
-"term:`asynchronous generator`, hence awaiting on such an object is the only "
-"way for a coroutine to suspend."
+"cannot use ``yield`` directly to suspend itself as that would make it "
+"an :term:`asynchronous generator`, hence awaiting on such an object is the "
+"only way for a coroutine to suspend."
 msgstr ""
 "任何物件只要具有會回傳 iterator 的 :meth:`~object.__await__` 方法，就可以搭"
 "配 ``await`` 使用。在這個範例中，``Suspend.__await__`` 是一個 generator，讓協"
@@ -458,9 +459,9 @@ msgid ""
 "the future becomes *done* and its callbacks are scheduled on the event loop."
 msgstr ""
 ":class:`Future` 代表一個之後才會得到的結果。future 一開始處於 *pending*\\ "
-"（擱置）狀態，並維護著一份回呼函式的 list。當 :meth:`~Future.set_result` 或 :"
-"meth:`~Future.set_exception` 被呼叫時，future 就會變成 *done*\\ （已完成），"
-"它的回呼函式也會被排程到事件迴圈上。"
+"（擱置）狀態，並維護著一份回呼函式的 list。當 :meth:`~Future.set_result` "
+"或 :meth:`~Future.set_exception` 被呼叫時，future 就會變成 *done*\\ （已完"
+"成），它的回呼函式也會被排程到事件迴圈上。"
 
 #: ../../howto/asyncio.rst:236
 msgid ""
@@ -706,16 +707,17 @@ msgstr ""
 
 #: ../../howto/asyncio.rst:357
 msgid ""
-":class:`asyncio.Task` works the same way. It is also a subclass of :class:"
-"`Future` which becomes done when its coroutine completes. This allows a task "
-"to await on another task, and it is how :func:`asyncio.gather` and :class:"
-"`asyncio.TaskGroup` wait for their tasks. Tasks are created using :func:"
-"`asyncio.create_task` or :meth:`TaskGroup.create_task`."
+":class:`asyncio.Task` works the same way. It is also a subclass "
+"of :class:`Future` which becomes done when its coroutine completes. This "
+"allows a task to await on another task, and it is how :func:`asyncio.gather` "
+"and :class:`asyncio.TaskGroup` wait for their tasks. Tasks are created "
+"using :func:`asyncio.create_task` or :meth:`TaskGroup.create_task`."
 msgstr ""
 ":class:`asyncio.Task` 的運作方式也是如此。它同時也是 :class:`Future` 的子類"
-"別，會在它的協程完成時變成已完成。這讓一個任務可以等待另一個任務，:func:"
-"`asyncio.gather` 和 :class:`asyncio.TaskGroup` 也是這樣等待它們的任務的。任務"
-"可以用 :func:`asyncio.create_task` 或 :meth:`TaskGroup.create_task` 來建立。"
+"別，會在它的協程完成時變成已完成。這讓一個任務可以等待另一個任"
+"務，:func:`asyncio.gather` 和 :class:`asyncio.TaskGroup` 也是這樣等待它們的任"
+"務的。任務可以用 :func:`asyncio.create_task` "
+"或 :meth:`TaskGroup.create_task` 來建立。"
 
 #: ../../howto/asyncio.rst:366
 msgid ""
@@ -724,8 +726,8 @@ msgid ""
 "which does that automatically. See :func:`asyncio.create_task` for details."
 msgstr ""
 "事件迴圈只會保留對任務的弱參照，所以每個建立出來的任務都必須另外保留一個參"
-"照，或是改用會自動處理這件事的 :class:`asyncio.TaskGroup`。詳情請參閱 :func:"
-"`asyncio.create_task`。"
+"照，或是改用會自動處理這件事的 :class:`asyncio.TaskGroup`。詳情請參"
+"閱 :func:`asyncio.create_task`。"
 
 #: ../../howto/asyncio.rst:373
 msgid "Awaiting on coroutines and tasks"
@@ -785,14 +787,14 @@ msgstr ""
 
 #: ../../howto/asyncio.rst:401
 msgid ""
-"The task is created first but it runs after the coroutine. :func:`asyncio."
-"create_task` only schedules the task, and it cannot start executing until "
-"``main()`` suspends. ``await child(\"coroutine\")`` runs the coroutine "
-"immediately as part of the current task. Since nothing in it suspends, the "
-"event loop does not get to run and the scheduled task keeps waiting. ``await "
-"task`` awaits on a future which is not done yet, so ``main()`` is suspended "
-"and the event loop executes the task. When the task completes, ``main()`` is "
-"scheduled to be resumed."
+"The task is created first but it runs after the "
+"coroutine. :func:`asyncio.create_task` only schedules the task, and it "
+"cannot start executing until ``main()`` suspends. ``await "
+"child(\"coroutine\")`` runs the coroutine immediately as part of the current "
+"task. Since nothing in it suspends, the event loop does not get to run and "
+"the scheduled task keeps waiting. ``await task`` awaits on a future which is "
+"not done yet, so ``main()`` is suspended and the event loop executes the "
+"task. When the task completes, ``main()`` is scheduled to be resumed."
 msgstr ""
 "任務雖然先被建立，卻在協程之後才執行。:func:`asyncio.create_task` 只是把任務"
 "排程起來，在 ``main()`` 暫停之前它都無法開始執行。``await "
@@ -822,11 +824,11 @@ msgstr "取消"
 
 #: ../../howto/asyncio.rst:422
 msgid ""
-"A suspended task is not running, so it cannot be interrupted directly. When :"
-"meth:`Task.cancel` is called, the task is scheduled to run one more step, "
-"and in that step :exc:`asyncio.CancelledError` is raised inside the "
-"coroutine at the ``await`` where it was suspended. This is done using :meth:"
-"`~coroutine.throw` instead of :meth:`~coroutine.send`."
+"A suspended task is not running, so it cannot be interrupted directly. "
+"When :meth:`Task.cancel` is called, the task is scheduled to run one more "
+"step, and in that step :exc:`asyncio.CancelledError` is raised inside the "
+"coroutine at the ``await`` where it was suspended. This is done "
+"using :meth:`~coroutine.throw` instead of :meth:`~coroutine.send`."
 msgstr ""
 "暫停中的任務並沒有在執行，所以無法直接中斷它。呼叫 :meth:`Task.cancel` 時，任"
 "務會被排程再多執行一步，而在那一步中，:exc:`asyncio.CancelledError` 會在協程"
@@ -893,28 +895,30 @@ msgid ""
 "exception, so :keyword:`try` ... :keyword:`finally` blocks and context "
 "managers are able to clean up."
 msgstr ""
-"這個例外會和其他例外一樣，沿著等待中的協程一路傳播，所以 :keyword:`try` ... :"
-"keyword:`finally` 區塊和情境管理器都能進行清理。"
+"這個例外會和其他例外一樣，沿著等待中的協程一路傳播，所"
+"以 :keyword:`try` ... :keyword:`finally` 區塊和情境管理器都能進行清理。"
 
 #: ../../howto/asyncio.rst:461
+#, fuzzy
 msgid ""
 "Since the exception is raised at an ``await``, a task can only be cancelled "
 "where it is suspended, and the code between two suspensions is never "
-"interrupted by cancellation. After cleaning up, a coroutine should re-raise :"
-"exc:`asyncio.CancelledError` instead of suppressing it. High-level APIs such "
-"as :func:`asyncio.timeout` and :class:`asyncio.TaskGroup` rely on it for "
-"proper cancellation of tasks."
+"interrupted by cancellation. After cleaning up, a coroutine should re-"
+"raise :exc:`asyncio.CancelledError` instead of suppressing it. High-level "
+"APIs such as :func:`asyncio.timeout` and :class:`asyncio.TaskGroup` rely on "
+"it for proper cancellation of tasks. See :ref:`asyncio-cancellation` for how "
+"to handle cancellation in applications."
 msgstr ""
 "由於例外是在 ``await`` 處引發的，任務只能在它暫停的地方被取消，兩次暫停之間的"
-"程式碼絕不會被取消所中斷。清理完畢後，協程應該重新引發 :exc:`asyncio."
-"CancelledError`，而不是把它抑制掉。:func:`asyncio.timeout` 和 :class:"
-"`asyncio.TaskGroup` 等高階 API 都仰賴它才能正確地取消任務。"
+"程式碼絕不會被取消所中斷。清理完畢後，協程應該重新引"
+"發 :exc:`asyncio.CancelledError`，而不是把它抑制掉。:func:`asyncio.timeout` "
+"和 :class:`asyncio.TaskGroup` 等高階 API 都仰賴它才能正確地取消任務。"
 
-#: ../../howto/asyncio.rst:470
+#: ../../howto/asyncio.rst:472
 msgid "Implementing ``asyncio.sleep``"
 msgstr "實作 ``asyncio.sleep``"
 
-#: ../../howto/asyncio.rst:472
+#: ../../howto/asyncio.rst:474
 msgid ""
 "All the operations which wait in asyncio work in the same way: create a "
 "future, arrange for its result to be set later and await on it. For "
@@ -923,7 +927,7 @@ msgstr ""
 "asyncio 中所有需要等待的操作都是以同樣的方式運作：建立一個 future、安排之後設"
 "定它的結果，然後等待它。以休眠來說，結果是由計時器設定的： ::"
 
-#: ../../howto/asyncio.rst:476
+#: ../../howto/asyncio.rst:478
 msgid ""
 "import asyncio\n"
 "import time\n"
@@ -977,7 +981,7 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../howto/asyncio.rst:502
+#: ../../howto/asyncio.rst:504
 msgid ""
 "tick\n"
 "tick\n"
@@ -991,21 +995,21 @@ msgstr ""
 "tick\n"
 "slept for 3.5 seconds"
 
-#: ../../howto/asyncio.rst:510
+#: ../../howto/asyncio.rst:512
 msgid ""
 "The ticker task keeps running while ``main()`` is sleeping, as ``sleep`` "
 "only suspends the task which awaits on it. Between the ticks the program "
 "does not use any CPU time, because the event loop itself is blocked waiting "
 "for the next timer. The ``finally`` block cancels the timer if the sleeping "
-"task is cancelled, which is what happens to the ticker task at the end. :"
-"func:`asyncio.sleep` is implemented in the same way."
+"task is cancelled, which is what happens to the ticker task at the "
+"end. :func:`asyncio.sleep` is implemented in the same way."
 msgstr ""
 "``main()`` 休眠時，ticker 任務仍持續執行，因為 ``sleep`` 只會暫停等待它的那個"
 "任務。在兩次 tick 之間，程式不會耗用任何 CPU 時間，因為事件迴圈本身正阻塞著等"
 "待下一個計時器。如果休眠中的任務被取消，``finally`` 區塊會取消計時器，最後 "
 "ticker 任務遇到的正是這種情況。:func:`asyncio.sleep` 也是用同樣的方式實作的。"
 
-#: ../../howto/asyncio.rst:517
+#: ../../howto/asyncio.rst:519
 msgid ""
 "Sleeping should not be implemented as a loop which checks the current time "
 "and yields to the event loop until the delay has elapsed. Such a loop is a "
@@ -1017,7 +1021,7 @@ msgstr ""
 "件迴圈的迴圈。這樣的迴圈是忙碌等待 (busy wait)。任務在每一輪疊代都處於可執行"
 "的狀態，於是事件迴圈永遠不會阻塞，整段休眠期間會有一個 CPU 核心被用到 100%。"
 
-#: ../../howto/asyncio.rst:523
+#: ../../howto/asyncio.rst:525
 msgid ""
 "Note that the timer is not guaranteed to fire exactly after the delay. The "
 "callback is executed in the first iteration of the event loop after the "
@@ -1028,22 +1032,22 @@ msgstr ""
 "迴圈的第一輪疊代中執行的，所以如果那時有另一個任務正阻塞著事件迴圈，休眠的時"
 "間就會更長。"
 
-#: ../../howto/asyncio.rst:530
+#: ../../howto/asyncio.rst:532
 msgid "Waiting for I/O"
 msgstr "等待 I/O"
 
-#: ../../howto/asyncio.rst:532
+#: ../../howto/asyncio.rst:534
 msgid ""
 "Waiting for I/O works in the same way, except that the result of the future "
 "is set when a socket becomes ready. :meth:`loop.add_reader` registers a "
 "callback which the event loop calls when the socket has data available for "
 "reading::"
 msgstr ""
-"等待 I/O 的運作方式也一樣，只不過 future 的結果是在 socket 就緒時設定的。:"
-"meth:`loop.add_reader` 會註冊一個回呼函式，當 socket 有資料可讀時，事件迴圈就"
-"會呼叫它： ::"
+"等待 I/O 的運作方式也一樣，只不過 future 的結果是在 socket 就緒時設定"
+"的。:meth:`loop.add_reader` 會註冊一個回呼函式，當 socket 有資料可讀時，事件"
+"迴圈就會呼叫它： ::"
 
-#: ../../howto/asyncio.rst:537
+#: ../../howto/asyncio.rst:539
 msgid ""
 "import asyncio\n"
 "import socket\n"
@@ -1095,7 +1099,7 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../howto/asyncio.rst:562
+#: ../../howto/asyncio.rst:564
 msgid ""
 "waiting for data...\n"
 "b'ping'"
@@ -1103,31 +1107,32 @@ msgstr ""
 "waiting for data...\n"
 "b'ping'"
 
-#: ../../howto/asyncio.rst:567
+#: ../../howto/asyncio.rst:569
 msgid ""
 "The socket is non-blocking and ``sock.recv`` is called only after the "
 "operating system has reported that data is available, so the thread is never "
 "blocked on the socket."
 msgstr ""
-"這個 socket 是非阻塞的，而且只有在作業系統回報有資料可讀之後才會呼叫 ``sock."
-"recv``，所以執行緒絕不會阻塞在這個 socket 上。"
+"這個 socket 是非阻塞的，而且只有在作業系統回報有資料可讀之後才會呼叫 "
+"``sock.recv``，所以執行緒絕不會阻塞在這個 socket 上。"
 
-#: ../../howto/asyncio.rst:571
+#: ../../howto/asyncio.rst:573
 msgid ""
 "This example requires an event loop based on :mod:`selectors`, which is the "
-"default on all platforms except Windows. Applications should use :meth:`loop."
-"sock_recv` or the higher-level :ref:`streams <asyncio-streams>` instead, "
-"which work on all platforms and are implemented along the same lines."
+"default on all platforms except Windows. Applications should "
+"use :meth:`loop.sock_recv` or the higher-level :ref:`streams <asyncio-"
+"streams>` instead, which work on all platforms and are implemented along the "
+"same lines."
 msgstr ""
 "這個範例需要以 :mod:`selectors` 為基礎的事件迴圈，除了 Windows 以外，這在所有"
 "平台上都是預設值。應用程式應該改用 :meth:`loop.sock_recv` 或更高階的\\ :ref:`"
 "串流 <asyncio-streams>`，它們在所有平台上都能運作，實作方式也大同小異。"
 
-#: ../../howto/asyncio.rst:579
+#: ../../howto/asyncio.rst:581
 msgid "Blocking the event loop"
 msgstr "阻塞事件迴圈"
 
-#: ../../howto/asyncio.rst:581
+#: ../../howto/asyncio.rst:583
 msgid ""
 "Since the event loop is a cooperative scheduler, a task which does not "
 "suspend blocks the event loop. While it is running, no other tasks are "
@@ -1136,15 +1141,15 @@ msgstr ""
 "由於事件迴圈是協作式排程器，不暫停的任務會阻塞事件迴圈。在它執行期間，其他任"
 "務都不會被執行、計時器不會觸發，I/O 也不會被處理。"
 
-#: ../../howto/asyncio.rst:585
+#: ../../howto/asyncio.rst:587
 msgid ""
 "In the following program a heartbeat should be printed every second, but it "
 "is delayed by a blocking call to :func:`time.sleep`::"
 msgstr ""
-"在下面的程式中，應該每秒印出一次心跳 (heartbeat)，卻被一個阻塞的 :func:`time."
-"sleep` 呼叫耽擱了： ::"
+"在下面的程式中，應該每秒印出一次心跳 (heartbeat)，卻被一個阻塞"
+"的 :func:`time.sleep` 呼叫耽擱了： ::"
 
-#: ../../howto/asyncio.rst:588
+#: ../../howto/asyncio.rst:590
 msgid ""
 "import asyncio\n"
 "import time\n"
@@ -1184,7 +1189,7 @@ msgstr ""
 "\n"
 "asyncio.run(main())"
 
-#: ../../howto/asyncio.rst:607
+#: ../../howto/asyncio.rst:609
 msgid ""
 "19:17:47 heartbeat\n"
 "19:17:48 heartbeat\n"
@@ -1202,7 +1207,7 @@ msgstr ""
 "19:17:52 heartbeat\n"
 "19:17:53 heartbeat"
 
-#: ../../howto/asyncio.rst:617
+#: ../../howto/asyncio.rst:619
 msgid ""
 "No heartbeat was printed for three seconds. The same happens with any call "
 "which takes long to return, such as blocking network or file I/O, a blocking "
@@ -1211,7 +1216,7 @@ msgstr ""
 "有三秒鐘沒有印出任何心跳。任何要花很久才返回的呼叫都會造成同樣的情況，例如阻"
 "塞的網路或檔案 I/O、阻塞的資料庫驅動程式，或是 CPU 密集型的運算。"
 
-#: ../../howto/asyncio.rst:621
+#: ../../howto/asyncio.rst:623
 msgid ""
 "If an asynchronous version of the operation is available, it should be used "
 "instead. Otherwise the blocking call can be offloaded to a separate thread "
@@ -1223,15 +1228,15 @@ msgstr ""
 "把阻塞的呼叫交給另一個執行緒去執行，它會回傳一個可等待物件，所以發出呼叫的任"
 "務會在該呼叫執行期間暫停。把 ``time.sleep(3)`` 那一行換成"
 
-#: ../../howto/asyncio.rst:629
+#: ../../howto/asyncio.rst:631
 msgid "await asyncio.to_thread(time.sleep, 3)"
 msgstr "await asyncio.to_thread(time.sleep, 3)"
 
-#: ../../howto/asyncio.rst:631
+#: ../../howto/asyncio.rst:633
 msgid "keeps the heartbeat running:"
 msgstr "就能讓心跳持續印出："
 
-#: ../../howto/asyncio.rst:633
+#: ../../howto/asyncio.rst:635
 msgid ""
 "19:17:54 heartbeat\n"
 "19:17:55 heartbeat\n"
@@ -1255,22 +1260,22 @@ msgstr ""
 "19:18:00 heartbeat\n"
 "19:18:01 heartbeat"
 
-#: ../../howto/asyncio.rst:646
+#: ../../howto/asyncio.rst:648
 msgid ""
 "The :ref:`debug mode <asyncio-debug-mode>` of asyncio can be used to find "
-"such blocking calls. When it is enabled, for example using ``asyncio."
-"run(main(), debug=True)``, callbacks and task steps which take longer than "
-"100 milliseconds are logged."
+"such blocking calls. When it is enabled, for example using "
+"``asyncio.run(main(), debug=True)``, callbacks and task steps which take "
+"longer than 100 milliseconds are logged."
 msgstr ""
 "asyncio 的\\ :ref:`除錯模式 <asyncio-debug-mode>`\\ 可以用來找出這類阻塞呼"
 "叫。啟用除錯模式後（例如使用 ``asyncio.run(main(), debug=True)``），執行時間"
 "超過 100 毫秒的回呼函式和任務步驟都會被記錄到日誌中。"
 
-#: ../../howto/asyncio.rst:653
+#: ../../howto/asyncio.rst:655
 msgid "Event loops and threads"
 msgstr "事件迴圈與執行緒"
 
-#: ../../howto/asyncio.rst:655
+#: ../../howto/asyncio.rst:657
 msgid ""
 "Since each thread can only run one event loop at a time, asyncio internally "
 "does book-keeping for each thread running an event loop and primarily stores "
@@ -1279,7 +1284,7 @@ msgstr ""
 "由於每個執行緒同一時間只能執行一個事件迴圈，asyncio 會在內部為每個執行事件迴"
 "圈的執行緒做紀錄，主要保存三項關鍵狀態："
 
-#: ../../howto/asyncio.rst:659
+#: ../../howto/asyncio.rst:661
 msgid ""
 "**Current loop**: When a thread starts running an event loop, it sets its "
 "current loop to the instance of the running event loop. Once the event loop "
@@ -1289,10 +1294,10 @@ msgid ""
 msgstr ""
 "**目前的迴圈 (current loop)**：執行緒開始執行事件迴圈時，會把它目前的迴圈設為"
 "那個執行中的事件迴圈實例。事件迴圈停止後，目前的迴圈就會被重設。目前的迴圈用"
-"來把 future、任務和回呼函式與執行中的事件迴圈關聯起來，可以用 :func:`asyncio."
-"get_running_loop` 來取得。"
+"來把 future、任務和回呼函式與執行中的事件迴圈關聯起來，可以"
+"用 :func:`asyncio.get_running_loop` 來取得。"
 
-#: ../../howto/asyncio.rst:666
+#: ../../howto/asyncio.rst:668
 msgid ""
 "**Tasks**: When a task is created, it is added to the set of tasks of the "
 "current event loop, and once the task is completed, it is removed from the "
@@ -1300,31 +1305,32 @@ msgid ""
 "tasks can be accessed using :func:`asyncio.all_tasks`."
 msgstr ""
 "**任務 (tasks)**：任務被建立時，會被加入目前事件迴圈的任務集合中；任務完成"
-"後，則會從集合中移除。這讓每個迴圈都能獨立管理自己的任務。任務集合可以用 :"
-"func:`asyncio.all_tasks` 來取得。"
+"後，則會從集合中移除。這讓每個迴圈都能獨立管理自己的任務。任務集合可以"
+"用 :func:`asyncio.all_tasks` 來取得。"
 
-#: ../../howto/asyncio.rst:672
+#: ../../howto/asyncio.rst:674
 msgid ""
 "**Current task**: When a task starts executing, it is set as the current "
 "task for the event loop, and once the task completes or suspends by awaiting "
-"on something, the current task is reset. High-level APIs such as :func:"
-"`asyncio.timeout` and :class:`asyncio.TaskGroup` rely on the current task "
-"for proper cancellation of tasks. The current task can be accessed using :"
-"func:`asyncio.current_task`."
+"on something, the current task is reset. High-level APIs such "
+"as :func:`asyncio.timeout` and :class:`asyncio.TaskGroup` rely on the "
+"current task for proper cancellation of tasks. The current task can be "
+"accessed using :func:`asyncio.current_task`."
 msgstr ""
 "**目前的任務 (current task)**：任務開始執行時，會被設為事件迴圈目前的任務；一"
-"旦任務完成，或是因為等待某個東西而暫停，目前的任務就會被重設。:func:`asyncio."
-"timeout` 和 :class:`asyncio.TaskGroup` 等高階 API 都仰賴目前的任務才能正確地"
-"取消任務。目前的任務可以用 :func:`asyncio.current_task` 來取得。"
+"旦任務完成，或是因為等待某個東西而暫停，目前的任務就會被重"
+"設。:func:`asyncio.timeout` 和 :class:`asyncio.TaskGroup` 等高階 API 都仰賴目"
+"前的任務才能正確地取消任務。目前的任務可以用 :func:`asyncio.current_task` 來"
+"取得。"
 
-#: ../../howto/asyncio.rst:680
+#: ../../howto/asyncio.rst:682
 msgid ""
 "Multiple threads can each run their own event loop, and each thread only "
 "sees its own state::"
 msgstr ""
 "多個執行緒可以各自執行自己的事件迴圈，而每個執行緒只看得到自己的狀態： ::"
 
-#: ../../howto/asyncio.rst:683
+#: ../../howto/asyncio.rst:685
 msgid ""
 "import asyncio\n"
 "import threading\n"
@@ -1362,7 +1368,7 @@ msgstr ""
 "for thread in threads:\n"
 "    thread.join()"
 
-#: ../../howto/asyncio.rst:701
+#: ../../howto/asyncio.rst:703
 msgid ""
 "Thread-1 (run): 1 task in this event loop\n"
 "Thread-3 (run): 1 task in this event loop\n"
@@ -1372,20 +1378,22 @@ msgstr ""
 "Thread-3 (run): 1 task in this event loop\n"
 "Thread-2 (run): 1 task in this event loop"
 
-#: ../../howto/asyncio.rst:707
+#: ../../howto/asyncio.rst:709
 msgid ""
 "An event loop and its futures and tasks are not thread-safe and should only "
 "be used from the thread running the event loop. To schedule a callback or a "
-"coroutine on an event loop running in a different thread, :meth:`loop."
-"call_soon_threadsafe` and :func:`asyncio.run_coroutine_threadsafe` should be "
-"used, which also wake up the event loop if it is blocked waiting for I/O."
+"coroutine on an event loop running in a different "
+"thread, :meth:`loop.call_soon_threadsafe` "
+"and :func:`asyncio.run_coroutine_threadsafe` should be used, which also wake "
+"up the event loop if it is blocked waiting for I/O."
 msgstr ""
 "事件迴圈及其 future 和任務都不是執行緒安全的，只應該在執行該事件迴圈的執行緒"
 "中使用。若要把回呼函式或協程排程到在另一個執行緒中執行的事件迴圈上，應該使"
-"用 :meth:`loop.call_soon_threadsafe` 和 :func:`asyncio."
-"run_coroutine_threadsafe`，它們還會在事件迴圈因等待 I/O 而阻塞時把它喚醒。"
+"用 :meth:`loop.call_soon_threadsafe` "
+"和 :func:`asyncio.run_coroutine_threadsafe`，它們還會在事件迴圈因等待 I/O 而"
+"阻塞時把它喚醒。"
 
-#: ../../howto/asyncio.rst:714
+#: ../../howto/asyncio.rst:716
 msgid ""
 "Since all the tasks of an event loop run in a single thread, CPU-bound "
 "tasks, which would otherwise block the event loop, are typically offloaded "
@@ -1401,7 +1409,7 @@ msgstr ""
 "地執行。因此，即使把任務交給其他執行緒，它們仍然要競爭 GIL 才能執行。GIL 也讓"
 "在不同執行緒中執行的多個事件迴圈無法平行執行。"
 
-#: ../../howto/asyncio.rst:722
+#: ../../howto/asyncio.rst:724
 msgid ""
 "The :term:`free-threaded build` of CPython removes the GIL, allowing "
 "multiple threads to execute in parallel. This means that the offloaded tasks "
@@ -1414,11 +1422,11 @@ msgstr ""
 "件迴圈也能在不同的執行緒中平行執行，asyncio 應用程式因而得以擴展到多個 CPU 核"
 "心。更多細節請參閱 :ref:`asyncio-threading`。"
 
-#: ../../howto/asyncio.rst:731
+#: ../../howto/asyncio.rst:733
 msgid "Summary"
 msgstr "總結"
 
-#: ../../howto/asyncio.rst:733
+#: ../../howto/asyncio.rst:735
 msgid ""
 "In this document, we explored how asyncio works internally. The event loop "
 "is a scheduler which executes the callbacks in its ready queue, and waits "
@@ -1433,7 +1441,7 @@ msgstr ""
 "再次被排程。計時器、socket I/O、取消，以及等待其他任務，全都是用這套機制實作"
 "出來的。"
 
-#: ../../howto/asyncio.rst:741
+#: ../../howto/asyncio.rst:743
 msgid ""
 "Since the scheduling is cooperative, blocking calls and CPU-bound work "
 "should be offloaded to separate threads so that the event loop can keep "
